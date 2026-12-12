@@ -245,3 +245,28 @@ return checks;
 assert.ok(html.includes('<script src="./photo.js"></script>'));
 assert.ok(html.includes('initPhoto();'));
 console.log({photoChecks:photoChecks+2,photoLessons:photo.lessons.length});
+
+const componentChecks=new Function('localStorage','assert','portfolio',prefix+`
+let checks=0;
+const base=normalize({...defaults,stone:'none',accent:'none'});
+for(const type of Object.keys(options.type))for(const stone of ['diamond','ruby','sapphire','emerald'])for(const cut of Object.keys(options.cut))for(const setting of Object.keys(options.setting)){
+ const plain={...base,type},d=normalize({...plain,components:[{stone,cut,setting,size:10,angle:45,side:'both'}]});
+ assert.ok(meshFor(d).length>meshFor(plain).length);
+ assert.ok(render(d)!==render(plain));assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const comp={stone:'ruby',cut:'oval',setting:'prong',size:13,angle:-45,side:'left'};
+const ear={...base,type:'earrings',components:[comp]};
+const left=meshFor(ear),right=meshFor({...ear,components:[{...comp,side:'right'}]}),both=meshFor({...ear,components:[{...comp,side:'both'}]});
+assert.equal(left.length,right.length);assert.ok(both.length>left.length);assert.ok(JSON.stringify(left)!==JSON.stringify(right));checks++;
+const d=normalize({...base,components:[comp,{...comp,size:7,angle:120,stone:'diamond'}]});
+assert.deepEqual(normalize(JSON.parse(JSON.stringify(d))),d);checks++;
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[{...d,components:[{...comp,size:99}]}]}),defaults,options,normalize).ok,false);checks++;
+assert.equal(normalize({...base,components:Array(15).fill(comp)}).components.length,12);checks++;
+assert.equal(normalize({...base,components:[{stone:'none'}]}).components,undefined);checks++;
+assert.deepEqual(normalize({...base,components:[]}),base);checks++;
+assert.ok(!render3d({...base,components:Array(12).fill(comp)},90,60,1).includes('NaN'));checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio);
+assert.equal(componentChecks,136);
+assert.ok(html.includes('initComponents();'));console.log({componentChecks:componentChecks+1});
