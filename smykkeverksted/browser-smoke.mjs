@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -18,6 +18,22 @@ try{
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(url);
+  await page.locator('#home').waitFor();
+  assert.equal(await page.locator('#homeGroups [data-home-route]').count(),22);
+  assert.equal(await page.locator('#homeBadges .home-badge').count(),9);
+  assert.equal(await page.locator('#homeBadges [data-earned="true"]').count(),0);
+  assert.equal(await page.locator('#homeBar').getAttribute('max'),'293');
+  await page.locator('#homeFilter').selectOption('craft');
+  assert.equal(await page.locator('#homeGroups [data-home-route]').count(),8);
+  await page.locator('#homeSearch').fill('emalje');
+  assert.equal(await page.locator('#homeGroups [data-home-route]').count(),1);
+  await page.locator('[data-home-route="enamel"]').click();
+  assert.ok(await page.locator('#enamel-workshop').isVisible());
+  await page.locator('[data-tab="home"]').click();
+  assert.ok((await page.locator('#homeResume').textContent()).includes('Emaljeverksted'));
+  await page.locator('#homeResume').click();
+  assert.ok(await page.locator('#enamel-workshop').isVisible());
+  await page.locator('[data-tab="design"]').click();
   await page.locator('#preview svg').waitFor();
   assert.ok(await page.locator('#preview polygon').count()>0);
   await page.locator('#view2d').click();
@@ -277,6 +293,12 @@ try{
   const before=await page.locator('#curriculumBar').getAttribute('value');
   await page.reload();await page.locator('[data-tab="academy"]').click();
   assert.equal(await page.locator('#curriculumBar').getAttribute('value'),before);
+  await page.locator('[data-tab="home"]').click();
+  assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
+  await page.reload();await page.locator('#home').waitFor();
+  assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
+  assert.ok((await page.locator('#homeResume').textContent()).includes('Min utdanning'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'home horizontal overflow');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
