@@ -15,7 +15,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,3 +24,14 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node smykkeverksted/browser-smoke.mjs
+
+      - name: Build verified static test package
+        run: node smykkeverksted/package-test.mjs
+      - name: Upload verified test package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smykkeverksted-testpakke-${{ github.sha }}
+          path: smykkeverksted-testpakke/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
