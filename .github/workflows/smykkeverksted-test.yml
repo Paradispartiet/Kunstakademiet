@@ -23,10 +23,12 @@ jobs:
       - run: node smykkeverksted/verify.mjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - run: node smykkeverksted/browser-smoke.mjs
-
-      - name: Build verified static test package
+      - name: Build static test package
         run: node smykkeverksted/package-test.mjs
+      - name: Verify packaged application in Chromium
+        run: node smykkeverksted/browser-smoke.mjs
+        env:
+          SMYKKEVERKSTED_PACKAGED: '1'
       - name: Upload verified test package
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
