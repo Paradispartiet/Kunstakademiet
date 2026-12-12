@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','chains','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -221,6 +221,22 @@ try{
   assert.ok((await page.locator('#castSummary').textContent()).includes('Skjellform'));
   await page.locator('#castOpen').click();
   assert.equal(await page.locator('#cwMetal').inputValue(),'silver');
+  await page.locator('[data-tab="chains"]').click();
+  await page.locator('#chType').selectOption('figaro');
+  await page.locator('#chMetal').selectOption('silver');
+  await page.locator('#chLayout').selectOption('bracelet');
+  await page.locator('#chCount').fill('48');
+  assert.equal(await page.locator('#chPreview [data-chain-link]').count(),48);
+  await page.locator('#chTasks button').nth(1).click();
+  assert.ok((await page.locator('#chProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#chSave').click();
+  assert.equal(await page.locator('#chGallery article').count(),1);
+  const chDownload=page.waitForEvent('download');await page.locator('#chExport').click();assert.equal((await chDownload).suggestedFilename(),'kjedestudie.svg');
+  await page.reload();await page.locator('[data-tab="chains"]').click();
+  assert.equal(await page.locator('#chType').inputValue(),'figaro');
+  assert.equal(await page.locator('#chMetal').inputValue(),'silver');
+  assert.equal(await page.locator('#chCount').inputValue(),'48');
+  assert.equal(await page.locator('#chGallery article').count(),1);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
