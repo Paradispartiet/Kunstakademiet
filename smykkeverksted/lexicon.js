@@ -900,7 +900,7 @@ function practice(id,index){const p=profiles[id];return p&&Number.isInteger(inde
 const categories=[...new Set(entries.map(e=>e.category))];
 const fold=s=>String(s??'').toLocaleLowerCase('nb').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae');
 function get(id){return entries.find(e=>e.id===id)||null}
-function search(query='',category=''){const terms=fold(query).trim().split(/\s+/).filter(Boolean);return entries.filter(e=>(!category||category===e.category)&&terms.every(t=>fold([e.title,e.category,e.body,e.profile?.facts||'',e.profile?.design||'',...e.keywords].join(' ')).includes(t)))}
+function search(query='',category=''){const terms=fold(query).trim().split(/\s+/).filter(Boolean);return entries.filter(e=>(!category||category===e.category)&&terms.every(t=>fold([e.title,e.category,e.body,e.profile?.facts||'',e.profile?.design||'',e.profile?.q||'',e.profile?.why||'',...e.keywords].join(' ')).includes(t)))}
 function normalize(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>get(id)):[])]}
 function answer(raw,id,index){const progress=normalize(raw),e=get(id);if(!e||!Number.isInteger(index)||index<0||index>=e.choices.length)return{progress,status:'invalid'};if(index!==e.answer)return{progress,status:'retry'};return{progress:normalize([...progress,id]),status:'correct'}}
 const studioIds=d=>[d.metal,...(d.stone==='none'?[]:[d.stone,d.cut,d.setting])].filter(id=>get(id));
