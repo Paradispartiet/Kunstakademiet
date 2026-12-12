@@ -376,3 +376,29 @@ assert.equal(lapPassed.length,8);lapChecks++;
 assert.ok(html.includes('initLapidary();'));lapChecks++;
 assert.equal(lapChecks,254);
 console.log({lapChecks,lapLessons:8,lapChallenges:3});
+
+const bridgeChecks=new Function('localStorage','assert','portfolio','brand','photo',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const style of Object.keys(slipStyles))for(const setting of Object.keys(options.setting))for(const table of [40,75])for(const crown of [15,55]){
+ const d=normalize({...defaults,type,setting,slip:{style,table,crown,pavilion:60,girdle:8}});
+ const svg=render(d),faces=meshFor(d);
+ assert.ok(svg.includes('data-slip="'+style+'"'));assert.ok(faces.every(f=>f.v.every(v=>v.every(Number.isFinite))));assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));
+ checks++;
+}
+const d=normalize({...defaults,slip:{style:'step',table:65,crown:35,pavilion:48,girdle:4}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'s',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal(normalize({...d,stone:'none'}).slip,undefined);checks++;
+assert.equal(normalize({...defaults,slip:{style:'bad'}}).slip,undefined);checks++;
+assert.deepEqual(normalize({...defaults,slip:null}),defaults);checks++;
+for(const change of [{table:99},{style:'bad'},{pavilion:-10},{girdle:0}]){const bad={...d,slip:{...d.slip,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++}
+assert.equal(matches(d,{match:{cut:d.cut}}),false);checks++;
+const rose=normalizeSlip({style:'rose',table:75,pavilion:60});assert.equal(rose.table,0);assert.equal(rose.pavilion,0);checks++;
+const cab=normalizeSlip({style:'cabochon',crown:55});assert.equal(cab.crown,0);checks++;
+assert.ok(JSON.stringify(meshFor(d))!==JSON.stringify(meshFor({...d,slip:{...d.slip,table:40}})));checks++;
+assert.ok(JSON.stringify(meshFor(d))!==JSON.stringify(meshFor({...d,slip:{...d.slip,pavilion:25}})));checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo);
+assert.ok(html.includes('initSlipBridge();'));
+console.log({bridgeChecks:bridgeChecks+1});
