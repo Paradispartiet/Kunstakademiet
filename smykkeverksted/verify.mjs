@@ -163,3 +163,33 @@ assert.deepEqual(academy.normalize(['grunnkurs','grunnkurs','invalid']),['grunnk
 assert.ok(html.includes('<script src="./academy.js"></script>'));academyChecks++;
 assert.ok(html.includes('initAcademy();'));academyChecks++;
 console.log({academyChecks,levels:academy.levels.length,examQuestions:academy.levels.reduce((s,l)=>s+l.questions.length,0)});
+
+const portfolioSource=readFileSync(new URL('./portfolio.js',import.meta.url),'utf8');
+const portfolio=new Function(portfolioSource+';return globalThis.JewelryPortfolio')();
+const portfolioChecks=new Function('localStorage','assert','portfolio',prefix+`
+let checks=0;
+const base=normalize(defaults),other=normalize({...base,metal:'silver',ornament:'floral',inscription:'Å & Ø'});
+const parse=text=>portfolio.parse(text,defaults,options,normalize);
+const encoded=portfolio.exportText([base,other],normalize);
+assert.deepEqual(parse(encoded).designs,[base,other]);checks++;
+const merged=portfolio.merge([base],parse(encoded).designs,normalize);
+assert.deepEqual(merged.designs,[base,other]);assert.equal(merged.added,1);assert.equal(merged.duplicates,1);checks++;
+const original=[base];portfolio.merge(original,[other],normalize);assert.equal(original.length,1);checks++;
+assert.equal(parse('invalid').ok,false);checks++;
+assert.equal(parse(JSON.stringify({schema:portfolio.schema,version:2,designs:[base]})).ok,false);checks++;
+assert.equal(parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[base,{...base,metal:'bad'}]})).ok,false);checks++;
+for(const [key,value] of [['width',100],['size',null],['type','invalid'],['ornament','bad'],['finish','bad'],['accent','bad'],['enamel','bad'],['inscription','x'.repeat(25)]]){
+ assert.equal(parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[{...base,[key]:value}]})).ok,false);checks++;
+}
+const legacy={type:'ring',metal:'silver',stone:'none',cut:'round',setting:'bezel',width:10,size:24};assert.deepEqual(parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[legacy]})).designs,[normalize(legacy)]);checks++;
+assert.equal(parse('x'.repeat(portfolio.maxBytes+1)).ok,false);checks++;
+assert.equal(parse(JSON.stringify({schema:portfolio.schema,version:1,designs:Array(501).fill(base)})).ok,false);checks++;
+assert.equal(portfolio.merge(Array(500).fill(base),[other],normalize).ok,false);checks++;
+assert.ok(!render(other).includes('onload'));checks++;
+assert.equal(portfolio.merge([base],[base,base],normalize).duplicates,2);checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio);
+assert.equal(portfolioChecks,20);
+assert.ok(html.includes('<script src="./portfolio.js"></script>'));
+assert.ok(html.includes('initPortfolio();'));
+console.log({portfolioChecks:portfolioChecks+2});
