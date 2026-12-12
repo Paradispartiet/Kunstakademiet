@@ -462,3 +462,38 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,brand,photo,enamel);
 assert.ok(html.includes('initEnamelBridge();'));
 console.log({enamelBridgeChecks:enamelBridgeChecks+1});
+
+const engravingSource=readFileSync(new URL('./engraving.js',import.meta.url),'utf8');
+const engraving=new Function(engravingSource+';return globalThis.JewelryEngraving')();
+let grChecks=0;
+for(const technique of Object.keys(engraving.techniques))for(const motif of Object.keys(engraving.motifs))for(const metal of Object.keys(engraving.metals))for(const repeat of [1,5]){
+ const d=engraving.normalize({technique,motif,metal,repeat,depth:5,rotation:45}),svg=engraving.render(d),lines=engraving.strokes(d);
+ assert.ok(lines.length>0);assert.ok(lines.every(p=>p.length>1&&p.every(v=>v.every(Number.isFinite))));assert.equal((svg.match(/data-engraving-line="/g)||[]).length,lines.length);assert.ok(!/NaN|Infinity|undefined/.test(svg));grChecks++;
+}
+for(const initials of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){assert.ok(engraving.strokes({motif:'monogram',initials}).length>0);grChecks++}
+assert.equal(engraving.normalize({initials:'<a>b!cd'}).initials,'ABC');grChecks++;
+assert.ok(engraving.strokes({motif:'monogram',initials:''}).length>0);grChecks++;
+assert.deepEqual(engraving.normalize(JSON.parse(JSON.stringify(engraving.defaults))),engraving.defaults);grChecks++;
+let grPassed=[];for(const l of engraving.lessons){for(let i=0;i<3;i++){const r=engraving.answer(grPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,grPassed);grChecks++}grPassed=engraving.answer(grPassed,l.id,l.answer).passed}
+for(const t of engraving.tasks){assert.ok(engraving.matches(t.match,t.id));assert.equal(engraving.matches({motif:'monogram'},t.id),false);grChecks++}
+assert.equal(grPassed.length,8);grChecks++;
+const grBridgeChecks=new Function('localStorage','assert','portfolio','brand','photo','engraving',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const technique of Object.keys(engraving.techniques))for(const motif of Object.keys(engraving.motifs)){
+ const d=normalize({...defaults,type,engraving:{technique,motif,metal:'gold',repeat:2,depth:3,rotation:45,size:16,angle:-90,side:'both'}});
+ assert.ok(render(d).includes('data-engraving-panel="'+technique+'"'));assert.ok(meshFor(d).length>meshFor({...defaults,type}).length);assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const d=normalize({...defaults,type:'earrings',engraving:{...engraving.defaults,motif:'monogram',initials:'XYZ',size:19,angle:35,side:'left'}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'g',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal((render(d).match(/data-engraving-panel="/g)||[]).length,1);checks++;
+assert.equal((render({...d,engraving:{...d.engraving,side:'both'}}).match(/data-engraving-panel="/g)||[]).length,2);checks++;
+for(const change of [{size:99},{angle:200},{side:'bad'},{initials:'<x>'},{technique:'bad'},{metal:'bad'},{repeat:2.5}]){
+ const bad={...d,engraving:{...d.engraving,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++;
+}
+assert.deepEqual(normalize({...defaults,engraving:null}),defaults);checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo,engraving);
+assert.ok(html.includes('initEngravingBridge();'));grChecks++;
+console.log({engravingChecks:grChecks+grBridgeChecks,engravingLessons:8,engravingTasks:3});
