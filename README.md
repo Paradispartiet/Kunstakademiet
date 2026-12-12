@@ -30,6 +30,12 @@ Kalkyle for idealisert ringskinne med rektangulært tverrsnitt eller manuelt opp
 
 Fire progressive interne kompetansetrinn: Smykkeelev, Digital smykkedesigner, Håndverksstudent og Kolleksjonsdesigner. Faktiske læringskrav og foregående beståtte trinn låser opp avsluttende prøver med tre flervalgsspørsmål per trinn. Alle må være riktige; ny prøve er mulig. Siste trinn krever tre ulike design i porteføljen, uavhengig av inskripsjon. Læringsbevis er lokale og ikke offentlig akkrediterte. 53 isolerte kontrollscenarier bestått.
 
+## Portefølje og testkontroller
+
+Kolleksjoner kan eksporteres som versjonerte JSON-filer og importeres uten å erstatte eksisterende design. Identiske importdesign hoppes over. Maks 500 design og 1 MiB per import. Sikkerhetskopien omfatter kun design, ikke progresjon eller kalkyler. Studio og kolleksjon støtter 2D SVG-eksport, ikke CAD. 22 nye isolerte kontrollscenarier bestått med adapter.
+
+GitHub Actions kjører `node smykkeverksted/verify.mjs` og Chromium-smoke ved 390×844, 834×1194 og 1280×800, med navigasjon, lokal lagring, nedlasting og import. CI er igangsatt, men ingen bestått nettleserkjøring er bekreftet ennå. Dette er ikke fysiske iOS/Safari-tester.
+
 ## GitHub-testversjon
 
 Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
