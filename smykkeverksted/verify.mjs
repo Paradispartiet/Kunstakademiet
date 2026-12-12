@@ -322,3 +322,31 @@ assert.equal(beadPass.length,6);beadChecks++;
 assert.ok(html.includes('initBeads();'));beadChecks++;
 assert.equal(beadChecks,278);
 console.log({beadChecks,beadLessons:6});
+
+const gemSource=readFileSync(new URL('./gemology.js',import.meta.url),'utf8');
+const gem=new Function(gemSource+';return globalThis.JewelryGemology')();
+let gemChecks=0,gemPassed=[];
+assert.equal(new Set([...gem.modules,...gem.cases].map(q=>q.id)).size,27);gemChecks++;
+assert.equal(gem.stones.length,12);gemChecks++;
+assert.equal(gem.levels.length,3);gemChecks++;
+for(const l of gem.levels){
+ assert.equal(gem.status(gemPassed).find(s=>s.id===l.id).ready,false);gemChecks++;
+ for(const id of l.cases){assert.equal(gem.answer(gemPassed,id,gem.get(id).answer).status,'locked');gemChecks++}
+ for(const id of l.modules){
+  const q=gem.get(id);assert.ok(q.source.startsWith('https://'));gemChecks++;
+  for(let i=0;i<3;i++){const r=gem.answer(gemPassed,id,i);assert.equal(r.status,i===q.answer?'correct':'retry');if(i!==q.answer)assert.deepEqual(r.passed,gemPassed);gemChecks++}
+  gemPassed=gem.answer(gemPassed,id,q.answer).passed;
+ }
+ assert.equal(gem.status(gemPassed).find(s=>s.id===l.id).ready,true);gemChecks++;
+ for(const id of l.cases){const q=gem.get(id);for(let i=0;i<3;i++){const r=gem.answer(gemPassed,id,i);assert.equal(r.status,i===q.answer?'correct':'retry');if(i!==q.answer)assert.deepEqual(r.passed,gemPassed);gemChecks++}gemPassed=gem.answer(gemPassed,id,q.answer).passed}
+ assert.equal(gem.status(gemPassed).find(s=>s.id===l.id).certified,true);gemChecks++;
+}
+assert.equal(gem.status(gemPassed).filter(s=>s.certified).length,3);gemChecks++;
+assert.equal(gem.answer([],gem.cases[8].id,gem.cases[8].answer).status,'locked');gemChecks++;
+assert.equal(gem.answer(gemPassed,'unknown',0).status,'invalid');gemChecks++;
+assert.equal(gem.answer(gemPassed,'species',-1).status,'invalid');gemChecks++;
+assert.deepEqual(gem.normalize(['species','species','unknown']),['species']);gemChecks++;
+assert.deepEqual(gem.normalize(JSON.parse(JSON.stringify(gemPassed))),gemPassed);gemChecks++;
+assert.ok(html.includes('initGemology();'));gemChecks++;
+assert.equal(gemChecks,127);
+console.log({gemChecks,gemModules:18,gemCases:9,gemLevels:3});
