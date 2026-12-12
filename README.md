@@ -104,3 +104,7 @@ Seks skulpturelle former, tre metalluttrykk, justerbar fylde, tykkelse, lengdepr
 ## Kjede- og lenkeverksted
 
 Fem skjematiske lenketyper: anker, panser, figaro, venetiansk og bysantinsk inspirert. Tre komposisjoner (halskjede, armbånd, rett kjedestykke), tre metalluttrykk, 12–64 lenkeposisjoner, justerbar trådtykkelse og avstand. Åtte flervalgsleksjoner og tre designoppgaver, lokal samling og SVG-eksport. 170 isolerte kontrollscenarier bestått. Kjedene lagres foreløpig separat og er ikke fysisk sammenkoblet eller mekanisk validert. Metallformingsverkstedets nettlesertest 49031517305 bestått.
+
+## Halskjedestudio og kolleksjonsverksted
+
+Halskjedestudioet kombinerer fem lenkemønstre, inntil seks anhengskopier, 24 perleaksenter og tre låstyper. Det kan hente utkast fra kjede- og perleverksted, og lagre egne design med SVG/JSON-eksport. 208 isolerte kontrollscenarier er nå lagt i regresjonspakken. Kolleksjonsverkstedet samler ring, øredobber, armbånd og halskjede som uavhengige designkopier, genererer varianter fra aktivt design, kan anvende felles hovedmetall og hovedstein og eksporterer et kolleksjonsark. Seks flervalgsleksjoner og tre designoppgaver i hvert av de to verkstedene. 94 nye isolerte kontrollscenarier bestått for kolleksjonsverkstedet. Separate lokale samlinger; JSON-eksport har foreløpig ingen importfunksjon. Konseptskisser, ikke fysisk validering. Støpe- og lenkeverkstedets GitHub-kjøringer 49031905600 og 49032229263 bestått.
