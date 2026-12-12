@@ -12,6 +12,10 @@ Kjør `node smykkeverksted/verify.mjs` fra repo-roten for regresjonskontroll av 
 
 38 fagartikler i seks kategorier, hver med flervalg og frivillige notater. Søk tolererer norske diakritiske tegn; designstudioet lenker til valgte materialer, steiner, omriss og innfatninger, og gullsmedbenken til gjennomførte arbeidssteg. Lokal progresjon lagres separat. GIA-lenker er lagt inn for utvalgte edelstener og innfatninger; øvrige artikler er redaksjonelle utkast som trenger faglig sluttkontroll. Leksikonets 211 isolerte kontrollscenarier er inkludert i regresjonsskriptet.
 
+## Stilbibliotek
+
+Ni stilhistoriske artikler og ni redigerbare designmaler, fra oldtidens Egypt til modernistisk studiosmykkekunst. Hver artikkel har flervalgsoppgave, frivillige refleksjoner, museumsreferanse og lokal progresjon. Malene er moderne konseptskisser begrenset til studioets eksisterende parametre, ikke historiske rekonstruksjoner. 67 isolerte kontrollscenarier inngår i regresjonsrunneren.
+
 ## Migrering
 
 - Smykkeverksted-porten er hentet fra History-Go PR #7869, commit b9a4e74c6e9a1a40fefe1a5552ef9039c45e85bf.
