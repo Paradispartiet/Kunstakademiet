@@ -22,6 +22,10 @@ Fem ornamentmotiver (geometrisk, blomst, fletting, granulasjonsinspirert og fili
 
 Isolert regresjonskontroll: 360 dekorvalgkombinasjoner og 720 projeksjoner i tillegg til den opprinnelige matrisen. Nettlesertesting og visuelt/faglig ettersyn gjenstår.
 
+## Materialøkonomi
+
+Kalkyle for idealisert ringskinne med rektangulært tverrsnitt eller manuelt oppgitt metallvolum i mm³. Redigerbar legeringstetthet, materialpåslag, metallpris, steiner, andre materialer, arbeid, indirekte kostnader, margin og valgfritt avgiftspåslag. Materialvalg kan hentes fra studioet; relative 3D-mål blir ikke tolket som millimeter. Prisene er brukeroppgitte eller fiktive øvingspriser. Ingen livekurser eller avgiftsråd. Seks flervalgsleksjoner med lokal progresjon og frivillige notater. 102 isolerte kalkyle- og læringsscenarier bestått i adapter. Ingen faktisk produksjonsvalidering.
+
 ## Migrering
 
 - Smykkeverksted-porten er hentet fra History-Go PR #7869, commit b9a4e74c6e9a1a40fefe1a5552ef9039c45e85bf.
