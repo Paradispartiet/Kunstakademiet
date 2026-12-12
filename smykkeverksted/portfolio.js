@@ -32,6 +32,10 @@ function validateDesign(value,defaults,options){
   const p=value.engraving,m=globalThis.JewelryEngraving;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.techniques,p.technique)||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side)||typeof p.initials!=='string'||!/^([A-Z]{0,3})$/.test(p.initials))return false;
   for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['rotation',-180,180],['repeat',1,5],['depth',1,5]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(['repeat','depth'].includes(key)&&!Number.isInteger(p[key])))return false;
  }
+ if(Object.hasOwn(value,'filigree')){
+ const p=value.filigree,m=globalThis.JewelryFiligree;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side))return false;
+ for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['rotation',-180,180],['repeat',1,4],['wire',1,4],['grain',1,4]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(['repeat','wire','grain'].includes(key)&&!Number.isInteger(p[key])))return false;
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
