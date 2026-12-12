@@ -711,12 +711,198 @@ const entries=[
     "source": null
   }
 ];
+const profiles={
+  "gold": {
+    "heading": "Finhet og legering",
+    "facts": "585 betyr 58,5 % gull, mens 750 betyr 75 %. Resten er legeringsbestanddeler; finheten alene fastsetter ikke hardhet, farge eller slitestyrke.",
+    "design": "Velg legering ut fra bruk og dokumentert sammensetning, ikke bare farge.",
+    "q": "En kunde ønsker et varmt gult uttrykk, men spør om 750 alltid er hardere enn 585. Hva svarer du?",
+    "choices": [
+      "Hardhet avhenger også av legeringen og bearbeidingen.",
+      "750 er alltid hardere.",
+      "Finhetsstempelet er en hardhetsskala."
+    ],
+    "answer": 0,
+    "why": "Finhet er et mål på gullinnhold, ikke en mekanisk egenskap.",
+    "source": "https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/"
+  },
+  "silver": {
+    "heading": "Finhet og overflate",
+    "facts": "925 angir sølvets masseandel i sterling sølv. Sølvlegeringer kan anløpe og få mørkere overflate; overflateuttrykket er ikke alene bevis på finhet.",
+    "design": "Planlegg vedlikehold og vurder om overflatebehandlingen tåler forventet bruk.",
+    "q": "En 925-ring har mørknet. Hva er en faglig forsvarlig vurdering?",
+    "choices": [
+      "Den er nødvendigvis falsk.",
+      "Anløping kan forekomme; undersøk materialet og overflaten.",
+      "Den er automatisk blitt mindre ren."
+    ],
+    "answer": 1,
+    "why": "Anløping er ikke i seg selv bevis på feil finhet.",
+    "source": "https://4cs.gia.edu/en-us/blog/white-gold-vs-silver/"
+  },
+  "rose": {
+    "heading": "Farge og legering",
+    "facts": "Kobberinnhold og de øvrige legeringsbestanddelene påvirker roségullets nyanse. Samme finhetsangivelse kan forekomme i flere farger.",
+    "design": "Sammenlign dokumenterte legeringer hvis flere deler skal ha samsvarende farge.",
+    "q": "To roségullanheng har ulik fargetone, men samme finhet. Hva er mulig?",
+    "choices": [
+      "Ett må være platina.",
+      "De har alltid identisk sammensetning.",
+      "Legeringsbestanddelene kan være forskjellige."
+    ],
+    "answer": 2,
+    "why": "Gullandelen alene bestemmer ikke nyansen.",
+    "source": "https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/"
+  },
+  "white-gold": {
+    "heading": "Legering og belegg",
+    "facts": "Hvitt gull kan få lysere overflate gjennom rhodiumbelegg. Belegget kan slites, og legeringens egen farge kan da bli synlig.",
+    "design": "Avklar underliggende legering og eventuell overflatebehandling; metallfargen dokumenterer ikke hudtoleranse.",
+    "q": "En hvitgullsring har fått varmere tone på utsatte områder. Hva bør undersøkes?",
+    "choices": [
+      "Om overflatebelegget er slitt.",
+      "Om steinens Mohs-tall har økt.",
+      "Om ringen er blitt platina."
+    ],
+    "answer": 0,
+    "why": "Beleggets tilstand kan påvirke fargen.",
+    "source": "https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/"
+  },
+  "platinum": {
+    "heading": "Tetthet og bruk",
+    "facts": "Platina er et metall med høy tetthet. To like store smykker i forskjellige metaller kan derfor ha ulik masse, men faktisk masse avhenger av legering og geometri.",
+    "design": "Vurder vekten spesielt ved store øredobber og sammenlign faktiske materialdata.",
+    "q": "Et stort øresmykke planlegges i platina. Hva bør designeren særlig vurdere?",
+    "choices": [
+      "Bare hvor hvitt metallet ser ut.",
+      "Faktisk masse og komfort.",
+      "At alle metaller veier det samme."
+    ],
+    "answer": 1,
+    "why": "Tetthet påvirker massen ved gitt volum.",
+    "source": "https://4cs.gia.edu/en-us/blog/holiday-shopping-guide-jewelry-metals/"
+  },
+  "emerald": {
+    "heading": "Holdbarhet og behandling",
+    "facts": "Mohs 7,5–8. Smaragd kan inneholde sprekker, og fyllstoffer kan påvirke hvordan den tåler rengjøring og bearbeiding. Ripehardhet beskriver ikke bruddmotstand.",
+    "design": "Vurder beskyttelse av kanter og dokumentasjon av eventuell behandling før produksjon eller rengjøring.",
+    "q": "En smaragd med ukjent sprekkfylling skal renses. Hva er riktig første vurdering?",
+    "choices": [
+      "Alle høye Mohs-tall tåler ultralyd.",
+      "Bruk alltid varme.",
+      "Avklar behandling og velg skånsom metode med faglig veiledning."
+    ],
+    "answer": 2,
+    "why": "Sprekkfylling og tilstand påvirker materialets tåleevne.",
+    "source": "https://www.gia.edu/emerald-care-cleaning"
+  },
+  "ruby": {
+    "heading": "Korund og behandling",
+    "facts": "Mohs 9. Rubin har normalt god mekanisk holdbarhet, men glassfylling av sprekker kan gjøre steinen mer følsom for varme og kjemikalier.",
+    "design": "Ikke anta at en rubin med ukjent behandling tåler samme verkstedprosess som ubehandlet korund.",
+    "q": "En rubin med oppgitt glassfylling skal inn i et smykke. Hva bør du gjøre?",
+    "choices": [
+      "Vurdere behandlingen før valg av fremstillings- og vedlikeholdsmetode.",
+      "Behandle den som ubehandlet uansett.",
+      "Velge metode bare etter rødfargen."
+    ],
+    "answer": 0,
+    "why": "Fyllstoffene kan ha andre egenskaper enn korunden.",
+    "source": "https://www.gia.edu/gem-treatment"
+  },
+  "sapphire": {
+    "heading": "Hardhet og bruddmotstand",
+    "facts": "Mohs 9. Korund er vanligvis både ripebestandig og seig, noe som gjør safir egnet til mange brukssmykker. Sprekker og enkelte behandlinger kan endre vurderingen.",
+    "design": "Vurder den konkrete steinen og innfatningen før hyppig bruk.",
+    "q": "Hva er grunnen til at safir ofte velges i ringer til daglig bruk?",
+    "choices": [
+      "Den er umulig å skade.",
+      "Kombinasjonen av høy ripehardhet og vanligvis god bruddmotstand.",
+      "Safir har alltid samme behandling."
+    ],
+    "answer": 1,
+    "why": "Holdbarheten er mer enn bare ripehardhet.",
+    "source": "https://www.gia.edu/sapphire-care-cleaning"
+  },
+  "diamond": {
+    "heading": "Ripehardhet og spalting",
+    "facts": "Mohs 10. Diamant er svært ripebestandig, men kan få avskallinger eller brudd ved slag, særlig på utsatte kanter. Andre smykkematerialer kan ripes ved kontakt med diamant.",
+    "design": "Beskytt utsatte spisser og oppbevar diamant adskilt fra mykere steiner.",
+    "q": "En diamant med spiss dråpeform planlegges i en ring. Hva bør du vurdere?",
+    "choices": [
+      "Spissen trenger aldri beskyttelse.",
+      "Diamant kan ikke brekke.",
+      "Innfatning som beskytter utsatte punkter."
+    ],
+    "answer": 2,
+    "why": "Høy ripehardhet utelukker ikke slag- og kantskader.",
+    "source": "https://www.gia.edu/diamond-care-cleaning"
+  },
+  "amethyst": {
+    "heading": "Kvarts og lys",
+    "facts": "Mohs 7. Ametyst er fiolett kvarts. Langvarig sterk lys- eller varmepåvirkning kan endre fargen på enkelte steiner.",
+    "design": "Unngå å anta at fargen er stabil under alle utstillings- eller verkstedforhold.",
+    "q": "Et ametystsmykke skal ligge i et solbelyst vindu over lang tid. Hva bør vurderes?",
+    "choices": [
+      "Risiko for fargeendring ved langvarig lyspåvirkning.",
+      "At lys alltid øker karatvekten.",
+      "At kvarts er upåvirkelig av alle forhold."
+    ],
+    "answer": 0,
+    "why": "Stabilitet er en egen egenskap, uavhengig av ripehardhet.",
+    "source": "https://www.gia.edu/amethyst-care-cleaning"
+  },
+  "garnet": {
+    "heading": "En variert mineralgruppe",
+    "facts": "Mohs omtrent 6,5–7,5, avhengig av granattypen. Demantoid kan være mykere enn blant annet almandin og tsavoritt.",
+    "design": "Identifiser typen fremfor å bruke én universell hardhetsverdi for hele gruppen.",
+    "q": "En kunde spør om alle granater har samme ripehardhet. Hva svarer du?",
+    "choices": [
+      "Ja, alltid Mohs 10.",
+      "Nei, verdien varierer med typen.",
+      "Granat kan ikke vurderes på Mohs-skalaen."
+    ],
+    "answer": 1,
+    "why": "Granat er en mineralgruppe med varierende egenskaper.",
+    "source": "https://www.gia.edu/garnet-care-cleaning"
+  },
+  "pearl": {
+    "heading": "Organisk edelstensmateriale",
+    "facts": "Perler har lav ripehardhet, omtrent 2,5–3 på Mohs-skalaen. Overflaten kan påvirkes av grove materialer og kjemikalier som parfyme.",
+    "design": "Beskytt overflaten; vurder også trådens tilstand i perlekjeder.",
+    "q": "Et perlehalskjede skal oppbevares sammen med en diamantring. Hva er best?",
+    "choices": [
+      "La dem gnisse mot hverandre.",
+      "Bruk slipemiddel for å øke glansen.",
+      "Oppbevar perlene separat i myk beskyttelse."
+    ],
+    "answer": 2,
+    "why": "Hardere materialer kan ripe perleoverflaten.",
+    "source": "https://www.gia.edu/pearl-care-cleaning"
+  },
+  "opal": {
+    "heading": "Vanninnhold og stabilitet",
+    "facts": "Mohs 5–6,5. Opal kan være følsom for varme og raske temperaturendringer. Sammensatte opaler kan ha limte lag som krever særskilt vurdering.",
+    "design": "Planlegg beskyttende konstruksjon og avklar om steinen er massiv eller sammensatt.",
+    "q": "En opal med ukjent konstruksjon skal brukes i en ring. Hva er et godt første valg?",
+    "choices": [
+      "Undersøk om den er massiv eller sammensatt og vurder beskyttelse.",
+      "Anta at den tåler alle prosesser.",
+      "Velg bare etter fargespill."
+    ],
+    "answer": 0,
+    "why": "Konstruksjon og stabilitet påvirker hvordan opalen kan håndteres.",
+    "source": "https://www.gia.edu/opal-care-cleaning"
+  }
+};
+for(const e of entries)if(Object.hasOwn(profiles,e.id))e.profile=profiles[e.id];
+function practice(id,index){const p=profiles[id];return p&&Number.isInteger(index)&&index>=0&&index<p.choices.length?{correct:index===p.answer,why:p.why}:null}
 const categories=[...new Set(entries.map(e=>e.category))];
 const fold=s=>String(s??'').toLocaleLowerCase('nb').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').replace(/æ/g,'ae');
 function get(id){return entries.find(e=>e.id===id)||null}
-function search(query='',category=''){const terms=fold(query).trim().split(/\s+/).filter(Boolean);return entries.filter(e=>(!category||category===e.category)&&terms.every(t=>fold([e.title,e.category,e.body,...e.keywords].join(' ')).includes(t)))}
+function search(query='',category=''){const terms=fold(query).trim().split(/\s+/).filter(Boolean);return entries.filter(e=>(!category||category===e.category)&&terms.every(t=>fold([e.title,e.category,e.body,e.profile?.facts||'',e.profile?.design||'',...e.keywords].join(' ')).includes(t)))}
 function normalize(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>get(id)):[])]}
 function answer(raw,id,index){const progress=normalize(raw),e=get(id);if(!e||!Number.isInteger(index)||index<0||index>=e.choices.length)return{progress,status:'invalid'};if(index!==e.answer)return{progress,status:'retry'};return{progress:normalize([...progress,id]),status:'correct'}}
 const studioIds=d=>[d.metal,...(d.stone==='none'?[]:[d.stone,d.cut,d.setting])].filter(id=>get(id));
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice};
 })(globalThis);
