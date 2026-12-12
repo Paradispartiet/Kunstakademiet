@@ -571,3 +571,39 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,brand,photo,forming);
 assert.ok(html.includes('initFormBridge();'));formChecks++;
 console.log({formingChecks:formChecks+formingBridgeChecks,formingLessons:8,formingTasks:3});
+
+const castSource=readFileSync(new URL('./casting.js',import.meta.url),'utf8');
+const casting=new Function(castSource+';return globalThis.JewelryCasting')();
+let castChecks=0;
+for(const motif of Object.keys(casting.motifs))for(const metal of Object.keys(casting.metals))for(const depth of [1,4])for(const rotation of [0,90]){
+ const d=casting.normalize({motif,metal,depth,rotation,fullness:4,elongation:4}),g=casting.geometry(d);
+ assert.equal(g.faces.length,288);assert.equal(g.edge.length,48);
+ assert.ok(g.faces.every(f=>f.every(p=>p.every(Number.isFinite))));
+ for(let stage=0;stage<6;stage++){const svg=casting.render(d,stage);assert.ok(svg.includes('data-cast-outline="'+motif+'"'));assert.ok(svg.includes(casting.stages[stage].name));assert.ok(!/NaN|Infinity|undefined/.test(svg));}
+ castChecks++;
+}
+assert.ok(casting.geometry({depth:4}).height>casting.geometry({depth:1}).height);castChecks++;
+assert.deepEqual(casting.normalize(JSON.parse(JSON.stringify(casting.defaults))),casting.defaults);castChecks++;
+let castPassed=[];for(const l of casting.lessons){for(let i=0;i<3;i++){const r=casting.answer(castPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,castPassed);castChecks++}castPassed=casting.answer(castPassed,l.id,l.answer).passed}
+for(const t of casting.tasks){assert.ok(casting.matches(t.match,t.id));assert.equal(casting.matches({motif:'heart'},t.id),false);castChecks++}
+assert.equal(castPassed.length,8);castChecks++;
+const castBridgeChecks=new Function('localStorage','assert','portfolio','brand','photo','casting',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const motif of Object.keys(casting.motifs))for(const depth of [1,4]){
+ const d=normalize({...defaults,type,casting:{motif,metal:'gold',fullness:4,depth,elongation:3,rotation:45,size:16,angle:0,side:'both'}});
+ assert.ok(render(d).includes('data-casting-panel="'+motif+'"'));assert.ok(meshFor(d).length>meshFor({...defaults,type}).length);assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const d=normalize({...defaults,type:'earrings',casting:{...casting.defaults,motif:'shell',size:19,angle:35,side:'left'}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'c',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal((render(d).match(/data-casting-panel="/g)||[]).length,1);checks++;
+assert.equal((render({...d,casting:{...d.casting,side:'both'}}).match(/data-casting-panel="/g)||[]).length,2);checks++;
+for(const change of [{size:99},{angle:200},{side:'bad'},{motif:'bad'},{metal:'bad'},{depth:2.5},{fullness:5}]){
+ const bad={...d,casting:{...d.casting,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++;
+}
+assert.deepEqual(normalize({...defaults,casting:null}),defaults);checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo,casting);
+assert.ok(html.includes('initCastBridge();'));castChecks++;
+console.log({castingChecks:castChecks+castBridgeChecks,castingLessons:8,castingTasks:3});
