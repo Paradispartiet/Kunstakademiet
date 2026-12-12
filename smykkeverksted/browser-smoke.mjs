@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -200,6 +200,27 @@ try{
   assert.ok((await page.locator('#formSummary').textContent()).includes('Repoussé'));
   await page.locator('#formOpen').click();
   assert.equal(await page.locator('#mfAmplitude').inputValue(),'4');
+  await page.locator('[data-tab="casting"]').click();
+  await page.locator('#cwMotif').selectOption('shell');
+  await page.locator('#cwMetal').selectOption('silver');
+  await page.locator('#cwStage').selectOption('3');
+  assert.ok((await page.locator('#cwStageInfo').textContent()).includes('hulrom'));
+  await page.locator('#cwTasks button').nth(2).click();
+  assert.ok((await page.locator('#cwProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#cwSave').click();
+  assert.equal(await page.locator('#cwGallery article').count(),1);
+  const cwDownload=page.waitForEvent('download');await page.locator('#cwExport').click();assert.equal((await cwDownload).suggestedFilename(),'stopemodell.svg');
+  await page.reload();await page.locator('[data-tab="casting"]').click();
+  assert.equal(await page.locator('#cwMotif').inputValue(),'shell');
+  await page.locator('#cwTransfer').click();
+  await page.locator('#view2d').click();
+  assert.ok(await page.locator('#preview [data-casting-panel="shell"]').count()>0);
+  await page.locator('#save').click();
+  await page.locator('[data-tab="gallery"]').click();
+  await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.ok((await page.locator('#castSummary').textContent()).includes('Skjellform'));
+  await page.locator('#castOpen').click();
+  assert.equal(await page.locator('#cwMetal').inputValue(),'silver');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
