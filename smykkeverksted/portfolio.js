@@ -24,6 +24,10 @@ function validateDesign(value,defaults,options){
   const flat=['rose','cabochon'].includes(s.style);
   for(const [key,lo,hi] of [['table',flat?0:40,flat?0:75],['crown',s.style==='cabochon'?0:15,s.style==='cabochon'?0:55],['pavilion',flat?0:20,flat?0:60],['girdle',1,8]])if(typeof s[key]!=='number'||!Number.isFinite(s[key])||s[key]<lo||s[key]>hi)return false;
  }
+ if(Object.hasOwn(value,'enamelPanel')){
+  const p=value.enamelPanel,m=globalThis.JewelryEnamel;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.techniques,p.technique)||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side)||!Array.isArray(p.colors)||p.colors.length!==m.motifs[p.motif].paths.length||!p.colors.every(c=>Object.hasOwn(m.palette,c)))return false;
+  for(const [key,lo,hi] of [['size',8,25],['angle',-180,180]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi)return false;
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
