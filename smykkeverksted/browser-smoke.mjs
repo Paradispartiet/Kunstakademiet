@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -25,7 +25,7 @@ try{
   await page.locator('#ornament').selectOption('floral');
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -46,6 +46,15 @@ try{
   await page.reload();await page.locator('[data-tab="brand"]').click();
   assert.equal(await page.locator('#brandName').inputValue(),'Nordlys');
   assert.equal(await page.locator('#brandProducts article').count(),1);
+  await page.locator('[data-tab="photo"]').click();
+  await page.locator('#photoSource').selectOption('saved:0');
+  await page.locator('#photoBackground').selectOption('charcoal');
+  await page.locator('#photoLight').selectOption('dramatic');
+  await page.locator('#photoFormat').selectOption('portrait');
+  assert.equal(await page.locator('#photoPreview svg').getAttribute('height'),'750');
+  const photoDownload=page.waitForEvent('download');await page.locator('#photoExport').click();assert.equal((await photoDownload).suggestedFilename(),'smykke-konseptillustrasjon.svg');
+  await page.reload();await page.locator('[data-tab="photo"]').click();
+  assert.equal(await page.locator('#photoBackground').inputValue(),'charcoal');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
