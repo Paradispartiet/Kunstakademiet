@@ -72,3 +72,7 @@ Flervalg og praktiske interaksjoner; aldri obligatorisk fritekst. Gradvis digita
 ## Virtuelt edelstensliperi
 
 Fire skjematiske sliptyper, fire representative optiske materialverdier, justerbar bordbredde, kronevinkel, paviljongvinkel og rondisttykkelse. Sideprofil, fasettmønster ovenfra, SVG-eksport og separat demonstrasjon av lysbrytning og totalrefleksjon ved én grenseflate. Åtte flervalgsleksjoner og tre designoppgaver. 254 isolerte kontrollscenarier bestått. Ingen fysisk slipeoppskrift, full lysretursimulering, CAD eller automatisk kvalitetsgradering. Slipemodellen er separat fra smykkedesignmotoren.
+
+## Integrert slipgeometri
+
+Sliperiets fire profiler kan overføres til hovedsteinene i designstudioet. Geometrien lagres som en valgfri `slip`-egenskap med sliptype, bord, krone, paviljong og rondist. Steinvalg og optiske øvingsverdier er adskilt. Støtte i 2D, 3D, portefølje, sikkerhetskopi, katalog og fotostudio. 144 isolerte kontrollscenarier bestått. Fasettmodeller er konseptuelle, uten fysisk innfatningskontroll, full lysretur eller CAD-validering.
