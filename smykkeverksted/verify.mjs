@@ -607,3 +607,28 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,brand,photo,casting);
 assert.ok(html.includes('initCastBridge();'));castChecks++;
 console.log({castingChecks:castChecks+castBridgeChecks,castingLessons:8,castingTasks:3});
+
+const chainSource=readFileSync(new URL('./chains.js',import.meta.url),'utf8');
+const chains=new Function(chainSource+';return globalThis.JewelryChains')();
+let chainChecks=0;
+for(const type of Object.keys(chains.types))for(const metal of Object.keys(chains.metals))for(const layout of ['necklace','bracelet','straight'])for(const count of [12,32,64]){
+ const d=chains.normalize({type,metal,layout,count,width:4,spacing:4}),g=chains.geometry(d),svg=chains.render(d);
+ assert.equal(g.length,count);assert.equal((svg.match(/data-chain-link="/g)||[]).length,count);
+ assert.ok(g.every(l=>[l.x,l.y,l.angle,l.major,l.minor,l.wire].every(Number.isFinite)&&l.major>0&&l.minor>0&&l.wire>0));
+ assert.ok(!/NaN|Infinity|undefined/.test(svg));assert.equal(new Set(g.map(l=>l.x+','+l.y)).size,count);
+ if(type==='figaro')assert.equal(g.filter(l=>l.span===1.75).length,Math.floor(count/4));
+ if(type==='byzantine')assert.equal(g.reduce((n,l)=>n+l.cluster,0),count*2);
+ if(type==='box')assert.ok(g.every(l=>l.box));
+ chainChecks++;
+}
+assert.ok(chains.geometry({width:4})[0].wire>chains.geometry({width:1})[0].wire);chainChecks++;
+assert.ok(chains.geometry({spacing:4})[0].major<chains.geometry({spacing:1})[0].major);chainChecks++;
+assert.equal(chains.normalize({count:99}).count,64);chainChecks++;
+assert.equal(chains.normalize({count:0}).count,12);chainChecks++;
+assert.deepEqual(chains.normalize(JSON.parse(JSON.stringify(chains.defaults))),chains.defaults);chainChecks++;
+let chainPassed=[];for(const l of chains.lessons){for(let i=0;i<3;i++){const r=chains.answer(chainPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,chainPassed);chainChecks++}chainPassed=chains.answer(chainPassed,l.id,l.answer).passed}
+for(const t of chains.tasks){assert.ok(chains.matches(t.match,t.id));assert.equal(chains.matches({type:'curb'},t.id),false);chainChecks++}
+assert.equal(chainPassed.length,8);chainChecks++;
+assert.ok(html.includes('initChains();'));chainChecks++;
+const chainIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(chainIds).size,chainIds.length);chainChecks++;
+assert.equal(chainChecks,170);console.log({chainChecks,chainLessons:8,chainTasks:3});
