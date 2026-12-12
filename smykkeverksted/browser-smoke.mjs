@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -76,6 +76,15 @@ try{
   await page.reload();await page.locator('[data-tab="beads"]').click();
   assert.equal(await page.locator('#beadPattern').inputValue(),'mirror');
   assert.equal(await page.locator('#beadGallery article').count(),1);
+  await page.locator('[data-tab="gemology"]').click();
+  assert.equal(await page.locator('#gemStones article').count(),12);
+  await page.locator('#gemSearch').fill('korund');
+  assert.equal(await page.locator('#gemStones article').count(),2);
+  assert.equal(await page.locator('#gemNav').getByRole('button',{name:'Korundfamilien',exact:true}).isDisabled(),true);
+  await page.locator('#gemArticle .choices button').first().click();
+  assert.ok((await page.locator('#gemProgress').textContent()).startsWith('1 / 27'));
+  await page.reload();await page.locator('[data-tab="gemology"]').click();
+  assert.ok((await page.locator('#gemProgress').textContent()).startsWith('1 / 27'));
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
