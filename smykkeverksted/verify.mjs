@@ -795,3 +795,25 @@ assert.ok(html.includes('initBackup();'));
 const snapshotSource=html.slice(html.indexOf('function backupSnapshot('),html.indexOf('function backupClear('));
 for(const key of backupChecks.fixed)assert.ok(snapshotSource.includes(key+':')||snapshotSource.includes("'"+key+"':"),'Missing backup snapshot field '+key);
 console.log({backupChecks:backupChecks.checks+1+backupChecks.fixed.length,backupFields:backupChecks.fixed.length,noteFields:backupChecks.notes});
+
+const materialProfiles=Object.entries(lex.profiles);
+assert.equal(materialProfiles.length,13);
+let materialChecks=0;
+for(const [id,p] of materialProfiles){
+ assert.deepEqual(lex.get(id).profile,p);
+ assert.ok(p.heading&&p.facts&&p.design&&p.q&&p.why&&p.source.startsWith('https://'));
+ assert.equal(p.choices.length,3);
+ assert.equal(new Set(p.choices).size,3);
+ materialChecks++;
+ for(let i=0;i<3;i++){assert.deepEqual(lex.practice(id,i),{correct:i===p.answer,why:p.why});materialChecks++}
+ for(const invalid of [-1,3,1.5,'1',null]){assert.equal(lex.practice(id,invalid),null);materialChecks++}
+ const initial=lex.normalize([id]);lex.practice(id,p.answer);assert.deepEqual(initial,[id]);materialChecks++;
+}
+assert.equal(lex.practice('unknown',0),null);materialChecks++;
+assert.equal(lex.entries.length,38);materialChecks++;
+assert.deepEqual([0,1,2].map(i=>materialProfiles.filter(([,p])=>p.answer===i).length),[5,4,4]);materialChecks++;
+assert.ok(lex.search('sprekkfylling').some(e=>e.id==='emerald'));materialChecks++;
+assert.ok(lex.search('rhodiumbelegg').some(e=>e.id==='white-gold'));materialChecks++;
+assert.ok(lex.search('demantoid').some(e=>e.id==='garnet'));materialChecks++;
+assert.ok(html.includes('answers.dataset.materialPractice=e.id'));materialChecks++;
+console.log({materialProfiles:13,materialPracticeChecks:materialChecks});
