@@ -100,3 +100,7 @@ Seks overflatemodeller: hamring, pregning, repoussé, ciselering, børsting og r
 ## Støpeverksted
 
 Seks skulpturelle former, tre metalluttrykk, justerbar fylde, tykkelse, lengdeproporsjon og rotasjon. Seks skjematiske faser i tapt voks-prosessen, åtte flervalgsleksjoner og tre designoppgaver. 288 geometriske flater per modell, lokal samling og SVG-eksport. Overføring til alle fire smykketyper med støtte i 2D, 3D, katalog, foto og JSON-backup. 164 isolerte kontrollscenarier bestått. Skissene simulerer ikke varme, materialflyt, krymping, støpefeil eller faktisk verkstedutførelse.
+
+## Kjede- og lenkeverksted
+
+Fem skjematiske lenketyper: anker, panser, figaro, venetiansk og bysantinsk inspirert. Tre komposisjoner (halskjede, armbånd, rett kjedestykke), tre metalluttrykk, 12–64 lenkeposisjoner, justerbar trådtykkelse og avstand. Åtte flervalgsleksjoner og tre designoppgaver, lokal samling og SVG-eksport. 170 isolerte kontrollscenarier bestått. Kjedene lagres foreløpig separat og er ikke fysisk sammenkoblet eller mekanisk validert. Metallformingsverkstedets nettlesertest 49031517305 bestått.
