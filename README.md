@@ -84,3 +84,7 @@ Fire visuelle teknikkmodeller: cloisonné, champlevé, plique-à-jour og malt em
 ## Integrerte emaljeflater
 
 Emaljemotiver kan overføres til alle fire smykkegrunnformer med bevart teknikk, fargefelt og metalluttrykk. Individuell størrelse, vinkelplassering og side for øredobber. Støttes i 2D, 3D, portefølje, katalog, fotostudio og JSON-backup. 163 isolerte kontrollscenarier bestått. Plique-à-jour er skjematisk uten permanent bakplate, men 3D-motoren simulerer ikke fysisk transparens eller brytning. Kollisjoner, sammenføyning og brenning er ikke validert.
+
+## Graveringsverksted og relieff
+
+Tre teknikker, seks motivtyper, tre metalluttrykk, opptil fem gjentakelser, rotasjon og relativ dybde. Valgfritt monogram A–Z, lokal motivsamling, SVG-eksport, åtte flervalgsleksjoner og tre praktiske designoppgaver. Motivet kan overføres som dekorflate til alle fire smykkegrunnformer med individuell plassering, størrelse og øredobbside. Støtte i 2D, 3D, portefølje, katalog, fotostudio og JSON-backup. 251 isolerte kontrollscenarier bestått. Gravering og stempel vises med kontrastlinjer, relieff med opphøyde linjer; ingen fysisk materialfjerning, metallstyrke eller produksjonsklar gravering er simulert.
