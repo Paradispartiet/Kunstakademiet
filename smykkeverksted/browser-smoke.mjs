@@ -303,6 +303,20 @@ try{
   assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
   assert.ok((await page.locator('#homeResume').textContent()).includes('Min utdanning'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'home horizontal overflow');
+  await page.locator('[data-tab="lexicon"]').click();
+  await page.locator('#lexCategory').selectOption('');
+  await page.locator('#lexSearch').fill('sprekkfylling');
+  await page.locator('#lexResults button').filter({hasText:'Smaragd'}).click();
+  const materialBefore=await page.locator('#lexProgress').textContent();
+  const materialCase=page.locator('[data-material-practice="emerald"]');
+  assert.equal(await materialCase.locator('button').count(),3);
+  await materialCase.locator('button').nth(0).click();
+  assert.ok((await materialCase.locator('..').locator('[role="status"]').textContent()).startsWith('Prøv igjen.'));
+  await materialCase.locator('button').nth(2).click();
+  assert.ok((await materialCase.locator('..').locator('[role="status"]').textContent()).startsWith('Riktig!'));
+  assert.equal(await page.locator('#lexProgress').textContent(),materialBefore);
+  await page.locator('[data-tab="academy"]').click();
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
