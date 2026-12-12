@@ -7,6 +7,12 @@ function validateDesign(value,defaults,options){
  for(const key of ['ornament','finish','accent','enamel'])if(Object.hasOwn(value,key)&&!Object.hasOwn(options[key],value[key]))return false;
  for(const [key,min,max] of [['width',5,18],['size',12,36]])if(typeof value[key]!=='number'||!Number.isFinite(value[key])||value[key]<min||value[key]>max)return false;
  if(Object.hasOwn(value,'inscription')&&(typeof value.inscription!=='string'||Array.from(value.inscription).length>24))return false;
+ if(Object.hasOwn(value,'components')){
+  if(!Array.isArray(value.components)||value.components.length>12)return false;
+  for(const c of value.components){
+   if(!c||typeof c!=='object'||!Object.hasOwn(options.stone,c.stone)||c.stone==='none'||!Object.hasOwn(options.cut,c.cut)||!Object.hasOwn(options.setting,c.setting)||!['both','left','right'].includes(c.side)||typeof c.size!=='number'||!Number.isFinite(c.size)||c.size<5||c.size>20||typeof c.angle!=='number'||!Number.isFinite(c.angle)||c.angle< -180||c.angle>180)return false;
+  }
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
