@@ -4,9 +4,9 @@ Selvstendig akademi for kunst, design og håndverk. Fast GitHub-eier: Paradispar
 
 ## Smykkeverksted
 
-Åpne `smykkeverksted/index.html` i en nettleser. Piloten har roterbar polygonbasert 3D-konseptmodell med 2D-visning, 18 flervalgsleksjoner, fire praktiske designoppdrag, frivillige refleksjoner, gradvis progresjon og lokal kolleksjon. 3D-geometrien er pedagogisk og forenklet, ikke målfast produksjons-CAD. Ikke publisert app.
+Åpne `smykkeverksted/index.html` i en nettleser. Piloten har roterbar polygonbasert 3D-konseptmodell med 2D-visning, 18 flervalgsleksjoner, fire praktiske designoppdrag, en virtuell gullsmedbenk med fem fremstillingsprosjekter (46 arbeidssteg og 14 verktøy/kontrollpunkter), frivillige refleksjoner, gradvis progresjon og lokal kolleksjon. 3D-geometrien er pedagogisk og forenklet, ikke målfast produksjons-CAD. Ikke publisert app.
 
-Kjør `node smykkeverksted/verify.mjs` fra repo-roten for regresjonskontroll av geometri, quiz, oppdrag og lagringskompatibilitet. Nettlesertest på mobil og iPad gjenstår.
+Kjør `node smykkeverksted/verify.mjs` fra repo-roten for regresjonskontroll av geometri, quiz, oppdrag, gullsmedprogresjon og lagringskompatibilitet. Nettlesertest på mobil og iPad gjenstår.
 
 ## Migrering
 
