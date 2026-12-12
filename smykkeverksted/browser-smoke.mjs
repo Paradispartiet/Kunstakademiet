@@ -23,6 +23,9 @@ try{
   await page.locator('#view2d').click();
   await page.locator('#metal').selectOption('silver');
   await page.locator('#ornament').selectOption('floral');
+  await page.locator('#componentAdd').click();
+  await page.locator('#componentList fieldset select').first().selectOption('ruby');
+  assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
   for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','gallery']){
@@ -37,6 +40,8 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('#portfolio article').length===2);
   await page.reload();await page.locator('[data-tab="gallery"]').click();
   assert.equal(await page.locator('#portfolio article').count(),2);
+  await page.locator('#portfolio article').first().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.equal(await page.locator('#componentList fieldset select').first().inputValue(),'ruby');
   await page.locator('[data-tab="brand"]').click();
   await page.locator('#brandName').fill('Nordlys');
   await page.locator('#brandName').blur();
