@@ -141,3 +141,25 @@ assert.ok(html.includes('initEconomy();'));
 econChecks+=9;
 assert.equal(econChecks,102);
 console.log({econChecks,economyLessons:econ.lessons.length});
+
+const academySource=readFileSync(new URL('./academy.js',import.meta.url),'utf8');
+const academy=new Function(academySource+';return globalThis.JewelryAcademy')();
+const metrics={school:18,lexicon:38,design:4,bench:5,styles:9,economy:6,portfolio:3};
+let academyChecks=0,acPassed=[];
+for(const l of academy.levels){
+ const answers=l.questions.map(q=>q.answer);
+ assert.equal(academy.status(metrics,acPassed).find(s=>s.id===l.id).ready,true);academyChecks++;
+ for(const [key,required] of Object.entries(l.requirements)){const deficit={...metrics,[key]:required-1};assert.equal(academy.submit(deficit,acPassed,l.id,answers).status,'locked');academyChecks++}
+ assert.equal(academy.submit(metrics,acPassed,l.id,[]).status,'incomplete');academyChecks++;
+ for(let i=0;i<answers.length;i++){const wrong=[...answers];wrong[i]=(wrong[i]+1)%3;const r=academy.submit(metrics,acPassed,l.id,wrong);assert.equal(r.status,'retry');assert.deepEqual(r.passed,acPassed);academyChecks++}
+ const good=academy.submit(metrics,acPassed,l.id,answers);assert.equal(good.status,'passed');acPassed=good.passed;academyChecks++;
+ assert.equal(academy.status(metrics,acPassed).find(s=>s.id===l.id).certified,true);academyChecks++;
+}
+assert.equal(academy.status(metrics,acPassed).filter(s=>s.certified).length,4);academyChecks++;
+assert.equal(academy.status({...metrics,school:0},acPassed).filter(s=>s.certified).length,0);academyChecks++;
+assert.equal(academy.submit(metrics,[],'kolleksjon',[0,1,2]).status,'locked');academyChecks++;
+assert.equal(academy.uniqueDesigns([{type:'ring',inscription:'A'},{type:'ring',inscription:'B'},{type:'pendant'}]),2);academyChecks++;
+assert.deepEqual(academy.normalize(['grunnkurs','grunnkurs','invalid']),['grunnkurs']);academyChecks++;
+assert.ok(html.includes('<script src="./academy.js"></script>'));academyChecks++;
+assert.ok(html.includes('initAcademy();'));academyChecks++;
+console.log({academyChecks,levels:academy.levels.length,examQuestions:academy.levels.reduce((s,l)=>s+l.questions.length,0)});
