@@ -670,3 +670,39 @@ assert.ok(html.includes('initNecklace();'));
 const nkIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(nkIds).size,nkIds.length);
 assert.equal(neckChecks+2,208);
 console.log({necklaceChecks:neckChecks+2,necklaceLessons:6,necklaceTasks:3});
+
+const setSource=readFileSync(new URL('./collection-set.js',import.meta.url),'utf8');
+const sets=new Function(setSource+';return globalThis.JewelrySet')();
+const setChecks=new Function('localStorage','assert','sets','necklace',prefix+`
+{
+let checks=0;
+const norm=r=>sets.normalize(r,normalize),gen=(r,b)=>sets.generate(r,b,normalize),info=r=>sets.status(r,normalize),svg=r=>sets.render(r,normalize,render,d=>necklace.render(d,normalize,x=>render(x,true)));
+for(const metal of Object.keys(sets.metals))for(const stone of Object.keys(sets.stones))for(const type of Object.keys(options.type)){
+ const base=normalize({...defaults,type}),d=gen({metal,stone},base),s=info(d);
+ assert.deepEqual(s,{pieces:4,metalCount:5,metalTotal:5,stoneCount:4,stoneTotal:4});
+ assert.equal(d.pieces.ring.type,'ring');assert.equal(d.pieces.earrings.type,'earrings');assert.equal(d.pieces.bracelet.type,'bracelet');assert.equal(d.pieces.necklace.pendants[0].design.type,'pendant');
+ assert.ok(Object.keys(sets.slots).every(k=>svg(d).includes('data-collection-slot="'+k+'"')));assert.ok(!/NaN|undefined|Infinity/.test(svg(d)));checks++;
+}
+const base=normalize({...defaults,metal:'silver',stone:'ruby'}),d=gen({metal:'silver',stone:'ruby',name:'Nordlys'},base),original=JSON.stringify(d);
+base.metal='gold';assert.equal(JSON.stringify(d),original);checks++;
+assert.deepEqual(norm(JSON.parse(original)),d);checks++;
+const changed=sets.applyPalette({...d,metal:'gold',stone:'emerald'},normalize);
+assert.equal(info(changed).metalCount,5);assert.equal(info(changed).stoneCount,4);assert.equal(JSON.stringify(d),original);checks++;
+assert.equal(info(sets.setPiece(d,'ring',null,normalize)).pieces,3);checks++;
+assert.deepEqual(sets.setPiece(d,'bad',base,normalize),d);checks++;
+const empty=norm({});assert.equal(info(empty).pieces,0);assert.equal(info(empty).metalTotal,0);checks++;
+const neck=necklace.normalize({chain:{metal:'silver',type:'figaro',count:48},beads:[{material:'pearl',position:20}],pendants:[{design:base,position:35}]},normalize);
+const withNeck=sets.setPiece(d,'necklace',neck,normalize);
+assert.deepEqual(withNeck.pieces.necklace,neck);checks++;
+const recolored=sets.applyPalette({...withNeck,metal:'rose',stone:'diamond'},normalize);
+assert.deepEqual(recolored.pieces.necklace.beads,neck.beads);assert.equal(recolored.pieces.necklace.chain.count,48);assert.equal(recolored.pieces.necklace.pendants[0].position,35);checks++;
+assert.ok(svg({...d,name:'<script>&'}).includes('&lt;script&gt;&amp;'));checks++;
+assert.equal(norm({name:'x'.repeat(100)}).name.length,60);checks++;
+for(const t of sets.tasks){assert.ok(sets.matches(d,t.id,normalize));assert.equal(sets.matches(empty,t.id,normalize),false);checks++}
+let progress=[];for(const l of sets.lessons){for(let i=0;i<3;i++){const r=sets.answer(progress,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,progress);checks++}progress=sets.answer(progress,l.id,l.answer).passed}assert.equal(progress.length,6);checks++;
+return checks;
+}
+`)({getItem:()=>null},assert,sets,necklace);
+assert.ok(html.includes('initCollectionSet();'));
+const setIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(setIds).size,setIds.length);
+console.log({collectionSetChecks:setChecks+2,collectionSetLessons:6,collectionSetTasks:3});
