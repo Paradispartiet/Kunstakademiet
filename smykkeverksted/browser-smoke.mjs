@@ -23,6 +23,9 @@ try{
   await page.locator('#view2d').click();
   await page.locator('#metal').selectOption('silver');
   await page.locator('#ornament').selectOption('floral');
+  await page.locator('#partAdd').click();
+  await page.locator('#partList fieldset select').first().selectOption('pearl');
+  assert.equal(await page.locator('#partList fieldset').count(),1);
   await page.locator('#componentAdd').click();
   await page.locator('#componentList fieldset select').first().selectOption('ruby');
   assert.equal(await page.locator('#componentList fieldset').count(),1);
@@ -42,6 +45,7 @@ try{
   assert.equal(await page.locator('#portfolio article').count(),2);
   await page.locator('#portfolio article').first().getByRole('button',{name:'Åpne i studio'}).click();
   assert.equal(await page.locator('#componentList fieldset select').first().inputValue(),'ruby');
+  assert.equal(await page.locator('#partList fieldset select').first().inputValue(),'pearl');
   await page.locator('[data-tab="brand"]').click();
   await page.locator('#brandName').fill('Nordlys');
   await page.locator('#brandName').blur();
