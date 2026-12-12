@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -64,6 +64,18 @@ try{
   const photoDownload=page.waitForEvent('download');await page.locator('#photoExport').click();assert.equal((await photoDownload).suggestedFilename(),'smykke-konseptillustrasjon.svg');
   await page.reload();await page.locator('[data-tab="photo"]').click();
   assert.equal(await page.locator('#photoBackground').inputValue(),'charcoal');
+  await page.locator('[data-tab="beads"]').click();
+  await page.locator('#beadType').selectOption('bracelet');
+  await page.locator('#beadPattern').selectOption('mirror');
+  await page.locator('#beadAdd').click();
+  assert.equal(await page.locator('#beadMotif fieldset').count(),4);
+  assert.equal(await page.locator('#beadPreview [data-bead]').count(),32);
+  await page.locator('#beadSave').click();
+  assert.equal(await page.locator('#beadGallery article').count(),1);
+  const beadDownload=page.waitForEvent('download');await page.locator('#beadExport').click();assert.equal((await beadDownload).suggestedFilename(),'perledesign.svg');
+  await page.reload();await page.locator('[data-tab="beads"]').click();
+  assert.equal(await page.locator('#beadPattern').inputValue(),'mirror');
+  assert.equal(await page.locator('#beadGallery article').count(),1);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
