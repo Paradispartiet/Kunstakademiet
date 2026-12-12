@@ -36,6 +36,12 @@ Kolleksjoner kan eksporteres som versjonerte JSON-filer og importeres uten å er
 
 GitHub Actions kjører `node smykkeverksted/verify.mjs` og Chromium-smoke ved 390×844, 834×1194 og 1280×800, med navigasjon, lokal lagring, nedlasting og import. CI er igangsatt, men ingen bestått nettleserkjøring er bekreftet ennå. Dette er ikke fysiske iOS/Safari-tester.
 
+## Mitt smykkemerke
+
+Merkevareverksted med fire paletter, tre logosymboler, frivillig merke- og kolleksjonsnavn, produktkatalog med kopierte design og manuelle priser, SVG-logo og selvstendig HTML-katalog. Seks flervalgsleksjoner om identitet, målgruppe, produktbeskrivelse, fotografi, pris og lansering. 45 isolerte scenarier bestått. Illustrasjonene er ikke produktfotografier; ingen nettbutikk, rettighetskontroll eller offentlig publisering.
+
+Tidligere GitHub-kjøringer bestod Node-regresjonene, men Playwright 1.51.1 støttet ikke runnerens Ubuntu 26.04. Runneren er derfor låst til Ubuntu 24.04; ny nettleserstatus må verifiseres.
+
 ## GitHub-testversjon
 
 Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
