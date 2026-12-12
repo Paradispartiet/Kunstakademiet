@@ -296,3 +296,29 @@ return checks;
 `)({getItem:()=>null},assert,portfolio);
 assert.equal(partChecks,85);
 assert.ok(html.includes('initParts();'));console.log({partChecks:partChecks+1,partTypes:6});
+
+const beadsSource=readFileSync(new URL('./beads.js',import.meta.url),'utf8');
+const beads=new Function(beadsSource+';return globalThis.JewelryBeads')();
+let beadChecks=0;
+for(const type of ['necklace','bracelet'])for(const pattern of Object.keys(beads.patterns))for(const chain of Object.keys(beads.chains))for(const clasp of Object.keys(beads.clasps))for(const count of [12,13,32,64]){
+ const d=beads.normalize({...beads.defaults,type,pattern,chain,clasp,count}),seq=beads.sequence(d),svg=beads.render(d);
+ assert.equal(seq.length,count);assert.equal(Object.values(beads.tally(d)).reduce((n,v)=>n+v,0),count);
+ assert.equal((svg.match(/data-bead="/g)||[]).length,count);assert.ok(!/NaN|Infinity|undefined/.test(svg));
+ if(pattern==='mirror')assert.deepEqual(seq,[...seq].reverse());
+ if(pattern==='single')assert.ok(seq.every(p=>JSON.stringify(p)===JSON.stringify(seq[0])));
+ beadChecks++;
+}
+for(const material of Object.keys(beads.materials))for(const shape of Object.keys(beads.shapes)){
+ const d=beads.normalize({motif:[{material,shape,size:14}]});assert.ok(beads.render(d).includes('url(#bead-'+material+')'));assert.equal(beads.sequence(d)[0].shape,shape);beadChecks++;
+}
+assert.deepEqual(beads.normalize(JSON.parse(JSON.stringify(beads.defaults))),beads.defaults);beadChecks++;
+assert.equal(beads.normalize({count:1000}).count,64);beadChecks++;
+assert.equal(beads.normalize({count:0}).count,12);beadChecks++;
+assert.equal(beads.normalize({motif:[]}).motif.length,3);beadChecks++;
+assert.equal(beads.normalize({motif:Array(20).fill({material:'pearl'})}).motif.length,8);beadChecks++;
+assert.equal(beads.normalize({motif:[{material:'unknown',shape:'unknown',size:100}]}).motif[0].size,14);beadChecks++;
+let beadPass=[];for(const l of beads.lessons){for(let i=0;i<3;i++){const r=beads.answer(beadPass,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,beadPass);beadChecks++}beadPass=beads.answer(beadPass,l.id,l.answer).passed}
+assert.equal(beadPass.length,6);beadChecks++;
+assert.ok(html.includes('initBeads();'));beadChecks++;
+assert.equal(beadChecks,278);
+console.log({beadChecks,beadLessons:6});
