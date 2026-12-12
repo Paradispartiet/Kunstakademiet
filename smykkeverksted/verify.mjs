@@ -756,5 +756,42 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
+
+const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
+const backupModel=new Function(backupSource+';return globalThis.JewelryBackup')();
+const backupChecks=new Function('localStorage','assert','backupModel',prefix+`
+{
+let checks=0;
+const g=globalThis,r=backupModel.registry({defaults,options,normalize,lessonCount:lessons.length,challengeCount:challenges.length});
+const d=normalize({...defaults,metal:'silver',stone:'ruby',type:'pendant',casting:{motif:'shell',metal:'silver',size:18,depth:3,angle:35,side:'both'}});
+const nc=g.JewelryNecklace.normalize({pendants:[{design:d,position:50}],beads:[{material:'pearl',position:25}]},normalize);
+const cs=g.JewelrySet.generate({name:'Nordlys'},d,normalize);
+const data={'studio.draft':d,portfolio:[d],passed:[0,1],challenges:[0],'bench.progress':g.BenchModel.normalize({}),'lex.passed':[],'styles.passed':[],'economy.inputs':g.JewelryEconomy.normalize({}),'economy.passed':[],'academy.passed':[],'brand.profile':g.JewelryBrand.normalize({name:'Nordlys',products:[{id:'x',design:d}]},normalize),'brand.passed':[],'photo.settings':g.JewelryPhoto.normalize({}),'photo.passed':[],'gemology.passed':[],'curriculum.passed':[],'home.last':'necklace','notes.0':'Bevar meg','necklace.draft':nc,'necklace.saved':[nc],'necklace.passed':[],'sets.draft':cs,'sets.saved':[cs],'sets.passed':[]};
+for(const [k,m,max] of [['beads',g.JewelryBeads,100],['lapidary',g.JewelryLapidary,0],['enamel',g.JewelryEnamel,100],['engraving',g.JewelryEngraving,100],['filigree',g.JewelryFiligree,100],['forming',g.JewelryForming,100],['casting',g.JewelryCasting,100],['chains',g.JewelryChains,100]]){data[k+'.draft']=m.normalize({});data[k+'.passed']=[];if(max)data[k+'.saved']=[m.normalize({})]}
+const validated=backupModel.validate(data,r);assert.equal(validated.ok,true,validated.error);checks++;
+const serialized=backupModel.serialize(data,r);assert.ok(serialized.ok);assert.deepEqual(backupModel.parse(serialized.text,r).data,data);checks++;
+assert.deepEqual(backupModel.summarize(data),{keys:Object.keys(data).length,designs:1,necklaces:1,sets:1,notes:1});checks++;
+const fixed=Object.keys(r).filter(k=>!backupModel.isNote(k));assert.equal(fixed.length,Object.keys(data).length-1);checks++;
+for(const k of fixed){const bad={...data};delete bad[k];assert.equal(backupModel.validate(bad,r).ok,false);checks++}
+for(const k of fixed){assert.equal(backupModel.validate({...data,[k]:null},r).ok,false);checks++}
+for(const k of ['notes.999','unknown','other-app.key','__proto__']){const bad=JSON.parse(JSON.stringify(data));Object.defineProperty(bad,k,{value:'x',enumerable:true});assert.equal(backupModel.validate(bad,r).ok,false);checks++}
+for(const k of Object.keys(r).filter(backupModel.isNote)){assert.ok(backupModel.validate({...data,[k]:'Notat'},r).ok);assert.equal(backupModel.validate({...data,[k]:7},r).ok,false);checks++}
+assert.equal(backupModel.parse('not json',r).ok,false);checks++;
+assert.equal(backupModel.parse(JSON.stringify({schema:backupModel.schema,version:2,data}),r).ok,false);checks++;
+assert.equal(backupModel.parse(' '.repeat(backupModel.maxBytes+1),r).ok,false);checks++;
+assert.equal(backupModel.validate({...data,portfolio:[{...d,metal:'bad'}]},r).ok,false);checks++;
+assert.equal(backupModel.validate({...data,'necklace.saved':[{...nc,pendants:[{...nc.pendants[0],design:{...d,metal:'bad'}}]}]},r).ok,false);checks++;
+function memory(seed,failAt=0){const map=new Map(Object.entries(seed));let writes=0;return {map,getItem:k=>map.get(k)??null,setItem(k,v){if(++writes===failAt)throw Error('quota');map.set(k,v)},removeItem(k){if(++writes===failAt)throw Error('quota');map.delete(k)}}}
+const seed={'unrelated.key':'keep',[backupModel.prefix+'notes.1']:JSON.stringify('old'),[backupModel.prefix+'passed']:'[0]'};
+const store=memory(seed),result=backupModel.restore(store,data,r);assert.ok(result.ok);assert.equal(store.getItem('unrelated.key'),'keep');assert.equal(store.getItem(backupModel.prefix+'notes.1'),null);for(const [k,v] of Object.entries(data))assert.deepEqual(JSON.parse(store.getItem(backupModel.prefix+k)),v);checks++;
+for(const failAt of [1,3,10,25]){const failure=memory(seed,failAt),rollback=backupModel.restore(failure,data,r);assert.equal(rollback.ok,false);assert.equal(rollback.rollback,true);assert.deepEqual(Object.fromEntries(failure.map),seed);checks++}
+const invalid=memory(seed);assert.equal(backupModel.restore(invalid,{...data,passed:[999]},r).ok,false);assert.deepEqual(Object.fromEntries(invalid.map),seed);checks++;
+return {checks,fixed,notes:Object.keys(r).filter(backupModel.isNote).length};
+}
+`)({getItem:()=>null},assert,backupModel);
+assert.ok(html.includes('initBackup();'));
+const snapshotSource=html.slice(html.indexOf('function backupSnapshot('),html.indexOf('function backupClear('));
+for(const key of backupChecks.fixed)assert.ok(snapshotSource.includes(key+':')||snapshotSource.includes("'"+key+"':"),'Missing backup snapshot field '+key);
+console.log({backupChecks:backupChecks.checks+1+backupChecks.fixed.length,backupFields:backupChecks.fixed.length,noteFields:backupChecks.notes});
