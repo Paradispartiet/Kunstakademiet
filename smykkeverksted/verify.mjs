@@ -112,3 +112,32 @@ assert.equal(designs,360);assert.equal(projections,720);
 return {designs,projections,legacyPreserved:true};
 `)({getItem:()=>null},assert);
 console.log({ornamentResult});
+
+const econSource=readFileSync(new URL('./economy.js',import.meta.url),'utf8');
+const econ=new Function(econSource+';return globalThis.JewelryEconomy')();
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7*Math.max(1,Math.abs(b)));
+let econChecks=0;
+const example={mode:'volume',volume:200,density:10,metalPrice:100,allowance:10,mainStone:200,accentCount:2,accentPrice:50,otherMaterials:30,hours:2,hourly:400,overhead:50,margin:20,tax:25};
+const expected={volume:200,mass:2,budgetMass:2.2,metal:220,stones:300,materials:550,labor:800,cost:1400,net:1750,profit:350,tax:437.5,gross:2187.5};
+for(const [key,value] of Object.entries(expected)){close(econ.calculate(example)[key],value);econChecks++}
+for(const diameter of [12,17,22])for(const width of [1,3,8])for(const thickness of [.5,1.5,3]){
+ const r=econ.calculate({mode:'ring',innerDiameter:diameter,width,thickness,density:10});
+ close(r.volume,Math.PI*(diameter*thickness+thickness**2)*width);close(r.mass,r.volume*.01);econChecks++;
+}
+for(const margin of [0,20,50,95])for(const tax of [0,12,25]){const r=econ.calculate({...example,margin,tax});close(r.net*(1-margin/100),r.cost);close(r.gross,r.net*(1+tax/100));econChecks++}
+for(const type of ['ring','pendant','earrings','bracelet'])for(const metal of ['gold','silver','rose'])for(const accent of ['none','ruby']){
+ const r=econ.fromDesign(example,{type,metal,accent});assert.equal(r.mode,type==='ring'?'ring':'volume');assert.equal(r.density,econ.densities[metal]);assert.equal(r.accentCount,accent==='none'?0:type==='earrings'?4:2);assert.equal(r.mainStone,0);assert.equal(r.metalPrice,0);econChecks++;
+}
+for(const lesson of econ.lessons){assert.equal(econ.answer([],lesson.id,lesson.answer).status,'correct');assert.deepEqual(econ.answer([lesson.id],lesson.id,lesson.answer).progress,[lesson.id]);econChecks++;for(let i=0;i<3;i++)if(i!==lesson.answer){assert.equal(econ.answer([],lesson.id,i).status,'retry');assert.deepEqual(econ.answer([],lesson.id,i).progress,[]);econChecks++}}
+assert.equal(econ.normalize({margin:100,tax:-1,accentCount:2.9,volume:-2}).margin,95);
+assert.equal(econ.normalize({tax:-1}).tax,0);
+assert.equal(econ.normalize({accentCount:2.9}).accentCount,2);
+assert.equal(econ.normalize({volume:-2}).volume,0);
+assert.equal(econ.normalize({density:'',metalPrice:null}).density,econ.defaults.density);
+assert.deepEqual(econ.normalize(JSON.parse(JSON.stringify(example))),econ.normalize(example));
+assert.deepEqual(econ.normalizePassed(['economy-1','economy-1','bad']),['economy-1']);
+assert.ok(html.includes('<script src="./economy.js"></script>'));
+assert.ok(html.includes('initEconomy();'));
+econChecks+=9;
+assert.equal(econChecks,102);
+console.log({econChecks,economyLessons:econ.lessons.length});
