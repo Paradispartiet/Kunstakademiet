@@ -350,3 +350,29 @@ assert.deepEqual(gem.normalize(JSON.parse(JSON.stringify(gemPassed))),gemPassed)
 assert.ok(html.includes('initGemology();'));gemChecks++;
 assert.equal(gemChecks,127);
 console.log({gemChecks,gemModules:18,gemCases:9,gemLevels:3});
+
+const lapSource=readFileSync(new URL('./lapidary.js',import.meta.url),'utf8');
+const lap=new Function(lapSource+';return globalThis.JewelryLapidary')();
+let lapChecks=0;
+for(const style of Object.keys(lap.styles))for(const material of Object.keys(lap.materials))for(const table of [40,57,75])for(const crown of [15,55])for(const pavilion of [20,60]){
+ const d={style,material,table,crown,pavilion,girdle:8},g=lap.geometry(d),svg=lap.render(d);
+ assert.ok(Number.isFinite(g.depth)&&g.depth>0);assert.ok(!/NaN|Infinity|undefined/.test(svg));assert.ok(svg.includes('Sideprofil'));
+ if(['rose','cabochon'].includes(style))assert.equal(g.pavilionDepth,0);
+ lapChecks++;
+}
+for(const material of Object.keys(lap.materials))for(const incidence of [0,10,25,35,45,60,89]){
+ const d={material,incidence},o=lap.optics(d);assert.equal(o.total,incidence>o.critical);assert.ok(!/NaN|Infinity|undefined/.test(lap.ray(d)));
+ if(o.total)assert.equal(o.refracted,null);else assert.ok(Math.abs(Math.sin(o.refracted*Math.PI/180)-o.ri*Math.sin(incidence*Math.PI/180))<1e-9);
+ lapChecks++;
+}
+assert.ok(Math.abs(lap.optics({material:'diamond'}).critical-24.44)<.1);lapChecks++;
+assert.equal(lap.geometry({style:'rose'}).table,0);lapChecks++;
+assert.equal(lap.geometry({style:'cabochon'}).table,null);lapChecks++;
+assert.deepEqual(lap.normalize(JSON.parse(JSON.stringify(lap.defaults))),lap.defaults);lapChecks++;
+assert.equal(lap.normalize({pavilion:90}).pavilion,60);lapChecks++;
+let lapPassed=[];for(const l of lap.lessons){for(let i=0;i<3;i++){const r=lap.answer(lapPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,lapPassed);lapChecks++}lapPassed=lap.answer(lapPassed,l.id,l.answer).passed}
+for(const t of lap.challenges){assert.ok(lap.matches(t.match,t.id));assert.equal(lap.matches({style:'brilliant'},t.id),false);lapChecks++}
+assert.equal(lapPassed.length,8);lapChecks++;
+assert.ok(html.includes('initLapidary();'));lapChecks++;
+assert.equal(lapChecks,254);
+console.log({lapChecks,lapLessons:8,lapChallenges:3});
