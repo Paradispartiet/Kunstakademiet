@@ -497,3 +497,40 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,brand,photo,engraving);
 assert.ok(html.includes('initEngravingBridge();'));grChecks++;
 console.log({engravingChecks:grChecks+grBridgeChecks,engravingLessons:8,engravingTasks:3});
+
+const filSource=readFileSync(new URL('./filigree.js',import.meta.url),'utf8');
+const fil=new Function(filSource+';return globalThis.JewelryFiligree')();
+let filChecks=0;
+for(const motif of Object.keys(fil.motifs))for(const metal of Object.keys(fil.metals))for(const repeat of [1,4])for(const rotation of [0,90]){
+ const d=fil.normalize({motif,metal,repeat,rotation,wire:4,grain:4}),g=fil.geometry(d),svg=fil.render(d);
+ assert.ok(g.paths.length+g.grains.length>0);
+ assert.ok([...g.paths.flat(),...g.grains].every(p=>p.every(Number.isFinite)));
+ assert.equal((svg.match(/data-wire="/g)||[]).length,g.paths.length);
+ assert.equal((svg.match(/data-grain="/g)||[]).length,g.grains.length);assert.ok(!/NaN|Infinity|undefined/.test(svg));filChecks++;
+}
+let filPassed=[];for(const l of fil.lessons){for(let i=0;i<3;i++){const r=fil.answer(filPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,filPassed);filChecks++}filPassed=fil.answer(filPassed,l.id,l.answer).passed}
+for(const t of fil.tasks){assert.ok(fil.matches(t.match,t.id));assert.equal(fil.matches({motif:'border'},t.id),false);filChecks++}
+assert.equal(filPassed.length,8);filChecks++;
+assert.deepEqual(fil.normalize(JSON.parse(JSON.stringify(fil.defaults))),fil.defaults);filChecks++;
+const filBridgeChecks=new Function('localStorage','assert','portfolio','brand','photo','fil',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const motif of Object.keys(fil.motifs))for(const repeat of [1,4]){
+ const d=normalize({...defaults,type,filigree:{motif,metal:'gold',repeat,wire:3,grain:3,rotation:45,size:16,angle:-90,side:'both'}});
+ assert.ok(render(d).includes('data-filigree-panel="'+motif+'"'));assert.ok(meshFor(d).length>meshFor({...defaults,type}).length);assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const d=normalize({...defaults,type:'earrings',filigree:{...fil.defaults,motif:'rosette',size:19,angle:35,side:'left'}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'f',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal((render(d).match(/data-filigree-panel="/g)||[]).length,1);checks++;
+assert.equal((render({...d,filigree:{...d.filigree,side:'both'}}).match(/data-filigree-panel="/g)||[]).length,2);checks++;
+for(const change of [{size:99},{angle:200},{side:'bad'},{motif:'bad'},{metal:'bad'},{repeat:2.5},{wire:5}]){
+ const bad={...d,filigree:{...d.filigree,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++;
+}
+assert.deepEqual(normalize({...defaults,filigree:null}),defaults);checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo,fil);
+const staticIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(staticIds).size,staticIds.length);filChecks++;
+assert.ok(html.includes('initFilBridge();'));filChecks++;
+console.log({filigreeChecks:filChecks+filBridgeChecks,filigreeLessons:8,filigreeTasks:3});
