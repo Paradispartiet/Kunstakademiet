@@ -26,6 +26,14 @@ Isolert regresjonskontroll: 360 dekorvalgkombinasjoner og 720 projeksjoner i til
 
 Kalkyle for idealisert ringskinne med rektangulært tverrsnitt eller manuelt oppgitt metallvolum i mm³. Redigerbar legeringstetthet, materialpåslag, metallpris, steiner, andre materialer, arbeid, indirekte kostnader, margin og valgfritt avgiftspåslag. Materialvalg kan hentes fra studioet; relative 3D-mål blir ikke tolket som millimeter. Prisene er brukeroppgitte eller fiktive øvingspriser. Ingen livekurser eller avgiftsråd. Seks flervalgsleksjoner med lokal progresjon og frivillige notater. 102 isolerte kalkyle- og læringsscenarier bestått i adapter. Ingen faktisk produksjonsvalidering.
 
+## Smykkedesignerutdanning
+
+Fire progressive interne kompetansetrinn: Smykkeelev, Digital smykkedesigner, Håndverksstudent og Kolleksjonsdesigner. Faktiske læringskrav og foregående beståtte trinn låser opp avsluttende prøver med tre flervalgsspørsmål per trinn. Alle må være riktige; ny prøve er mulig. Siste trinn krever tre ulike design i porteføljen, uavhengig av inskripsjon. Læringsbevis er lokale og ikke offentlig akkrediterte. 53 isolerte kontrollscenarier bestått.
+
+## GitHub-testversjon
+
+Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
+
 ## Migrering
 
 - Smykkeverksted-porten er hentet fra History-Go PR #7869, commit b9a4e74c6e9a1a40fefe1a5552ef9039c45e85bf.
