@@ -193,3 +193,27 @@ assert.equal(portfolioChecks,20);
 assert.ok(html.includes('<script src="./portfolio.js"></script>'));
 assert.ok(html.includes('initPortfolio();'));
 console.log({portfolioChecks:portfolioChecks+2});
+
+const brandSource=readFileSync(new URL('./brand.js',import.meta.url),'utf8');
+const brand=new Function(brandSource+';return globalThis.JewelryBrand')();
+const brandChecks=new Function('localStorage','assert','brand',prefix+`
+let checks=0;
+const raw={name:'A & <B>',collection:'Vår',tagline:'Form & farge',palette:'noir',mark:'monogram',products:[{id:'a',title:'Ring <script>',description:'<img src=x onerror=alert(1)>',price:1250.55,design:{...defaults,metal:'silver'}}]};
+const profile=brand.normalize(raw,normalize);
+assert.equal(profile.products[0].price,1250.55);checks++;
+assert.equal(profile.products[0].design.metal,'silver');checks++;
+assert.deepEqual(brand.normalize(JSON.parse(JSON.stringify(profile)),normalize),profile);checks++;
+assert.equal(brand.normalize({palette:'bad',mark:'bad'},normalize).palette,'classic');checks++;
+assert.equal(brand.normalize({mark:'bad'},normalize).mark,'diamond');checks++;
+for(const palette of Object.keys(brand.palettes))for(const mark of brand.marks){const svg=brand.logo({...profile,palette,mark});assert.ok(svg.includes('<svg'));assert.ok(svg.includes('A &amp; &lt;B&gt;'));assert.ok(!svg.includes('<B>'));checks++}
+const catalogHtml=brand.catalog(profile,render);assert.ok(catalogHtml.includes('Ring &lt;script&gt;'));assert.ok(!catalogHtml.includes('<script>'));assert.ok(!catalogHtml.includes('<img'));assert.ok(catalogHtml.includes('Konseptkatalog'));checks++;
+for(const [input,expected] of [['',null],[null,null],[-1,0],[12.345,12.35]]){assert.equal(brand.normalize({products:[{...raw.products[0],price:input}]},normalize).products[0].price,expected);checks++}
+assert.equal(brand.normalize({products:[raw.products[0],raw.products[0]]},normalize).products.length,1);checks++;
+assert.equal(brand.normalize({name:'x'.repeat(100)},normalize).name.length,60);checks++;
+let brandProgress=[];for(const l of brand.lessons){for(let i=0;i<3;i++)if(i!==l.answer){assert.equal(brand.answer(brandProgress,l.id,i).correct,false);assert.deepEqual(brand.answer(brandProgress,l.id,i).passed,brandProgress);checks++}brandProgress=brand.answer(brandProgress,l.id,l.answer).passed;assert.ok(brandProgress.includes(l.id));checks++}
+assert.equal(brandProgress.length,6);checks++;
+return checks;
+`)({getItem:()=>null},assert,brand);
+assert.ok(html.includes('<script src="./brand.js"></script>'));
+assert.ok(html.includes('initBrand();'));
+console.log({brandChecks:brandChecks+2,brandLessons:brand.lessons.length});
