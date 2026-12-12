@@ -402,3 +402,31 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,brand,photo);
 assert.ok(html.includes('initSlipBridge();'));
 console.log({bridgeChecks:bridgeChecks+1});
+
+const enamelSource=readFileSync(new URL('./enamel.js',import.meta.url),'utf8');
+const enamel=new Function(enamelSource+';return globalThis.JewelryEnamel')();
+let enamelChecks=0;
+for(const technique of Object.keys(enamel.techniques))for(const motif of Object.keys(enamel.motifs))for(const metal of Object.keys(enamel.metals)){
+ const d=enamel.normalize({technique,motif,metal}),svg=enamel.render(d);
+ assert.equal(d.colors.length,enamel.motifs[motif].paths.length);
+ assert.equal((svg.match(/data-enamel-cell="/g)||[]).length,d.colors.length);
+ assert.ok(!/NaN|Infinity|undefined/.test(svg));enamelChecks++;
+}
+for(const motif of Object.keys(enamel.motifs)){
+ const d=enamel.normalize({motif,colors:Array(16).fill('ivory')});
+ for(let i=0;i<d.colors.length;i++)for(const color of Object.keys(enamel.palette)){
+  const p=enamel.paint(d,i,color,false);assert.equal(p.colors[i],color);assert.ok(p.colors.every((v,j)=>j===i||v===d.colors[j]));assert.equal(d.colors[i],'ivory');enamelChecks++;
+ }
+ for(let i=0;i<d.colors.length;i++){
+  const p=enamel.paint(d,i,'red',true),other=motif==='mosaic'?Math.floor(i/4)*4+3-i%4:motif==='floral'?(3-i+8)%8:[1,0,3,2,5,4,7,6][i];
+  assert.equal(p.colors[i],'red');assert.equal(p.colors[other],'red');assert.ok(p.colors.every((v,j)=>j===i||j===other||v==='ivory'));enamelChecks++;
+ }
+}
+for(const t of enamel.tasks){const d=enamel.normalize({technique:t.technique,motif:t.motif,colors:Array.from({length:16},(_,i)=>t.required[i%t.required.length])});assert.ok(enamel.matches(d,t.id));assert.equal(enamel.matches({...d,technique:'painted'},t.id),false);assert.equal(enamel.matches({...d,colors:Array(16).fill('black')},t.id),false);enamelChecks++}
+let enamelPassed=[];for(const l of enamel.lessons){for(let i=0;i<3;i++){const r=enamel.answer(enamelPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,enamelPassed);enamelChecks++}enamelPassed=enamel.answer(enamelPassed,l.id,l.answer).passed}
+assert.equal(enamelPassed.length,8);enamelChecks++;
+assert.deepEqual(enamel.normalize(JSON.parse(JSON.stringify(enamel.defaults))),enamel.defaults);enamelChecks++;
+assert.deepEqual(enamel.paint(enamel.defaults,-1,'red'),enamel.defaults);enamelChecks++;
+assert.deepEqual(enamel.paint(enamel.defaults,0,'invalid'),enamel.defaults);enamelChecks++;
+assert.ok(html.includes('initEnamel();'));enamelChecks++;
+console.log({enamelChecks,enamelLessons:8,enamelTasks:3});
