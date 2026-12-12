@@ -96,6 +96,18 @@ try{
   await page.reload();await page.locator('[data-tab="lapidary"]').click();
   assert.equal(await page.locator('#lapStyle').inputValue(),'cabochon');
   assert.ok((await page.locator('#lapProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#lapTransfer').click();
+  assert.ok(await page.locator('#design').isVisible());
+  assert.ok((await page.locator('#slipSummary').textContent()).includes('Cabochon'));
+  assert.equal(await page.locator('#cut').isDisabled(),true);
+  await page.locator('#view2d').click();
+  assert.ok(await page.locator('#preview [data-slip="cabochon"]').count()>0);
+  await page.locator('#save').click();
+  await page.locator('[data-tab="gallery"]').click();
+  await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.ok((await page.locator('#slipSummary').textContent()).includes('Cabochon'));
+  await page.locator('#slipRemove').click();
+  assert.equal(await page.locator('#cut').isDisabled(),false);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
