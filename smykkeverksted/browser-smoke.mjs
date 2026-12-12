@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -181,6 +181,25 @@ try{
   assert.ok((await page.locator('#filSummary').textContent()).includes('Granulert rosett'));
   await page.locator('#filOpen').click();
   assert.equal(await page.locator('#fiGrain').inputValue(),'3');
+  await page.locator('[data-tab="forming"]').click();
+  await page.locator('#mfMotif').selectOption('repousse');
+  await page.locator('#mfAmplitude').fill('4');
+  await page.locator('#mfTasks button').nth(1).click();
+  assert.ok((await page.locator('#mfProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#mfSave').click();
+  assert.equal(await page.locator('#mfGallery article').count(),1);
+  const mfDownload=page.waitForEvent('download');await page.locator('#mfExport').click();assert.equal((await mfDownload).suggestedFilename(),'metallflate.svg');
+  await page.reload();await page.locator('[data-tab="forming"]').click();
+  assert.equal(await page.locator('#mfMotif').inputValue(),'repousse');
+  await page.locator('#mfTransfer').click();
+  await page.locator('#view2d').click();
+  assert.ok(await page.locator('#preview [data-forming-panel="repousse"]').count()>0);
+  await page.locator('#save').click();
+  await page.locator('[data-tab="gallery"]').click();
+  await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.ok((await page.locator('#formSummary').textContent()).includes('Repoussé'));
+  await page.locator('#formOpen').click();
+  assert.equal(await page.locator('#mfAmplitude').inputValue(),'4');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
