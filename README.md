@@ -128,3 +128,7 @@ GitHub Pages: repoet er offentlig; administrator kan velge Settings → Pages �
 ### Verifisert testkandidat
 
 GitHub-kjøring 49036369373: samlet regresjon og Chromium på 390×844, 834×1194 og 1280×800 bestått. Sikkerhetskopi: 256 kontrollscenarier, 46 faste felt og 98 mulige notatfelt. Den nye pakkekontrollen kjører nettlesertesten mot de eksakte pakkede appfilene før artefakten kan lastes opp. Pakkekjøring må bekreftes separat.
+
+## Fordypede materialprofiler
+
+13 eksisterende leksikonartikler (fem metaller og åtte edelstensmaterialer) har faglige designhensyn, GIA-kilder og egne frivillige flervalgscaser. Alle 38 eksisterende artikkel-ID-er og obligatoriske spørsmål er bevart; samlet utdanning har fortsatt 293 formelle læringspunkter. 137 isolerte kontrollscenarier bestått, inkludert søk i faglige case og forklaringer. Nye nettleserkontroller er lagt til. Dette er pedagogiske materialvurderinger, ikke fysisk sertifisering eller fremstillingsoppskrifter.
