@@ -76,3 +76,7 @@ Fire skjematiske sliptyper, fire representative optiske materialverdier, justerb
 ## Integrert slipgeometri
 
 Sliperiets fire profiler kan overføres til hovedsteinene i designstudioet. Geometrien lagres som en valgfri `slip`-egenskap med sliptype, bord, krone, paviljong og rondist. Steinvalg og optiske øvingsverdier er adskilt. Støtte i 2D, 3D, portefølje, sikkerhetskopi, katalog og fotostudio. 144 isolerte kontrollscenarier bestått. Fasettmodeller er konseptuelle, uten fysisk innfatningskontroll, full lysretur eller CAD-validering.
+
+## Emaljeverksted
+
+Fire visuelle teknikkmodeller: cloisonné, champlevé, plique-à-jour og malt emalje. Tre motiver med 8–16 fargefelt, åtte farger, tre metalluttrykk og speilvalg. Lokale utkast, opptil 100 lagrede motiver og SVG-eksport. Åtte flervalgsleksjoner og tre komposisjonsoppgaver. 356 isolerte kontrollscenarier bestått. Motiver lagres separat fra smykkedesignstudioet. Ingen simulering av brenning, fysisk materialkompatibilitet eller verkstedgodkjenning.
