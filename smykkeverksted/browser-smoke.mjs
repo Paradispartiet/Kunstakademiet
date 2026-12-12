@@ -3,10 +3,14 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js']);
+// CI can test the exact packaged application instead of the source directory.
+const appRoot=process.env.SMYKKEVERKSTED_PACKAGED==='1'
+ ? new URL('../smykkeverksted-testpakke/smykkeverksted/',import.meta.url)
+ : new URL('./',import.meta.url);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
- try{const bytes=await readFile(new URL('./'+name,import.meta.url));res.writeHead(200,{'Content-Type':name.endsWith('.html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8'});res.end(bytes)}catch{res.writeHead(404);res.end()}
+ try{const bytes=await readFile(new URL(name,appRoot));res.writeHead(200,{'Content-Type':name.endsWith('.html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8'});res.end(bytes)}catch{res.writeHead(404);res.end()}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port;
