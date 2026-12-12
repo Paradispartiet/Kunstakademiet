@@ -46,6 +46,10 @@ Tidligere GitHub-kjøringer bestod Node-regresjonene, men Playwright 1.51.1 stø
 
 Fem bakgrunner, fire forenklede lysprofiler, tre bildeformater, kameravinkel, zoom, skjematisk skygge og podium. Velg gjeldende design, lagret kolleksjonsdesign eller katalogprodukt. SVG-eksport har fast merking som digital konseptillustrasjon, ikke fotografi av et fysisk produkt. Fire nye flervalgsleksjoner og 116 isolerte scenarier bestått. Nettlesertest utvidet med scenevalg, eksport og gjeninnlasting. Fysisk basert rendering og faktisk produktfotografering inngår ikke.
 
+## Avansert steinkomposisjon
+
+Inntil tolv ekstra steinkomponenter per design, hver med stein, omriss, innfatning, relativ størrelse og vinkelposisjon langs metallbånd. For øredobber kan komponenten plasseres til venstre, høyre eller på begge. Støttes i 2D, 3D, kolleksjon, JSON-import, katalog og fotostudio. 137 isolerte kontroller bestått. Tidligere design uten komponenter beholder sitt format. Kostnadskalkylen krever manuell pris og antall for de nye steinene. Ingen kollisjonskontroll, fri 3D-plassering, fysisk innfatningsvalidering eller CAD.
+
 ## GitHub-testversjon
 
 Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
