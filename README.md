@@ -112,3 +112,7 @@ Halskjedestudioet kombinerer fem lenkemønstre, inntil seks anhengskopier, 24 pe
 ## Samlet utdanning og fordypninger
 
 Utdanningsoversikten samler 271 eksisterende læringspunkter i 20 områder, inkludert 46 arbeidstrinn ved gullsmedbenken og 12 tidligere avsluttende prøveoppgaver. Fire fordypninger: edelstein og slip, metallkunst og gullsmedteknikk, lenker/perler/kolleksjonsdesign, og smykkeøkonomi/presentasjon. Fire spørsmål per fordypning, seks i samlet sluttprøve. 293 læringspunkter totalt; alle prøveoppgaver må besvares riktig. Tidligere lagringsnøkler beholdes, og ny prøveprogresjon lagres separat. 84 isolerte kontrollscenarier bestått. Interne læringsbevis, ikke offentlig godkjenning eller fagbrev.
+
+## Akademiforsiden
+
+Ny standardinngang med 22 verksted- og fagområder fordelt på fire grupper, søk med norske emneord, fagfilter, personlig progresjon basert på eksisterende 293 læringspunkter, ni kompetansemerker fra reelle beståttkrav og lokal gjenopptakelse av sist besøkte verksted. Eksisterende navigasjon og lagringsnøkler beholdes. 37 isolerte kontrollscenarier bestått; nettlesertesten er utvidet for tre skjermstørrelser. Kompetansemerkene er interne digitale læringsbevis.
