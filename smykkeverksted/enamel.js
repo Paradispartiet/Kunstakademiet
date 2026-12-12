@@ -23,5 +23,16 @@ const tasks=[{id:'enamel-task1',title:'Cloisonné i blått og grønt',technique:
 function matches(raw,id){const d=normalize(raw),t=tasks.find(t=>t.id===id);return !!t&&d.technique===t.technique&&d.motif===t.motif&&t.required.every(c=>d.colors.includes(c))}
 function passed(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>[...lessons,...tasks].some(l=>l.id===id)):[])]}
 function answer(raw,id,index){const p=passed(raw),q=lessons.find(q=>q.id===id),correct=!!q&&index===q.answer;return{passed:correct?passed([...p,id]):p,correct}}
-root.JewelryEnamel={techniques,palette,metals,motifs,defaults,normalize,paint,render,lessons,tasks,matches,passed,answer};
+
+function cellPolygons(raw){
+ const d=normalize(raw);
+ if(d.motif==='geometric')return [[[0,0],[100,0],[100,100]],[[100,0],[200,0],[100,100]],[[0,0],[100,100],[0,100]],[[200,0],[200,100],[100,100]],[[0,100],[100,100],[0,200]],[[100,100],[200,100],[200,200]],[[0,200],[100,100],[100,200]],[[100,100],[200,200],[100,200]]];
+ if(d.motif==='mosaic')return Array.from({length:16},(_,i)=>{const x=i%4*50,y=Math.floor(i/4)*50;return [[x,y],[x+50,y],[x+50,y+50],[x,y+50]]});
+ const point=(r,a)=>[100+r*Math.cos(a),100+r*Math.sin(a)],center=[100,100];
+ const curve=(a,b,c)=>Array.from({length:6},(_,i)=>{const t=(i+1)/6;return a.map((v,j)=>(1-t)**2*v+2*(1-t)*t*b[j]+t*t*c[j])});
+ return Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,b=a+Math.PI/4,p=point(92,a),q=point(92,b);return [center,...curve(center,point(55,a+.2),p),...curve(p,point(100,a+Math.PI/8),q),...curve(q,point(55,b-.2),center).slice(0,-1)]})
+}
+function panel(raw){const d=normalize(raw);return {fields:cellPolygons(d).map((points,i)=>({points,color:palette[d.colors[i]].color})),metal:metals[d.metal].color,backed:d.technique!=='plique',divider:d.technique==='painted'?0:d.technique==='champleve'?8:d.technique==='plique'?2.5:3.5}}
+
+root.JewelryEnamel={cellPolygons,panel,techniques,palette,metals,motifs,defaults,normalize,paint,render,lessons,tasks,matches,passed,answer};
 })(globalThis);
