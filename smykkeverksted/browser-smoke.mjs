@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -25,7 +25,7 @@ try{
   await page.locator('#ornament').selectOption('floral');
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -37,6 +37,15 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('#portfolio article').length===2);
   await page.reload();await page.locator('[data-tab="gallery"]').click();
   assert.equal(await page.locator('#portfolio article').count(),2);
+  await page.locator('[data-tab="brand"]').click();
+  await page.locator('#brandName').fill('Nordlys');
+  await page.locator('#brandName').blur();
+  await page.locator('#brandAdd').click();
+  assert.equal(await page.locator('#brandProducts article').count(),1);
+  const catalog=page.waitForEvent('download');await page.locator('#brandExportCatalog').click();assert.equal((await catalog).suggestedFilename(),'smykkemerke-katalog.html');
+  await page.reload();await page.locator('[data-tab="brand"]').click();
+  assert.equal(await page.locator('#brandName').inputValue(),'Nordlys');
+  assert.equal(await page.locator('#brandProducts article').count(),1);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
