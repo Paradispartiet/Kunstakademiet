@@ -42,6 +42,10 @@ Merkevareverksted med fire paletter, tre logosymboler, frivillig merke- og kolle
 
 Tidligere GitHub-kjøringer bestod Node-regresjonene, men Playwright 1.51.1 støttet ikke runnerens Ubuntu 26.04. Runneren er derfor låst til Ubuntu 24.04; ny nettleserstatus må verifiseres.
 
+## Digitalt produktfotostudio
+
+Fem bakgrunner, fire forenklede lysprofiler, tre bildeformater, kameravinkel, zoom, skjematisk skygge og podium. Velg gjeldende design, lagret kolleksjonsdesign eller katalogprodukt. SVG-eksport har fast merking som digital konseptillustrasjon, ikke fotografi av et fysisk produkt. Fire nye flervalgsleksjoner og 116 isolerte scenarier bestått. Nettlesertest utvidet med scenevalg, eksport og gjeninnlasting. Fysisk basert rendering og faktisk produktfotografering inngår ikke.
+
 ## GitHub-testversjon
 
 Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
