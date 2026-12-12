@@ -123,4 +123,8 @@ Fullversjonert JSON-sikkerhetskopi omfatter 46 faste datafelt og tilgjengelige f
 
 GitHub Actions lager deretter en statisk testpakke med 23 appfiler og SHA-256-manifest. Last ned artefakten `smykkeverksted-testpakke-<commit>` fra den beståtte kjøringen (14 dagers oppbevaring). Pakken inneholder ingen elevdata og kan kjøres fra en lokal HTTP-server. Ingen Vercel-deploy.
 
-GitHub Pages: repoet er offentlig; etter bestått sluttkontroll kan administrator velge Settings → Pages → Deploy from a branch → `smykkeverksted/3d-og-grunnkurs` → `/(root)` → Save. Forventet appadresse er `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Dette er en separat manuell aktivering og adressen er ikke bekreftet aktiv. Vær oppmerksom på at senere commits på samme publiseringsgren kan bli publisert automatisk; behold grenen stabil mens den testes. Bruk full sikkerhetskopi ved bytte av origin eller enhet.
+GitHub Pages: repoet er offentlig; administrator kan velge Settings → Pages → Deploy from a branch → `smykkeverksted/test-2026-12-13` → `/(root)` → Save. Forventet appadresse er `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Dette er en separat manuell aktivering og adressen er ikke bekreftet aktiv. Testgrenen skal beholdes på verifisert commit b4e9ed1a09d8603ddada6f3167dcd239d66e31aa; videre arbeid skjer på utviklingsgrenen. Bruk full sikkerhetskopi ved bytte av origin eller enhet.
+
+### Verifisert testkandidat
+
+GitHub-kjøring 49036369373: samlet regresjon og Chromium på 390×844, 834×1194 og 1280×800 bestått. Sikkerhetskopi: 256 kontrollscenarier, 46 faste felt og 98 mulige notatfelt. Den nye pakkekontrollen kjører nettlesertesten mot de eksakte pakkede appfilene før artefakten kan lastes opp. Pakkekjøring må bekreftes separat.
