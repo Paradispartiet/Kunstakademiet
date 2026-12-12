@@ -16,6 +16,12 @@ Kjør `node smykkeverksted/verify.mjs` fra repo-roten for regresjonskontroll av 
 
 Ni stilhistoriske artikler og ni redigerbare designmaler, fra oldtidens Egypt til modernistisk studiosmykkekunst. Hver artikkel har flervalgsoppgave, frivillige refleksjoner, museumsreferanse og lokal progresjon. Malene er moderne konseptskisser begrenset til studioets eksisterende parametre, ikke historiske rekonstruksjoner. 67 isolerte kontrollscenarier inngår i regresjonsrunneren.
 
+## Ornamentikk og overflater
+
+Fem ornamentmotiver (geometrisk, blomst, fletting, granulasjonsinspirert og filigraninspirert), tre finishvalg, fire emaljefarger og fire aksentsteiner. Alle fire grunnformer støttes i 2D og forenklet 3D. Frivillig inskripsjon på inntil 24 tegn lagres med smykket og vises som separat tekstprøve, ikke som gravert geometri. Ni stilmaler er oppdatert med passende dekorparametre. Tidligere lagrede design får nøytrale standardverdier. Dekor er pedagogisk konseptgeometri, ikke produksjonsgodkjent filigran, emalje eller steininnfatning.
+
+Isolert regresjonskontroll: 360 dekorvalgkombinasjoner og 720 projeksjoner i tillegg til den opprinnelige matrisen. Nettlesertesting og visuelt/faglig ettersyn gjenstår.
+
 ## Migrering
 
 - Smykkeverksted-porten er hentet fra History-Go PR #7869, commit b9a4e74c6e9a1a40fefe1a5552ef9039c45e85bf.
