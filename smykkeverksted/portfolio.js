@@ -13,6 +13,12 @@ function validateDesign(value,defaults,options){
    if(!c||typeof c!=='object'||!Object.hasOwn(options.stone,c.stone)||c.stone==='none'||!Object.hasOwn(options.cut,c.cut)||!Object.hasOwn(options.setting,c.setting)||!['both','left','right'].includes(c.side)||typeof c.size!=='number'||!Number.isFinite(c.size)||c.size<5||c.size>20||typeof c.angle!=='number'||!Number.isFinite(c.angle)||c.angle< -180||c.angle>180)return false;
   }
  }
+ if(Object.hasOwn(value,'parts')){
+  if(!Array.isArray(value.parts)||value.parts.length>16)return false;
+  for(const p of value.parts){
+   if(!p||typeof p!=='object'||!['link','chain','clasp','pearl','charm','connector'].includes(p.kind)||!Object.hasOwn(options.metal,p.metal)||!['both','left','right'].includes(p.side)||typeof p.size!=='number'||!Number.isFinite(p.size)||p.size<4||p.size>14||typeof p.angle!=='number'||!Number.isFinite(p.angle)||p.angle< -180||p.angle>180)return false;
+  }
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
