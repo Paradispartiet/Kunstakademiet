@@ -116,3 +116,11 @@ Utdanningsoversikten samler 271 eksisterende læringspunkter i 20 områder, inkl
 ## Akademiforsiden
 
 Ny standardinngang med 22 verksted- og fagområder fordelt på fire grupper, søk med norske emneord, fagfilter, personlig progresjon basert på eksisterende 293 læringspunkter, ni kompetansemerker fra reelle beståttkrav og lokal gjenopptakelse av sist besøkte verksted. Eksisterende navigasjon og lagringsnøkler beholdes. 37 isolerte kontrollscenarier bestått; nettlesertesten er utvidet for tre skjermstørrelser. Kompetansemerkene er interne digitale læringsbevis.
+
+## Full sikkerhetskopi og testlansering
+
+Fullversjonert JSON-sikkerhetskopi omfatter 46 faste datafelt og tilgjengelige fagnotater. Gjenoppretting erstatter registrerte akademidata etter eksplisitt bekreftelse; data fra andre apper på samme origin berøres ikke. Tilbakeføring ved lagringsfeil er testet isolert, men full regresjon og nettleserverifisering må være grønne før testlansering.
+
+GitHub Actions lager deretter en statisk testpakke med 23 appfiler og SHA-256-manifest. Last ned artefakten `smykkeverksted-testpakke-<commit>` fra den beståtte kjøringen (14 dagers oppbevaring). Pakken inneholder ingen elevdata og kan kjøres fra en lokal HTTP-server. Ingen Vercel-deploy.
+
+GitHub Pages: repoet er offentlig; etter bestått sluttkontroll kan administrator velge Settings → Pages → Deploy from a branch → `smykkeverksted/3d-og-grunnkurs` → `/(root)` → Save. Forventet appadresse er `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Dette er en separat manuell aktivering og adressen er ikke bekreftet aktiv. Vær oppmerksom på at senere commits på samme publiseringsgren kan bli publisert automatisk; behold grenen stabil mens den testes. Bruk full sikkerhetskopi ved bytte av origin eller enhet.
