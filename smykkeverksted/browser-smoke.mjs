@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -299,6 +299,48 @@ try{
   assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
   assert.ok((await page.locator('#homeResume').textContent()).includes('Min utdanning'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'home horizontal overflow');
+  // Verify actual exported bytes and restore into a fresh browser context.
+  await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
+  const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
+  const fullFile=await fullDownload;assert.equal(fullFile.suggestedFilename(),'smykkeverksted-full-sikkerhetskopi.json');
+  const fullBytes=await readFile(await fullFile.path()),fullData=JSON.parse(fullBytes.toString('utf8'));
+  assert.equal(fullData.schema,'kunstakademiet.smykkeverksted.backup');
+  assert.equal(fullData.data['notes.0'],'Bevar meg');
+  assert.equal(fullData.data.portfolio.length>=2,true);
+  assert.equal(fullData.data['necklace.saved'].length,1);
+  assert.equal(fullData.data['sets.saved'].length,1);
+  assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
+  const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+  await page.locator('#backupFile').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"schema":"wrong","version":1}')});
+  await page.waitForFunction(()=>document.getElementById('backupStatus').textContent.includes('Ukjent format'));
+  assert.equal(await page.locator('#backupPreview').isVisible(),false);
+  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())),localBefore);
+  await page.locator('#backupFile').setInputFiles({name:'full.json',mimeType:'application/json',buffer:fullBytes});
+  await page.locator('#backupPreview').waitFor();
+  assert.ok(await page.locator('#backupRestore').isDisabled());
+  await page.locator('#backupCancel').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())),localBefore);
+  const restoredContext=await browser.newContext({viewport,acceptDownloads:true});
+  try{
+   const restored=await restoredContext.newPage(),restoreErrors=[];restored.on('pageerror',e=>restoreErrors.push(String(e)));await restored.goto(url);
+   await restored.locator('#home').waitFor();
+   await restored.evaluate(()=>{localStorage.setItem('unrelated.test','behold');localStorage.setItem('smykkeverksted.v1.notes.1',JSON.stringify('gammelt notat'))});
+   await restored.locator('#backupFile').setInputFiles({name:'full.json',mimeType:'application/json',buffer:fullBytes});
+   await restored.locator('#backupPreview').waitFor();
+   assert.ok(await restored.locator('#backupRestore').isDisabled());
+   await restored.locator('#backupConsent').check();
+   await Promise.all([restored.waitForEvent('load'),restored.locator('#backupRestore').click()]);
+   await restored.locator('#home').waitFor();
+   assert.equal(await restored.locator('#homeBar').getAttribute('value'),before);
+   const restoredData=await restored.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('smykkeverksted.v1.')).map(([k,v])=>[k.slice('smykkeverksted.v1.'.length),JSON.parse(v)])));
+   assert.deepEqual(restoredData,fullData.data);
+   assert.equal(await restored.evaluate(()=>localStorage.getItem('unrelated.test')),'behold');
+   await restored.locator('[data-tab="gallery"]').click();assert.equal(await restored.locator('#portfolio article').count(),fullData.data.portfolio.length);
+   await restored.locator('[data-tab="necklace"]').click();assert.equal(await restored.locator('#nkGallery article').count(),1);
+   await restored.locator('[data-tab="collection-set"]').click();assert.equal(await restored.locator('#setGallery article').count(),1);
+   await restored.locator('[data-tab="design"]').click();assert.equal(await restored.locator('#metal').inputValue(),fullData.data['studio.draft'].metal);
+   assert.deepEqual(restoreErrors,[]);
+  }finally{await restoredContext.close()}
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
