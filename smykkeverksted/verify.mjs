@@ -632,3 +632,41 @@ assert.equal(chainPassed.length,8);chainChecks++;
 assert.ok(html.includes('initChains();'));chainChecks++;
 const chainIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(chainIds).size,chainIds.length);chainChecks++;
 assert.equal(chainChecks,170);console.log({chainChecks,chainLessons:8,chainTasks:3});
+
+const neckSource=readFileSync(new URL('./necklace.js',import.meta.url),'utf8');
+const necklace=new Function(neckSource+';return globalThis.JewelryNecklace')();
+const neckChecks=new Function('localStorage','assert','necklace','chains','beads',prefix+`
+{
+let checks=0;
+const norm=raw=>necklace.normalize(raw,normalize),svg=raw=>necklace.render(raw,normalize,d=>render(d,true));
+for(const type of Object.keys(chains.types))for(const metal of Object.keys(chains.metals))for(const count of [12,32,64])for(const clasp of Object.keys(beads.clasps)){
+ const d=norm({chain:{type,metal,count,width:4,spacing:4,layout:'bracelet'},clasp,pendants:[{design:{...defaults,type:'pendant'},position:50,scale:1.4}],beads:[{material:'pearl',shape:'round',size:8,position:25}]});
+ const s=svg(d);assert.equal(d.chain.layout,'necklace');assert.equal((s.match(/data-neck-link="/g)||[]).length,count);assert.equal((s.match(/data-neck-pendant="/g)||[]).length,1);assert.equal((s.match(/data-neck-bead="/g)||[]).length,1);
+ assert.ok(s.includes('data-neck-clasp="'+clasp+'"'));assert.ok(!/NaN|Infinity|undefined/.test(s));assert.ok([0,50,100].every(p=>necklace.anchor(d,p).every(Number.isFinite)));checks++;
+}
+const sampleDesign=normalize({...defaults,type:'pendant',stone:'ruby',metal:'silver',casting:{motif:'shell',metal:'silver',size:18,depth:3,angle:35,side:'both'}}),d=norm({pendants:[{design:sampleDesign,position:50,scale:1}]});
+assert.deepEqual(d.pendants[0].design,sampleDesign);checks++;
+assert.ok(svg(d).includes('data-casting-panel="shell"'));checks++;
+assert.ok(!svg(d).includes('M60 15 Q160 175 260 15'));checks++;
+assert.ok(render(sampleDesign).includes('M60 15 Q160 175 260 15'));checks++;
+assert.deepEqual(norm(JSON.parse(JSON.stringify(d))),d);checks++;
+const original=JSON.stringify(d);sampleDesign.stone='emerald';assert.equal(JSON.stringify(d),original);checks++;
+const imported=necklace.importBeads(d,{...beads.defaults,count:32,clasp:'toggle'},normalize);assert.equal(imported.beads.length,12);assert.equal(imported.clasp,'toggle');assert.deepEqual(imported.pendants,d.pendants);checks++;
+assert.equal(norm({pendants:Array(20).fill({design:sampleDesign}),beads:Array(40).fill({material:'pearl'})}).pendants.length,6);checks++;
+assert.equal(norm({beads:Array(40).fill({material:'pearl'})}).beads.length,24);checks++;
+const limited=norm({pendants:[{design:sampleDesign,position:300,scale:5}],beads:[{material:'bad',shape:'bad',size:999,position:-9}]});assert.equal(limited.pendants[0].position,100);assert.equal(limited.pendants[0].scale,1.4);assert.equal(limited.beads[0].material,'pearl');assert.equal(limited.beads[0].size,14);assert.equal(limited.beads[0].position,0);checks++;
+for(const shape of Object.keys(beads.shapes))for(const material of Object.keys(beads.materials)){assert.ok(svg({beads:[{shape,material,position:50,size:14}]}).includes('data-neck-bead="0"'));checks++}
+assert.ok(necklace.matches(d,'neck-task1',normalize));checks++;
+assert.equal(necklace.matches({},'neck-task1',normalize),false);checks++;
+assert.ok(necklace.matches({...imported,chain:{type:'figaro'}},'neck-task2',normalize));checks++;
+assert.equal(necklace.matches({chain:{type:'figaro'}},'neck-task2',normalize),false);checks++;
+assert.ok(necklace.matches(d,'neck-task3',normalize));checks++;
+assert.equal(necklace.matches({pendants:[{design:{...defaults,type:'pendant'}}]},'neck-task3',normalize),false);checks++;
+let neckPassed=[];for(const l of necklace.lessons){for(let i=0;i<3;i++){const r=necklace.answer(neckPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,neckPassed);checks++}neckPassed=necklace.answer(neckPassed,l.id,l.answer).passed}assert.equal(neckPassed.length,6);checks++;
+return checks;
+}
+`)({getItem:()=>null},assert,necklace,chains,globalThis.JewelryBeads);
+assert.ok(html.includes('initNecklace();'));
+const nkIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(nkIds).size,nkIds.length);
+assert.equal(neckChecks+2,208);
+console.log({necklaceChecks:neckChecks+2,necklaceLessons:6,necklaceTasks:3});
