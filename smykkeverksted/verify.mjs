@@ -534,3 +534,40 @@ const staticIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=
 assert.equal(new Set(staticIds).size,staticIds.length);filChecks++;
 assert.ok(html.includes('initFilBridge();'));filChecks++;
 console.log({filigreeChecks:filChecks+filBridgeChecks,filigreeLessons:8,filigreeTasks:3});
+
+const formSource=readFileSync(new URL('./forming.js',import.meta.url),'utf8');
+const forming=new Function(formSource+';return globalThis.JewelryForming')();
+let formChecks=0;
+for(const motif of Object.keys(forming.motifs))for(const metal of Object.keys(forming.metals))for(const amplitude of [1,4])for(const rotation of [0,45]){
+ const d=forming.normalize({motif,metal,amplitude,rotation,frequency:4,curvature:4}),g=forming.geometry(d),svg=forming.render(d);
+ assert.equal(g.faces.length,512);assert.equal(g.edge.length,64);
+ assert.ok(g.faces.every(f=>f.every(p=>p.every(Number.isFinite))));
+ assert.equal((svg.match(/data-form-face="/g)||[]).length,512);
+ assert.ok(!/NaN|Infinity|undefined/.test(svg));formChecks++;
+}
+assert.ok(forming.height({motif:'repousse',amplitude:4},0,0)>forming.height({motif:'repousse',amplitude:1},0,0));formChecks++;
+assert.ok(forming.height({motif:'hammered',amplitude:4,curvature:1},0,0)<0);formChecks++;
+assert.deepEqual(forming.normalize(JSON.parse(JSON.stringify(forming.defaults))),forming.defaults);formChecks++;
+let formPassed=[];for(const l of forming.lessons){for(let i=0;i<3;i++){const r=forming.answer(formPassed,l.id,i);assert.equal(r.correct,i===l.answer);if(i!==l.answer)assert.deepEqual(r.passed,formPassed);formChecks++}formPassed=forming.answer(formPassed,l.id,l.answer).passed}
+for(const t of forming.tasks){assert.ok(forming.matches(t.match,t.id));assert.equal(forming.matches({motif:'brushed'},t.id),false);formChecks++}
+assert.equal(formPassed.length,8);formChecks++;
+const formingBridgeChecks=new Function('localStorage','assert','portfolio','brand','photo','forming',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const motif of Object.keys(forming.motifs))for(const amplitude of [1,4]){
+ const d=normalize({...defaults,type,forming:{motif,metal:'gold',frequency:4,amplitude,curvature:3,rotation:45,size:16,angle:0,side:'both'}});
+ assert.ok(render(d).includes('data-forming-panel="'+motif+'"'));assert.ok(meshFor(d).length>meshFor({...defaults,type}).length);assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const d=normalize({...defaults,type:'earrings',forming:{...forming.defaults,motif:'repousse',size:19,angle:35,side:'left'}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'f',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal((render(d).match(/data-forming-panel="/g)||[]).length,1);checks++;
+assert.equal((render({...d,forming:{...d.forming,side:'both'}}).match(/data-forming-panel="/g)||[]).length,2);checks++;
+for(const change of [{size:99},{angle:200},{side:'bad'},{motif:'bad'},{metal:'bad'},{amplitude:2.5},{frequency:5}]){
+ const bad={...d,forming:{...d.forming,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++;
+}
+assert.deepEqual(normalize({...defaults,forming:null}),defaults);checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo,forming);
+assert.ok(html.includes('initFormBridge();'));formChecks++;
+console.log({formingChecks:formChecks+formingBridgeChecks,formingLessons:8,formingTasks:3});
