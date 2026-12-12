@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','chains','necklace','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','chains','necklace','collection-set','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -253,6 +253,22 @@ try{
   await page.reload();await page.locator('[data-tab="necklace"]').click();
   assert.equal(await page.locator('#nkPreview [data-neck-pendant]').count(),1);
   assert.equal(await page.locator('#nkGallery article').count(),1);
+  await page.locator('[data-tab="collection-set"]').click();
+  await page.locator('#setName').fill('Nordlys');
+  await page.locator('#setMetal').selectOption('silver');
+  await page.locator('#setStone').selectOption('ruby');
+  await page.locator('#setGenerate').click();
+  assert.ok((await page.locator('#setInfo').textContent()).startsWith('4/4 smykketyper'));
+  assert.equal(await page.locator('#setPreview [data-collection-slot]').count(),4);
+  await page.locator('#setTasks button').nth(2).click();
+  assert.ok((await page.locator('#setProgress').textContent()).startsWith('1 / 9'));
+  await page.locator('#setSave').click();
+  assert.equal(await page.locator('#setGallery article').count(),1);
+  const setDownload=page.waitForEvent('download');await page.locator('#setExport').click();assert.equal((await setDownload).suggestedFilename(),'kolleksjonsark.svg');
+  await page.reload();await page.locator('[data-tab="collection-set"]').click();
+  assert.equal(await page.locator('#setName').inputValue(),'Nordlys');
+  assert.equal(await page.locator('#setGallery article').count(),1);
+  assert.ok((await page.locator('#setInfo').textContent()).startsWith('4/4 smykketyper'));
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
