@@ -706,3 +706,30 @@ return checks;
 assert.ok(html.includes('initCollectionSet();'));
 const setIds=[...html.split('<script')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(setIds).size,setIds.length);
 console.log({collectionSetChecks:setChecks+2,collectionSetLessons:6,collectionSetTasks:3});
+
+const curriculumSource=readFileSync(new URL('./curriculum.js',import.meta.url),'utf8');
+const curriculum=new Function(curriculumSource+';return globalThis.JewelryCurriculum')();
+let curriculumChecks=0;
+const allMetrics=Object.fromEntries(curriculum.modules.map(m=>[m.key,m.target]));
+assert.equal(curriculum.modules.length,20);assert.equal(curriculum.overview(allMetrics).total,271);assert.equal(curriculum.overview(allMetrics).current,271);curriculumChecks++;
+assert.equal(curriculum.overview({school:-1,lexicon:500,bench:3.9}).current,41);curriculumChecks++;
+assert.equal(curriculum.status({},[]).filter(p=>p.ready).length,0);curriculumChecks++;
+let cert=[];for(const l of curriculum.paths){
+ const correct=l.questions.map(q=>q.answer);
+ assert.equal(curriculum.submit({},cert,l.id,correct).status,'locked');curriculumChecks++;
+ assert.equal(curriculum.submit({...allMetrics,school:5},cert,l.id,correct).status,'locked');curriculumChecks++;
+ for(const key of l.keys){assert.equal(curriculum.submit({...allMetrics,[key]:allMetrics[key]-1},cert,l.id,correct).status,'locked');curriculumChecks++}
+ assert.equal(curriculum.submit(allMetrics,cert,l.id,[]).status,'incomplete');curriculumChecks++;
+ for(let i=0;i<correct.length;i++){const wrong=correct.map((v,j)=>i===j?(v+1)%3:v);const r=curriculum.submit(allMetrics,cert,l.id,wrong);assert.equal(r.status,'retry');assert.deepEqual(r.passed,cert);curriculumChecks++}
+ const r=curriculum.submit(allMetrics,cert,l.id,correct);assert.equal(r.status,'passed');cert=r.passed;curriculumChecks++;
+}
+const finalAnswers=curriculum.final.questions.map(q=>q.answer);
+assert.equal(curriculum.submit(allMetrics,cert.slice(0,3),'final',finalAnswers).status,'locked');curriculumChecks++;
+for(const key of Object.keys(allMetrics)){assert.equal(curriculum.submit({...allMetrics,[key]:allMetrics[key]-1},cert,'final',finalAnswers).status,'locked');curriculumChecks++}
+assert.equal(curriculum.submit(allMetrics,cert,'final',[]).status,'incomplete');curriculumChecks++;
+for(let i=0;i<finalAnswers.length;i++){const r=curriculum.submit(allMetrics,cert,'final',finalAnswers.map((v,j)=>i===j?(v+1)%3:v));assert.equal(r.status,'retry');assert.deepEqual(r.passed,cert);curriculumChecks++}
+const finalResult=curriculum.submit(allMetrics,cert,'final',finalAnswers);assert.equal(finalResult.status,'passed');assert.equal(curriculum.status(allMetrics,finalResult.passed).filter(s=>s.certified).length,5);curriculumChecks++;
+assert.deepEqual(curriculum.normalize([...finalResult.passed,'unknown','final']),finalResult.passed);curriculumChecks++;
+assert.equal(curriculum.paths.reduce((s,p)=>s+p.questions.length,0)+curriculum.final.questions.length,22);curriculumChecks++;
+assert.ok(html.includes('initCurriculum();'));assert.ok(html.includes("read('curriculum.passed',[])"));curriculumChecks++;
+console.log({curriculumChecks,learningPoints:293,paths:4,examQuestions:22});
