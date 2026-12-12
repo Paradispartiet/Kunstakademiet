@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -108,6 +108,25 @@ try{
   assert.ok((await page.locator('#slipSummary').textContent()).includes('Cabochon'));
   await page.locator('#slipRemove').click();
   assert.equal(await page.locator('#cut').isDisabled(),false);
+  await page.locator('[data-tab="enamel"]').click();
+  await page.locator('#enTechnique').selectOption('champleve');
+  await page.locator('#enMotif').selectOption('mosaic');
+  await page.locator('#enColor').selectOption('red');
+  await page.locator('#enMirror').check();
+  await page.locator('#enCells button').first().click();
+  assert.equal(await page.locator('#enPreview [data-enamel-cell="0"]').getAttribute('fill'),'#a22e43');
+  assert.equal(await page.locator('#enPreview [data-enamel-cell="3"]').getAttribute('fill'),'#a22e43');
+  await page.locator('#enColor').selectOption('turquoise');
+  await page.locator('#enCells button').nth(4).click();
+  await page.locator('#enTasks button').nth(1).click();
+  assert.ok((await page.locator('#enProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#enSave').click();
+  assert.equal(await page.locator('#enGallery article').count(),1);
+  const enDownload=page.waitForEvent('download');await page.locator('#enExport').click();assert.equal((await enDownload).suggestedFilename(),'emaljemotiv.svg');
+  await page.reload();await page.locator('[data-tab="enamel"]').click();
+  assert.equal(await page.locator('#enMotif').inputValue(),'mosaic');
+  assert.equal(await page.locator('#enGallery article').count(),1);
+  assert.ok((await page.locator('#enProgress').textContent()).startsWith('1 / 11'));
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
