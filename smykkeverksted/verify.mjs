@@ -217,3 +217,31 @@ return checks;
 assert.ok(html.includes('<script src="./brand.js"></script>'));
 assert.ok(html.includes('initBrand();'));
 console.log({brandChecks:brandChecks+2,brandLessons:brand.lessons.length});
+
+const photoSource=readFileSync(new URL('./photo.js',import.meta.url),'utf8');
+const photo=new Function(photoSource+';return globalThis.JewelryPhoto')();
+const photoChecks=new Function('localStorage','assert','photo',prefix+`
+let checks=0;
+for(const background of Object.keys(photo.backgrounds))for(const light of Object.keys(photo.lights))for(const format of Object.keys(photo.formats)){
+ const svg=photo.render(defaults,{background,light,format},meshFor,projectMesh);
+ assert.ok(svg.includes('Digital konseptillustrasjon'));
+ assert.ok(svg.includes('<polygon'));
+ assert.ok(svg.includes('width="'+photo.formats[format].width+'"'));
+ assert.ok(!/NaN|Infinity|undefined/.test(svg));checks++;
+}
+for(const type of Object.keys(options.type))for(const az of [-180,0,180])for(const el of [-85,0,85]){
+ const svg=photo.render({...defaults,type},{az,el,zoom:1.25,pedestal:true,shadow:false},meshFor,projectMesh);
+ assert.ok(svg.includes('<polygon'));assert.ok(!/NaN|Infinity|undefined/.test(svg));checks++;
+}
+const a=photo.render(defaults,{light:'soft'},meshFor,projectMesh),b=photo.render(defaults,{light:'dramatic'},meshFor,projectMesh);assert.ok(a!==b);checks++;
+const shadow=photo.render(defaults,{shadow:true},meshFor,projectMesh),noShadow=photo.render(defaults,{shadow:false},meshFor,projectMesh);assert.ok(shadow!==noShadow);checks++;
+const pedestal=photo.render(defaults,{pedestal:true},meshFor,projectMesh);assert.ok(pedestal!==shadow);checks++;
+assert.deepEqual(photo.normalize({background:'bad',light:'bad',format:'bad',az:999,el:-999,zoom:999}),{...photo.defaults,az:180,el:-85,zoom:1.25});checks++;
+assert.deepEqual(photo.normalize(JSON.parse(JSON.stringify(photo.defaults))),photo.defaults);checks++;
+let progress=[];for(const lesson of photo.lessons){for(let i=0;i<lesson.choices.length;i++){const result=photo.answer(progress,lesson.id,i);assert.equal(result.correct,i===lesson.answer);if(i!==lesson.answer)assert.deepEqual(result.passed,progress);checks++}progress=photo.answer(progress,lesson.id,lesson.answer).passed}
+assert.equal(progress.length,4);checks++;
+return checks;
+`)({getItem:()=>null},assert,photo);
+assert.ok(html.includes('<script src="./photo.js"></script>'));
+assert.ok(html.includes('initPhoto();'));
+console.log({photoChecks:photoChecks+2,photoLessons:photo.lessons.length});
