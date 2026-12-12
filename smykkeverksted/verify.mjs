@@ -733,3 +733,28 @@ assert.deepEqual(curriculum.normalize([...finalResult.passed,'unknown','final'])
 assert.equal(curriculum.paths.reduce((s,p)=>s+p.questions.length,0)+curriculum.final.questions.length,22);curriculumChecks++;
 assert.ok(html.includes('initCurriculum();'));assert.ok(html.includes("read('curriculum.passed',[])"));curriculumChecks++;
 console.log({curriculumChecks,learningPoints:293,paths:4,examQuestions:22});
+
+const homeSource=readFileSync(new URL('./home.js',import.meta.url),'utf8');
+const home=new Function(homeSource+';return globalThis.JewelryHome')();
+let homeChecks=0;
+assert.equal(home.entries.length,22);assert.equal(new Set(home.entries.map(e=>e.route)).size,22);assert.equal(home.groups.length,4);homeChecks++;
+for(const e of home.entries){assert.ok(html.includes('data-tab="'+e.route+'"'));assert.ok(home.get(e.route));assert.ok(home.filter(e.title).some(g=>g.entries.some(v=>v.route===e.route)));homeChecks++}
+for(const g of home.groups){assert.equal(home.filter('',g.id).length,1);assert.equal(home.filter('',g.id)[0].entries.length,g.entries.length);homeChecks++}
+assert.ok(home.filter('smykkeokonomi').flatMap(g=>g.entries).some(e=>e.route==='economy'));homeChecks++;
+assert.ok(home.filter('edelstein').flatMap(g=>g.entries).some(e=>e.route==='gemology'));homeChecks++;
+assert.deepEqual(home.filter('no such workshop'),[]);homeChecks++;
+assert.equal(home.filter('','bad').length,0);homeChecks++;
+const emptyHome=home.overview({},[],{},[],'unknown');
+assert.equal(emptyHome.current,0);assert.equal(emptyHome.total,293);assert.equal(emptyHome.badges.length,9);assert.equal(emptyHome.badges.filter(b=>b.earned).length,0);assert.equal(emptyHome.last,null);assert.equal(emptyHome.recommend.route,'school');homeChecks++;
+const homeMetrics=Object.fromEntries(curriculum.modules.map(m=>[m.key,m.target]));
+const homeCore=Object.fromEntries(Object.keys(globalThis.JewelryAcademy.labels).map(k=>[k,Math.max(...globalThis.JewelryAcademy.levels.map(l=>l.requirements[k]||0))]));
+const homeCorePassed=globalThis.JewelryAcademy.levels.map(l=>l.id);
+const homeCerts=curriculum.paths.map(l=>l.id);
+const fullHome=home.overview(homeMetrics,[...homeCerts,'final'],homeCore,homeCorePassed,'enamel');
+assert.equal(fullHome.current,293);assert.equal(fullHome.badges.filter(b=>b.earned).length,9);assert.equal(fullHome.last.route,'enamel');assert.equal(fullHome.recommend.route,'gallery');homeChecks++;
+const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final'],{...homeCore,school:5},homeCorePassed,'design');
+assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
+assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
+assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
+assert.ok(html.includes("initHome();tab('home');"));homeChecks++;
+console.log({homeChecks,workshopEntries:22,badges:9});
