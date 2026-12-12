@@ -430,3 +430,35 @@ assert.deepEqual(enamel.paint(enamel.defaults,-1,'red'),enamel.defaults);enamelC
 assert.deepEqual(enamel.paint(enamel.defaults,0,'invalid'),enamel.defaults);enamelChecks++;
 assert.ok(html.includes('initEnamel();'));enamelChecks++;
 console.log({enamelChecks,enamelLessons:8,enamelTasks:3});
+
+const enamelBridgeChecks=new Function('localStorage','assert','portfolio','brand','photo','enamel',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const technique of Object.keys(enamel.techniques))for(const motif of Object.keys(enamel.motifs))for(const metal of Object.keys(enamel.metals)){
+ const d=normalize({...defaults,type,enamelPanel:{technique,motif,metal,colors:Array.from({length:16},(_,i)=>Object.keys(enamel.palette)[i%8]),size:16,angle:-90,side:'both'}});
+ const model=enamel.panel(d.enamelPanel),faces=meshFor(d),svg=render(d);
+ assert.equal(model.fields.length,d.enamelPanel.colors.length);
+ assert.ok(svg.includes('data-enamel-panel="'+technique+'"'));
+ assert.equal((svg.match(/data-panel-cell="/g)||[]).length,model.fields.length*(type==='earrings'?2:1));
+ assert.ok(model.fields.every(f=>faces.some(face=>face.c===f.color&&face.kind==='enamel')));
+ assert.ok(faces.every(f=>f.v.every(v=>v.every(Number.isFinite))));
+ assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,25,20,1)));checks++;
+}
+const d=normalize({...defaults,type:'earrings',enamelPanel:{...enamel.defaults,technique:'plique',motif:'floral',size:21,angle:35,side:'left'}});
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+assert.deepEqual(brand.normalize({products:[{id:'e',design:d}]},normalize).products[0].design,d);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(photo.render(d,{},meshFor,projectMesh)));checks++;
+assert.equal((render(d).match(/data-enamel-panel="/g)||[]).length,1);checks++;
+assert.equal((render({...d,enamelPanel:{...d.enamelPanel,side:'both'}}).match(/data-enamel-panel="/g)||[]).length,2);checks++;
+assert.ok(JSON.stringify(meshFor(d))!==JSON.stringify(meshFor({...d,enamelPanel:{...d.enamelPanel,side:'right'}})));checks++;
+assert.equal(enamel.panel(d.enamelPanel).backed,false);checks++;
+assert.equal(enamel.panel({...d.enamelPanel,technique:'painted'}).divider,0);checks++;
+for(const change of [{size:99},{angle:200},{side:'bad'},{colors:['blue']},{colors:Array(8).fill('bad')},{technique:'bad'},{metal:'bad'}]){
+ const bad={...d,enamelPanel:{...d.enamelPanel,...change}};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++;
+}
+assert.deepEqual(normalize({...defaults,enamelPanel:null}),defaults);checks++;
+assert.ok(JSON.stringify(meshFor(d))!==JSON.stringify(meshFor({...d,enamelPanel:{...d.enamelPanel,angle:-90}})));checks++;
+assert.ok(JSON.stringify(meshFor(d))!==JSON.stringify(meshFor({...d,enamelPanel:{...d.enamelPanel,size:8}})));checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio,brand,photo,enamel);
+assert.ok(html.includes('initEnamelBridge();'));
+console.log({enamelBridgeChecks:enamelBridgeChecks+1});
