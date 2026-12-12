@@ -92,3 +92,7 @@ Tre teknikker, seks motivtyper, tre metalluttrykk, opptil fem gjentakelser, rota
 ## Filigran og granulasjon
 
 Seks motivtyper, tre metalluttrykk, justerbar trådtykkelse, kulestørrelse, gjentakelser og rotasjon. Åtte flervalgsleksjoner, tre komposisjonsoppgaver, lokal motivsamling og SVG-eksport. Overføring til alle fire smykkegrunnformer med plassering, side og størrelse. 164 isolerte kontrollscenarier bestått. Fysiske sammenføyninger og styrke er ikke validert. Samtidig rettet en duplisert HTML-identifikator i emaljeverkstedet; permanent statisk ID-kontroll er lagt til.
+
+## Metallforming
+
+Seks overflatemodeller: hamring, pregning, repoussé, ciselering, børsting og rifling. Justerbar mønstertetthet, relativ høyde, krumning og rotasjon. Hver overflate har 512 triangulerte flater. Åtte flervalgsleksjoner og tre designoppgaver. Lokal samling, SVG-eksport og overføring til alle fire smykketyper, med støtte i 2D, 3D, katalog, foto og JSON-backup. 165 isolerte kontrollscenarier bestått. Modellen simulerer geometri, ikke metallurgi, verktøykrefter eller fysisk styrke. Forrige nettleser- og Node-kjøring 49027855052 bestått.
