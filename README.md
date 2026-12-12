@@ -50,6 +50,10 @@ Fem bakgrunner, fire forenklede lysprofiler, tre bildeformater, kameravinkel, zo
 
 Inntil tolv ekstra steinkomponenter per design, hver med stein, omriss, innfatning, relativ størrelse og vinkelposisjon langs metallbånd. For øredobber kan komponenten plasseres til venstre, høyre eller på begge. Støttes i 2D, 3D, kolleksjon, JSON-import, katalog og fotostudio. 137 isolerte kontroller bestått. Tidligere design uten komponenter beholder sitt format. Kostnadskalkylen krever manuell pris og antall for de nye steinene. Ingen kollisjonskontroll, fri 3D-plassering, fysisk innfatningsvalidering eller CAD.
 
+## Metallkomponenter og perler
+
+Inntil 16 ekstra konstruksjonskomponenter per design: lenke, kjedesegment, karabinlås, perle, hengende dekor og forbindelsesring. Individuell metallfarge, relativ størrelse, vinkelplassering og side for øredobber. 2D- og 3D-modeller, portefølje, katalog, fotostudio og JSON-backup bruker den utvidede designmodellen. 86 isolerte kontrollscenarier bestått (72 type-/metallkombinasjoner, to projeksjoner per kombinasjon). Funksjonelle låser, faktiske kjedesammenføyninger, kollisjoner og produksjonsstyrke er ikke validert. Grunnformen er fortsatt utgangspunktet.
+
 ## GitHub-testversjon
 
 Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er klargjort som statiske filer for GitHub Pages, med `.nojekyll`. For å aktivere: Settings → Pages → Deploy from a branch → velg `smykkeverksted/3d-og-grunnkurs` og `/(root)` → Save. Forventet appadresse etter vellykket Pages-deploy: `https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/`. Pages-aktivering, tilgang/visibilitet og faktisk URL må kontrolleres før adressen regnes som tilgjengelig. Ingen Vercel-deploy.
