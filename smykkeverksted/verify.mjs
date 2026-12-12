@@ -48,3 +48,26 @@ assert.equal(bench.projects.length,5);
 assert.ok(html.includes('<script src="./bench.js"></script>'));
 assert.ok(html.includes('initBench();'));
 console.log({benchChecks,projects:bench.projects.length});
+
+const lexSource=readFileSync(new URL('./lexicon.js',import.meta.url),'utf8');
+const lex=new Function(lexSource+';return globalThis.JewelryLexicon')();
+assert.equal(lex.entries.length,38);
+assert.equal(new Set(lex.entries.map(e=>e.id)).size,38);
+assert.equal(lex.categories.length,6);
+let lexChecks=0;
+for(const e of lex.entries){
+ assert.ok(lex.search(e.title,e.category).some(x=>x.id===e.id));lexChecks++;
+ const correct=lex.answer([],e.id,e.answer);assert.equal(correct.status,'correct');assert.deepEqual(correct.progress,[e.id]);lexChecks++;
+ for(let i=0;i<3;i++)if(i!==e.answer){assert.equal(lex.answer([],e.id,i).status,'retry');assert.deepEqual(lex.answer([],e.id,i).progress,[]);lexChecks++}
+ assert.deepEqual(lex.answer([e.id],e.id,e.answer).progress,[e.id]);lexChecks++;
+}
+for(const key of Object.keys(bench.tools)){assert.ok(lex.get(key));lexChecks++}
+assert.ok(lex.search('solv').some(e=>e.id==='silver'));
+assert.ok(lex.search('pave').some(e=>e.id==='pave'));
+assert.deepEqual(lex.normalize(['gold','gold','not-real']),['gold']);
+assert.deepEqual(lex.studioIds({metal:'silver',stone:'none',cut:'round',setting:'bezel'}),['silver']);
+assert.deepEqual(lex.studioIds({metal:'rose',stone:'ruby',cut:'oval',setting:'prong'}),['rose','ruby','oval','prong']);
+assert.ok(html.includes('<script src="./lexicon.js"></script>'));
+assert.ok(html.includes('initLex();'));
+lexChecks+=7;
+console.log({lexChecks,articles:lex.entries.length});
