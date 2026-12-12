@@ -19,6 +19,11 @@ function validateDesign(value,defaults,options){
    if(!p||typeof p!=='object'||!['link','chain','clasp','pearl','charm','connector'].includes(p.kind)||!Object.hasOwn(options.metal,p.metal)||!['both','left','right'].includes(p.side)||typeof p.size!=='number'||!Number.isFinite(p.size)||p.size<4||p.size>14||typeof p.angle!=='number'||!Number.isFinite(p.angle)||p.angle< -180||p.angle>180)return false;
   }
  }
+ if(Object.hasOwn(value,'slip')){
+  const s=value.slip;if(!s||typeof s!=='object'||!['brilliant','step','rose','cabochon'].includes(s.style)||value.stone==='none')return false;
+  const flat=['rose','cabochon'].includes(s.style);
+  for(const [key,lo,hi] of [['table',flat?0:40,flat?0:75],['crown',s.style==='cabochon'?0:15,s.style==='cabochon'?0:55],['pavilion',flat?0:20,flat?0:60],['girdle',1,8]])if(typeof s[key]!=='number'||!Number.isFinite(s[key])||s[key]<lo||s[key]>hi)return false;
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
