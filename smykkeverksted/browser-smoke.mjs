@@ -33,7 +33,7 @@ try{
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
   for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
-   assert.equal(await page.locator('#'+name).isVisible(),true);
+   assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
   }
   assert.equal(await page.locator('#portfolio article').count(),1);
