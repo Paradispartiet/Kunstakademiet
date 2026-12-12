@@ -71,3 +71,25 @@ assert.ok(html.includes('<script src="./lexicon.js"></script>'));
 assert.ok(html.includes('initLex();'));
 lexChecks+=7;
 console.log({lexChecks,articles:lex.entries.length});
+
+const styleSource=readFileSync(new URL('./styles.js',import.meta.url),'utf8');
+const styles=new Function(styleSource+';return globalThis.JewelryStyles')();
+assert.equal(styles.entries.length,9);
+assert.equal(new Set(styles.entries.map(e=>e.id)).size,9);
+assert.deepEqual([0,1,2].map(i=>styles.entries.filter(e=>e.answer===i).length),[3,3,3]);
+let styleChecks=0;
+for(const e of styles.entries){
+ assert.ok(e.source.startsWith('https://'));styleChecks++;
+ const result=styles.answer([],e.id,e.answer);assert.equal(result.status,'correct');assert.deepEqual(result.progress,[e.id]);styleChecks++;
+ for(let i=0;i<3;i++)if(i!==e.answer){assert.equal(styles.answer([],e.id,i).status,'retry');assert.deepEqual(styles.answer([],e.id,i).progress,[]);styleChecks++}
+ assert.deepEqual(styles.answer([e.id],e.id,e.answer).progress,[e.id]);styleChecks++;
+ const d=styles.template(e.id);assert.deepEqual(d,e.design);d.width=999;assert.equal(styles.template(e.id).width,e.design.width);styleChecks++;
+ const valid=new Function('localStorage','d',prefix+'return {design:normalize(d),svg:render(d),mesh:meshFor(d)};')({getItem:()=>null},e.design);
+ assert.deepEqual(valid.design,e.design);assert.ok(valid.svg.includes('<svg'));assert.ok(valid.mesh.length);styleChecks++;
+}
+assert.deepEqual(styles.normalize(['egypt','egypt','unknown']),['egypt']);styleChecks++;
+assert.equal(styles.template('unknown'),null);styleChecks++;
+assert.ok(html.includes('<script src="./styles.js"></script>'));styleChecks++;
+assert.ok(html.includes('initStyles();'));styleChecks++;
+assert.equal(styleChecks,67);
+console.log({styleChecks,styles:styles.entries.length,templates:styles.entries.length});
