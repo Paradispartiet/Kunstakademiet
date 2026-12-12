@@ -68,3 +68,7 @@ Vercel-publisering er utsatt. Testgrenen `smykkeverksted/3d-og-grunnkurs` er kla
 ## Læringsprinsipp
 
 Flervalg og praktiske interaksjoner; aldri obligatorisk fritekst. Gradvis digital sertifisering er ikke offentlig fagbrev.
+
+## Virtuelt edelstensliperi
+
+Fire skjematiske sliptyper, fire representative optiske materialverdier, justerbar bordbredde, kronevinkel, paviljongvinkel og rondisttykkelse. Sideprofil, fasettmønster ovenfra, SVG-eksport og separat demonstrasjon av lysbrytning og totalrefleksjon ved én grenseflate. Åtte flervalgsleksjoner og tre designoppgaver. 254 isolerte kontrollscenarier bestått. Ingen fysisk slipeoppskrift, full lysretursimulering, CAD eller automatisk kvalitetsgradering. Slipemodellen er separat fra smykkedesignmotoren.
