@@ -270,3 +270,29 @@ return checks;
 `)({getItem:()=>null},assert,portfolio);
 assert.equal(componentChecks,136);
 assert.ok(html.includes('initComponents();'));console.log({componentChecks:componentChecks+1});
+
+const partChecks=new Function('localStorage','assert','portfolio',prefix+`
+let checks=0;
+const base=normalize({...defaults,stone:'none',accent:'none'});
+for(const type of Object.keys(options.type))for(const kind of Object.keys(partKinds))for(const metal of Object.keys(options.metal)){
+ const plain={...base,type},d=normalize({...plain,parts:[{kind,metal,size:8,angle:45,side:'both'}]});
+ const svg=render(d);assert.ok(svg.includes('data-part="'+kind+'"'));assert.ok(meshFor(d).length>meshFor(plain).length);
+ for(const [az,el] of [[25,20],[90,60]])assert.ok(!/NaN|Infinity|undefined/.test(render3d(d,az,el,1)));
+ checks++;
+}
+const p={kind:'chain',metal:'silver',size:9,angle:-45,side:'left'};
+const e={...base,type:'earrings',parts:[p]};
+assert.ok(meshFor({...e,parts:[{...p,side:'both'}]}).length>meshFor(e).length);checks++;
+assert.ok(JSON.stringify(meshFor(e))!==JSON.stringify(meshFor({...e,parts:[{...p,side:'right'}]})));checks++;
+const d=normalize({...base,parts:[p,{...p,kind:'pearl',side:'both'}],components:[{stone:'ruby',cut:'oval',setting:'prong',size:13,angle:90,side:'both'}]});
+assert.deepEqual(normalize(JSON.parse(JSON.stringify(d))),d);checks++;
+assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+for(const change of [{kind:'unknown'},{size:100},{angle:200},{metal:'unknown'},{side:'unknown'}]){const bad={...d,parts:[{...p,...change}]};assert.equal(portfolio.parse(JSON.stringify({schema:portfolio.schema,version:1,designs:[bad]}),defaults,options,normalize).ok,false);checks++}
+assert.equal(normalize({...base,parts:Array(20).fill(p)}).parts.length,16);checks++;
+assert.deepEqual(normalize({...base,parts:[]}),base);checks++;
+assert.equal(normalize({...base,parts:[{kind:'bad'}]}).parts,undefined);checks++;
+assert.ok(!/NaN|Infinity|undefined/.test(render3d({...d,parts:Array(16).fill(p)},90,60,1)));checks++;
+return checks;
+`)({getItem:()=>null},assert,portfolio);
+assert.equal(partChecks,85);
+assert.ok(html.includes('initParts();'));console.log({partChecks:partChecks+1,partTypes:6});
