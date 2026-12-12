@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -269,6 +269,14 @@ try{
   assert.equal(await page.locator('#setName').inputValue(),'Nordlys');
   assert.equal(await page.locator('#setGallery article').count(),1);
   assert.ok((await page.locator('#setInfo').textContent()).startsWith('4/4 smykketyper'));
+  await page.locator('[data-tab="academy"]').click();
+  assert.equal(await page.locator('#curriculumBar').getAttribute('max'),'293');
+  assert.equal(await page.locator('#curriculumModules > div').count(),20);
+  assert.equal(await page.locator('#curriculumPaths > article').count(),5);
+  assert.ok(await page.locator('#curriculumPaths > article').last().getByRole('button',{name:'Ta prøve (6 spørsmål)'}).isDisabled());
+  const before=await page.locator('#curriculumBar').getAttribute('value');
+  await page.reload();await page.locator('[data-tab="academy"]').click();
+  assert.equal(await page.locator('#curriculumBar').getAttribute('value'),before);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
