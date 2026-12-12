@@ -88,3 +88,7 @@ Emaljemotiver kan overføres til alle fire smykkegrunnformer med bevart teknikk,
 ## Graveringsverksted og relieff
 
 Tre teknikker, seks motivtyper, tre metalluttrykk, opptil fem gjentakelser, rotasjon og relativ dybde. Valgfritt monogram A–Z, lokal motivsamling, SVG-eksport, åtte flervalgsleksjoner og tre praktiske designoppgaver. Motivet kan overføres som dekorflate til alle fire smykkegrunnformer med individuell plassering, størrelse og øredobbside. Støtte i 2D, 3D, portefølje, katalog, fotostudio og JSON-backup. 251 isolerte kontrollscenarier bestått. Gravering og stempel vises med kontrastlinjer, relieff med opphøyde linjer; ingen fysisk materialfjerning, metallstyrke eller produksjonsklar gravering er simulert.
+
+## Filigran og granulasjon
+
+Seks motivtyper, tre metalluttrykk, justerbar trådtykkelse, kulestørrelse, gjentakelser og rotasjon. Åtte flervalgsleksjoner, tre komposisjonsoppgaver, lokal motivsamling og SVG-eksport. Overføring til alle fire smykkegrunnformer med plassering, side og størrelse. 164 isolerte kontrollscenarier bestått. Fysiske sammenføyninger og styrke er ikke validert. Samtidig rettet en duplisert HTML-identifikator i emaljeverkstedet; permanent statisk ID-kontroll er lagt til.
