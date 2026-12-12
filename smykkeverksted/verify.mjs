@@ -93,3 +93,22 @@ assert.ok(html.includes('<script src="./styles.js"></script>'));styleChecks++;
 assert.ok(html.includes('initStyles();'));styleChecks++;
 assert.equal(styleChecks,67);
 console.log({styleChecks,styles:styles.entries.length,templates:styles.entries.length});
+
+const ornamentResult=new Function('localStorage','assert',prefix+`
+let designs=0,projections=0;
+for(const type of Object.keys(options.type))for(const ornament of Object.keys(options.ornament))for(const finish of Object.keys(options.finish))for(const enamel of Object.keys(options.enamel)){
+ const d=normalize({...defaults,type,ornament,finish,enamel,accent:'ruby'});const svg=render(d),faces=meshFor(d);
+ assert.ok(faces.length);assert.ok(faces.every(f=>f.v.every(v=>v.every(Number.isFinite))));assert.doesNotMatch(svg,/NaN|undefined|Infinity/);
+ for(const [az,el] of [[25,20],[90,60]]){assert.doesNotMatch(render3d(d,az,el,1),/NaN|undefined|Infinity/);projections++}
+ designs++;
+}
+const legacy=normalize({type:'ring',metal:'silver',stone:'ruby',cut:'oval',setting:'bezel',width:13,size:20});
+assert.equal(legacy.ornament,'none');assert.equal(legacy.finish,'polished');assert.equal(legacy.accent,'none');assert.equal(legacy.enamel,'none');assert.equal(legacy.inscription,'');
+assert.equal(normalize({ornament:'bad',finish:'bad',accent:'bad',enamel:'bad'}).ornament,'none');
+assert.equal(normalize({inscription:'A'.repeat(40)}).inscription.length,24);
+assert.ok(!render({inscription:'<svg/onload=alert(1)>'}).includes('onload'));
+for(const accent of ['diamond','ruby','emerald','sapphire']){assert.ok(meshFor({...defaults,accent}).length>meshFor(defaults).length)}
+assert.equal(designs,360);assert.equal(projections,720);
+return {designs,projections,legacyPreserved:true};
+`)({getItem:()=>null},assert);
+console.log({ornamentResult});
