@@ -36,6 +36,10 @@ function validateDesign(value,defaults,options){
  const p=value.filigree,m=globalThis.JewelryFiligree;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side))return false;
  for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['rotation',-180,180],['repeat',1,4],['wire',1,4],['grain',1,4]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(['repeat','wire','grain'].includes(key)&&!Number.isInteger(p[key])))return false;
  }
+ if(Object.hasOwn(value,'forming')){
+ const p=value.forming,m=globalThis.JewelryForming;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side))return false;
+ for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['rotation',-180,180],['frequency',1,4],['amplitude',1,4],['curvature',1,4]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(['frequency','amplitude','curvature'].includes(key)&&!Number.isInteger(p[key])))return false;
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
