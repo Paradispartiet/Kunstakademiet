@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js']);
 const server=createServer(async(req,res)=>{
  const name=req.url==='/'?'index.html':req.url.slice(1);
  if(!allowed.has(name)){res.writeHead(404);res.end();return}
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('#componentList fieldset').count(),1);
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
-  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','gallery']){
+  for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','gallery']){
    await page.locator('[data-tab="'+name+'"]').click();
    assert.equal(await page.locator('#'+name).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
@@ -142,6 +142,26 @@ try{
   await page.locator('[data-tab="design"]').click();
   await page.locator('#panelRemove').click();
   assert.equal(await page.locator('#panelControls').isVisible(),false);
+  await page.locator('[data-tab="engraving"]').click();
+  await page.locator('#grTechnique').selectOption('relief');
+  await page.locator('#grMotif').selectOption('rosette');
+  await page.locator('#grDepth').fill('3');
+  await page.locator('#grTasks button').nth(1).click();
+  assert.ok((await page.locator('#grProgress').textContent()).startsWith('1 / 11'));
+  await page.locator('#grSave').click();
+  assert.equal(await page.locator('#grGallery article').count(),1);
+  const grDownload=page.waitForEvent('download');await page.locator('#grExport').click();assert.equal((await grDownload).suggestedFilename(),'graveringsmotiv.svg');
+  await page.reload();await page.locator('[data-tab="engraving"]').click();
+  assert.equal(await page.locator('#grTechnique').inputValue(),'relief');
+  await page.locator('#grTransfer').click();
+  await page.locator('#view2d').click();
+  assert.ok(await page.locator('#preview [data-engraving-panel="relief"]').count()>0);
+  await page.locator('#save').click();
+  await page.locator('[data-tab="gallery"]').click();
+  await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.ok((await page.locator('#engravingSummary').textContent()).includes('Rosett'));
+  await page.locator('#engravingOpen').click();
+  assert.equal(await page.locator('#grDepth').inputValue(),'3');
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
