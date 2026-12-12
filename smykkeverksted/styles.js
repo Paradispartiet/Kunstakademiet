@@ -23,7 +23,12 @@ const entries=[
       "cut": "round",
       "setting": "bezel",
       "width": 14,
-      "size": 18
+      "size": 18,
+      "ornament": "geometric",
+      "finish": "polished",
+      "accent": "diamond",
+      "enamel": "blue",
+      "inscription": ""
     }
   },
   {
@@ -48,7 +53,12 @@ const entries=[
       "cut": "round",
       "setting": "bezel",
       "width": 12,
-      "size": 18
+      "size": 18,
+      "ornament": "granulation",
+      "finish": "polished",
+      "accent": "none",
+      "enamel": "none",
+      "inscription": ""
     }
   },
   {
@@ -73,7 +83,12 @@ const entries=[
       "cut": "oval",
       "setting": "bezel",
       "width": 18,
-      "size": 27
+      "size": 27,
+      "ornament": "none",
+      "finish": "satin",
+      "accent": "none",
+      "enamel": "none",
+      "inscription": ""
     }
   },
   {
@@ -98,7 +113,12 @@ const entries=[
       "cut": "round",
       "setting": "bezel",
       "width": 18,
-      "size": 18
+      "size": 18,
+      "ornament": "braid",
+      "finish": "satin",
+      "accent": "none",
+      "enamel": "none",
+      "inscription": ""
     }
   },
   {
@@ -123,7 +143,12 @@ const entries=[
       "cut": "pear",
       "setting": "bezel",
       "width": 12,
-      "size": 32
+      "size": 32,
+      "ornament": "floral",
+      "finish": "polished",
+      "accent": "diamond",
+      "enamel": "green",
+      "inscription": ""
     }
   },
   {
@@ -148,7 +173,12 @@ const entries=[
       "cut": "pear",
       "setting": "prong",
       "width": 14,
-      "size": 36
+      "size": 36,
+      "ornament": "filigree",
+      "finish": "polished",
+      "accent": "diamond",
+      "enamel": "none",
+      "inscription": ""
     }
   },
   {
@@ -173,7 +203,12 @@ const entries=[
       "cut": "pear",
       "setting": "bezel",
       "width": 7,
-      "size": 26
+      "size": 26,
+      "ornament": "floral",
+      "finish": "polished",
+      "accent": "none",
+      "enamel": "green",
+      "inscription": ""
     }
   },
   {
@@ -198,7 +233,12 @@ const entries=[
       "cut": "square",
       "setting": "bezel",
       "width": 15,
-      "size": 30
+      "size": 30,
+      "ornament": "geometric",
+      "finish": "polished",
+      "accent": "diamond",
+      "enamel": "black",
+      "inscription": ""
     }
   },
   {
@@ -223,7 +263,12 @@ const entries=[
       "cut": "oval",
       "setting": "bezel",
       "width": 16,
-      "size": 20
+      "size": 20,
+      "ornament": "none",
+      "finish": "brushed",
+      "accent": "none",
+      "enamel": "none",
+      "inscription": ""
     }
   }
 ];
