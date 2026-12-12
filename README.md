@@ -80,3 +80,7 @@ Sliperiets fire profiler kan overføres til hovedsteinene i designstudioet. Geom
 ## Emaljeverksted
 
 Fire visuelle teknikkmodeller: cloisonné, champlevé, plique-à-jour og malt emalje. Tre motiver med 8–16 fargefelt, åtte farger, tre metalluttrykk og speilvalg. Lokale utkast, opptil 100 lagrede motiver og SVG-eksport. Åtte flervalgsleksjoner og tre komposisjonsoppgaver. 356 isolerte kontrollscenarier bestått. Motiver lagres separat fra smykkedesignstudioet. Ingen simulering av brenning, fysisk materialkompatibilitet eller verkstedgodkjenning.
+
+## Integrerte emaljeflater
+
+Emaljemotiver kan overføres til alle fire smykkegrunnformer med bevart teknikk, fargefelt og metalluttrykk. Individuell størrelse, vinkelplassering og side for øredobber. Støttes i 2D, 3D, portefølje, katalog, fotostudio og JSON-backup. 163 isolerte kontrollscenarier bestått. Plique-à-jour er skjematisk uten permanent bakplate, men 3D-motoren simulerer ikke fysisk transparens eller brytning. Kollisjoner, sammenføyning og brenning er ikke validert.
