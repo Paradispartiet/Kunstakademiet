@@ -8,6 +8,10 @@ Selvstendig akademi for kunst, design og håndverk. Fast GitHub-eier: Paradispar
 
 Kjør `node smykkeverksted/verify.mjs` fra repo-roten for regresjonskontroll av geometri, quiz, oppdrag, gullsmedprogresjon og lagringskompatibilitet. Nettlesertest på mobil og iPad gjenstår.
 
+## Smykkeleksikon
+
+38 fagartikler i seks kategorier, hver med flervalg og frivillige notater. Søk tolererer norske diakritiske tegn; designstudioet lenker til valgte materialer, steiner, omriss og innfatninger, og gullsmedbenken til gjennomførte arbeidssteg. Lokal progresjon lagres separat. GIA-lenker er lagt inn for utvalgte edelstener og innfatninger; øvrige artikler er redaksjonelle utkast som trenger faglig sluttkontroll. Leksikonets 211 isolerte kontrollscenarier er inkludert i regresjonsskriptet.
+
 ## Migrering
 
 - Smykkeverksted-porten er hentet fra History-Go PR #7869, commit b9a4e74c6e9a1a40fefe1a5552ef9039c45e85bf.
