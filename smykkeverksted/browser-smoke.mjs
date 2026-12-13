@@ -397,6 +397,27 @@ try{
   await page.locator('[data-orn-lesson="rotation"] button').first().click();
   assert.ok((await page.locator('[data-orn-lesson="rotation"]').locator('..').locator('[role="status"]').textContent()).startsWith('Riktig!'));
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),beforeOrnament);
+  await page.locator('#ornTransfer').click();
+  await page.locator('#type').selectOption('earrings');
+  await page.locator('#customOrnSide').selectOption('left');
+  await page.locator('#customOrnSize').fill('20');
+  await page.locator('#customOrnAngle').fill('45');
+  await page.locator('#view2d').click();
+  assert.equal(await page.locator('#preview [data-custom-ornament="custom"]').count(),1);
+  const customDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  assert.equal(customDraft.customOrnament.side,'left');
+  assert.equal(customDraft.customOrnament.size,20);
+  assert.equal(customDraft.customOrnament.points.length,3);
+  await page.locator('#save').click();
+  await page.locator('#customOrnRemove').click();
+  assert.equal(await page.locator('#preview [data-custom-ornament]').count(),0);
+  await page.locator('[data-tab="gallery"]').click();
+  await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
+  assert.equal(await page.locator('#preview [data-custom-ornament="custom"]').count(),1);
+  await page.locator('#view3d').click();
+  assert.ok(await page.locator('#preview polygon').count()>0);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')).customOrnament),customDraft.customOrnament);
+
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ornament horizontal overflow');
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
