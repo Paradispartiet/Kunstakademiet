@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -1005,3 +1005,33 @@ for(const l of composition.lessons)for(let i=0;i<3;i++){assert.equal(composition
 assert.equal(composition.answer('bad',0),null);compositionChecks++;
 assert.ok(html.includes('initComposition();'));compositionChecks++;
 console.log({compositionChecks,optionalLessons:8,guideModes:5});
+
+const construction=lex.construction;
+let constructionChecks=0;
+const testNormalize=d=>JSON.parse(JSON.stringify(d));
+for(const type of ['ring','pendant','earrings','bracelet'])for(const side of ['left','right','both'])for(const angle of [-180,-90,0,90,180]){
+ const p={kind:'charm',size:8,angle,side},d={type,stone:'none',parts:[p],components:[{stone:'ruby',size:10,angle,side}]},s=construction.study(d,2);
+ const copies=type==='earrings'&&side==='both'?2:1;
+ assert.equal(s.zones.length,2*copies);assert.equal(s.tested,copies);assert.equal(s.pairs.length,copies);assert.ok(s.pairs.every(p=>p.status==='overlap'));
+ assert.ok(s.zones.every(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&z.r>0));const before=JSON.stringify(d);
+ const next=construction.adjust(d,s.zones[0].id,45,100,testNormalize);assert.equal(next.components[0].angle,45);assert.equal(next.components[0].size,20);assert.equal(JSON.stringify(d),before);
+ const best=construction.suggest(d,s.zones[0].id,2,testNormalize);assert.ok(best);assert.ok(best.after<=best.before);assert.equal(JSON.stringify(d),before);constructionChecks++;
+}
+const noElements={type:'ring',stone:'none'};
+assert.equal(construction.study(noElements).tested,0);constructionChecks++;
+assert.equal(construction.suggest(noElements,'bad',2,testNormalize),null);constructionChecks++;
+assert.equal(construction.adjust(noElements,'bad',0,8,testNormalize),null);constructionChecks++;
+const separate={type:'earrings',stone:'none',components:[{size:10,angle:0,side:'left'},{size:10,angle:0,side:'right'}]};
+assert.equal(construction.study(separate).tested,0);constructionChecks++;
+const ring={type:'ring',stone:'none',components:[{size:10,angle:0,side:'both'},{size:10,angle:25,side:'both'}]};
+const ringStudy=construction.study(ring,12);assert.equal(ringStudy.pairs.length,1);assert.equal(ringStudy.pairs[0].status,'near');assert.equal(construction.study(ring,0).pairs.length,0);constructionChecks++;
+assert.equal(construction.study(ring,100).threshold,12);constructionChecks++;
+assert.equal(construction.study(ring,-1).threshold,0);constructionChecks++;
+const everything={type:'ring',stone:'ruby',size:24,components:[{size:10,angle:0,side:'both'}],parts:[{kind:'chain',size:8,angle:0,side:'both'}],...Object.fromEntries(['enamelPanel','engraving','filigree','forming','casting','customOrnament'].map(k=>[k,{size:12,angle:0,side:'both'}])),extraOrnaments:[{size:15,angle:0,side:'both'}]};
+assert.equal(construction.zones(everything).length,10);constructionChecks++;
+const conSvg=construction.overlay(everything,'<svg viewBox="0 0 320 240"></svg>',2);
+assert.equal((conSvg.match(/data-construction-zone="/g)||[]).length,10);assert.doesNotMatch(conSvg,/NaN|Infinity|undefined/);constructionChecks++;
+for(const l of construction.lessons)for(let i=0;i<3;i++){assert.equal(construction.answer(l.id,i).correct,i===l.answer);constructionChecks++}
+assert.equal(construction.answer('bad',0),null);constructionChecks++;
+assert.ok(html.includes('initConstruction();'));constructionChecks++;
+console.log({constructionChecks,optionalLessons:6,checkedComponentGroups:10});
