@@ -2,7 +2,7 @@
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -25,6 +25,7 @@ function registry(ctx){
  for(const [key,m,max] of models){const norm=v=>m.normalize(v,ctx.normalize),valid=normalized(norm);check(key+'.draft',valid);if(max)check(key+'.saved',array(valid,max));check(key+'.passed',ids(m.passed))}
  check('gemology.passed',ids(root.JewelryGemology.normalize));check('curriculum.passed',ids(root.JewelryCurriculum.normalize));
  check('ornament.library',array(normalized(root.JewelryLexicon.ornaments.normalize),50));
+ check('atelier.state',v=>plain(v)&&Array.isArray(v.projects)&&v.projects.every(p=>plain(p)&&design(p.design))&&exact(x=>root.JewelryLexicon.atelier.normalize(x,ctx.normalize),v));
  check('home.last',v=>typeof v==='string'&&(v===''||!!root.JewelryHome.get(v)));
  for(const [p,entries] of [['lex.notes.',root.JewelryLexicon.entries],['styles.notes.',root.JewelryStyles.entries],['economy.notes.',root.JewelryEconomy.lessons],['gemology.notes.',[...root.JewelryGemology.modules,...root.JewelryGemology.cases]]])for(const e of entries)check(p+e.id,v=>typeof v==='string'&&v.length<=100000);
  for(let i=0;i<ctx.lessonCount;i++)check('notes.'+i,v=>typeof v==='string'&&v.length<=100000);
