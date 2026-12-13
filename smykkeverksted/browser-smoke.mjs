@@ -103,7 +103,8 @@ try{
   await page.goto(url);
   await page.locator('#home').waitFor();
   assert.equal(await page.locator('#homeGroups [data-home-route]').count(),22);
-  assert.equal(await page.locator('#homeBadges .home-badge').count(),9);
+  assert.equal(await page.locator('#homeBadges .home-badge').count(),14);
+  for(const title of ["Smykkemesterutdanningen","Smykkekunstens akademiske bibliotek","Edelsteinoptikk","Edelsteinkomposisjon","Innfatningsforståelse"])assert.ok(await page.locator('#homeBadges').getByText(title,{exact:true}).count()>0);
   assert.equal(await page.locator('#homeBadges [data-earned="true"]').count(),0);
   assert.equal(await page.locator('#homeBar').getAttribute('max'),'293');
   await page.locator('#homeFilter').selectOption('craft');
