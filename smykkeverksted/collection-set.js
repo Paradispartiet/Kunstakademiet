@@ -3,6 +3,7 @@
 const slots={ring:'Ring',earrings:'Øredobber',bracelet:'Armbånd',necklace:'Halskjede'};
 const metals={gold:'Gull',silver:'Sølv',rose:'Roségull'};
 const stones={none:'Uten hovedstein',diamond:'Diamantuttrykk',emerald:'Smaragduttrykk',ruby:'Rubinuttrykk',sapphire:'Safiruttrykk'};
+for(const [id,g] of Object.entries(root.JewelryLexicon.studioGems))stones[id]=g.name+'uttrykk';
 const defaults={name:'',metal:'gold',stone:'emerald',pieces:{ring:null,earrings:null,bracelet:null,necklace:null}};
 function normalize(raw,normalizeDesign){const x=raw&&typeof raw==='object'?raw:{},p=x.pieces&&typeof x.pieces==='object'?x.pieces:{},pieces={};for(const k of Object.keys(slots)){const v=p[k];pieces[k]=v&&typeof v==='object'?(k==='necklace'?root.JewelryNecklace.normalize(v,normalizeDesign):normalizeDesign({...v,type:k})):null}return{name:typeof x.name==='string'?Array.from(x.name.replace(/[\u0000-\u001f\u007f]/g,'')).slice(0,60).join(''):'',metal:Object.hasOwn(metals,x.metal)?x.metal:'gold',stone:Object.hasOwn(stones,x.stone)?x.stone:'emerald',pieces}}
 function setPiece(raw,slot,piece,normalizeDesign){const d=normalize(raw,normalizeDesign);if(!Object.hasOwn(slots,slot))return d;return normalize({...d,pieces:{...d.pieces,[slot]:piece}},normalizeDesign)}
