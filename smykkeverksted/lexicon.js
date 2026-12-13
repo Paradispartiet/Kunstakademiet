@@ -941,7 +941,9 @@ function atlasSwatch(kind,id,finish='polished'){
 const atlas={gems:atlasGems,metals:atlasMetals,elements:atlasElements,finishes:atlasFinishes,get:atlasFind,mass:atlasMass,swatch:atlasSwatch};
 
 const harmonyMetals={gold:{name:'Gult gull',color:'#ccab53'},silver:{name:'Sølv',color:'#c5d0d8'},rose:{name:'Roségull',color:'#d69c88'}};
+const studioGems={"amethyst":{"name":"Ametyst","dark":"#503078","light":"#c49ce8","shape":"facet","effect":"none"},"garnet":{"name":"Granat","dark":"#581f35","light":"#b94f69","shape":"facet","effect":"none"},"opal":{"name":"Edelopal","dark":"#618f9f","light":"#e1e7c9","shape":"cabochon","effect":"play"},"moonstone":{"name":"Månestein","dark":"#73869e","light":"#e8edf1","shape":"cabochon","effect":"glow"},"labradorite":{"name":"Labradoritt","dark":"#344b5a","light":"#67b7b9","shape":"cabochon","effect":"flash"},"star-sapphire":{"name":"Stjernesafir","dark":"#233d73","light":"#83a3e0","shape":"cabochon","effect":"star"},"cat-eye":{"name":"Katteøye-krysoberyll","dark":"#79532c","light":"#e1bd70","shape":"cabochon","effect":"eye"},"alexandrite":{"name":"Alexandritt","dark":"#235a50","light":"#79bca2","shape":"facet","effect":"change"},"ametrine":{"name":"Ametrin","dark":"#7851a0","light":"#e4b64f","shape":"facet","effect":"zones"},"carnelian":{"name":"Karneol","dark":"#9e3d22","light":"#e89359","shape":"cabochon","effect":"none"},"turquoise":{"name":"Turkis","dark":"#237c82","light":"#75d3cc","shape":"cabochon","effect":"none"},"lapis":{"name":"Lapis lazuli","dark":"#233d88","light":"#6687cb","shape":"cabochon","effect":"none"}};
 const harmonyStones={emerald:{name:'Smaragd',color:'#278f67'},ruby:{name:'Rubin',color:'#ad284e'},sapphire:{name:'Safir',color:'#355cb4'},diamond:{name:'Diamant',color:'#dbe9ef'},none:{name:'Ingen stein',color:null}};
+for(const [id,g] of Object.entries(studioGems))harmonyStones[id]={name:g.name,color:g.light};
 const harmonyPresets=[
  {id:'botanica',name:'Botanica',note:'Grønt og turkis med varm metallramme.',metal:'gold',stone:'emerald',accent:'diamond',a:'green',b:'turquoise',pattern:'alternate'},
  {id:'nordlys',name:'Nordlys',note:'Kjølig blågrønt med lys metallramme.',metal:'silver',stone:'sapphire',accent:'diamond',a:'blue',b:'turquoise',pattern:'alternate'},
@@ -1067,7 +1069,7 @@ const constructionLessons=[
 function constructionAnswer(id,index){const l=constructionLessons.find(l=>l.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
 const construction={zones:constructionZones,study:constructionStudy,adjust:constructionAdjust,suggest:constructionSuggest,overlay:constructionOverlay,lessons:constructionLessons,answer:constructionAnswer};
 function productionPlan(d){
- const names={ring:"Ring",pendant:"Anheng",earrings:"Øredobber",bracelet:"Armbånd"},metals={gold:"Gult gull",silver:"Sølv",rose:"Roségull"},stones={emerald:"Smaragd",ruby:"Rubin",sapphire:"Safir",diamond:"Diamant"},types={link:"Lenke",chain:"Kjedesegment",clasp:"Karabinlås",pearl:"Perle",charm:"Hengende dekor",connector:"Forbindelsesring"};
+ const names={ring:"Ring",pendant:"Anheng",earrings:"Øredobber",bracelet:"Armbånd"},metals={gold:"Gult gull",silver:"Sølv",rose:"Roségull"},stones={emerald:"Smaragd",ruby:"Rubin",sapphire:"Safir",diamond:"Diamant",...Object.fromEntries(Object.entries(studioGems).map(([id,g])=>[id,g.name]))},types={link:"Lenke",chain:"Kjedesegment",clasp:"Karabinlås",pearl:"Perle",charm:"Hengende dekor",connector:"Forbindelsesring"};
  const pair=d.type==="earrings", copies=p=>pair&&(!p.side||p.side==="both")?2:1, n=pair?2:1, materials=[],steps=[],tools=new Set(["Måleverktøy","Arbeidsunderlag","Øyevern"]), notes=[];
  function add(label,count,unit,detail){const prev=materials.find(x=>x.label===label&&x.unit===unit&&x.detail===detail);if(prev)prev.count+=count;else materials.push({label,count,unit,detail})}
  function step(id,title,check,ts=[]){steps.push({id,title,check});ts.forEach(t=>tools.add(t))}
@@ -1230,5 +1232,5 @@ function masterSubmit(ctx,raw,id,answers){
 }
 function masterOverview(ctx,raw){const rows=masterStatus(ctx,raw),points=s=>s.questions.length+(s.id==="final"?0:1);return{rows,current:rows.filter(s=>s.certified).reduce((n,s)=>n+points(s),0),total:rows.reduce((n,s)=>n+points(s),0),badges:rows.filter(s=>s.certified).length}}
 const master={stages:masterStages,final:masterFinal,evidence:masterEvidence,normalize:masterNormalize,status:masterStatus,submit:masterSubmit,overview:masterOverview};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition,construction,production,calculation,atelier,business,operations,master};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition,construction,production,calculation,atelier,business,operations,master,studioGems};
 })(globalThis);
