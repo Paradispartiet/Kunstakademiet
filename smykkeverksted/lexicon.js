@@ -1008,11 +1008,12 @@ function compositionFeatures(d){const bands=compositionBands[d.type]||compositio
  for(const p of d.extraOrnaments||[])place(p,'Eget ornament');
  return result
 }
+function compositionContrast(d){const metal=harmonyMetals[d.metal]?.color,stone=harmonyStones[d.stone]?.color;if(!metal||!stone)return null;const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);const a=luminance(metal),b=luminance(stone);return {metal,stone,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}}
 function compositionStudy(d){const features=compositionFeatures(d),w=features.reduce((s,p)=>s+p.r*p.r,0),center=w?{x:features.reduce((s,p)=>s+p.x*p.r*p.r,0)/w,y:features.reduce((s,p)=>s+p.y*p.r*p.r,0)/w}:null;
  const left=features.reduce((s,p)=>s+(p.x<160?p.r*p.r:p.x===160?p.r*p.r/2:0),0),right=w-left;
  const list=[d.customOrnament,...(d.extraOrnaments||[])].filter(Boolean),sides=d.type==='earrings'?['left','right']:['both'];
  const rhythm=sides.map(side=>{const angles=list.filter(p=>side==='both'||p.side==='both'||p.side===side).map(p=>(p.angle%360+360)%360).sort((a,b)=>a-b);return {side,count:angles.length,gaps:angles.length<2?[]:angles.map((a,i)=>(i===angles.length-1?angles[0]+360:angles[i+1])-a)}});
- return {features,center,left:left&&w?left/w:0,right:right&&w?right/w:0,rhythm,ratio:d.stone==='none'?null:2*d.size/d.width}
+ return {features,center,left:left&&w?left/w:0,right:right&&w?right/w:0,rhythm,contrast:compositionContrast(d),ratio:d.stone==='none'?null:2*d.size/d.width}
 }
 function compositionOverlay(d,svg,guide='all'){const s=compositionStudy(d);let marks='';const line=(x1,y1,x2,y2)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="#54758b" stroke-width=".9" stroke-dasharray="4 3"/>';
  if(guide==='axis'||guide==='all')marks+='<g data-composition-guide="axis">'+line(160,0,160,240)+'</g>';
@@ -1031,6 +1032,6 @@ const compositionLessons=[
 {id:'physical',q:'Hva kan en visuell komposisjonsstudie ikke dokumentere alene?',choices:['Om smykket har dekor.','Fysisk vektfordeling, passform og styrke.','Om det finnes en midtakse.'],answer:1,why:'Fysisk egnethet krever egne målinger og kontroller.'}
 ];
 function compositionAnswer(id,index){const l=compositionLessons.find(q=>q.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
-const composition={guides:compositionGuides,features:compositionFeatures,study:compositionStudy,overlay:compositionOverlay,lessons:compositionLessons,answer:compositionAnswer};
+const composition={guides:compositionGuides,features:compositionFeatures,study:compositionStudy,contrast:compositionContrast,overlay:compositionOverlay,lessons:compositionLessons,answer:compositionAnswer};
 root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition};
 })(globalThis);
