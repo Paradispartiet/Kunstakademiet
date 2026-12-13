@@ -1175,7 +1175,7 @@ assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'mas
 console.log({masterChecks,masterPoints:62,existingPoints:293});
 
 const artLibrary=globalThis.JewelryStyles.library;let artLibraryChecks=0;
-assert.equal(globalThis.JewelryStyles.entries.length,9);assert.equal(artLibrary.entries.length,24);assert.equal(new Set(artLibrary.entries.map(e=>e.id)).size,24);artLibraryChecks+=3;
+assert.equal(globalThis.JewelryStyles.entries.length,9);assert.equal(artLibrary.entries.length,32);assert.equal(new Set(artLibrary.entries.map(e=>e.id)).size,32);artLibraryChecks+=3;
 for(const e of artLibrary.entries){
  assert.equal(globalThis.JewelryStyles.get(e.id),null);assert.ok(e.sources.every(s=>s[1].startsWith('https://')));
  assert.ok(artLibrary.search(e.title).includes(e));assert.ok(artLibrary.search('',e.group).includes(e));assert.equal(artLibrary.submit([],e.id,[]).status,'incomplete');artLibraryChecks+=5;
@@ -1205,4 +1205,8 @@ assert.equal(atlasOrnaments.length,6);
 for(const e of atlasOrnaments){const copy=artLibrary.template(e.id);assert.deepEqual(copy,e.design);assert.notEqual(copy.customOrnament,e.design.customOrnament);copy.customOrnament.size=8;assert.notEqual(copy.customOrnament.size,e.design.customOrnament.size);artLibraryChecks+=3}
 assert.equal(artLibrary.status(artLibrary.volumes[0].ids).filter(v=>v.earned).length,1);
 assert.equal(artLibrary.record(artLibrary.volumes[0].ids,'I').points,16);artLibraryChecks+=5;
-console.log({artLibraryChecks,articles:24,questions:48,volumes:3});
+const gemArt=artLibrary.search('','Edelsteinestetikk','IV');
+assert.equal(gemArt.length,8);assert.equal(gemArt.reduce((n,e)=>n+e.palette.length,0),27);assert.equal(artLibrary.search('','Edelsteinestetikk','I').length,0);
+for(const e of gemArt){assert.ok(e.palette.length>=3);assert.ok(e.palette.every(([name,hex])=>name&&/^#[0-9a-f]{6}$/i.test(hex)));assert.equal(e.sources.length,2);assert.ok(e.sources.every(([name,url])=>name&&url.startsWith('https://')));artLibraryChecks+=4;}
+assert.equal(artLibrary.volumes.length,4);assert.equal(artLibrary.status(artLibrary.volumes[2].ids).filter(v=>v.earned).length,1);artLibraryChecks+=5;
+console.log({artLibraryChecks,articles:32,questions:64,volumes:4});
