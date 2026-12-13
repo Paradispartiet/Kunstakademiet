@@ -906,7 +906,7 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),beforeGemAtlas);
   await page.locator('[data-tab="home"]').click();
   await page.locator('[data-tab="design"]').click();
-  await page.locator('#gemClusterLab summary').click();
+  await page.locator('#gemClusterLab > summary').click();
   assert.equal(await page.locator('#gemClusterLayout option').count(),6);
   await page.locator('#gemClusterLayout').selectOption('halo');
   await page.locator('#gemClusterCount').fill('7');
@@ -942,7 +942,7 @@ try{
   await page.locator('#gemClusterQuiz').getByRole('button',{name:'Lever komposisjonsprøve'}).click();
   assert.ok((await page.locator('#gemClusterProgress').textContent()).includes('6 / 6'));
   const clusterState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.gemCluster.state')));
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#gemClusterLab summary').click();
+  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#gemClusterLab > summary').click();
   assert.equal(await page.locator('#gemClusterPreview [data-cluster-stone]').count(),7);
   assert.ok((await page.locator('#gemClusterProgress').textContent()).includes('6 / 6'));
   await page.locator('#gemClusterRemove').click();
