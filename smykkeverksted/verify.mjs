@@ -1123,3 +1123,28 @@ assert.equal(business.normalize({orders:[{...q1,net:1e12}]},businessNorm).orders
 assert.ok(backupModel.isOptional('business.state'));assert.ok(html.includes("'business.state':businessState"));assert.ok(html.includes('initBusiness();'));businessChecks+=8;
 for(const l of business.lessons)for(let i=0;i<3;i++){assert.equal(business.answer(l.id,i).correct,i===l.answer);businessChecks++}
 console.log({businessChecks,optionalLessons:business.lessons.length});
+
+const operations=lex.operations;let operationsChecks=0;
+for(const opening of [0,10000,100000])for(const q of [1,5,10])for(const month of ['2026-12','2027-01']){
+ let s=operations.normalize({opening,periods:[{month,income:10000,expense:5000,capacity:8}],stock:[{id:'s',name:'Sølv',unit:'g',opening:2}],capacity:[{id:'c',order:'a',month,hours:10}]});
+ const b={orders:[{id:'a',status:'production',due:month+'-10'},{id:'o',status:'delivered',title:'Ring',gross:12500,net:10000,quantity:q}]};
+ s=operations.add(s,{id:'p',kind:'purchase',date:month+'-01',item:'s',quantity:q,amount:500},b);
+ s=operations.add(s,{id:'u',kind:'use',date:month+'-02',item:'s',quantity:2,amount:0},b);
+ s=operations.add(s,{id:'r',kind:'receipt',date:month+'-03',order:'o'},b);
+ const v=operations.summary(s,b,month);
+ assert.equal(v.stock[0].balance,q);assert.equal(v.closing,opening+12500*q-500);assert.equal(v.sales,10000*q);assert.equal(v.remaining,-2);
+ assert.equal(operations.add(s,{id:'r2',kind:'receipt',date:month+'-04',order:'o'},b),null);
+ assert.equal(operations.add(s,{id:'u2',kind:'use',date:month+'-04',item:'s',quantity:q+1,amount:0},b),null);
+ assert.deepEqual(operations.normalize(s),s);operationsChecks+=7;
+}
+const opsB={orders:[]},opsS=operations.normalize({opening:10000,periods:[{month:'2027-01',income:1000,expense:5000,capacity:20}]});
+const opsPrior=operations.add(opsS,{id:'e1',date:'2026-12-31',kind:'expense',amount:2000},opsB);
+const opsNext=operations.add(opsPrior,{id:'e2',date:'2027-01-01',kind:'income',amount:3000},opsB);
+const opsReport=operations.summary(opsNext,opsB,'2027-01');
+assert.equal(opsReport.opening,8000);assert.equal(opsReport.closing,11000);assert.equal(opsReport.incomeVariance,2000);assert.equal(opsReport.expenseVariance,5000);
+assert.equal(operations.add(opsNext,{id:'e3',date:'2027-02-29',kind:'income',amount:1},opsB),null);
+assert.equal(operations.add(opsNext,{id:'e3',date:'2027-01-01',kind:'receipt',order:'x'},opsB),null);
+assert.equal(operations.summary(operations.normalize({}),opsB,'2027-01').closing,null);
+assert.ok(backupModel.isOptional('operations.state'));assert.ok(html.includes("'operations.state':operationsState"));assert.ok(html.includes('initOperations();'));operationsChecks+=10;
+for(const l of operations.lessons)for(let i=0;i<3;i++){assert.equal(operations.answer(l.id,i).correct,i===l.answer);operationsChecks++}
+console.log({operationsChecks,optionalLessons:operations.lessons.length});
