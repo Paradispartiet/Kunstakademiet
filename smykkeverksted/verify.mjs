@@ -1335,7 +1335,7 @@ return checks;
 console.log({mountChecks});
 
 const illustratedArticles=artLibrary.images;
-assert.equal(illustratedArticles.length>=28,true);
+assert.equal(illustratedArticles.length>=34,true);
 assert.equal(new Set(illustratedArticles.map(x=>x.image)).size,illustratedArticles.length);
 for(const p of illustratedArticles){assert.ok(artLibrary.get(p.article));assert.ok(p.alt&&p.accession&&p.creator&&p.institution&&p.rights);assert.ok(p.image.startsWith('https://'));assert.ok(p.source.startsWith('https://'));assert.ok(artLibrary.imagesFor(p.article).some(x=>x.image===p.image));}
 assert.equal(artLibrary.imagesFor('qing').length>=2,true);
@@ -1356,3 +1356,11 @@ assert.ok(artLibrary.imagesFor('japanese-seigaiha').some(p=>p.kind==='illustrasj
 assert.ok(artLibrary.imagesFor('sami-risku').some(p=>p.accession==='NF.06725-057'));
 assert.ok(artLibrary.imagesFor('alexandrite-light').some(p=>p.alt.includes('ikke et kontrollert')));
 assert.ok(artLibrary.volumes.find(v=>v.id==='IV').ids.every(id=>artLibrary.imagesFor(id).length>0));
+
+assert.ok(artLibrary.entries.every(e=>artLibrary.imagesFor(e.id).length>0));
+for(const id of ['asante','art-smith','arts-crafts','maori-pattern','calder','gijs-bakker'])assert.ok(artLibrary.imagesFor(id).length>0);
+assert.ok(artLibrary.imagesFor('art-smith').some(p=>p.accession==='2007.61.8'&&p.rightsSource));
+assert.ok(artLibrary.imagesFor('asante').some(p=>p.accession==='1935.310'&&p.rights.startsWith('CC0')));
+assert.ok(artLibrary.imagesFor('arts-crafts').some(p=>p.accession==='1996.290'));
+for(const id of ['calder','gijs-bakker'])assert.ok(artLibrary.imagesFor(id).some(p=>p.role==='biografisk'));
+assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et smykkearbeid'));
