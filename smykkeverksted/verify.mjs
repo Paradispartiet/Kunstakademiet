@@ -1078,3 +1078,25 @@ assert.ok(html.includes('initCalculation();'));calcChecks+=9;
 for(const l of calc.lessons)for(let i=0;i<3;i++){assert.equal(calc.answer(l.id,i).correct,i===l.answer);calcChecks++}
 assert.equal(calc.answer('invalid',0),null);calcChecks++;
 console.log({calcChecks,optionalLessons:calc.lessons.length});
+
+const atelier=lex.atelier;let atelierChecks=0;
+const atelierNorm=d=>JSON.parse(JSON.stringify(d));
+const atelierInputs={mode:'volume',volume:100,density:10,allowance:10,metalPrice:20,extras:0,hours:1,rate:100,overhead:0,margin:20,tax:0,confirmExtras:true,prices:[]};
+for(const quantity of [1,2,5,1000])for(const amount of [0,1,10,10000])for(const complete of [true,false]){
+ const x=atelier.normalize({projects:[{id:'p',name:'Ring',quantity,design:{type:'ring',metal:'silver',stone:'none'},inputs:{...atelierInputs,confirmExtras:complete},mappings:['s']}],stock:[{id:'s',name:'Sølv 925',unit:'g',quantity:amount}],suppliers:[]},atelierNorm),s=atelier.summary(x);
+ assert.equal(s.units,quantity);assert.ok(Math.abs(s.inventory[0].required-1.1*quantity)<1e-8);
+ assert.ok(Math.abs(s.inventory[0].shortage-Math.max(0,1.1*quantity-amount))<1e-8);
+ assert.equal(s.cost!==null,complete);assert.deepEqual(atelier.normalize(x,atelierNorm),x);assert.equal(s.unmapped,0);atelierChecks+=6;
+}
+const atelierExample=atelier.normalize({suppliers:[{id:'a',name:'Leverandør'}],stock:[{id:'s',name:'Sølv 925',unit:'g',quantity:2,supplier:'a'},{id:'x',name:'Stein',unit:'stk',quantity:10}],projects:[{id:'p',collection:'A',quantity:3,design:{type:'ring',metal:'silver',stone:'none'},inputs:atelierInputs,mappings:['s']},{id:'q',collection:'B',quantity:2,design:{type:'ring',metal:'silver',stone:'none'},inputs:{...atelierInputs,volume:''},mappings:['s']}]},atelierNorm);
+const atelierBefore=JSON.stringify(atelierExample),allAtelier=atelier.summary(atelierExample);
+assert.equal(allAtelier.units,5);assert.equal(allAtelier.cost,null);assert.equal(allAtelier.inventory[0].required,null);assert.equal(allAtelier.inventory[0].shortage,null);assert.equal(allAtelier.unmapped,1);
+assert.equal(atelier.summary(atelierExample,'A').units,3);assert.ok(Math.abs(atelier.summary(atelierExample,'A').inventory[0].shortage-1.3)<1e-8);assert.equal(JSON.stringify(atelierExample),atelierBefore);
+assert.equal(atelier.normalize({...atelierExample,stock:[]},atelierNorm).projects[0].mappings[0],'');
+assert.equal(atelier.normalize({...atelierExample,suppliers:[]},atelierNorm).stock[0].supplier,'');
+assert.equal(atelier.normalize({...atelierExample,projects:[{...atelierExample.projects[0],mappings:['x']}]},atelierNorm).projects[0].mappings[0],'');
+assert.equal(atelier.normalize({stock:[{id:123,name:'X',unit:'g',quantity:2}]},atelierNorm).stock.length,0);
+assert.ok(backupModel.isOptional('atelier.state'));assert.ok(html.includes("'atelier.state':atelierState"));assert.ok(html.includes('initAtelier();'));atelierChecks+=15;
+for(const l of atelier.lessons)for(let i=0;i<3;i++){assert.equal(atelier.answer(l.id,i).correct,i===l.answer);atelierChecks++}
+assert.equal(atelier.answer('invalid',0),null);atelierChecks++;
+console.log({atelierChecks,optionalLessons:atelier.lessons.length});
