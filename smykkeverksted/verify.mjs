@@ -1100,3 +1100,26 @@ assert.ok(backupModel.isOptional('atelier.state'));assert.ok(html.includes("'ate
 for(const l of atelier.lessons)for(let i=0;i<3;i++){assert.equal(atelier.answer(l.id,i).correct,i===l.answer);atelierChecks++}
 assert.equal(atelier.answer('invalid',0),null);atelierChecks++;
 console.log({atelierChecks,optionalLessons:atelier.lessons.length});
+
+const business=lex.business;let businessChecks=0;
+const businessNorm=d=>JSON.parse(JSON.stringify(d));
+const businessProject={id:'p',name:'Ring',collection:'A',design:{type:'ring',metal:'silver',stone:'none'},inputs:{mode:'volume',volume:100,density:10,allowance:0,metalPrice:20,extras:0,hours:1,rate:100,overhead:0,margin:20,tax:25,confirmExtras:true,prices:[]}};
+for(const q of [1,2,10,1000])for(const due of ['2026-12-13','2027-01-05','2028-02-29']){
+ const p=business.product(businessProject,'p1',{},businessNorm),o=business.quote(p,'o1','Kunde A',q,due),s=business.normalize({products:[p],orders:[o]},businessNorm);
+ assert.deepEqual([p.cost,p.net,p.gross],[12000,15000,18750]);assert.equal(business.summary(s).quotedNet,15000*q);
+ assert.equal(business.transition(s,'o1','delivered'),null);
+ const a=business.transition(s,'o1','accepted'),b=business.transition(a,'o1','production'),c=business.transition(b,'o1','delivered');
+ assert.equal(business.summary(a).openNet,15000*q);assert.equal(business.summary(b).calendar.length,1);
+ assert.equal(business.summary(c).result,3000*q);assert.equal(business.summary(c).deliveredGross,18750*q);
+ assert.equal(business.transition(c,'o1','accepted'),null);assert.deepEqual(business.normalize(s,businessNorm),s);assert.equal(s.orders[0].status,'quote');
+ assert.equal(business.summary(business.transition(s,'o1','cancelled')).quotedNet,0);businessChecks+=11;
+}
+const bp=business.product(businessProject,'p1',{},businessNorm);
+assert.equal(business.quote(bp,'o','K',1,'2027-02-29'),null);assert.equal(business.quote({...bp,net:null},'o','K',1,'2027-02-28'),null);
+const q1=business.quote(bp,'q1','K1',2,'2027-03-01'),q2=business.quote(bp,'q2','K2',1,'2027-01-01');
+const bz=business.normalize({products:[],orders:[{...q1,status:'accepted'},{...q2,status:'production'}]},businessNorm);
+assert.deepEqual(business.summary(bz).calendar.map(o=>o.id),['q2','q1']);assert.equal(business.summary(bz).openNet,45000);
+assert.equal(business.normalize({orders:[{...q1,net:1e12}]},businessNorm).orders.length,0);
+assert.ok(backupModel.isOptional('business.state'));assert.ok(html.includes("'business.state':businessState"));assert.ok(html.includes('initBusiness();'));businessChecks+=8;
+for(const l of business.lessons)for(let i=0;i<3;i++){assert.equal(business.answer(l.id,i).correct,i===l.answer);businessChecks++}
+console.log({businessChecks,optionalLessons:business.lessons.length});
