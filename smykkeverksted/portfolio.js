@@ -7,16 +7,18 @@ function validateDesign(value,defaults,options){
  for(const key of ['ornament','finish','accent','enamel'])if(Object.hasOwn(value,key)&&!Object.hasOwn(options[key],value[key]))return false;
  for(const [key,min,max] of [['width',5,18],['size',12,36]])if(typeof value[key]!=='number'||!Number.isFinite(value[key])||value[key]<min||value[key]>max)return false;
  if(Object.hasOwn(value,'inscription')&&(typeof value.inscription!=='string'||Array.from(value.inscription).length>24))return false;
+ const validMount=p=>!Object.hasOwn(p,'mount')||!!root.JewelryLexicon?.mountStudio?.valid(p.mount);
+ if(!validMount(value)||(value.stone==='none'&&Object.hasOwn(value,'mount')))return false;
  if(Object.hasOwn(value,'components')){
   if(!Array.isArray(value.components)||value.components.length>12)return false;
   for(const c of value.components){
-   if(!c||typeof c!=='object'||!Object.hasOwn(options.stone,c.stone)||c.stone==='none'||!Object.hasOwn(options.cut,c.cut)||!Object.hasOwn(options.setting,c.setting)||!['both','left','right'].includes(c.side)||typeof c.size!=='number'||!Number.isFinite(c.size)||c.size<5||c.size>20||typeof c.angle!=='number'||!Number.isFinite(c.angle)||c.angle< -180||c.angle>180)return false;
+   if(!c||typeof c!=='object'||!Object.hasOwn(options.stone,c.stone)||c.stone==='none'||!Object.hasOwn(options.cut,c.cut)||!Object.hasOwn(options.setting,c.setting)||!['both','left','right'].includes(c.side)||typeof c.size!=='number'||!Number.isFinite(c.size)||c.size<5||c.size>20||typeof c.angle!=='number'||!Number.isFinite(c.angle)||c.angle< -180||c.angle>180||!validMount(c))return false;
   }
  }
  if(Object.hasOwn(value,'gemCluster')){
   const c=value.gemCluster,m=root.JewelryLexicon?.gemCluster;
   if(!m||!c||typeof c!=='object'||Array.isArray(c)||!Object.hasOwn(m.layouts,c.layout)||!['left','right','both'].includes(c.side)||!Number.isFinite(c.angle)||c.angle< -180||c.angle>180||!Number.isFinite(c.scale)||c.scale<.4||c.scale>1.2||!Array.isArray(c.stones)||c.stones.length<1||c.stones.length>12)return false;
-  for(const p of c.stones){if(!p||typeof p!=='object'||Array.isArray(p)||!Object.hasOwn(m.materials,p.stone)||!Object.hasOwn(options.stone,p.stone)||!Object.hasOwn(options.cut,p.cut)||!Object.hasOwn(options.setting,p.setting)||!Number.isFinite(p.size)||p.size<5||p.size>20||!Number.isFinite(p.x)||p.x< -50||p.x>50||!Number.isFinite(p.y)||p.y< -50||p.y>50)return false}
+  for(const p of c.stones){if(!p||typeof p!=='object'||Array.isArray(p)||!Object.hasOwn(m.materials,p.stone)||!Object.hasOwn(options.stone,p.stone)||!Object.hasOwn(options.cut,p.cut)||!Object.hasOwn(options.setting,p.setting)||!Number.isFinite(p.size)||p.size<5||p.size>20||!Number.isFinite(p.x)||p.x< -50||p.x>50||!Number.isFinite(p.y)||p.y< -50||p.y>50||!validMount(p))return false}
  }
  if(Object.hasOwn(value,'parts')){
   if(!Array.isArray(value.parts)||value.parts.length>16)return false;
