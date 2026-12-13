@@ -874,6 +874,7 @@ try{
   await page.route('https://art.thewalters.org/images/art/**',route=>route.abort());
   await page.route('https://upload.wikimedia.org/**',route=>route.abort());
   await page.route('https://thumb.wikimedia.org/**',route=>route.abort());
+  await page.route('https://www.clevelandart.org/_next/image**',route=>route.abort());
   await page.locator('[data-tab="styles"]').click();
   await page.locator('#artLibraryVolume').selectOption('all');
   await page.locator('#artLibraryGroup').selectOption('all');
@@ -908,6 +909,16 @@ try{
   await samiGallery.waitFor();
   assert.ok((await samiGallery.textContent()).includes('NF.06725-057'));
   assert.ok((await samiGallery.textContent()).includes('Ellisif Rannveig Wessel'));
+  await page.locator('#artLibrarySearch').fill('Alexander Calder');
+  const calderGallery=page.locator('[data-art-image-gallery="calder"]');
+  await calderGallery.waitFor();
+  assert.ok((await calderGallery.textContent()).includes('Biografisk referanse'));
+  assert.ok((await calderGallery.textContent()).includes('rettighetsavklarte verkbilder gjenstår'));
+  await page.locator('#artLibrarySearch').fill('Asante');
+  const asanteGallery=page.locator('[data-art-image-gallery="asante"]');
+  await asanteGallery.waitFor();
+  assert.ok((await asanteGallery.textContent()).includes('1935.310'));
+  assert.ok((await asanteGallery.textContent()).includes('CC0 1.0'));
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
