@@ -489,6 +489,27 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'construction horizontal overflow');
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="design"]').click();
+  const prodBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
+  await page.locator('#productionLab summary').click();
+  assert.ok(await page.locator('#prodMaterials li').count()>0);
+  assert.ok(await page.locator('#prodPreview svg').count()>0);
+  await page.locator('#prodSteps input').first().check();
+  assert.equal(await page.locator('#prodProgress').evaluate(e=>e.value),1);
+  const prodDownload=page.waitForEvent('download');await page.locator('#prodExport').click();
+  const prodFile=await prodDownload;
+  assert.equal(prodFile.suggestedFilename(),'smykke-produksjonsplan.json');
+  const prodData=JSON.parse((await readFile(await prodFile.path())).toString('utf8'));
+  assert.equal(prodData.physicallyApproved,false);
+  assert.deepEqual(prodData.reviewed,['measure']);
+  assert.deepEqual(prodData.design,JSON.parse(prodBefore));
+  await page.locator('#prodLessons article').first().locator('button').first().click();
+  assert.ok((await page.locator('#prodLessons article').first().locator('[role="status"]').textContent()).startsWith('Riktig!'));
+  await page.locator('#prodRefresh').click();
+  assert.equal(await page.locator('#prodProgress').evaluate(e=>e.value),0);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),prodBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'production horizontal overflow');
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
