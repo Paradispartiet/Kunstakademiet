@@ -1402,3 +1402,23 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  const uniquePhotos=new Set([...artLibrary.images.map(p=>p.image),...Object.values(individualPhotos).map(p=>p.image)]);
  assert.equal(uniquePhotos.size,46);
  console.log({illustrationRegistryChecks:true,lexiconCoverage:38,practiceCoverage:4,uniqueImages:uniquePhotos.size+58,imagePlacements:106});
+
+
+ // Grundkurs: the mapping is title-guarded, and all sources must resolve.
+ const schoolFigures=extractRegistry('schoolStudyFigures');
+ const schoolMap=extractRegistry('schoolStudyMap');
+ const schoolLessons=JSON.parse(html.slice(html.indexOf('const lessons=')+14,html.indexOf('];',html.indexOf('const lessons='))+1));
+ assert.equal(schoolMap.length,18);
+ assert.equal(Object.keys(schoolFigures).length,6);
+ assert.equal(schoolMap.reduce((n,m)=>n+m.keys.length,0),22);
+ for(const [i,m] of schoolMap.entries()){
+  assert.equal(m.title,schoolLessons[i].title);
+  assert.ok(m.keys.length);
+  for(const key of m.keys){
+   if(key.startsWith('lex:'))assert.ok(individualFigures[key]);
+   else if(key.startsWith('new:'))assert.ok(schoolFigures[key.slice(4)]);
+   else {assert.ok(key.startsWith('fixed:'));assert.ok(html.includes('data-material-illustration="'+key.slice(6)+'"'));}
+  }
+ }
+ for(const figure of Object.values(schoolFigures)){assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);}
+ console.log({schoolIllustrated:18,newSchoolFigures:6,schoolImagePlacements:22,uniqueImages:110,imagePlacements:128});
