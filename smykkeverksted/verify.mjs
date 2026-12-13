@@ -1335,9 +1335,15 @@ return checks;
 console.log({mountChecks});
 
 const illustratedArticles=artLibrary.images;
-assert.equal(illustratedArticles.length>=8,true);
+assert.equal(illustratedArticles.length>=13,true);
 assert.equal(new Set(illustratedArticles.map(x=>x.image)).size,illustratedArticles.length);
 for(const p of illustratedArticles){assert.ok(artLibrary.get(p.article));assert.ok(p.alt&&p.accession&&p.creator&&p.institution&&p.rights);assert.ok(p.image.startsWith('https://'));assert.ok(p.source.startsWith('https://'));assert.ok(artLibrary.imagesFor(p.article).some(x=>x.image===p.image));}
 assert.equal(artLibrary.imagesFor('qing').length>=2,true);
 assert.ok(html.includes('dataset.artImageGallery'));assert.ok(html.includes('img.onerror'));assert.ok(html.includes('img.alt=p.alt'));
 console.log({museumPhotographs:illustratedArticles.length,illustratedArticles:new Set(illustratedArticles.map(x=>x.article)).size});
+
+assert.ok(artLibrary.imagesFor('mughal').some(x=>x.objectId===56226&&x.rights.startsWith('Public Domain')));
+assert.ok(artLibrary.imagesFor('rene-lalique').some(x=>x.accession==='57.936'&&x.rights.startsWith('CC0')));
+assert.ok(artLibrary.imagesFor('faberge').filter(x=>x.institution==='The Walters Art Museum').length>=2);
+assert.ok(artLibrary.imagesFor('islamic-geometry').some(x=>x.objectId===447085));
+for(const p of illustratedArticles)assert.ok(p.rights.startsWith('Public Domain')||p.rights.startsWith('CC0'));
