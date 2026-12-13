@@ -78,6 +78,22 @@ try{
    assert.equal(await studyPage.locator('#challenges figure[data-individual-illustration]').count(),4);
    await studyPage.locator('[data-tab="lexicon"]').click();
    assert.match(await studyPage.locator('#lexProgress').textContent(),/38 \/ 38/);
+   await studyPage.locator('[data-tab="school"]').click();
+   const schoolAnswers=await studyPage.evaluate(()=>lessons.map(l=>l.correct));
+   assert.equal(schoolAnswers.length,18);
+   for(const [index,correct] of schoolAnswers.entries()){
+    const area=studyPage.locator('#lesson');
+    const illustrations=area.locator('[data-school-illustration="'+index+'"] figure');
+    assert.ok(await illustrations.count()>0);
+    for(const figure of await illustrations.all()){
+     assert.ok(await figure.isVisible());
+     assert.ok(await figure.locator('svg[role="img"]').count());
+    }
+    await area.locator(':scope > .choices button').nth(correct).click();
+    assert.match(await area.locator(':scope > [role="status"]').textContent(),/Riktig!/);
+    if(index<17)await area.getByRole('button',{name:'Neste leksjon',exact:true}).click();
+   }
+   assert.match(await studyPage.locator('#progressText').textContent(),/18 \/ 18/);
    assert.deepEqual(illustrationErrors,[]);
    console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
