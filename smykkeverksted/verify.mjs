@@ -773,7 +773,7 @@ for(const [k,m,max] of [['beads',g.JewelryBeads,100],['lapidary',g.JewelryLapida
 const validated=backupModel.validate(data,r);assert.equal(validated.ok,true,validated.error);checks++;
 const serialized=backupModel.serialize(data,r);assert.ok(serialized.ok);assert.deepEqual(backupModel.parse(serialized.text,r).data,data);checks++;
 assert.deepEqual(backupModel.summarize(data),{keys:Object.keys(data).length,designs:1,necklaces:1,sets:1,notes:1});checks++;
-const fixed=Object.keys(r).filter(k=>!backupModel.isNote(k));assert.equal(fixed.length,Object.keys(data).length-1);checks++;
+const fixed=Object.keys(r).filter(k=>!backupModel.isOptional(k));assert.equal(fixed.length,Object.keys(data).length-1);checks++;
 for(const k of fixed){const bad={...data};delete bad[k];assert.equal(backupModel.validate(bad,r).ok,false);checks++}
 for(const k of fixed){assert.equal(backupModel.validate({...data,[k]:null},r).ok,false);checks++}
 for(const k of ['notes.999','unknown','other-app.key','__proto__']){const bad=JSON.parse(JSON.stringify(data));Object.defineProperty(bad,k,{value:'x',enumerable:true});assert.equal(backupModel.validate(bad,r).ok,false);checks++}
@@ -950,3 +950,31 @@ return checks;
 `)({getItem:()=>null},assert,ornaments,portfolio);
 assert.ok(html.includes('initCustomOrnamentBridge();'));
 console.log({customOrnamentChecks:customOrnamentChecks+1,designTypes:4});
+
+const multiOrnamentChecks=new Function('localStorage','assert','ornaments','portfolio',prefix+`
+{
+let checks=0;
+const p=normalizeCustomOrnament({...ornaments.defaults,motif:'custom',points:[[0,0],[-1,.5],[0,1],[1,.5]],size:15,angle:45,side:'left',count:3}),q=normalizeCustomOrnament({...ornaments.defaults,motif:'leaf',size:12,angle:-90,side:'right',count:3});
+for(const type of Object.keys(options.type))for(const count of [1,2,3,4])for(const side of ['left','right','both']){
+ const list=Array.from({length:count},(_,i)=>({...i%2?p:q,side,angle:-90+i*90})),raw={...defaults,type,customOrnament:list[0],extraOrnaments:list.slice(1)},d=normalize(raw);
+ assert.equal(allCustomOrnaments(d).length,count);
+ const copies=type==='earrings'&&side==='both'?count*2:count;
+ assert.equal((render(d).match(/data-custom-ornament="/g)||[]).length,copies);
+ assert.ok(meshFor(d).length>meshFor(defaults).length||meshFor(d).length>meshFor(normalize({...d,customOrnament:null,extraOrnaments:[]})).length);
+ assert.doesNotMatch(render3d(d,25,20,1),/NaN|Infinity|undefined/);
+ assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);checks++;
+}
+const d=normalize({...defaults,customOrnament:p,extraOrnaments:[q]});const json=JSON.stringify(d);
+const next=normalize({...d,extraOrnaments:[{...q,size:25}]});assert.equal(next.extraOrnaments[0].size,25);assert.equal(JSON.stringify(d),json);checks++;
+assert.deepEqual(normalize({...defaults,extraOrnaments:[p,q]}).customOrnament,p);checks++;
+assert.equal(allCustomOrnaments(normalize({...defaults,customOrnament:p,extraOrnaments:[q,q,q,q]})).length,4);checks++;
+for(const extraOrnaments of [null,[],[q,q,q,q],[{...q,points:[[0,3]]}],[{...q,side:'bad'}]]){assert.equal(portfolio.validateDesign({...d,extraOrnaments},defaults,options),false);checks++}
+assert.equal(portfolio.validateDesign({...defaults,extraOrnaments:[q]},defaults,options),false);checks++;
+assert.deepEqual(normalize({...defaults,customOrnament:p}).customOrnament,p);checks++;
+assert.ok(!Object.hasOwn(normalize({...defaults,customOrnament:p}),'extraOrnaments'));checks++;
+return checks;
+}
+`)({getItem:()=>null},assert,ornaments,portfolio);
+assert.ok(backupModel.isOptional('ornament.library'));assert.ok(!backupModel.isNote('ornament.library'));
+assert.ok(html.includes("'ornament.library':ornLibrary"));
+console.log({multiOrnamentChecks:multiOrnamentChecks+3,maxOrnaments:4,libraryLimit:50});
