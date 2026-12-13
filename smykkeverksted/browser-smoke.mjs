@@ -871,6 +871,7 @@ try{
   await page.evaluate(d=>localStorage.setItem('smykkeverksted.v1.studio.draft',JSON.stringify(d)),mountBefore);
   await page.reload();await page.locator('[data-tab="home"]').click();
   await page.route('https://collectionapi.metmuseum.org/**',route=>route.abort());
+  await page.route('https://art.thewalters.org/images/art/**',route=>route.abort());
   await page.locator('[data-tab="styles"]').click();
   await page.locator('#artLibraryVolume').selectOption('all');
   await page.locator('#artLibraryGroup').selectOption('all');
@@ -881,6 +882,13 @@ try{
   assert.ok((await imageGallery.locator('img').getAttribute('alt')).includes('gulløredobber'));
   assert.ok((await imageGallery.textContent()).includes('Public Domain'));
   await imageGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).waitFor({state:'visible'});
+  await page.locator('#artLibrarySearch').fill('Fabergé');
+  const waltersGallery=page.locator('[data-art-image-gallery="faberge"]');
+  await waltersGallery.waitFor();
+  assert.ok(await waltersGallery.locator('img').count()>=2);
+  assert.ok((await waltersGallery.textContent()).includes('CC0 (Creative Commons Zero)'));
+  assert.ok((await waltersGallery.textContent()).includes('The Walters Art Museum'));
+  await waltersGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).first().waitFor({state:'visible'});
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
