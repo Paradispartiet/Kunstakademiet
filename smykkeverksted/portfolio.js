@@ -44,6 +44,11 @@ function validateDesign(value,defaults,options){
  const p=value.casting,m=globalThis.JewelryCasting;if(!m||!p||typeof p!=='object'||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.metals,p.metal)||!['left','right','both'].includes(p.side))return false;
  for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['rotation',-180,180],['fullness',1,4],['depth',1,4],['elongation',1,4]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(['fullness','depth','elongation'].includes(key)&&!Number.isInteger(p[key])))return false;
  }
+ if(Object.hasOwn(value,'customOrnament')){
+ const p=value.customOrnament,m=globalThis.JewelryLexicon?.ornaments,e=globalThis.JewelryEnamel;if(!m||!e||!p||typeof p!=='object'||Array.isArray(p)||!Object.hasOwn(m.motifs,p.motif)||!Object.hasOwn(m.layouts,p.layout)||!Object.hasOwn(options.metal,p.metal)||!Object.hasOwn(e.palette,p.color)||!['left','right','both'].includes(p.side)||typeof p.fill!=='boolean'||!Array.isArray(p.points)||p.points.length>32)return false;
+ for(const [key,lo,hi] of [['size',8,25],['angle',-180,180],['count',2,16],['length',30,80],['width',12,60],['rotation',-180,180],['inner',0,20]])if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<lo||p[key]>hi||(key==='count'&&!Number.isInteger(p[key])))return false;
+ if(!p.points.every(v=>Array.isArray(v)&&v.length===2&&v.every(n=>typeof n==='number'&&Number.isFinite(n))&&v[0]>=-1&&v[0]<=1&&v[1]>=0&&v[1]<=1))return false;
+ }
  return true;
 }
 function exportText(saved,normalize){return JSON.stringify({schema,version,designs:saved.map(normalize)},null,2)}
