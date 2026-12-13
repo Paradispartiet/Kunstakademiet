@@ -24,5 +24,31 @@ const challenges=[{id:'step-task',title:'Trinnslip med bredt bord',match:{style:
 function matches(raw,id){const d=normalize(raw),c=challenges.find(x=>x.id===id);return !!c&&Object.entries(c.match).every(([k,v])=>d[k]===v)}
 function passed(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>[...lessons,...challenges].some(l=>l.id===id)):[])]}
 function answer(raw,id,index){const p=passed(raw),l=lessons.find(l=>l.id===id),correct=!!l&&index===l.answer;return{passed:correct?passed([...p,id]):p,correct}}
-root.JewelryLapidary={styles,materials,defaults,normalize,geometry,optics,render,ray,lessons,challenges,matches,passed,answer};
+
+const labDefaults={material:'diamond',table:57,crown:34,pavilion:41,girdle:3,offset:0,angle:0,absorption:0,mode:'single'};
+function labNormalize(raw){const x=raw&&typeof raw==='object'?raw:{};return {material:Object.hasOwn(materials,x.material)?x.material:'diamond',table:clamp(x.table,40,75,57),crown:clamp(x.crown,15,55,34),pavilion:clamp(x.pavilion,20,60,41),girdle:clamp(x.girdle,1,8,3),offset:clamp(x.offset,-.9,.9,0),angle:clamp(x.angle,-50,50,0),absorption:clamp(x.absorption,0,.02,0),mode:x.mode==='bundle'?'bundle':'single'}}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,s)=>[a[0]*s,a[1]*s],sub=(a,b)=>add(a,mul(b,-1)),cross=(a,b)=>a[0]*b[1]-a[1]*b[0],unit=a=>mul(a,1/Math.hypot(...a));
+function labProfile(raw){const d=labNormalize(raw),g=geometry({...d,style:'brilliant'}),t=d.table*.5,h=g.crownHeight,p=g.pavilionDepth,b=g.girdle;
+return [[-t,-h],[t,-h],[50,0],[50,b],[0,b+p],[-50,b],[-50,0]]}
+function labInterface(direction,normal,n1,n2){const i=unit(direction),n=unit(normal),cos=Math.max(0,Math.min(1,-dot(i,n))),eta=n1/n2,k=1-eta*eta*(1-cos*cos),reflected=unit(add(i,mul(n,2*cos)));if(k< -1e-12)return {total:true,reflected,refracted:null,reflectance:1,incidence:deg(Math.acos(cos))};
+const ct=Math.sqrt(Math.max(0,k)),transmitted=unit(add(mul(i,eta),mul(n,eta*cos-ct))),ds=n1*cos+n2*ct,dp=n2*cos+n1*ct,rs=ds===0?1:((n1*cos-n2*ct)/ds)**2,rp=dp===0?1:((n2*cos-n1*ct)/dp)**2;
+return {total:false,reflected,refracted:transmitted,reflectance:(rs+rp)/2,incidence:deg(Math.acos(cos))}}
+function labTrace(raw,offset){const d=labNormalize(raw),p=labProfile(d),ri=materials[d.material].ri,x=(offset===undefined?d.offset:clamp(offset,-.9,.9,0))*d.table*.5,entry=[x,p[0][1]],incident=[Math.sin(rad(d.angle)),Math.cos(rad(d.angle))],first=labInterface(incident,[0,-1],1,ri);
+const rays=[{from:sub(entry,mul(incident,24)),to:entry,power:1,kind:'incoming'},{from:entry,to:add(entry,mul(first.reflected,22)),power:first.reflectance,kind:'surface'}],events=[{face:0,kind:'entry',incidence:first.incidence,reflectance:first.reflectance}],budget={surface:first.reflectance,top:0,side:0,absorption:0,remaining:0};
+let pos=entry,dir=first.refracted,power=1-first.reflectance;
+for(let bounce=0;bounce<18&&power>1e-6;bounce++){
+ let hit=null;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],edge=sub(b,a),den=cross(dir,edge);if(Math.abs(den)<1e-10)continue;const delta=sub(a,pos),t=cross(delta,edge)/den,u=cross(delta,dir)/den;if(t>1e-6&&u>=-1e-9&&u<=1+1e-9&&(!hit||t<hit.t))hit={i,t,edge,point:add(pos,mul(dir,t))}}
+ if(!hit)break;
+ const after=power*Math.exp(-d.absorption*hit.t);budget.absorption+=power-after;rays.push({from:pos,to:hit.point,power:after,kind:'internal'});
+ const n=unit([-hit.edge[1],hit.edge[0]]),s=labInterface(dir,n,ri,1),out=after*(1-s.reflectance),kind=s.total?'total':'split';
+ events.push({face:hit.i,kind,incidence:s.incidence,reflectance:s.reflectance});
+ if(out>1e-9&&s.refracted){const zone=hit.i===0||hit.i===1||hit.i===6?'top':'side';budget[zone]+=out;rays.push({from:hit.point,to:add(hit.point,mul(s.refracted,25)),power:out,kind:zone})}
+ power=after*s.reflectance;pos=hit.point;dir=s.reflected;
+}
+budget.remaining=power;return {rays,events,budget,profile:p}}
+function labSimulate(raw){const d=labNormalize(raw),offsets=d.mode==='bundle'?[-.8,-.4,0,.4,.8]:[d.offset],traces=offsets.map(o=>labTrace(d,o)),budget={};for(const k of Object.keys(traces[0].budget))budget[k]=traces.reduce((s,t)=>s+t.budget[k],0)/traces.length;return {traces,budget,critical:deg(Math.asin(1/materials[d.material].ri)),ri:materials[d.material].ri}}
+function labRender(raw){const d=labNormalize(raw),s=labSimulate(d),p=s.traces[0].profile,points=p.concat(s.traces.flatMap(t=>t.rays.flatMap(r=>[r.from,r.to]))),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),lo=[Math.min(...xs),Math.min(...ys)],hi=[Math.max(...xs),Math.max(...ys)],scale=Math.min(280/Math.max(1,hi[0]-lo[0]),202/Math.max(1,hi[1]-lo[1])),at=p=>[160+(p[0]-(hi[0]+lo[0])/2)*scale,116+(p[1]-(hi[1]+lo[1])/2)*scale].map(n=>n.toFixed(3)).join(' '),colors={incoming:'#a66b20',surface:'#8a7352',internal:'#bd741c',top:'#287958',side:'#a04448'};
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Idealiserte lysbaner i en todimensjonal steinprofil"><rect width="320" height="240" rx="8" fill="#f3f0e8"/><polygon points="'+p.map(at).join(',')+'" fill="'+materials[d.material].color+'" fill-opacity=".65" stroke="#506578" stroke-width="1.2"/>'+s.traces.flatMap(t=>t.rays).filter(r=>r.power>1e-6).map(r=>'<path data-optical-ray="'+r.kind+'" d="M'+at(r.from)+' L'+at(r.to)+'" fill="none" stroke="'+colors[r.kind]+'" stroke-width="'+(1+1.8*Math.sqrt(r.power)).toFixed(2)+'" opacity="'+(.25+.75*Math.sqrt(r.power)).toFixed(3)+'"/>').join('')+'<text x="160" y="232" text-anchor="middle" font-size="9">2D-modell · én bølgelengde · idealiserte flater</text></svg>'}
+const lab={defaults:labDefaults,normalize:labNormalize,profile:labProfile,interface:labInterface,trace:labTrace,simulate:labSimulate,render:labRender};
+root.JewelryLapidary={styles,materials,defaults,normalize,geometry,optics,render,ray,lessons,challenges,matches,passed,answer,lab};
 })(globalThis);
