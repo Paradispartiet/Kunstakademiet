@@ -676,6 +676,26 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.artLibrary.passed'))),['calder']);
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),libraryDraft);
   assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('2 / 16'));
+  await page.locator('#artLibrarySearch').fill('');
+  await page.locator('#artLibraryGroup').selectOption('all');
+  await page.locator('#artLibraryVolume').selectOption('II');
+  assert.equal(await page.locator('#artLibraryNav button').count(),8);
+  assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('0 / 8'));
+  await page.locator('#artLibrarySearch').fill('Georg Jensen');
+  assert.equal(await page.locator('#artLibraryNav button').count(),1);
+  const gj=await page.locator('#artLibraryArticle').textContent();
+  assert.ok(gj.includes('Georg Jensen – skulpturelt sølv'));
+  await page.locator('#artLibraryArticle fieldset').nth(0).locator('input').nth(0).check();
+  await page.locator('#artLibraryArticle fieldset').nth(1).locator('input').nth(1).check();
+  await page.locator('#artLibraryArticle').getByRole('button',{name:'Lever prøve'}).click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.artLibrary.passed'))),['calder','georg-jensen']);
+  await page.locator('#artLibrarySearch').fill('');
+  await page.locator('#artLibraryVolume').selectOption('all');
+  assert.equal(await page.locator('#artLibraryNav button').count(),16);
+  assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('4 / 32'));
+  assert.ok(await page.locator('#artLibraryExport').isDisabled());
+  await page.locator('#artLibraryVolume').selectOption('I');
+  assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('2 / 16'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'art library horizontal overflow');
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
@@ -693,7 +713,7 @@ try{
   assert.deepEqual(fullData.data['business.state'],bsState);
   assert.deepEqual(fullData.data['operations.state'],opsState);
   assert.deepEqual(fullData.data['master.passed'],[]);
-  assert.deepEqual(fullData.data['artLibrary.passed'],['calder']);
+  assert.deepEqual(fullData.data['artLibrary.passed'],['calder','georg-jensen']);
   assert.equal(fullData.data['studio.draft'].extraOrnaments.length,2);
   assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
   const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
