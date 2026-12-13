@@ -1396,7 +1396,7 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(p.license,/^https:\/\/creativecommons\.org\//);
  }
  assert.equal(new Set(Object.values(individualPhotos).map(p=>p.image)).size,14);
- for(const k of ['setting','technique','material','learning'])assert.equal((html.match(new RegExp('data-'+k+'-illustration=','g'))||[]).length,7);
+ for(const k of ['setting','technique','material','learning'])assert.equal((html.match(new RegExp('<figure[^>]+data-'+k+'-illustration=','g'))||[]).length,7);
  for(let i=0;i<4;i++)assert.ok(individualFigures['practice:'+i]);
  assert.equal(artLibrary.images.length,34);
  const uniquePhotos=new Set([...artLibrary.images.map(p=>p.image),...Object.values(individualPhotos).map(p=>p.image)]);
@@ -1421,4 +1421,29 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   }
  }
  for(const figure of Object.values(schoolFigures)){assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);}
- console.log({schoolIllustrated:18,newSchoolFigures:6,schoolImagePlacements:22,uniqueImages:110,imagePlacements:128});
+ console.log({schoolIllustrated:18,newSchoolFigures:6,schoolSourceBindings:22,uniqueImages:110,imagePlacements:130});
+
+ // Gemmology illustrations: every canonical module ID resolves to a source.
+ const gemFigures=extractRegistry('gemStudyFigures');
+ const gemMap=extractRegistry('gemStudyMap');
+ const gemSourceText=readFileSync(new URL('./gemology.js',import.meta.url),'utf8');
+ const gemModuleRows=JSON.parse(gemSourceText.slice(gemSourceText.indexOf('const modules=')+14,gemSourceText.indexOf('];',gemSourceText.indexOf('const modules='))+1));
+ assert.equal(Object.keys(gemMap).length,18);
+ assert.equal(Object.keys(gemFigures).length,13);
+ assert.equal(Object.values(gemMap).reduce((n,m)=>n+m.keys.length,0),21);
+ for(const module of gemModuleRows){
+  const item=gemMap[module.id];assert.ok(item);assert.equal(item.title,module.title);
+  assert.ok(item.keys.length);
+  for(const key of item.keys){
+   if(key.startsWith('new:'))assert.ok(gemFigures[key.slice(4)]);
+   else if(key.startsWith('school:'))assert.ok(schoolFigures[key.slice(7)]);
+   else if(key.startsWith('lex:'))assert.ok(individualFigures[key]||individualPhotos[key]);
+   else {assert.ok(key.startsWith('fixed:'));assert.ok(html.includes('<figure')&&html.includes('data-material-illustration="'+key.slice(6)+'"'));}
+  }
+ }
+ for(const figure of Object.values(gemFigures)){assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);}
+ const schoolPlacements=schoolMap.reduce((n,m)=>n+m.keys.reduce((sum,key)=>sum+(key.startsWith('lex:')?Number(!!individualFigures[key])+Number(!!individualPhotos[key]):1),0),0);
+ const gemPlacements=Object.values(gemMap).reduce((n,m)=>n+m.keys.reduce((sum,key)=>sum+(key.startsWith('lex:')?Number(!!individualFigures[key])+Number(!!individualPhotos[key]):1),0),0);
+ assert.equal(schoolPlacements,24);
+ assert.equal(gemPlacements,21);
+ console.log({gemStudyCoverage:18,newGemFigures:13,gemPlacements,uniqueImages:123,imagePlacements:106+schoolPlacements+gemPlacements});
