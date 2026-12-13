@@ -852,6 +852,24 @@ try{
   assert.equal(await page.locator('#settingStudyType').inputValue(),'halo');
   assert.ok(await page.locator('#settingStudyCert').isEnabled());
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="design"]').click();
+  const mountBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  await page.locator('#stone').selectOption('ruby');
+  await page.locator('#setting').selectOption('prong');
+  await page.locator('#mountLab summary').click();
+  await page.locator('#mountTarget').selectOption('main');
+  await page.locator('#mountCount').evaluate(e=>{e.value='6';e.dispatchEvent(new Event('input',{bubbles:true}))});
+  await page.locator('#mountApply').click();
+  await page.locator('#view2d').click();
+  assert.ok(await page.locator('#preview [data-custom-mount="prong"] [data-mount-prong]').count()>=6);
+  const mountDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  assert.equal(mountDraft.mount.count,6);
+  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#mountLab summary').click();
+  assert.equal(await page.locator('#mountCount').inputValue(),'6');
+  await page.locator('#mountRemove').click();
+  assert.equal(await page.evaluate(()=>Object.hasOwn(JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')),'mount')),false);
+  await page.evaluate(d=>localStorage.setItem('smykkeverksted.v1.studio.draft',JSON.stringify(d)),mountBefore);
+  await page.reload();await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
