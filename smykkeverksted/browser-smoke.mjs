@@ -872,6 +872,7 @@ try{
   await page.reload();await page.locator('[data-tab="home"]').click();
   await page.route('https://collectionapi.metmuseum.org/**',route=>route.abort());
   await page.route('https://art.thewalters.org/images/art/**',route=>route.abort());
+  await page.route('https://upload.wikimedia.org/**',route=>route.abort());
   await page.locator('[data-tab="styles"]').click();
   await page.locator('#artLibraryVolume').selectOption('all');
   await page.locator('#artLibraryGroup').selectOption('all');
@@ -889,6 +890,13 @@ try{
   assert.ok((await waltersGallery.textContent()).includes('CC0 (Creative Commons Zero)'));
   assert.ok((await waltersGallery.textContent()).includes('The Walters Art Museum'));
   await waltersGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).first().waitFor({state:'visible'});
+  await page.locator('#artLibrarySearch').fill('Norsk bunadsølv');
+  const nordicGallery=page.locator('[data-art-image-gallery="bunadssolv"]');
+  await nordicGallery.waitFor();
+  assert.ok((await nordicGallery.textContent()).includes('Frode Larsen'));
+  assert.ok((await nordicGallery.textContent()).includes('CC BY 4.0'));
+  assert.equal(await nordicGallery.getByRole('link',{name:'lisensvilkår',exact:false}).getAttribute('href'),'https://creativecommons.org/licenses/by/4.0/');
+  await nordicGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).waitFor({state:'visible'});
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
