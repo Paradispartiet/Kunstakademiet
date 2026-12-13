@@ -510,6 +510,27 @@ try{
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),prodBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'production horizontal overflow');
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="design"]').click();
+  const calcBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
+  await page.locator('#calculationLab summary').click();
+  assert.ok((await page.locator('#calcResults').textContent()).includes('Uavklart'));
+  await page.locator('#calcMode').selectOption('volume');
+  for(const [key,value] of Object.entries({volume:'200',density:'10',allowance:'10',metalPrice:'10',extras:'0',hours:'2',rate:'300',overhead:'50',margin:'20',tax:'25'}))await page.locator('#calc-'+key).fill(value);
+  for(const input of await page.locator('#calcRows input').all())await input.fill('10');
+  await page.locator('#calcConfirm').check();
+  const calcDownload=page.waitForEvent('download');await page.locator('#calcExport').click();
+  const calcFile=await calcDownload;assert.equal(calcFile.suggestedFilename(),'smykke-kalkyle.json');
+  const calcData=JSON.parse((await readFile(await calcFile.path())).toString('utf8'));
+  assert.equal(calcData.result.mass,2);assert.ok(Math.abs(calcData.result.purchaseMass-2.2)<1e-9);
+  assert.notEqual(calcData.result.cost,null);assert.equal(calcData.physicallyApproved,false);
+  assert.deepEqual(calcData.design,JSON.parse(calcBefore));
+  await page.locator('#calcLessons article').first().locator('button').first().click();
+  assert.ok((await page.locator('#calcLessons article').first().locator('[role="status"]').textContent()).startsWith('Riktig!'));
+  await page.locator('#calcRefresh').click();
+  assert.equal(await page.locator('#calc-density').inputValue(),'');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),calcBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'calculation horizontal overflow');
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
