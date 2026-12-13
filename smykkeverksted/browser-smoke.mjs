@@ -870,6 +870,18 @@ try{
   assert.equal(await page.evaluate(()=>Object.hasOwn(JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')),'mount')),false);
   await page.evaluate(d=>localStorage.setItem('smykkeverksted.v1.studio.draft',JSON.stringify(d)),mountBefore);
   await page.reload();await page.locator('[data-tab="home"]').click();
+  await page.route('https://collectionapi.metmuseum.org/**',route=>route.abort());
+  await page.locator('[data-tab="styles"]').click();
+  await page.locator('#artLibraryVolume').selectOption('all');
+  await page.locator('#artLibraryGroup').selectOption('all');
+  await page.locator('#artLibrarySearch').fill('Etruskisk granulasjon');
+  const imageGallery=page.locator('[data-art-image-gallery="etruscan"]');
+  await imageGallery.waitFor();
+  assert.equal(await imageGallery.locator('img').count(),1);
+  assert.ok((await imageGallery.locator('img').getAttribute('alt')).includes('gulløredobber'));
+  assert.ok((await imageGallery.textContent()).includes('Public Domain'));
+  await imageGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).waitFor({state:'visible'});
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
