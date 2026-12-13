@@ -1148,3 +1148,28 @@ assert.equal(operations.summary(operations.normalize({}),opsB,'2027-01').closing
 assert.ok(backupModel.isOptional('operations.state'));assert.ok(html.includes("'operations.state':operationsState"));assert.ok(html.includes('initOperations();'));operationsChecks+=10;
 for(const l of operations.lessons)for(let i=0;i<3;i++){assert.equal(operations.answer(l.id,i).correct,i===l.answer);operationsChecks++}
 console.log({operationsChecks,optionalLessons:operations.lessons.length});
+
+const master=lex.master;let masterChecks=0;
+const masterDesign={type:'ring',metal:'silver',stone:'none',customOrnament:{side:'both'},parts:[{kind:'link',side:'both',metal:'silver'}]};
+const masterInputs={mode:'volume',volume:100,density:10,allowance:0,metalPrice:20,extras:0,hours:1,rate:100,overhead:0,margin:20,tax:25,confirmExtras:true,prices:[]};
+const masterProject={design:{type:'ring',metal:'silver',stone:'none'},inputs:masterInputs,collection:'A',mappings:['s']};
+const masterCtx={foundation:true,legacyFinal:true,saved:[masterDesign],atelier:{projects:[masterProject,{...masterProject,design:{...masterProject.design,type:'bracelet'}}],stock:[{id:'s',unit:'g'}]},business:{orders:[{id:'o',status:'delivered',gross:125,net:100,quantity:1}]},operations:{opening:0,periods:[{income:0,expense:0,capacity:1}],events:[{kind:'purchase',item:'s'},{kind:'use',item:'s'},{kind:'receipt',order:'o',amount:125,net:100}],capacity:[{order:'o'}]}};
+assert.ok(Object.values(master.evidence(masterCtx)).every(Boolean));assert.equal(master.overview(masterCtx,[]).total,62);masterChecks+=2;
+let masterProgress=[];
+for(const s of [...master.stages,master.final]){
+ assert.ok(master.status(masterCtx,masterProgress).find(r=>r.id===s.id).ready);
+ assert.equal(master.submit(masterCtx,masterProgress,s.id,[]).status,'incomplete');masterChecks+=2;
+ const correct=s.questions.map(q=>q.answer);
+ for(let i=0;i<correct.length;i++){const wrong=correct.map((v,j)=>i===j?(v+1)%3:v),r=master.submit(masterCtx,masterProgress,s.id,wrong);assert.equal(r.status,'retry');assert.deepEqual(r.passed,masterProgress);masterChecks+=2}
+ const r=master.submit(masterCtx,masterProgress,s.id,correct);assert.equal(r.status,'passed');masterProgress=r.passed;masterChecks++;
+}
+assert.equal(master.overview(masterCtx,masterProgress).current,62);assert.equal(master.overview(masterCtx,masterProgress).badges,5);
+assert.equal(master.submit({...masterCtx,legacyFinal:false},masterProgress.slice(0,4),'final',master.final.questions.map(q=>q.answer)).status,'locked');
+assert.deepEqual(master.normalize(['final']),[]);assert.deepEqual(master.normalize(['design','commerce']),['design']);masterChecks+=5;
+assert.equal(master.evidence({...masterCtx,saved:[]}).design,false);
+assert.equal(master.evidence({...masterCtx,atelier:{...masterCtx.atelier,projects:[masterProject]}}).commerce,false);
+assert.equal(master.evidence({...masterCtx,operations:{...masterCtx.operations,events:[]}}).operations,false);
+assert.equal(master.status({...masterCtx,foundation:false},[])[0].ready,false);
+assert.equal(master.status(masterCtx,[])[1].ready,false);
+assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'master.passed':masterPassed"));assert.ok(html.includes('initMaster();'));masterChecks+=8;
+console.log({masterChecks,masterPoints:62,existingPoints:293});
