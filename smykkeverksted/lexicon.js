@@ -904,5 +904,40 @@ function search(query='',category=''){const terms=fold(query).trim().split(/\s+/
 function normalize(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>get(id)):[])]}
 function answer(raw,id,index){const progress=normalize(raw),e=get(id);if(!e||!Number.isInteger(index)||index<0||index>=e.choices.length)return{progress,status:'invalid'};if(index!==e.answer)return{progress,status:'retry'};return{progress:normalize([...progress,id]),status:'correct'}}
 const studioIds=d=>[d.metal,...(d.stone==='none'?[]:[d.stone,d.cut,d.setting])].filter(id=>get(id));
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice};
+
+const atlasGems=[
+ ['diamond','Diamant','Karbon',[10,10],[2.42,2.42],'#c3dce4','facet','Spisser og utsatte kanter kan skades.'],
+ ['ruby','Rubin','Korund',[9,9],[1.762,1.770],'#ad284e','facet','Undersøk eventuell sprekkfylling.'],
+ ['sapphire','Safir','Korund',[9,9],[1.762,1.770],'#355cb4','facet','Vurder behandling og tilstand.'],
+ ['emerald','Smaragd','Beryll',[7.5,8],[1.577,1.583],'#278f67','facet','Sprekker og fyllstoffer krever omtanke.'],
+ ['amethyst','Ametyst','Kvarts',[7,7],[1.544,1.553],'#9460b5','facet','Sterkt lys kan påvirke fargen.'],
+ ['garnet','Granat','Mineralgruppe',[6.5,7.5],[1.714,1.888],'#81334a','facet','Egenskaper varierer med art.'],
+ ['opal','Opal','Silika',[5,6.5],[1.37,1.47],'#bbd9d6','opal','Vurder varmefølsomhet og konstruksjon.'],
+ ['pearl','Perle','Biogent materiale',[2.5,2.5],[1.52,1.69],'#eee2ca','pearl','Myk overflate; unngå kontakt med harde steiner.']
+].map(([id,name,family,mohs,ri,color,shape,note])=>({id,name,family,mohs,ri,color,shape,note,source:'https://www.gia.edu/'+id}));
+const metalGuide='https://4cs.gia.edu/en-us/blog/buying-guide-white-yellow-rose-gold-engagement-rings/';
+const atlasMetals=[
+ ['gold','Gult gull','#ccab53','Gulllegering','585 eller 750 er eksempler på finhet.',metalGuide],
+ ['rose','Roségull','#d69c88','Gulllegering','Kobber bidrar til rødlig farge.',metalGuide],
+ ['white-gold','Hvitt gull','#c7cbd0','Gulllegering','Kan ha rhodiumbelegg.',metalGuide],
+ ['silver','Sterling sølv','#c5d0d8','Sølvlegering','925 angir sølvinnhold.','https://4cs.gia.edu/en-us/blog/white-gold-vs-silver/'],
+ ['platinum','Platina','#b8b8be','Platinametall / legering','Faktisk sammensetning må dokumenteres.','https://periodic-table.rsc.org/element/78/platinum'],
+ ['copper','Kobber','#bf7952','Kobbermetall / legering','Rødlig tone; kan endre overflate.','https://periodic-table.rsc.org/element/29/copper']
+].map(([id,name,color,family,note,source])=>({id,name,color,family,note,source}));
+const atlasElements=[{id:'Au',name:'Rent gull',density:19.3,source:'https://periodic-table.rsc.org/element/79/gold'},{id:'Ag',name:'Rent sølv',density:10.5,source:'https://periodic-table.rsc.org/element/47/silver'},{id:'Pt',name:'Rent platina',density:21.5,source:'https://periodic-table.rsc.org/element/78/platinum'},{id:'Cu',name:'Rent kobber',density:8.96,source:'https://periodic-table.rsc.org/element/29/copper'}];
+const atlasFinishes={polished:{name:'Polert',description:'Skarpere, speilende lysrefleks.'},satin:{name:'Sateng',description:'Mykere og mer diffus lysvirkning.'},brushed:{name:'Børstet',description:'Retningsbestemt, fin overflatestruktur.'}};
+const atlasFind=(kind,id)=>({gem:atlasGems,metal:atlasMetals,element:atlasElements}[kind]||[]).find(m=>m.id===id)||null;
+function atlasMass(volume){const v=Number(volume);if(volume===null||volume===''||!Number.isFinite(v)||v<=0||v>100)return [];return atlasElements.map(e=>({...e,mass:Math.round(e.density*v*1000)/1000}))}
+function atlasSwatch(kind,id,finish='polished'){
+ const m=atlasFind(kind,id);if(!m||!['gem','metal'].includes(kind))return '';
+ if(kind==='metal'){
+  const f=Object.hasOwn(atlasFinishes,finish)?finish:'polished',lines=f==='brushed'?Array.from({length:26},(_,i)=>'<path d="M'+(9+i*4)+' 14v52" stroke="#fff" opacity="'+(i%3===0?.28:.09)+'"/>').join(''):'';
+  return '<svg viewBox="0 0 120 80" role="img" aria-label="Skjematisk metallprøve"><rect x="8" y="12" width="104" height="56" rx="8" fill="'+m.color+'"/><path d="M10 17H110V'+(f==='polished'?27:43)+'H10Z" fill="#fff" opacity="'+(f==='polished'?.66:.19)+'"/><path d="M10 59H110V66H10Z" fill="#000" opacity=".16"/>'+lines+'</svg>'
+ }
+ if(m.shape==='pearl')return '<svg viewBox="0 0 120 80" role="img" aria-label="Skjematisk perle"><circle cx="60" cy="40" r="29" fill="'+m.color+'" stroke="#a49b89"/><ellipse cx="50" cy="29" rx="14" ry="10" fill="#fff" opacity=".72"/><path d="M34 48Q60 74 86 48" fill="none" stroke="#b9ab94" stroke-width="4" opacity=".6"/></svg>';
+ if(m.shape==='opal')return '<svg viewBox="0 0 120 80" role="img" aria-label="Skjematisk opal"><ellipse cx="60" cy="40" rx="40" ry="29" fill="'+m.color+'" stroke="#91aaa7"/><path d="M28 37l20-16 16 11-14 18z" fill="#87b99b"/><path d="m65 25 24 12-9 17-20-7z" fill="#d6a99f"/><path d="m45 49 15-13 14 22-22 5z" fill="#a6b1d7"/><ellipse cx="48" cy="26" rx="15" ry="7" fill="#fff" opacity=".6"/></svg>';
+ return '<svg viewBox="0 0 120 80" role="img" aria-label="Skjematisk fasettstein"><path d="M26 12H94L108 35 60 70 12 35Z" fill="'+m.color+'" stroke="#38464a" stroke-width=".8"/><path d="M26 12L39 35 60 70 81 35 94 12M12 35H108M39 35L60 12 81 35" fill="none" stroke="#fff" opacity=".75"/><path d="M26 12L39 35 12 35ZM60 12L39 35 81 35Z" fill="#fff" opacity=".22"/><path d="M39 35L60 70 81 35Z" fill="#000" opacity=".15"/></svg>'
+}
+const atlas={gems:atlasGems,metals:atlasMetals,elements:atlasElements,finishes:atlasFinishes,get:atlasFind,mass:atlasMass,swatch:atlasSwatch};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas};
 })(globalThis);
