@@ -1066,5 +1066,40 @@ const constructionLessons=[
 ];
 function constructionAnswer(id,index){const l=constructionLessons.find(l=>l.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
 const construction={zones:constructionZones,study:constructionStudy,adjust:constructionAdjust,suggest:constructionSuggest,overlay:constructionOverlay,lessons:constructionLessons,answer:constructionAnswer};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition,construction};
+function productionPlan(d){
+ const names={ring:"Ring",pendant:"Anheng",earrings:"Øredobber",bracelet:"Armbånd"},metals={gold:"Gult gull",silver:"Sølv",rose:"Roségull"},stones={emerald:"Smaragd",ruby:"Rubin",sapphire:"Safir",diamond:"Diamant"},types={link:"Lenke",chain:"Kjedesegment",clasp:"Karabinlås",pearl:"Perle",charm:"Hengende dekor",connector:"Forbindelsesring"};
+ const pair=d.type==="earrings", copies=p=>pair&&(!p.side||p.side==="both")?2:1, n=pair?2:1, materials=[],steps=[],tools=new Set(["Måleverktøy","Arbeidsunderlag","Øyevern"]), notes=[];
+ function add(label,count,unit,detail){const prev=materials.find(x=>x.label===label&&x.unit===unit&&x.detail===detail);if(prev)prev.count+=count;else materials.push({label,count,unit,detail})}
+ function step(id,title,check,ts=[]){steps.push({id,title,check});ts.forEach(t=>tools.add(t))}
+ add((metals[d.metal]||"Metall")+" – emne",n,"emner","Legering, tykkelse og faktisk emnemål må bestemmes.");
+ step("measure","Fastsett fysiske mål og materialvalg","Bekreft mål, legering, passform og sammenføyningsmetode. Skisseenheter er ikke millimeter.");
+ step("mockup","Lag prøvemodell og kontroller proporsjoner","Kontroller passform, vektfordeling og tilgjengelighet før bearbeiding.");
+ if(pair)add("Øredobbefeste",2,"stk","Velg kompatibelt feste og kontroller hudkontakt.");
+ if(d.type==="pendant")add("Oppheng til anheng",1,"stk","Kontroller åpning og kjedekompatibilitet.");
+ if(d.type==="bracelet")notes.push("Velg lukket eller åpningsbar konstruksjon; lås og sikkerhet må avklares.");
+ const settings={bezel:"Sarg",prong:"Klør"};
+ function stone(p,count,detail){if(!stones[p.stone])return;add(stones[p.stone],count,"stk",detail+"; størrelse og slip må måles fysisk.");add(settings[p.setting]||"Steininnfatning",count,"stk", "Tilpasses den faktiske steinen.")}
+ stone(d,d.type==="bracelet"?3:n,"Hovedstein");
+ if(stones[d.accent])notes.push("Aksentstein "+stones[d.accent]+": antall og innfatning må avklares fra detaljtegning.");
+ for(const p of d.components||[])stone(p,copies(p),"Ekstrastein");
+ for(const p of d.parts||[])if(types[p.kind])add(types[p.kind]+(p.kind==="pearl"?"":" – "+(metals[p.metal]||metals[d.metal]||"metall")),copies(p),"stk","Skissekomponent; dimensjon og feste må kontrolleres.");
+ step("base","Klargjør og form grunnkonstruksjonen","Kontroller mål, kanter og forbindelser før dekorarbeid.",["Gullsmedsag","Fil","Egnet formverktøy"]);
+ const special={enamelPanel:["Emaljepanel","Emaljering"],engraving:["Gravering","Gravering"],filigree:["Filigran","Filigranarbeid"],forming:["Formet dekor","Metallforming"],casting:["Støpt dekor","Støpeplan"],customOrnament:["Egendesignet ornament","Ornamentarbeid"]};
+ for(const [key,[label,op]] of Object.entries(special)){
+ const items=key==="customOrnament"?[d.customOrnament,...(d.extraOrnaments||[])].filter(Boolean):d[key]?[d[key]]:[];
+ for(const p of items)add(label,copies(p),"motiver","Materialmengde, teknikk og innfesting må fastsettes.");
+ if(items.length)step(key,op+" – planlegg og prøv på testemne","Bekreft kompatibilitet, arbeidsmiljø og rekkefølge med faglærer.");
+ }
+ if(d.enamel&&d.enamel!=="none"&&!d.enamelPanel){add("Emalje",null,"uavklart","Farge: "+d.enamel+"; mengde og system må avklares.");step("enamel","Planlegg emaljearbeid","Kontroller metallkompatibilitet og faglig godkjent prosess.");}
+ if((d.ornament&&d.ornament!=="none")||d.inscription)step("surfaceDecor","Planlegg standarddekor og inskripsjon","Kontroller detaljtegning, plassering og metode.");
+ step("assembly","Kontroller sammenføyninger og festedeler","Velg faglig forsvarlig metode; kontroller alle forbindelser før følsomme materialer monteres.",["Lupe","Egnet holdeverktøy"]);
+ if(materials.some(x=>x.label==="Sarg"||x.label==="Klør"||x.label==="Steininnfatning"))step("setting","Tilpass innfatninger og monter steiner","Kontroller steinens sårbarhet og innfatning med faglærer.",["Innfatningsverktøy","Lupe"]);
+ step("finish","Utfør tilpasset overflatebehandling","Beskytt sårbare materialer; velg egnet finish og kontroller skarpe kanter.",["Egnet poler- eller slipeverktøy"]);
+ step("review","Sluttkontroll og dokumentasjon","Kontroller passform, feste, kanter og faktisk materialliste. Krever fysisk vurdering.");
+ notes.push("Arbeidsrekkefølgen er et utgangspunkt, ikke en detaljert fremstillingsoppskrift. Varme, støp, kjemikalier og maskiner krever egnet opplæring og utstyr.");
+ return {type:names[d.type]||"Smykke",materials,steps,tools:[...tools],notes};
+}
+const productionLessons=[{"id":"measure","q":"Hva må avklares før innkjøp av metall?","choices":["Faktiske mål og legering","Bare skissefargen","Antall SVG-filer"],"answer":0,"why":"Skisseenheter kan ikke brukes som fysiske mål."},{"id":"stones","q":"Hva må tilpasses en virkelig stein?","choices":["Prosjektnavnet","Innfatning og steinmål","Kun bakgrunnsfargen"],"answer":1,"why":"Innfatning må passe den konkrete steinen."},{"id":"sequence","q":"Hva kan endre arbeidsrekkefølgen?","choices":["Ingenting","Bare elevens navn","Varmefølsomme materialer og sammenføyningsmetode"],"answer":2,"why":"Materialenes egenskaper påvirker når operasjoner kan utføres."},{"id":"pair","q":"Hva må materiallisten for et par øredobber skille mellom?","choices":["Komponenter på én side og på begge sider","Kun gull og sølv","Kun store og små bilder"],"answer":0,"why":"Komponentenes sidevalg bestemmer antall."},{"id":"estimate","q":"Hvordan behandles ukjent metallmengde?","choices":["Angi tilfeldig gramvekt","Merk den som uavklart til måling","Sett den alltid til null"],"answer":1,"why":"Ukjent mengde må avklares før innkjøp."},{"id":"review","q":"Er en fullført digital plan en fysisk godkjenning?","choices":["Ja, ved eksport","Ja, uten varsler","Nei, fysisk kontroll gjenstår"],"answer":2,"why":"Planen dokumenterer forberedelser, ikke utført arbeid."}];
+const production={plan:productionPlan,lessons:productionLessons,answer:(id,i)=>{const l=productionLessons.find(l=>l.id===id);return l&&Number.isInteger(i)&&i>=0&&i<3?{correct:i===l.answer,why:l.why}:null}};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition,construction,production};
 })(globalThis);
