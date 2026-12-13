@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -978,3 +978,30 @@ return checks;
 assert.ok(backupModel.isOptional('ornament.library'));assert.ok(!backupModel.isNote('ornament.library'));
 assert.ok(html.includes("'ornament.library':ornLibrary"));
 console.log({multiOrnamentChecks:multiOrnamentChecks+3,maxOrnaments:4,libraryLimit:50});
+
+const composition=lex.composition;
+let compositionChecks=0;
+for(const type of ['ring','pendant','earrings','bracelet'])for(const stone of ['none','emerald','ruby','sapphire','diamond'])for(const metal of ['gold','silver','rose'])for(const width of [5,18]){
+ const d={type,stone,metal,width,size:24},s=composition.study(d);
+ assert.equal(s.features.length,stone==='none'?0:type==='bracelet'?3:type==='earrings'?2:1);
+ assert.equal(s.center===null,stone==='none');
+ if(s.center){assert.ok(Math.abs(s.center.x-160)<1e-8);assert.equal(s.left,.5);assert.equal(s.right,.5);assert.equal(s.ratio,48/width);assert.ok(s.contrast.ratio>=1&&s.contrast.ratio<=21)}else{assert.equal(s.ratio,null);assert.equal(s.contrast,null)}
+ compositionChecks++;
+}
+for(const side of ['left','right','both'])for(const angle of [-180,-90,0,90,180]){
+ const d={type:'earrings',stone:'none',metal:'gold',width:10,size:24,customOrnament:{size:15,angle,side},extraOrnaments:[{size:15,angle:angle+90,side}]},s=composition.study(d);
+ assert.equal(s.features.length,side==='both'?4:2);
+ if(side==='left')assert.equal(s.left,1);if(side==='right')assert.equal(s.right,1);
+ for(const r of s.rhythm)if(r.count===2){assert.equal(r.gaps.reduce((a,b)=>a+b,0),360);assert.ok(r.gaps.includes(90));assert.ok(r.gaps.includes(270))}
+ assert.ok(s.features.every(p=>[p.x,p.y,p.r].every(Number.isFinite)));compositionChecks++;
+}
+const compositionD={type:'ring',metal:'gold',stone:'ruby',width:10,size:24,customOrnament:{size:15,angle:90,side:'both'},extraOrnaments:[{size:15,angle:-90,side:'both'}]};
+const compositionSvg='<svg viewBox="0 0 320 240"><circle cx="160" cy="66" r="24"/></svg>';
+const compositionBefore=JSON.stringify(compositionD);
+for(const guide of Object.keys(composition.guides)){const s=composition.overlay(compositionD,compositionSvg,guide);assert.equal(s.includes('data-composition-guide="axis"'),guide==='axis'||guide==='all');assert.equal(s.includes('data-composition-guide="thirds"'),guide==='thirds'||guide==='all');assert.equal(s.includes('data-composition-guide="focal"'),guide==='focal'||guide==='all');assert.doesNotMatch(s,/NaN|Infinity|undefined/);assert.equal(JSON.stringify(compositionD),compositionBefore);compositionChecks++}
+assert.equal(composition.study(compositionD).left,.5);compositionChecks++;
+assert.equal(composition.study(compositionD).rhythm[0].gaps[0],180);compositionChecks++;
+for(const l of composition.lessons)for(let i=0;i<3;i++){assert.equal(composition.answer(l.id,i).correct,i===l.answer);compositionChecks++}
+assert.equal(composition.answer('bad',0),null);compositionChecks++;
+assert.ok(html.includes('initComposition();'));compositionChecks++;
+console.log({compositionChecks,optionalLessons:8,guideModes:5});
