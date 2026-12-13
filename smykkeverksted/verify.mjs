@@ -1035,3 +1035,20 @@ for(const l of construction.lessons)for(let i=0;i<3;i++){assert.equal(constructi
 assert.equal(construction.answer('bad',0),null);constructionChecks++;
 assert.ok(html.includes('initConstruction();'));constructionChecks++;
 console.log({constructionChecks,optionalLessons:6,checkedComponentGroups:10});
+
+const production=lex.production;let productionChecks=0;
+for(const type of ['ring','pendant','earrings','bracelet'])for(const side of ['left','right','both'])for(const stone of ['none','ruby','diamond']){
+ const d={type,metal:'silver',stone,setting:'bezel',components:[{stone:'emerald',setting:'prong',side}],parts:[{kind:'link',side,metal:'gold'}],customOrnament:{side},extraOrnaments:[{side}]},before=JSON.stringify(d),p=production.plan(d),n=type==='earrings'&&side==='both'?2:1;
+ assert.equal(p.materials.find(x=>x.label==='Smaragd').count,n);
+ assert.equal(p.materials.find(x=>x.label==='Egendesignet ornament').count,n*2);
+ assert.equal(p.steps[0].id,'measure');assert.equal(p.steps.at(-1).id,'review');
+ assert.equal(JSON.stringify(d),before);assert.ok(p.materials.every(x=>x.count===null||x.count>0));
+ assert.equal(new Set(p.steps.map(s=>s.id)).size,p.steps.length);
+ productionChecks+=7;
+}
+for(const l of production.lessons)for(let i=0;i<3;i++){assert.equal(production.answer(l.id,i).correct,i===l.answer);productionChecks++}
+assert.equal(production.answer('invalid',0),null);productionChecks++;
+assert.equal(production.plan({type:'ring',stone:'none',metal:'gold'}).steps.some(x=>x.id==='setting'),false);productionChecks++;
+assert.equal(production.plan({type:'earrings',stone:'ruby',metal:'gold',setting:'bezel'}).materials.find(x=>x.label==='Rubin').count,2);productionChecks++;
+assert.ok(html.includes('initProduction();'));productionChecks++;
+console.log({productionChecks,optionalLessons:production.lessons.length});
