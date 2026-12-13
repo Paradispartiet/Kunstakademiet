@@ -622,6 +622,38 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.atelier.state'))),atelierState);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'operations horizontal overflow');
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="academy"]').click();
+  assert.ok((await page.locator('#masterProgress').textContent()).includes('0 / 62'));
+  assert.equal(await page.locator('#masterStages article').count(),5);
+  assert.ok(await page.locator('#masterStages article').last().getByRole('button',{name:'Ta prøve (8 spørsmål)'}).isDisabled());
+  assert.ok(await page.locator('#masterExport').isDisabled());
+  const masterContextTest=await browser.newContext({viewport,acceptDownloads:true});
+  try{
+   const mp=await masterContextTest.newPage();
+   await mp.goto(page.url());
+   await mp.evaluate(d=>{
+    const design={...d,parts:[{kind:'link',metal:'silver',size:8,angle:0,side:'both'}]};
+    localStorage.setItem('smykkeverksted.v1.portfolio',JSON.stringify([design]));
+    localStorage.setItem('smykkeverksted.v1.passed',JSON.stringify([0,1,2,3,4,5]));
+   },multiDraft);
+   await mp.reload();await mp.locator('[data-tab="academy"]').click();
+   await mp.locator('#masterStages article').first().getByRole('button',{name:'Ta prøve (20 spørsmål)'}).click();
+   const key=await mp.evaluate(()=>globalThis.JewelryLexicon.master.stages[0].questions.map(q=>q.answer));
+   for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(i===0?(j+1)%3:j).check();
+   await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
+   assert.ok((await mp.locator('#masterExam [role="status"]').textContent()).includes('19/20'));
+   assert.ok((await mp.locator('#masterProgress').textContent()).includes('0 / 62'));
+   await mp.locator('#masterExam').getByRole('button',{name:'Ny prøve'}).click();
+   for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(j).check();
+   await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
+   assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
+   assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
+   await mp.reload();await mp.locator('[data-tab="academy"]').click();
+   assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
+   assert.ok(await mp.locator('#masterExport').isDisabled());
+   assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'master horizontal overflow');
+  }finally{await masterContextTest.close()}
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
@@ -636,6 +668,7 @@ try{
   assert.deepEqual(fullData.data['atelier.state'],atelierState);
   assert.deepEqual(fullData.data['business.state'],bsState);
   assert.deepEqual(fullData.data['operations.state'],opsState);
+  assert.deepEqual(fullData.data['master.passed'],[]);
   assert.equal(fullData.data['studio.draft'].extraOrnaments.length,2);
   assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
   const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
