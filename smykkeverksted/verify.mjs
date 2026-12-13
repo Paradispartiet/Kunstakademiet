@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -858,3 +858,40 @@ assert.equal(opticalLab.normalize({offset:-5}).offset,-.9);opticalChecks++;
 assert.equal(lap.lessons.length,8);assert.equal(lap.challenges.length,3);opticalChecks++;
 assert.ok(html.includes('initOpticalLab();'));opticalChecks++;
 console.log({opticalChecks,materials:4,maxFacetEncounters:18});
+
+const harmony=lex.harmony;
+let harmonyChecks=0;
+assert.equal(harmony.presets.length,6);assert.equal(new Set(harmony.presets.map(p=>p.id)).size,6);harmonyChecks++;
+for(const p of harmony.presets){const d=harmony.normalize(p);assert.equal(d.metal,p.metal);assert.equal(d.a,p.a);assert.equal(harmony.swatches(d).length,5);harmonyChecks++}
+for(const a of Object.keys(globalThis.JewelryEnamel.palette))for(const b of Object.keys(globalThis.JewelryEnamel.palette))for(const pattern of Object.keys(harmony.patterns)){
+ const d=harmony.normalize({a,b,pattern}),c=harmony.compare(d),rev=harmony.compare({...d,a:b,b:a});
+ assert.equal(c.distance,rev.distance);assert.equal(c.lightness,rev.lightness);
+ assert.ok(c.distance===null||Number.isFinite(c.distance)&&c.distance>=0&&c.distance<=180);
+ assert.ok(c.lightness>=0&&c.lightness<=1);
+ for(const motif of Object.keys(globalThis.JewelryEnamel.motifs)){
+  const base=globalThis.JewelryEnamel.normalize({motif,metal:'silver',technique:'champleve'}),copy=JSON.stringify(base),next=harmony.enamel(d,base);
+  assert.equal(next.colors.length,base.colors.length);assert.ok(next.colors.every(v=>v===a||v===b));
+  assert.equal(next.technique,base.technique);assert.equal(next.motif,motif);assert.equal(next.metal,base.metal);assert.equal(JSON.stringify(base),copy);
+  if(pattern==='alternate')assert.equal(next.colors[1],b);
+  if(pattern==='pairs')assert.equal(next.colors[2],b);
+  if(pattern==='border'&&motif==='mosaic'){assert.equal(next.colors[0],b);assert.equal(next.colors[5],a)}
+  assert.doesNotMatch(globalThis.JewelryEnamel.render(next),/NaN|Infinity|undefined/);
+ }
+ harmonyChecks++;
+}
+assert.deepEqual(harmony.hsl('#ff0000'),{h:0,s:1,l:.5});harmonyChecks++;
+assert.deepEqual(harmony.hsl('#000000'),{h:0,s:0,l:0});harmonyChecks++;
+assert.equal(harmony.compare({a:'black',b:'ivory'}).distance,null);harmonyChecks++;
+const harmonyBridgeChecks=new Function('localStorage','assert','harmony',prefix+`
+{
+let checks=0;
+for(const type of Object.keys(options.type))for(const metal of Object.keys(harmony.metals))for(const stone of Object.keys(harmony.stones)){
+ const base=normalize({...defaults,type,metal:'silver',stone:'ruby',inscription:'AB',enamel:'blue',casting:{motif:'shell',metal:'silver',size:18,depth:3,angle:35,side:'both'}}),copy=JSON.stringify(base),d=harmony.design({metal,stone,accent:'diamond'},base,normalize);
+ assert.equal(d.metal,metal);assert.equal(d.stone,stone);assert.equal(d.accent,'diamond');assert.equal(d.type,type);assert.equal(d.enamel,'blue');assert.equal(d.inscription,'AB');assert.deepEqual(d.casting,base.casting);assert.equal(JSON.stringify(base),copy);checks++;
+}
+return checks;
+}
+`)({getItem:()=>null},assert,harmony);
+assert.equal(lex.entries.length,38);harmonyChecks++;
+assert.ok(html.includes('initHarmony();'));harmonyChecks++;
+console.log({harmonyChecks:harmonyChecks+harmonyBridgeChecks,presets:6,formalLearningPoints:293});
