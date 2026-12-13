@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -817,3 +817,17 @@ assert.ok(lex.search('rhodiumbelegg').some(e=>e.id==='white-gold'));materialChec
 assert.ok(lex.search('demantoid').some(e=>e.id==='garnet'));materialChecks++;
 assert.ok(html.includes('answers.dataset.materialPractice=e.id'));materialChecks++;
 console.log({materialProfiles:13,materialPracticeChecks:materialChecks});
+
+const materialAtlas=lex.atlas;
+let atlasChecks=0;
+assert.equal(materialAtlas.gems.length,8);assert.equal(materialAtlas.metals.length,6);assert.equal(materialAtlas.elements.length,4);atlasChecks++;
+for(const g of materialAtlas.gems){assert.ok(lex.get(g.id));assert.deepEqual(materialAtlas.get('gem',g.id),g);assert.ok(g.mohs[0]>=1&&g.mohs[1]<=10&&g.mohs[0]<=g.mohs[1]);assert.ok(g.ri[0]>=1.3&&g.ri[1]<=2.5&&g.ri[0]<=g.ri[1]);assert.ok(g.source.startsWith('https://www.gia.edu/'));assert.ok(materialAtlas.swatch('gem',g.id).includes('<svg'));atlasChecks++}
+for(const m of materialAtlas.metals){assert.ok(lex.get(m.id));assert.ok(!Object.hasOwn(m,'density'));assert.deepEqual(materialAtlas.get('metal',m.id),m);const swatches=Object.keys(materialAtlas.finishes).map(f=>materialAtlas.swatch('metal',m.id,f));assert.equal(new Set(swatches).size,3);atlasChecks++;
+for(const f of Object.keys(materialAtlas.finishes)){const svg=materialAtlas.swatch('metal',m.id,f);assert.ok(svg.includes('<svg'));assert.doesNotMatch(svg,/NaN|undefined|Infinity/);atlasChecks++}}
+for(const v of [0.1,0.5,1,2,100]){const mass=materialAtlas.mass(v);assert.equal(mass.length,4);for(const m of mass){assert.equal(m.mass,Math.round(m.density*v*1000)/1000);atlasChecks++}}
+for(const v of [0,-1,101,Infinity,null,'','bad']){assert.deepEqual(materialAtlas.mass(v),[]);atlasChecks++}
+for(const x of [['gem','unknown'],['metal','<script>'],['unknown','gold'],['element','Au']]){assert.equal(materialAtlas.swatch(...x),'');atlasChecks++}
+assert.equal(materialAtlas.mass(.5).find(m=>m.id==='Pt').mass,10.75);atlasChecks++;
+assert.equal(lex.entries.length,38);atlasChecks++;
+assert.ok(html.includes('initAtlas();'));atlasChecks++;
+console.log({materialAtlasChecks:atlasChecks,gemMaterials:8,metalMaterials:6,pureElements:4});
