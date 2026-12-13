@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -921,3 +921,32 @@ assert.equal(ornaments.answer('unknown',0),null);ornamentChecks++;
 assert.equal(lex.entries.length,38);ornamentChecks++;
 assert.ok(html.includes('initOrnaments();'));ornamentChecks++;
 console.log({ornamentChecks,motifs:7,layouts:3,optionalLessons:6});
+
+const customOrnamentChecks=new Function('localStorage','assert','ornaments','portfolio',prefix+`
+{
+let checks=0;
+for(const type of Object.keys(options.type))for(const motif of Object.keys(ornaments.motifs))for(const side of ['left','right','both']){
+ const p={...ornaments.defaults,motif,side,count:5,points:[[0,0],[-.6,.5],[0,1],[.6,.5]],size:16,angle:45},d=normalize({...defaults,type,customOrnament:p});
+ assert.ok(d.customOrnament);assert.equal(d.customOrnament.side,side);
+ const n=type==='earrings'&&side==='both'?2:1,s=render(d);
+ assert.equal((s.match(/data-custom-ornament="/g)||[]).length,n);
+ const plain=normalize({...d,customOrnament:null}),mesh=meshFor(d);
+ assert.ok(mesh.length>meshFor(plain).length);
+ assert.ok(mesh.every(f=>f.v.every(v=>v.every(Number.isFinite))));
+ assert.doesNotMatch(render3d(d,25,20,1),/NaN|Infinity|undefined/);
+ assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);
+ checks++;
+}
+const d=normalize({...defaults,customOrnament:{...ornaments.defaults,motif:'custom',points:[[0,0],[-1,.5],[0,1],[1,.5]],size:25,angle:-90}});
+const snapshot=JSON.stringify(d),p=d.customOrnament;
+for(const [key,val] of [['size',99],['angle',181],['count',2.5],['layout','bad'],['metal','bad'],['color','bad'],['fill','yes'],['points',[[0,2]]],['points',Array(33).fill([0,0])],['side','bad']]){
+ assert.equal(portfolio.validateDesign({...d,customOrnament:{...p,[key]:val}},defaults,options),false);checks++;
+}
+const clipped=normalize({...d,customOrnament:{...p,size:100,angle:200}});assert.equal(clipped.customOrnament.size,25);assert.equal(clipped.customOrnament.angle,180);assert.equal(JSON.stringify(d),snapshot);checks++;
+assert.ok(!Object.hasOwn(normalize(defaults),'customOrnament'));checks++;
+assert.equal(customOrnamentPositions({...d,type:'earrings',customOrnament:{...p,side:'left'}},decorativeBands('earrings')).length,1);checks++;
+return checks;
+}
+`)({getItem:()=>null},assert,ornaments,portfolio);
+assert.ok(html.includes('initCustomOrnamentBridge();'));
+console.log({customOrnamentChecks:customOrnamentChecks+1,designTypes:4});
