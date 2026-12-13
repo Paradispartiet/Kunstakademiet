@@ -2,7 +2,7 @@
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -31,6 +31,7 @@ function registry(ctx){
  check('master.passed',ids(root.JewelryLexicon.master.normalize));
  check('artLibrary.passed',ids(root.JewelryStyles.library.normalize));
  check('gemLight.state',normalized(root.JewelryLexicon.gemLight.normalize));check('gemLight.passed',ids(root.JewelryLexicon.gemLight.passed));
+ check('gemCluster.state',normalized(root.JewelryLexicon.gemCluster.normalize));check('gemCluster.passed',ids(root.JewelryLexicon.gemCluster.passed));
  check('home.last',v=>typeof v==='string'&&(v===''||!!root.JewelryHome.get(v)));
  for(const [p,entries] of [['lex.notes.',root.JewelryLexicon.entries],['styles.notes.',root.JewelryStyles.entries],['economy.notes.',root.JewelryEconomy.lessons],['gemology.notes.',[...root.JewelryGemology.modules,...root.JewelryGemology.cases]]])for(const e of entries)check(p+e.id,v=>typeof v==='string'&&v.length<=100000);
  for(let i=0;i<ctx.lessonCount;i++)check('notes.'+i,v=>typeof v==='string'&&v.length<=100000);
