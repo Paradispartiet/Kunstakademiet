@@ -1052,3 +1052,29 @@ assert.equal(production.plan({type:'ring',stone:'none',metal:'gold'}).steps.some
 assert.equal(production.plan({type:'earrings',stone:'ruby',metal:'gold',setting:'bezel'}).materials.find(x=>x.label==='Rubin').count,2);productionChecks++;
 assert.ok(html.includes('initProduction();'));productionChecks++;
 console.log({productionChecks,optionalLessons:production.lessons.length});
+
+const calc=lex.calculation;let calcChecks=0;
+const calcPlan={type:'Ring',materials:[{label:'Sølv'},{label:'Stein',count:2},{label:'Emalje',count:null}]};
+const calcBase={mode:'ring',diameter:18,width:4,thickness:1,density:10,allowance:10,metalPrice:10,hours:2,rate:300,overhead:50,margin:20,tax:25,prices:[100,20],quantities:[null,3],extras:0,confirmExtras:true};
+for(const diameter of [10,18,30])for(const width of [1,4,8])for(const thickness of [.5,1,2]){
+ const r=calc.calculate(calcPlan,{...calcBase,diameter,width,thickness});
+ assert.ok(Math.abs(r.volume-Math.PI*thickness*(diameter+thickness)*width)<1e-9);
+ assert.ok(Math.abs(r.purchaseMass-r.mass*1.1)<1e-9);
+ assert.notEqual(r.cost,null);assert.ok(Math.abs(r.net-r.cost/.8)<1e-8);
+ assert.ok(Math.abs(r.gross-r.net*1.25)<1e-8);assert.equal(r.rows[0].cost,200);assert.equal(r.rows[1].cost,60);calcChecks+=7;
+}
+for(const k of ['diameter','width','thickness','density','allowance','metalPrice','hours','rate','overhead','extras']){
+ assert.equal(calc.calculate(calcPlan,{...calcBase,[k]:''}).cost,null);calcChecks++;
+}
+assert.equal(calc.calculate(calcPlan,{...calcBase,prices:[0,'']}).cost,null);
+assert.notEqual(calc.calculate(calcPlan,{...calcBase,prices:[0,0]}).cost,null);
+assert.equal(calc.calculate(calcPlan,{...calcBase,confirmExtras:false}).cost,null);
+assert.equal(calc.calculate({...calcPlan,type:'Anheng'},{...calcBase,volume:200}).volume,200);
+assert.equal(calc.calculate(calcPlan,{...calcBase,margin:100}).net,null);
+assert.equal(calc.calculate(calcPlan,{...calcBase,tax:''}).gross,null);
+assert.equal(calc.calculate(calcPlan,{...calcBase,quantities:[null,'']}).cost,null);
+assert.equal(calc.calculate(calcPlan,{...calcBase,density:-1}).mass,null);
+assert.ok(html.includes('initCalculation();'));calcChecks+=9;
+for(const l of calc.lessons)for(let i=0;i<3;i++){assert.equal(calc.answer(l.id,i).correct,i===l.answer);calcChecks++}
+assert.equal(calc.answer('invalid',0),null);calcChecks++;
+console.log({calcChecks,optionalLessons:calc.lessons.length});
