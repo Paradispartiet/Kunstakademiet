@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -831,3 +831,30 @@ assert.equal(materialAtlas.mass(.5).find(m=>m.id==='Pt').mass,10.75);atlasChecks
 assert.equal(lex.entries.length,38);atlasChecks++;
 assert.ok(html.includes('initAtlas();'));atlasChecks++;
 console.log({materialAtlasChecks:atlasChecks,gemMaterials:8,metalMaterials:6,pureElements:4});
+
+const opticalLab=lap.lab;
+let opticalChecks=0,exitEnergy=0;
+const normalInterface=opticalLab.interface([0,1],[0,-1],1,1.5);
+assert.ok(Math.abs(normalInterface.reflectance-.04)<1e-12);assert.deepEqual(normalInterface.refracted,[0,1]);opticalChecks++;
+const tir=opticalLab.interface([Math.sin(Math.PI/3),Math.cos(Math.PI/3)],[0,-1],1.5,1);
+assert.equal(tir.total,true);assert.equal(tir.reflectance,1);assert.equal(tir.refracted,null);opticalChecks++;
+const snell=opticalLab.interface([.5,Math.sqrt(.75)],[0,-1],1,1.5);
+assert.ok(Math.abs(snell.refracted[0]-1/3)<1e-12);opticalChecks++;
+for(const material of Object.keys(lap.materials))for(const pavilion of [20,35,41,60])for(const angle of [-50,-20,0,20,50])for(const absorption of [0,.01,.02]){
+ const raw={material,pavilion,angle,absorption,mode:'bundle'},s=opticalLab.simulate(raw);
+ assert.equal(s.traces.length,5);assert.ok(Math.abs(Object.values(s.budget).reduce((a,b)=>a+b,0)-1)<1e-8);
+ assert.ok(Object.values(s.budget).every(v=>Number.isFinite(v)&&v>=-1e-10&&v<=1+1e-10));
+ assert.ok(s.traces.every(t=>t.profile.every(p=>p.every(Number.isFinite))&&t.events.length<=19&&t.rays.every(r=>r.from.concat(r.to).every(Number.isFinite)&&r.power>=0)));
+ assert.doesNotMatch(opticalLab.render(raw),/NaN|Infinity|undefined/);exitEnergy+=s.budget.top+s.budget.side;opticalChecks++;
+}
+assert.ok(exitEnergy>0);opticalChecks++;
+for(const material of Object.keys(lap.materials)){
+ const raw={material,offset:.4,angle:10,mode:'single'},clear=opticalLab.simulate(raw),dark=opticalLab.simulate({...raw,absorption:.02});
+ assert.equal(clear.budget.absorption,0);assert.ok(dark.budget.absorption>0);assert.equal(clear.traces.length,1);opticalChecks++;
+}
+assert.equal(opticalLab.trace({}).events.at(-1).kind,'corner');opticalChecks++;
+assert.equal(opticalLab.normalize({material:'bad',pavilion:500,offset:-5}).pavilion,60);opticalChecks++;
+assert.equal(opticalLab.normalize({offset:-5}).offset,-.9);opticalChecks++;
+assert.equal(lap.lessons.length,8);assert.equal(lap.challenges.length,3);opticalChecks++;
+assert.ok(html.includes('initOpticalLab();'));opticalChecks++;
+console.log({opticalChecks,materials:4,maxFacetEncounters:18});
