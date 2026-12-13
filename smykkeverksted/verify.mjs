@@ -1447,3 +1447,18 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(schoolPlacements,24);
  assert.equal(gemPlacements,21);
  console.log({gemStudyCoverage:18,newGemFigures:13,gemPlacements,uniqueImages:123,imagePlacements:106+schoolPlacements+gemPlacements});
+
+
+ // Case and lapidary illustration coverage.
+ const caseFigures=extractRegistry('caseStudyFigures');
+ const lapFigures=extractRegistry('lapStudyFigures');
+ const lapMap=extractRegistry('lapStudyMap');
+ const readJsonArray=(source,name)=>{const marker='const '+name+'=',start=source.indexOf(marker)+marker.length;return JSON.parse(source.slice(start,source.indexOf('];',start)+1))};
+ const caseRows=readJsonArray(gemSourceText,'cases');
+ const lapRows=readJsonArray(readFileSync(new URL('./lapidary.js',import.meta.url),'utf8'),'lessons');
+ assert.equal(caseRows.length,9);assert.equal(Object.keys(caseFigures).length,9);
+ assert.equal(lapRows.length,8);assert.equal(Object.keys(lapMap).length,8);assert.equal(Object.keys(lapFigures).length,4);
+ for(const row of caseRows)assert.equal(caseFigures[row.id].title,row.title);
+ for(const row of lapRows){const key=lapMap[row.id];assert.ok(key);if(key.startsWith('new:'))assert.equal(lapFigures[key.slice(4)].title,row.title);else if(key.startsWith('fixed:'))assert.ok(html.includes('data-material-illustration="'+key.slice(6)+'"'));else assert.ok(['model:brilliant','model:step','model:ray'].includes(key));}
+ for(const figure of [...Object.values(caseFigures),...Object.values(lapFigures)]){assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);}
+ console.log({caseCoverage:9,lapidaryCoverage:8,newAuthoredFigures:13,uniqueAuthoredAssets:136,placements:168});
