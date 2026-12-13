@@ -1234,3 +1234,18 @@ for(const [id,g] of Object.entries(lex.studioGems)){
 return checks;
 `)({getItem:()=>null},assert,portfolio,lex);
 console.log({expandedGemChecks,studioMaterials:16,newMaterials:12});
+
+const gemLight=lex.gemLight;let gemLightChecks=0;
+for(const stone of Object.keys(gemLight.materials))for(const source of ['day','warm'])for(const angle of [-60,0,60])for(const cut of ['facet','cabochon']){
+ const raw={stone,source,angle,light:35,strength:75},x=gemLight.sample(raw,cut);
+ assert.ok(Number.isFinite(x.shift)&&Math.abs(x.shift)<=43);assert.doesNotMatch(gemLight.render(raw,cut),/NaN|undefined|Infinity/);assert.ok(x.visibility>=0&&x.visibility<=1);gemLightChecks+=3;
+}
+assert.notEqual(gemLight.sample({stone:'alexandrite',source:'day'},'facet').colors[0],gemLight.sample({stone:'alexandrite',source:'warm'},'facet').colors[0]);
+assert.notEqual(gemLight.sample({stone:'cat-eye',angle:60},'cabochon').shift,gemLight.sample({stone:'cat-eye',angle:-60},'cabochon').shift);
+assert.ok(gemLight.sample({strength:100},'facet').visibility<gemLight.sample({strength:100},'cabochon').visibility);
+const glAnswers=gemLight.questions.map(q=>q.answer);
+assert.equal(gemLight.submit([],glAnswers).passed.length,8);
+for(let i=0;i<8;i++)assert.equal(gemLight.submit([],glAnswers.map((v,j)=>i===j?(v+1)%3:v)).status,'retry');
+assert.equal(gemLight.submit([],[]).status,'incomplete');assert.equal(gemLight.passed(['star']).length,0);gemLightChecks+=14;
+assert.ok(backupModel.isOptional('gemLight.state'));assert.ok(backupModel.isOptional('gemLight.passed'));assert.ok(html.includes("'gemLight.state':gemLightState"));assert.ok(html.includes("'gemLight.passed':gemLightPassed"));gemLightChecks+=4;
+console.log({gemLightChecks,studyMaterials:12,questions:8});
