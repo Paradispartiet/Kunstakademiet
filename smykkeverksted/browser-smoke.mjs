@@ -417,6 +417,29 @@ try{
   await page.locator('#view3d').click();
   assert.ok(await page.locator('#preview polygon').count()>0);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')).customOrnament),customDraft.customOrnament);
+  await page.locator('#customOrnOpen').click();
+  await page.locator('#ornSaveLibrary').click();
+  assert.equal(await page.locator('#ornLibrary article').count(),1);
+  await page.locator('#ornMotif').selectOption('leaf');
+  await page.locator('#ornAdd').click();
+  await page.locator('#customOrnSide').selectOption('right');
+  await page.locator('#view2d').click();
+  assert.equal(await page.locator('#preview [data-custom-ornament]').count(),2);
+  await page.locator('#ornLibrary article').first().getByRole('button',{name:'Legg til i smykke'}).click();
+  assert.equal(await page.locator('#customOrnSelect option').count(),3);
+  await page.locator('#customOrnSelect').selectOption('0');
+  assert.equal(await page.locator('#customOrnSide').inputValue(),'left');
+  await page.locator('#customOrnSelect').selectOption('1');
+  assert.equal(await page.locator('#customOrnSide').inputValue(),'right');
+  await page.locator('#save').click();
+  const multiDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  assert.equal(multiDraft.extraOrnaments.length,2);
+  await page.reload();await page.locator('[data-tab="design"]').click();
+  assert.equal(await page.locator('#customOrnSelect option').count(),3);
+  await page.locator('#customOrnOpen').click();
+  assert.equal(await page.locator('#ornLibrary article').count(),1);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')).extraOrnaments),multiDraft.extraOrnaments);
+
 
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ornament horizontal overflow');
   await page.locator('[data-tab="academy"]').click();
@@ -431,6 +454,8 @@ try{
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);
+  assert.equal(fullData.data['ornament.library'].length,1);
+  assert.equal(fullData.data['studio.draft'].extraOrnaments.length,2);
   assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
   const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
   await page.locator('#backupFile').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"schema":"wrong","version":1}')});
@@ -461,6 +486,8 @@ try{
    await restored.locator('[data-tab="necklace"]').click();assert.equal(await restored.locator('#nkGallery article').count(),1);
    await restored.locator('[data-tab="collection-set"]').click();assert.equal(await restored.locator('#setGallery article').count(),1);
    await restored.locator('[data-tab="design"]').click();assert.equal(await restored.locator('#metal').inputValue(),fullData.data['studio.draft'].metal);
+   assert.equal(await restored.locator('#customOrnSelect option').count(),3);
+   await restored.locator('#customOrnOpen').click();assert.equal(await restored.locator('#ornLibrary article').count(),1);
    assert.deepEqual(restoreErrors,[]);
   }finally{await restoredContext.close()}
   assert.deepEqual(errors,[]);
