@@ -467,6 +467,28 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'composition horizontal overflow');
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="design"]').click();
+  const conBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  await page.locator('#constructionLab summary').click();
+  assert.ok(await page.locator('#conPreview [data-construction-zone]').count()>0);
+  assert.ok(await page.locator('#conElement option').count()>0);
+  await page.locator('#conGap').fill('8');
+  assert.equal(await page.locator('#conGapVal').textContent(),'8');
+  await page.locator('#conElement').selectOption({index:0});
+  await page.locator('#conAngle').fill('45');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),conBefore);
+  await page.locator('#conSuggest').click();
+  assert.ok((await page.locator('#conStatus').textContent()).length>0);
+  const conDownload=page.waitForEvent('download');await page.locator('#conExport').click();
+  assert.equal((await conDownload).suggestedFilename(),'konstruksjonsstudie.svg');
+  await page.locator('[data-con-lesson="envelope"] button').first().click();
+  assert.ok((await page.locator('[data-con-lesson="envelope"]').locator('..').locator('[role="status"]').textContent()).startsWith('Riktig!'));
+  await page.locator('#conRefresh').click();
+  await page.locator('#conApply').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),conBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'construction horizontal overflow');
+  await page.locator('[data-tab="academy"]').click();
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
