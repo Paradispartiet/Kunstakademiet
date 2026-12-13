@@ -1175,7 +1175,7 @@ assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'mas
 console.log({masterChecks,masterPoints:62,existingPoints:293});
 
 const artLibrary=globalThis.JewelryStyles.library;let artLibraryChecks=0;
-assert.equal(globalThis.JewelryStyles.entries.length,9);assert.equal(artLibrary.entries.length,8);assert.equal(new Set(artLibrary.entries.map(e=>e.id)).size,8);artLibraryChecks+=3;
+assert.equal(globalThis.JewelryStyles.entries.length,9);assert.equal(artLibrary.entries.length,16);assert.equal(new Set(artLibrary.entries.map(e=>e.id)).size,16);artLibraryChecks+=3;
 for(const e of artLibrary.entries){
  assert.equal(globalThis.JewelryStyles.get(e.id),null);assert.ok(e.sources.every(s=>s[1].startsWith('https://')));
  assert.ok(artLibrary.search(e.title).includes(e));assert.ok(artLibrary.search('',e.group).includes(e));assert.equal(artLibrary.submit([],e.id,[]).status,'incomplete');artLibraryChecks+=5;
@@ -1183,6 +1183,19 @@ for(const e of artLibrary.entries){
  for(let i=0;i<correct.length;i++){assert.equal(artLibrary.submit([],e.id,correct.map((v,j)=>i===j?(v+1)%3:v)).status,'retry');assert.equal(artLibrary.submit([],e.id,correct.map((v,j)=>i===j?-1:v)).status,'incomplete');artLibraryChecks+=2}
  assert.deepEqual(artLibrary.submit([],e.id,correct).passed,[e.id]);assert.notEqual(artLibrary.template(e.id),e.design);assert.deepEqual(artLibrary.normalize([e.id,e.id,'bad']),[e.id]);artLibraryChecks+=3;
 }
-assert.equal(artLibrary.search('','Kunstnere').length,2);assert.equal(artLibrary.search('','Tradisjoner').length,6);assert.equal(artLibrary.search('zzzz').length,0);
+assert.equal(artLibrary.search('','Kunstnere','I').length,2);assert.equal(artLibrary.search('','Tradisjoner','I').length,6);assert.equal(artLibrary.search('zzzz').length,0);
 assert.ok(backupModel.isOptional('artLibrary.passed'));assert.ok(html.includes("'artLibrary.passed':artLibraryPassed"));assert.ok(html.includes('initArtLibrary();'));artLibraryChecks+=6;
-console.log({artLibraryChecks,articles:8,questions:16});
+for(const v of artLibrary.volumes){
+ assert.equal(artLibrary.search('','all',v.id).length,8);
+ assert.equal(artLibrary.status(v.ids).find(x=>x.id===v.id).earned,true);
+ assert.equal(artLibrary.status(v.ids).find(x=>x.id!==v.id).earned,false);
+ assert.equal(artLibrary.record(v.ids,v.id).points,16);
+ assert.equal(artLibrary.record(v.ids.slice(1),v.id),null);
+ assert.deepEqual(artLibrary.record(v.ids,v.id).passed,v.ids);
+ artLibraryChecks+=6;
+}
+assert.equal(artLibrary.record(artLibrary.entries.map(e=>e.id),'all'),null);
+assert.equal(artLibrary.status(artLibrary.volumes[0].ids).find(v=>v.id==='I').earnedPoints,16);
+assert.equal(artLibrary.search('samisk','all','II').some(e=>e.id==='sami-risku'),true);
+artLibraryChecks+=3;
+console.log({artLibraryChecks,articles:16,questions:32,volumes:2});
