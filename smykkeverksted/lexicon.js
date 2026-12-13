@@ -995,5 +995,42 @@ const ornamentLessons=[
 ];
 function ornamentAnswer(id,index){const l=ornamentLessons.find(l=>l.id===id);return l&&Number.isInteger(index)&&index>=0&&index<l.choices.length?{correct:index===l.answer,why:l.why}:null}
 const ornaments={motifs:ornamentMotifs,layouts:ornamentLayouts,defaults:ornamentDefaults,normalize:ornamentNormalize,base:ornamentBase,geometry:ornamentGeometry,render:ornamentRender,lessons:ornamentLessons,answer:ornamentAnswer};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments};
+
+const compositionGuides={none:'Uten hjelpelinjer',axis:'Midtakse',thirds:'Tredelsrutenett',focal:'Fokuspunkter',all:'Alle hjelpelinjer'};
+const compositionBands={ring:[[160,128,66,62]],pendant:[[160,150,34,45]],earrings:[[105,125,27,45],[215,125,27,45]],bracelet:[[160,125,105,66]]};
+const compositionCenters={ring:[[160,66]],pendant:[[160,150]],earrings:[[105,135],[215,135]],bracelet:[[100,70],[160,59],[220,70]]};
+function compositionFeatures(d){const bands=compositionBands[d.type]||compositionBands.ring,result=[];
+ const add=(kind,x,y,r,side)=>result.push({kind,x,y,r,side});
+ if(d.stone!=='none')for(const [i,[x,y]] of (compositionCenters[d.type]||compositionCenters.ring).entries())add('Hovedstein',x,y,d.size,d.type==='earrings'?(i===0?'left':'right'):'both');
+ const place=(p,kind)=>{if(!p)return;const a=p.angle*Math.PI/180;for(const [i,[x,y,rx,ry]] of bands.entries()){if(d.type==='earrings'&&((p.side==='left'&&i===1)||(p.side==='right'&&i===0)))continue;add(kind,x+rx*Math.cos(a),y-ry*Math.sin(a),p.size,d.type==='earrings'?(i===0?'left':'right'):'both')}};
+ for(const p of d.components||[])place(p,'Ekstra stein');
+ for(const [key,kind] of [['enamelPanel','Emalje'],['engraving','Gravering'],['filigree','Filigran'],['forming','Metallforming'],['casting','Støpt dekor'],['customOrnament','Eget ornament']])place(d[key],kind);
+ for(const p of d.extraOrnaments||[])place(p,'Eget ornament');
+ return result
+}
+function compositionStudy(d){const features=compositionFeatures(d),w=features.reduce((s,p)=>s+p.r*p.r,0),center=w?{x:features.reduce((s,p)=>s+p.x*p.r*p.r,0)/w,y:features.reduce((s,p)=>s+p.y*p.r*p.r,0)/w}:null;
+ const left=features.reduce((s,p)=>s+(p.x<160?p.r*p.r:p.x===160?p.r*p.r/2:0),0),right=w-left;
+ const list=[d.customOrnament,...(d.extraOrnaments||[])].filter(Boolean),sides=d.type==='earrings'?['left','right']:['both'];
+ const rhythm=sides.map(side=>{const angles=list.filter(p=>side==='both'||p.side==='both'||p.side===side).map(p=>(p.angle%360+360)%360).sort((a,b)=>a-b);return {side,count:angles.length,gaps:angles.length<2?[]:angles.map((a,i)=>(i===angles.length-1?angles[0]+360:angles[i+1])-a)}});
+ return {features,center,left:left&&w?left/w:0,right:right&&w?right/w:0,rhythm,ratio:d.stone==='none'?null:2*d.size/d.width}
+}
+function compositionOverlay(d,svg,guide='all'){const s=compositionStudy(d);let marks='';const line=(x1,y1,x2,y2)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="#54758b" stroke-width=".9" stroke-dasharray="4 3"/>';
+ if(guide==='axis'||guide==='all')marks+='<g data-composition-guide="axis">'+line(160,0,160,240)+'</g>';
+ if(guide==='thirds'||guide==='all')marks+='<g data-composition-guide="thirds">'+line(320/3,0,320/3,240)+line(640/3,0,640/3,240)+line(0,80,320,80)+line(0,160,320,160)+'</g>';
+ if(guide==='focal'||guide==='all'){marks+='<g data-composition-guide="focal">'+s.features.map(p=>'<circle data-composition-focus="1" cx="'+p.x+'" cy="'+p.y+'" r="4" fill="none" stroke="#375b71" stroke-width="1.5"/>').join('')+(s.center?'<path data-composition-center="1" d="M'+(s.center.x-6)+' '+s.center.y+'h12M'+s.center.x+' '+(s.center.y-6)+'v12" stroke="#ad503a" stroke-width="2"/>':'')+'</g>'}
+ return svg.replace('</svg>',marks+'</svg>')
+}
+const compositionLessons=[
+{id:'balance',q:'Et asymmetrisk smykke kan likevel oppleves balansert. Hvorfor?',choices:['Visuell tyngde kan fordeles med form, størrelse og kontrast.','Begge sider må alltid ha samme antall steiner.','Asymmetri betyr at smykket er ødelagt.'],answer:0,why:'Balanse handler om opplevd fordeling, ikke nødvendigvis identiske sider.'},
+{id:'proportion',q:'Hva undersøker proporsjoner?',choices:['Kun smykkets pris.','Størrelsesforholdet mellom delene.','Kun fargen på metallet.'],answer:1,why:'Proporsjoner er forhold mellom dimensjoner, ikke absolutte mål alene.'},
+{id:'rhythm',q:'Hvordan skapes en variert rytme langs et bånd?',choices:['Fjern alle mellomrom.','Gjør alle dekorasjoner tilfeldige.','Gjenta en motivfamilie med bevisst variasjon i mellomrom.'],answer:2,why:'Repetisjon og variasjon kan gi en gjenkjennelig rytme.'},
+{id:'hierarchy',q:'Hvilket grep kan gjøre hovedsteinen til et tydelig fokuspunkt?',choices:['Gi den kontrast mot roligere omgivelser.','Gi alle elementer maksimal kontrast.','Skjul den bak dekor.'],answer:0,why:'Hierarki oppstår blant annet ved kontrast og forskjell i visuell vekt.'},
+{id:'contrast',q:'Hva er en mulig form for kontrast utover farge?',choices:['Identiske former og overflater.','Glatt mot strukturert overflate.','Bare samme metallfinhet.'],answer:1,why:'Kontrast kan være taktil, formmessig eller lyshetsbasert.'},
+{id:'space',q:'Hva kan skje når alle mellomrom fylles med ornamenter?',choices:['Smykket blir automatisk lettere.','Alle materialer blir sterkere.','Motivene kan miste tydelighet og hierarki.'],answer:2,why:'Negativt rom kan gi formene tydeligere avgrensning.'},
+{id:'guide',q:'Hva viser et tredelsrutenett?',choices:['Et hjelpemiddel til å undersøke plassering.','En obligatorisk regel for god kunst.','Et mål på fysisk tyngdepunkt.'],answer:0,why:'Hjelpelinjer er komposisjonsverktøy, ikke fasit.'},
+{id:'physical',q:'Hva kan en visuell komposisjonsstudie ikke dokumentere alene?',choices:['Om smykket har dekor.','Fysisk vektfordeling, passform og styrke.','Om det finnes en midtakse.'],answer:1,why:'Fysisk egnethet krever egne målinger og kontroller.'}
+];
+function compositionAnswer(id,index){const l=compositionLessons.find(q=>q.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
+const composition={guides:compositionGuides,features:compositionFeatures,study:compositionStudy,overlay:compositionOverlay,lessons:compositionLessons,answer:compositionAnswer};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition};
 })(globalThis);
