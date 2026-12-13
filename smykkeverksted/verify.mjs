@@ -756,7 +756,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -895,3 +895,29 @@ return checks;
 assert.equal(lex.entries.length,38);harmonyChecks++;
 assert.ok(html.includes('initHarmony();'));harmonyChecks++;
 console.log({harmonyChecks:harmonyChecks+harmonyBridgeChecks,presets:6,formalLearningPoints:293});
+
+const ornaments=lex.ornaments;
+let ornamentChecks=0;
+for(const motif of Object.keys(ornaments.motifs))for(const layout of Object.keys(ornaments.layouts))for(const count of [2,3,8,15,16])for(const rotation of [-180,0,73,180]){
+ const raw={motif,layout,count,rotation,points:[[0,0],[-1,.4],[0,1],[1,.4]],length:80,width:60,inner:20},g=ornaments.geometry(raw),svg=ornaments.render(raw);
+ assert.equal(g.length,layout==='mirror'?Math.floor(count/2)*2:count);
+ assert.ok(g.every(s=>s.points.every(p=>p.every(Number.isFinite))));
+ assert.equal((svg.match(/data-ornament-unit="/g)||[]).length,g.length);
+ assert.doesNotMatch(svg,/NaN|Infinity|undefined/);
+ if(layout==='mirror')for(let i=0;i<g.length;i+=2)for(let j=0;j<g[i].points.length;j++){const a=g[i].points[j],b=g[i+1].points[j];assert.ok(Math.abs(a[0]+b[0])<1e-9);assert.ok(Math.abs(a[1]-b[1])<1e-9)}
+ if(layout==='radial')for(let i=1;i<g.length;i++)for(let j=0;j<g[i].points.length;j++){const a=g[0].points[j],b=g[i].points[j];assert.ok(Math.abs(Math.hypot(...a)-Math.hypot(...b))<1e-8)}
+ ornamentChecks++;
+}
+const custom=ornaments.normalize({motif:'custom',points:[[0,0],[-.5,.5],[0,1]]});
+assert.deepEqual(ornaments.base(custom).points,custom.points);ornamentChecks++;
+assert.equal(ornaments.base({motif:'custom',points:[[0,0]]}).points.length,4);ornamentChecks++;
+assert.deepEqual(ornaments.normalize({points:[[2,2],[-3,-1],[NaN,0],['0',0]]}).points,[[1,1],[-1,0]]);ornamentChecks++;
+assert.equal(ornaments.normalize({points:Array.from({length:40},()=>[0,0])}).points.length,32);ornamentChecks++;
+assert.equal(ornaments.normalize({count:100,rotation:-300}).count,16);ornamentChecks++;
+assert.equal(ornaments.normalize({rotation:-300}).rotation,-180);ornamentChecks++;
+for(const motif of ['spiral','arc']){assert.equal(ornaments.base({motif}).closed,false);ornamentChecks++}
+for(const l of ornaments.lessons)for(let i=0;i<3;i++){assert.equal(ornaments.answer(l.id,i).correct,i===l.answer);ornamentChecks++}
+assert.equal(ornaments.answer('unknown',0),null);ornamentChecks++;
+assert.equal(lex.entries.length,38);ornamentChecks++;
+assert.ok(html.includes('initOrnaments();'));ornamentChecks++;
+console.log({ornamentChecks,motifs:7,layouts:3,optionalLessons:6});
