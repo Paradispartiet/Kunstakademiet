@@ -1335,7 +1335,7 @@ return checks;
 console.log({mountChecks});
 
 const illustratedArticles=artLibrary.images;
-assert.equal(illustratedArticles.length>=20,true);
+assert.equal(illustratedArticles.length>=28,true);
 assert.equal(new Set(illustratedArticles.map(x=>x.image)).size,illustratedArticles.length);
 for(const p of illustratedArticles){assert.ok(artLibrary.get(p.article));assert.ok(p.alt&&p.accession&&p.creator&&p.institution&&p.rights);assert.ok(p.image.startsWith('https://'));assert.ok(p.source.startsWith('https://'));assert.ok(artLibrary.imagesFor(p.article).some(x=>x.image===p.image));}
 assert.equal(artLibrary.imagesFor('qing').length>=2,true);
@@ -1346,7 +1346,13 @@ assert.ok(artLibrary.imagesFor('mughal').some(x=>x.objectId===56226&&x.rights.st
 assert.ok(artLibrary.imagesFor('rene-lalique').some(x=>x.accession==='57.936'&&x.rights.startsWith('CC0')));
 assert.ok(artLibrary.imagesFor('faberge').filter(x=>x.institution==='The Walters Art Museum').length>=2);
 assert.ok(artLibrary.imagesFor('islamic-geometry').some(x=>x.objectId===447085));
-for(const p of illustratedArticles){assert.ok(p.rights.startsWith('Public Domain')||p.rights.startsWith('CC0')||/^CC BY(?:-SA)? [234]\.0$/.test(p.rights));if(p.image.startsWith('https://upload.wikimedia.org/')){assert.ok(p.photographer&&p.licenseUrl&&p.changes);assert.ok(p.source.startsWith('https://commons.wikimedia.org/wiki/File:'));}}
+for(const p of illustratedArticles){assert.ok(p.rights.startsWith('Public Domain')||p.rights.startsWith('CC0')||/^CC BY(?:-SA)? (?:2\.[05]|3\.0|4\.0)$/.test(p.rights));if(/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(p.image)){assert.ok(p.photographer&&p.licenseUrl&&p.changes);assert.ok(p.source.startsWith('https://commons.wikimedia.org/wiki/File:'));}}
 
 for(const id of ['georg-jensen','david-andersen','bunadssolv','labradorite-flash','moonstone-glow','star-sapphire','ametrine-zones'])assert.ok(artLibrary.imagesFor(id).length>0);
 assert.ok(html.includes('license.href=p.licenseUrl'));assert.ok(html.includes("'Foto: '+p.photographer"));
+
+for(const id of ['opal-play','cat-eye','alexandrite-light','sami-risku','norwegian-rosemaling','japanese-seigaiha','celtic-interlace','art-deco-geometry'])assert.ok(artLibrary.imagesFor(id).length>0);
+assert.ok(artLibrary.imagesFor('japanese-seigaiha').some(p=>p.kind==='illustrasjon'&&p.photographer.includes('Shisma')));
+assert.ok(artLibrary.imagesFor('sami-risku').some(p=>p.accession==='NF.06725-057'));
+assert.ok(artLibrary.imagesFor('alexandrite-light').some(p=>p.alt.includes('ikke et kontrollert')));
+assert.ok(artLibrary.volumes.find(v=>v.id==='IV').ids.every(id=>artLibrary.imagesFor(id).length>0));
