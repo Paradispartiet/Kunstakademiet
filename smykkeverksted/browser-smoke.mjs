@@ -566,6 +566,30 @@ try{
   assert.ok((await page.locator('#atelierLessons article').first().locator('[role="status"]').textContent()).startsWith('Riktig!'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'atelier horizontal overflow');
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="design"]').click();
+  await page.locator('#businessLab summary').click();
+  await page.locator('#businessSource').selectOption({index:1});
+  await page.locator('#businessAdd').click();
+  assert.ok(await page.locator('#businessPhoto svg').count()>0);
+  await page.locator('#businessCustomer').fill('Øvingskunde A');
+  await page.locator('#businessQuantity').fill('2');
+  await page.locator('#businessDue').fill('2027-01-05');
+  await page.locator('#businessQuote').click();
+  const orderCard=page.locator('#businessOrders article').first();
+  await orderCard.getByRole('button',{name:'Aksepter tilbud'}).click();
+  assert.ok((await page.locator('#businessCalendar').textContent()).includes('2027-01-05'));
+  await orderCard.getByRole('button',{name:'Start produksjon'}).click();
+  await orderCard.getByRole('button',{name:'Marker levert'}).click();
+  const bsState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.business.state')));
+  assert.equal(bsState.products.length,1);assert.equal(bsState.orders[0].status,'delivered');
+  assert.equal(bsState.orders[0].quantity,2);
+  const bsDownload=page.waitForEvent('download');await page.locator('#businessExport').click();
+  const bsFile=await bsDownload;assert.equal(bsFile.suggestedFilename(),'smykkebedriften.json');
+  const bsData=JSON.parse((await readFile(await bsFile.path())).toString('utf8'));
+  assert.deepEqual(bsData.state,bsState);assert.equal(bsData.simulated,true);assert.equal(bsData.summary.delivered,1);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),atelierDesignBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'business horizontal overflow');
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
@@ -578,6 +602,7 @@ try{
   assert.equal(fullData.data['sets.saved'].length,1);
   assert.equal(fullData.data['ornament.library'].length,1);
   assert.deepEqual(fullData.data['atelier.state'],atelierState);
+  assert.deepEqual(fullData.data['business.state'],bsState);
   assert.equal(fullData.data['studio.draft'].extraOrnaments.length,2);
   assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
   const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
