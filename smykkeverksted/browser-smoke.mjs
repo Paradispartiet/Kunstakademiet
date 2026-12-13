@@ -37,7 +37,7 @@ try{
    const lessons=await studyPage.evaluate(()=>globalThis.JewelryLexicon.entries.map(e=>({id:e.id,title:e.title,answer:e.answer})));
    assert.equal(lessons.length,38);
    for(const e of lessons){
-    await studyPage.locator('#lexResults button').getByText(e.title,{exact:true}).click();
+    await studyPage.locator('#lexResults').getByRole('button',{name:e.title,exact:true}).click();
     const area=studyPage.locator('#lexArticle');
     assert.equal(await area.locator(':scope > h3').textContent(),e.title);
     const figures=area.locator('figure[data-individual-illustration],figure[data-individual-photo]');
