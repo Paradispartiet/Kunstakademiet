@@ -794,6 +794,12 @@ try{
   await page.locator('#gemClusterStones fieldset').nth(1).locator('select').first().selectOption('ruby');
   assert.ok((await page.locator('#gemClusterMaterials').textContent()).includes('Rubin'));
   const clusterBeforeTransfer=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
+  await page.locator('#gemClusterFit summary').click();
+  assert.ok((await page.locator('#gemClusterFitSummary').textContent()).includes('varsler mot øvrige elementer'));
+  assert.ok(await page.locator('#gemClusterFitPreview [data-construction-zone^="gemCluster:"]').count()>0);
+  await page.locator('#gemClusterFitSuggest').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),clusterBeforeTransfer);
+  await page.locator('#gemClusterFit summary').click();
   await page.locator('#gemClusterTransfer').click();
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-gem-cluster]').count()>0);
