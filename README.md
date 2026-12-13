@@ -132,3 +132,7 @@ GitHub-kjøring 49036369373: samlet regresjon og Chromium på 390×844, 834×119
 ## Fordypede materialprofiler
 
 13 eksisterende leksikonartikler (fem metaller og åtte edelstensmaterialer) har faglige designhensyn, GIA-kilder og egne frivillige flervalgscaser. Alle 38 eksisterende artikkel-ID-er og obligatoriske spørsmål er bevart; samlet utdanning har fortsatt 293 formelle læringspunkter. 137 isolerte kontrollscenarier bestått, inkludert søk i faglige case og forklaringer. Nye nettleserkontroller er lagt til. Dette er pedagogiske materialvurderinger, ikke fysisk sertifisering eller fremstillingsoppskrifter.
+
+## Materialatlas
+
+Smykkeleksikonet har nå et sammenligningsatlas med åtte edelstensmaterialer, seks smykkemetaller, tre skjematiske overflater og vektberegning ved likt volum for fire rene grunnstoffer. Gemmologiske intervaller er hentet fra GIA og tetthet for grunnstoffer fra Royal Society of Chemistry. Mohs-skalaen vises som ordinal, ikke lineær fysisk hardhet; brytningsindeks identifiserer ikke en stein alene. Skjematiske prøver er ikke fotografier, og grunnstofftetthet er ikke en legerings tetthet. 67 nye isolerte kontrollscenarier er bestått. Obligatoriske læringspunkter og eksisterende lagringsstruktur er uendret. Nettlesertest er lagt til, men må bekreftes separat.
