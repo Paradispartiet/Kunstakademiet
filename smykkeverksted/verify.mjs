@@ -757,7 +757,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();initProduction();initCalculation();initAtelier();initBusiness();initOperations();initMaster();initArtLibrary();initGemLight();initGemCluster();initSettingAcademy();initMountStudio();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -1364,3 +1364,41 @@ assert.ok(artLibrary.imagesFor('asante').some(p=>p.accession==='1935.310'&&p.rig
 assert.ok(artLibrary.imagesFor('arts-crafts').some(p=>p.accession==='1996.290'));
 for(const id of ['calder','gijs-bakker'])assert.ok(artLibrary.imagesFor(id).some(p=>p.role==='biografisk'));
 assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et smykkearbeid'));
+
+
+ // Individual illustration registry: coverage and integrity, independent of network.
+ const extractRegistry=name=>{
+  const marker='const '+name+'=Object.freeze(';
+  const start=html.indexOf(marker)+marker.length;
+  const end=html.indexOf(');\n',start);
+  assert.ok(start>=marker.length&&end>start);
+  return JSON.parse(html.slice(start,end));
+ };
+ const individualFigures=extractRegistry('individualStudyFigures');
+ const individualPhotos=extractRegistry('individualMaterialPhotos');
+ const lexKeys=new Set(lex.entries.map(e=>'lex:'+e.id));
+ assert.equal(lexKeys.size,38);
+ assert.equal(Object.keys(individualFigures).length,30);
+ assert.equal(Object.keys(individualPhotos).length,14);
+ for(const e of lex.entries)assert.ok(individualFigures['lex:'+e.id]||individualPhotos['lex:'+e.id],e.id+' missing individual illustration');
+ for(const [key,figure] of Object.entries(individualFigures)){
+  assert.ok(lexKeys.has(key)||/^practice:[0-3]$/.test(key));
+  assert.ok(figure.title&&figure.caption);
+  assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);
+  assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ for(const [key,p] of Object.entries(individualPhotos)){
+  assert.ok(lexKeys.has(key));
+  assert.ok(p.title&&p.alt&&p.credit&&p.rights&&p.caption&&p.changes);
+  assert.match(p.image,/^https:\/\/upload\.wikimedia\.org\//);
+  assert.match(p.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  assert.match(p.license,/^https:\/\/creativecommons\.org\//);
+ }
+ assert.equal(new Set(Object.values(individualPhotos).map(p=>p.image)).size,14);
+ for(const k of ['setting','technique','material','learning'])assert.equal((html.match(new RegExp('data-'+k+'-illustration=','g'))||[]).length,7);
+ for(let i=0;i<4;i++)assert.ok(individualFigures['practice:'+i]);
+ assert.equal(artLibrary.images.length,34);
+ const uniquePhotos=new Set([...artLibrary.images.map(p=>p.image),...Object.values(individualPhotos).map(p=>p.image)]);
+ assert.equal(uniquePhotos.size,46);
+ console.log({illustrationRegistryChecks:true,lexiconCoverage:38,practiceCoverage:4,uniqueImages:uniquePhotos.size+58,imagePlacements:106});
