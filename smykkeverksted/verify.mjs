@@ -1249,3 +1249,27 @@ for(let i=0;i<8;i++)assert.equal(gemLight.submit([],glAnswers.map((v,j)=>i===j?(
 assert.equal(gemLight.submit([],[]).status,'incomplete');assert.equal(gemLight.passed(['star']).length,0);gemLightChecks+=14;
 assert.ok(backupModel.isOptional('gemLight.state'));assert.ok(backupModel.isOptional('gemLight.passed'));assert.ok(html.includes("'gemLight.state':gemLightState"));assert.ok(html.includes("'gemLight.passed':gemLightPassed"));gemLightChecks+=4;
 console.log({gemLightChecks,studyMaterials:12,questions:8});
+
+const gemCluster=lex.gemCluster;let clusterChecks=0;
+for(const layout of Object.keys(gemCluster.layouts))for(const count of [3,5,7,12]){
+ const c=gemCluster.generate(layout,count,'opal','ruby'),r=gemCluster.report(c);
+ assert.equal(c.stones.length,count);assert.equal(r.count,count);assert.equal(Object.values(r.materials).reduce((a,b)=>a+b,0),count);assert.doesNotMatch(gemCluster.render(c),/NaN|undefined|Infinity/);clusterChecks+=4;
+ for(const angle of [-180,0,90]){assert.ok(gemCluster.positions({...c,angle}).every(x=>[x.x,x.y,x.size].every(Number.isFinite)));assert.equal(gemCluster.report({...c,angle}).overlaps.length,r.overlaps.length);clusterChecks+=2}
+ for(const side of ['left','right','both']){const plan=lex.production.plan({type:'earrings',metal:'silver',stone:'none',gemCluster:{...c,side}});assert.equal(plan.materials.filter(x=>x.detail.startsWith('Komposisjonsstein')).reduce((n,x)=>n+x.count,0),count*(side==='both'?2:1));clusterChecks++}
+}
+const gcAnswers=gemCluster.questions.map(q=>q.answer);
+assert.equal(gemCluster.submit([],gcAnswers).passed.length,6);assert.equal(gemCluster.passed(['focus']).length,0);clusterChecks+=2;
+for(let i=0;i<6;i++){assert.equal(gemCluster.submit([],gcAnswers.map((a,j)=>i===j?(a+1)%3:a)).status,'retry');clusterChecks++}
+assert.equal(gemCluster.report({stones:[{stone:'opal',x:0,y:0,size:5},{stone:'ruby',x:0,y:0,size:5}]}).overlaps.length,1);clusterChecks++;
+const clusterStudioChecks=new Function('localStorage','assert','portfolio','g',prefix+`
+let checks=0;
+for(const layout of Object.keys(g.layouts))for(const type of ['ring','pendant','earrings','bracelet'])for(const side of ['left','right','both']){
+ const d=normalize({...defaults,type,stone:'none',gemCluster:{...g.generate(layout,7,'opal','ruby'),side}});
+ assert.equal(d.gemCluster.stones.length,7);assert.ok(portfolio.validateDesign(d,defaults,options));assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);
+ const svg=render(d);assert.doesNotMatch(svg,/NaN|undefined|Infinity/);assert.equal((svg.match(/data-gem-cluster=/g)||[]).length,type==='earrings'&&side==='both'?2:1);
+ assert.ok(meshFor(d).every(x=>x.v.every(v=>v.every(Number.isFinite))));assert.doesNotMatch(render3d(d,35,25,1),/NaN|undefined|Infinity/);checks+=7;
+}
+return checks;
+`)({getItem:()=>null},assert,portfolio,gemCluster);
+assert.ok(backupModel.isOptional('gemCluster.state'));assert.ok(backupModel.isOptional('gemCluster.passed'));assert.ok(html.includes("'gemCluster.state':gemClusterState"));assert.ok(html.includes("'gemCluster.passed':gemClusterPassed"));
+console.log({clusterChecks,clusterStudioChecks,layouts:6,questions:6});
