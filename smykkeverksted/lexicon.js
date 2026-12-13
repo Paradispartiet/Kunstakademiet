@@ -1010,7 +1010,7 @@ function compositionFeatures(d){const bands=compositionBands[d.type]||compositio
 }
 function compositionContrast(d){const metal=harmonyMetals[d.metal]?.color,stone=harmonyStones[d.stone]?.color;if(!metal||!stone)return null;const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);const a=luminance(metal),b=luminance(stone);return {metal,stone,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}}
 function compositionStudy(d){const features=compositionFeatures(d),w=features.reduce((s,p)=>s+p.r*p.r,0),center=w?{x:features.reduce((s,p)=>s+p.x*p.r*p.r,0)/w,y:features.reduce((s,p)=>s+p.y*p.r*p.r,0)/w}:null;
- const left=features.reduce((s,p)=>s+(p.x<160?p.r*p.r:p.x===160?p.r*p.r/2:0),0),right=w-left;
+ const left=features.reduce((s,p)=>s+(Math.abs(p.x-160)<1e-8?p.r*p.r/2:p.x<160?p.r*p.r:0),0),right=w-left;
  const list=[d.customOrnament,...(d.extraOrnaments||[])].filter(Boolean),sides=d.type==='earrings'?['left','right']:['both'];
  const rhythm=sides.map(side=>{const angles=list.filter(p=>side==='both'||p.side==='both'||p.side===side).map(p=>(p.angle%360+360)%360).sort((a,b)=>a-b);return {side,count:angles.length,gaps:angles.length<2?[]:angles.map((a,i)=>(i===angles.length-1?angles[0]+360:angles[i+1])-a)}});
  return {features,center,left:left&&w?left/w:0,right:right&&w?right/w:0,rhythm,contrast:compositionContrast(d),ratio:d.stone==='none'?null:2*d.size/d.width}
