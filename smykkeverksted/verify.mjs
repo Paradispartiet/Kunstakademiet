@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+const lexSource=readFileSync(new URL('./lexicon.js',import.meta.url),'utf8');
+const lex=new Function(lexSource+';return globalThis.JewelryLexicon')();
 const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(script);
@@ -14,7 +16,7 @@ for(const type of Object.keys(options.type))for(const metal of Object.keys(optio
  }
  designs++;
 }
-assert.equal(designs,480);assert.equal(projections,1440);
+assert.equal(designs,1632);assert.equal(projections,4896);
 assert.equal(lessons.length,18);
 assert.deepEqual([0,1,2].map(i=>lessons.filter(l=>l.correct===i).length),[6,6,6]);
 assert.ok(lessons.every(l=>l.choices.length===3&&l.why&&l.choices[l.correct]));
@@ -49,8 +51,7 @@ assert.ok(html.includes('<script src="./bench.js"></script>'));
 assert.ok(html.includes('initBench();'));
 console.log({benchChecks,projects:bench.projects.length});
 
-const lexSource=readFileSync(new URL('./lexicon.js',import.meta.url),'utf8');
-const lex=new Function(lexSource+';return globalThis.JewelryLexicon')();
+
 assert.equal(lex.entries.length,38);
 assert.equal(new Set(lex.entries.map(e=>e.id)).size,38);
 assert.equal(lex.categories.length,6);
@@ -1210,3 +1211,26 @@ assert.equal(gemArt.length,8);assert.equal(gemArt.reduce((n,e)=>n+e.palette.leng
 for(const e of gemArt){assert.ok(e.palette.length>=3);assert.ok(e.palette.every(([name,hex])=>name&&/^#[0-9a-f]{6}$/i.test(hex)));assert.equal(e.sources.length,2);assert.ok(e.sources.every(([name,url])=>name&&url.startsWith('https://')));artLibraryChecks+=4;}
 assert.equal(artLibrary.volumes.length,4);assert.equal(artLibrary.status(artLibrary.volumes[2].ids).filter(v=>v.earned).length,1);artLibraryChecks+=5;
 console.log({artLibraryChecks,articles:32,questions:64,volumes:4});
+
+const expandedGemChecks=new Function('localStorage','assert','portfolio','lex',prefix+`
+let checks=0;
+assert.equal(Object.keys(options.stone).length,17);assert.equal(Object.keys(options.accent).length,17);checks+=2;
+for(const [id,g] of Object.entries(lex.studioGems)){
+ assert.equal(options.stone[id],g.name);assert.equal(lex.harmony.stones[id].name,g.name);checks+=2;
+ const plan=lex.production.plan({type:'earrings',metal:'silver',stone:id,setting:'bezel',components:[{stone:id,setting:'prong',side:'left'}]});
+ assert.equal(plan.materials.filter(x=>x.label===g.name).reduce((n,x)=>n+x.count,0),3);checks++;
+ for(const type of Object.keys(options.type))for(const cut of ['round','oval']){
+  const d=normalize({...defaults,type,stone:id,cut,accent:id,components:[{stone:id,cut,setting:'bezel',size:10,angle:45,side:'left'}]});
+  assert.equal(d.stone,id);assert.equal(d.components[0].stone,id);assert.equal(d.accent,id);
+  assert.ok(portfolio.validateDesign(d,defaults,options));
+  assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);
+  const f=meshFor(d);assert.ok(f.length&&f.every(x=>x.v.every(v=>v.every(Number.isFinite))));
+  const two=render(d);assert.doesNotMatch(two,/NaN|undefined|Infinity/);assert.doesNotMatch(render3d(d,35,25,1),/NaN|undefined|Infinity/);
+  if(g.shape==='cabochon')assert.ok(two.includes('data-slip="cabochon"'));
+  if(!['none','change'].includes(g.effect))assert.ok(two.includes('data-gem-effect="'+g.effect+'"'));
+  checks+=8+Number(g.shape==='cabochon')+Number(!['none','change'].includes(g.effect));
+ }
+}
+return checks;
+`)({getItem:()=>null},assert,portfolio,lex);
+console.log({expandedGemChecks,studioMaterials:16,newMaterials:12});
