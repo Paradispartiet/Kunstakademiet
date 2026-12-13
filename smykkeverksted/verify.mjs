@@ -1173,3 +1173,16 @@ assert.equal(master.status({...masterCtx,foundation:false},[])[0].ready,false);
 assert.equal(master.status(masterCtx,[])[1].ready,false);
 assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'master.passed':masterPassed"));assert.ok(html.includes('initMaster();'));masterChecks+=8;
 console.log({masterChecks,masterPoints:62,existingPoints:293});
+
+const artLibrary=globalThis.JewelryStyles.library;let artLibraryChecks=0;
+assert.equal(globalThis.JewelryStyles.entries.length,9);assert.equal(artLibrary.entries.length,8);assert.equal(new Set(artLibrary.entries.map(e=>e.id)).size,8);artLibraryChecks+=3;
+for(const e of artLibrary.entries){
+ assert.equal(globalThis.JewelryStyles.get(e.id),null);assert.ok(e.sources.every(s=>s[1].startsWith('https://')));
+ assert.ok(artLibrary.search(e.title).includes(e));assert.ok(artLibrary.search('',e.group).includes(e));assert.equal(artLibrary.submit([],e.id,[]).status,'incomplete');artLibraryChecks+=5;
+ const correct=e.questions.map(q=>q.answer);
+ for(let i=0;i<correct.length;i++){assert.equal(artLibrary.submit([],e.id,correct.map((v,j)=>i===j?(v+1)%3:v)).status,'retry');assert.equal(artLibrary.submit([],e.id,correct.map((v,j)=>i===j?-1:v)).status,'incomplete');artLibraryChecks+=2}
+ assert.deepEqual(artLibrary.submit([],e.id,correct).passed,[e.id]);assert.notEqual(artLibrary.template(e.id),e.design);assert.deepEqual(artLibrary.normalize([e.id,e.id,'bad']),[e.id]);artLibraryChecks+=3;
+}
+assert.equal(artLibrary.search('','Kunstnere').length,2);assert.equal(artLibrary.search('','Tradisjoner').length,6);assert.equal(artLibrary.search('zzzz').length,0);
+assert.ok(backupModel.isOptional('artLibrary.passed'));assert.ok(html.includes("'artLibrary.passed':artLibraryPassed"));assert.ok(html.includes('initArtLibrary();'));artLibraryChecks+=6;
+console.log({artLibraryChecks,articles:8,questions:16});
