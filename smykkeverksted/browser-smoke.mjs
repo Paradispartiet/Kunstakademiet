@@ -873,6 +873,7 @@ try{
   await page.route('https://collectionapi.metmuseum.org/**',route=>route.abort());
   await page.route('https://art.thewalters.org/images/art/**',route=>route.abort());
   await page.route('https://upload.wikimedia.org/**',route=>route.abort());
+  await page.route('https://thumb.wikimedia.org/**',route=>route.abort());
   await page.locator('[data-tab="styles"]').click();
   await page.locator('#artLibraryVolume').selectOption('all');
   await page.locator('#artLibraryGroup').selectOption('all');
@@ -897,6 +898,16 @@ try{
   assert.ok((await nordicGallery.textContent()).includes('CC BY 4.0'));
   assert.equal(await nordicGallery.getByRole('link',{name:'lisensvilkår',exact:false}).getAttribute('href'),'https://creativecommons.org/licenses/by/4.0/');
   await nordicGallery.getByText('Museumsbildet kunne ikke lastes.',{exact:false}).waitFor({state:'visible'});
+  await page.locator('#artLibrarySearch').fill('Japansk seigaiha');
+  const waveGallery=page.locator('[data-art-image-gallery="japanese-seigaiha"]');
+  await waveGallery.waitFor();
+  assert.ok((await waveGallery.textContent()).includes('Grafisk illustrasjon'));
+  assert.ok((await waveGallery.textContent()).includes('Illustrasjon: Shisma'));
+  await page.locator('#artLibrarySearch').fill('Samisk draktsølv');
+  const samiGallery=page.locator('[data-art-image-gallery="sami-risku"]');
+  await samiGallery.waitFor();
+  assert.ok((await samiGallery.textContent()).includes('NF.06725-057'));
+  assert.ok((await samiGallery.textContent()).includes('Ellisif Rannveig Wessel'));
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
