@@ -2,6 +2,7 @@
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
+const isOptional=k=>isNote(k)||k==='ornament.library';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -23,12 +24,13 @@ function registry(ctx){
  const models=[['beads',root.JewelryBeads,100],['lapidary',root.JewelryLapidary,0],['enamel',root.JewelryEnamel,100],['engraving',root.JewelryEngraving,100],['filigree',root.JewelryFiligree,100],['forming',root.JewelryForming,100],['casting',root.JewelryCasting,100],['chains',root.JewelryChains,100],['necklace',root.JewelryNecklace,50],['sets',root.JewelrySet,30]];
  for(const [key,m,max] of models){const norm=v=>m.normalize(v,ctx.normalize),valid=normalized(norm);check(key+'.draft',valid);if(max)check(key+'.saved',array(valid,max));check(key+'.passed',ids(m.passed))}
  check('gemology.passed',ids(root.JewelryGemology.normalize));check('curriculum.passed',ids(root.JewelryCurriculum.normalize));
+ check('ornament.library',array(normalized(root.JewelryLexicon.ornaments.normalize),50));
  check('home.last',v=>typeof v==='string'&&(v===''||!!root.JewelryHome.get(v)));
  for(const [p,entries] of [['lex.notes.',root.JewelryLexicon.entries],['styles.notes.',root.JewelryStyles.entries],['economy.notes.',root.JewelryEconomy.lessons],['gemology.notes.',[...root.JewelryGemology.modules,...root.JewelryGemology.cases]]])for(const e of entries)check(p+e.id,v=>typeof v==='string'&&v.length<=100000);
  for(let i=0;i<ctx.lessonCount;i++)check('notes.'+i,v=>typeof v==='string'&&v.length<=100000);
  return r;
 }
-function validate(data,r){if(!plain(data))return{ok:false,error:'Ugyldig datastruktur.'};for(const [k,v] of Object.entries(data)){try{if(!Object.hasOwn(r,k)||!r[k](v))return{ok:false,error:'Ugyldig eller ukjent felt: '+k}}catch{return{ok:false,error:'Ugyldig felt: '+k}}}for(const k of Object.keys(r).filter(k=>!isNote(k)))if(!Object.hasOwn(data,k))return{ok:false,error:'Mangler felt: '+k};return{ok:true,data}}
+function validate(data,r){if(!plain(data))return{ok:false,error:'Ugyldig datastruktur.'};for(const [k,v] of Object.entries(data)){try{if(!Object.hasOwn(r,k)||!r[k](v))return{ok:false,error:'Ugyldig eller ukjent felt: '+k}}catch{return{ok:false,error:'Ugyldig felt: '+k}}}for(const k of Object.keys(r).filter(k=>!isOptional(k)))if(!Object.hasOwn(data,k))return{ok:false,error:'Mangler felt: '+k};return{ok:true,data}}
 function serialize(data,r){const v=validate(data,r);if(!v.ok)return v;const text=JSON.stringify({schema,version,data});return new TextEncoder().encode(text).length>maxBytes?{ok:false,error:'Sikkerhetskopien overstiger 8 MiB.'}:{ok:true,text}}
 function parse(text,r){if(typeof text!=='string'||new TextEncoder().encode(text).length>maxBytes)return{ok:false,error:'Filen overstiger 8 MiB.'};let o;try{o=JSON.parse(text)}catch{return{ok:false,error:'Ugyldig JSON.'}}if(!plain(o)||o.schema!==schema||o.version!==version)return{ok:false,error:'Ukjent format eller versjon.'};return validate(o.data,r)}
 function summarize(data){return{keys:Object.keys(data).length,designs:data.portfolio?.length||0,necklaces:data['necklace.saved']?.length||0,sets:data['sets.saved']?.length||0,notes:Object.keys(data).filter(isNote).length}}
@@ -36,5 +38,5 @@ function restore(storage,data,r){const result=validate(data,r);if(!result.ok)ret
  const changed=[];try{for(const k of keys){const next=Object.hasOwn(data,k)?JSON.stringify(data[k]):null;if(next===before.get(k))continue;if(next===null)storage.removeItem(prefix+k);else storage.setItem(prefix+k,next);changed.push(k)}return{ok:true,changed:changed.length}}
  catch{let rollback=true;for(const k of changed.reverse()){try{const old=before.get(k);if(old===null)storage.removeItem(prefix+k);else storage.setItem(prefix+k,old)}catch{rollback=false}}return{ok:false,rollback,error:rollback?'Lagring mislyktes. Tidligere data gjenopprettet.':'Lagring og tilbakeføring mislyktes delvis. Behold sikkerhetskopien og ikke fortsett å redigere.'}}
 }
-root.JewelryBackup={schema,version,prefix,maxBytes,isNote,registry,validate,serialize,parse,summarize,restore};
+root.JewelryBackup={schema,version,prefix,maxBytes,isNote,isOptional,registry,validate,serialize,parse,summarize,restore};
 })(globalThis);
