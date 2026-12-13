@@ -356,6 +356,26 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'optical lab horizontal overflow');
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="lexicon"]').click();
+  await page.locator('#harmonyLab summary').click();
+  const harmonyProgress=await page.locator('#lexProgress').textContent();
+  await page.locator('#harmonyPreset').selectOption('granate');
+  assert.equal(await page.locator('#harmonyMetal').inputValue(),'rose');
+  assert.equal(await page.locator('#harmonySwatches .harmony-chip').count(),5);
+  assert.equal(await page.locator('#harmonyDesignPreview svg').count(),1);
+  assert.equal(await page.locator('#harmonyEnamelPreview svg').count(),1);
+  await page.locator('#harmonyApplyDesign').click();
+  assert.equal(await page.locator('#metal').inputValue(),'rose');
+  assert.equal(await page.locator('#stone').inputValue(),'ruby');
+  await page.locator('[data-tab="lexicon"]').click();
+  await page.locator('#harmonyApplyEnamel').click();
+  const harmonyEnamel=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.enamel.draft')));
+  assert.ok(harmonyEnamel.colors.every(c=>['red','purple'].includes(c)));
+  await page.locator('[data-tab="lexicon"]').click();
+  assert.equal(await page.locator('#lexProgress').textContent(),harmonyProgress);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'harmony horizontal overflow');
+  await page.locator('[data-tab="academy"]').click();
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
