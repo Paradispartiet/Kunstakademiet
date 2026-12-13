@@ -654,6 +654,30 @@ try{
    assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'master horizontal overflow');
   }finally{await masterContextTest.close()}
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="styles"]').click();
+  assert.equal(await page.locator('#artLibraryNav button').count(),8);
+  assert.ok(await page.locator('#artLibraryExport').isDisabled());
+  await page.locator('#artLibraryGroup').selectOption('Kunstnere');
+  assert.equal(await page.locator('#artLibraryNav button').count(),2);
+  await page.locator('#artLibrarySearch').fill('Calder');
+  await page.locator('#artLibraryNav').getByRole('button',{name:'Alexander Calder – bærbar skulptur'}).click();
+  assert.equal(await page.locator('#artLibraryArticle a').count(),2);
+  assert.ok(await page.locator('#artLibraryArticle svg').count()>0);
+  const libraryDraft=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
+  await page.locator('#artLibraryArticle fieldset').nth(0).locator('input').nth(1).check();
+  await page.locator('#artLibraryArticle fieldset').nth(1).locator('input').nth(1).check();
+  await page.locator('#artLibraryArticle').getByRole('button',{name:'Lever prøve'}).click();
+  assert.ok((await page.locator('#artLibraryArticle [role="status"]').textContent()).includes('1/2'));
+  assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('0 / 8'));
+  await page.locator('#artLibraryArticle').getByRole('button',{name:'Ny prøve'}).click();
+  await page.locator('#artLibraryArticle fieldset').nth(0).locator('input').nth(0).check();
+  await page.locator('#artLibraryArticle fieldset').nth(1).locator('input').nth(1).check();
+  await page.locator('#artLibraryArticle').getByRole('button',{name:'Lever prøve'}).click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.artLibrary.passed'))),['calder']);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),libraryDraft);
+  assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('2 / 16'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'art library horizontal overflow');
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
@@ -669,6 +693,7 @@ try{
   assert.deepEqual(fullData.data['business.state'],bsState);
   assert.deepEqual(fullData.data['operations.state'],opsState);
   assert.deepEqual(fullData.data['master.passed'],[]);
+  assert.deepEqual(fullData.data['artLibrary.passed'],['calder']);
   assert.equal(fullData.data['studio.draft'].extraOrnaments.length,2);
   assert.equal(Object.hasOwn(fullData.data,'unrelated.test'),false);
   const localBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
