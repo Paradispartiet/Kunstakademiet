@@ -1316,3 +1316,20 @@ for(let i=0;i<8;i++){const wrong=settingAnswers.map((v,j)=>i===j?(v+1)%3:v);asse
 assert.ok(backupModel.isOptional('settingAcademy.state'));assert.ok(backupModel.isOptional('settingAcademy.passed'));
 assert.ok(html.includes("'settingAcademy.state':settingStudyState"));assert.ok(html.includes("'settingAcademy.passed':settingStudyPassed"));settingChecks+=4;
 console.log({settingChecks,settingTypes:7,questions:8});
+
+const mountChecks=new Function('localStorage','assert','portfolio','lex',prefix+`
+let checks=0;
+const m=lex.mountStudio;
+for(const type of Object.keys(options.type))for(const stone of ['ruby','opal'])for(const setting of ['prong','bezel'])for(const count of [3,6,8]){
+ const mount=m.normalize({count,wall:.2,height:.4,angle:30}),d=normalize({...defaults,type,stone,setting,mount,components:[{stone:'ruby',cut:'round',setting,mount}],gemCluster:{stones:[{stone:'opal',setting,mount}]}});
+ assert.deepEqual(normalize(d),d);assert.ok(portfolio.validateDesign(d,defaults,options));assert.deepEqual(portfolio.parse(portfolio.exportText([d],normalize),defaults,options,normalize).designs,[d]);
+ const svg=render(d);assert.ok(svg.includes('data-custom-mount="'+setting+'"'));assert.doesNotMatch(svg,/NaN|undefined|Infinity/);
+ assert.ok(meshFor(d).every(x=>x.v.every(v=>v.every(Number.isFinite))));assert.doesNotMatch(render3d(d,35,25,1),/NaN|undefined|Infinity/);
+ assert.ok(lex.construction.zones(d).some(z=>z.key==='stone'&&Math.abs(z.r-m.radius(d))<1e-8));
+ assert.equal(portfolio.validateDesign({...d,mount:{...mount,count:99}},defaults,options),false);
+ const legacy=normalize({...defaults,type,stone,setting});assert.ok(!Object.hasOwn(legacy,'mount'));assert.ok(!render(legacy).includes('data-custom-mount'));
+ checks+=11;
+}
+return checks;
+`)({getItem:()=>null},assert,portfolio,lex);
+console.log({mountChecks});
