@@ -18,6 +18,69 @@ let browser;
 try{
  browser=await chromium.launch({headless:true});
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
+  // Dedicated context: test illustration navigation and quiz progress without
+  // altering the existing smoke test's initial learner state.
+  const illustrationContext=await browser.newContext({viewport});
+  try{
+   const studyPage=await illustrationContext.newPage(),illustrationErrors=[];
+   studyPage.on('pageerror',e=>illustrationErrors.push(String(e)));
+   // Deterministic transport fixtures: successful image response and blocked
+   // source response. This verifies browser rendering and fallback, not live CDN availability.
+   const seenImages=new Set();
+   await illustrationContext.route('https://upload.wikimedia.org/**',async route=>{
+    const requestUrl=route.request().url();seenImages.add(requestUrl);
+    if(requestUrl.endsWith('/Gold-crystals.jpg'))return route.abort('failed');
+    return route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="#999"/></svg>'});
+   });
+   await studyPage.goto(url);
+   await studyPage.locator('[data-tab="lexicon"]').click();
+   const lessons=await studyPage.evaluate(()=>globalThis.JewelryLexicon.entries.map(e=>({id:e.id,title:e.title,answer:e.answer})));
+   assert.equal(lessons.length,38);
+   for(const e of lessons){
+    await studyPage.locator('#lexResults button').getByText(e.title,{exact:true}).click();
+    const area=studyPage.locator('#lexArticle');
+    assert.equal(await area.locator(':scope > h3').textContent(),e.title);
+    const figures=area.locator('figure[data-individual-illustration],figure[data-individual-photo]');
+    assert.ok(await figures.count()>0,e.id+' must have an illustration');
+    for(const figure of await figures.all()){
+     assert.ok(await figure.isVisible());
+     assert.ok((await figure.locator('figcaption').textContent()).trim());
+     const id=await figure.getAttribute('data-individual-illustration')||await figure.getAttribute('data-individual-photo');
+     assert.equal(id,'lex:'+e.id);
+     await figure.scrollIntoViewIfNeeded();
+     const fits=await figure.evaluate(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2});
+     assert.ok(fits,e.id+' figure overflows article at '+viewport.width);
+     const svg=figure.locator('svg[role="img"]');
+     if(await svg.count())assert.ok(await svg.getAttribute('aria-label'));
+     const img=figure.locator('img');
+     if(await img.count()){
+      assert.ok(await img.getAttribute('alt'));
+      assert.ok(await figure.locator('a[href^="https://creativecommons.org/"]').count());
+      if(e.id==='gold'){
+       await figure.getByText('Bildet kunne ikke lastes.',{exact:false}).waitFor({state:'visible'});
+       assert.equal(await img.isVisible(),false);
+      }else{
+       await img.waitFor({state:'visible'});
+       await studyPage.waitForFunction(el=>el.complete&&el.naturalWidth>0,await img.elementHandle());
+      }
+     }
+    }
+    const choices=area.locator(':scope > .choices button');
+    assert.equal(await choices.count(),3);
+    await choices.nth((e.answer+1)%3).click();
+    assert.match(await area.locator(':scope > [role="status"]').textContent(),/Ikke riktig/);
+    await choices.nth(e.answer).click();
+    assert.match(await area.locator(':scope > [role="status"]').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#lexProgress').textContent(),/38 \/ 38/);
+   assert.equal(seenImages.size,14);
+   await studyPage.locator('[data-tab="practice"]').click();
+   assert.equal(await studyPage.locator('#challenges figure[data-individual-illustration]').count(),4);
+   await studyPage.locator('[data-tab="lexicon"]').click();
+   assert.match(await studyPage.locator('#lexProgress').textContent(),/38 \/ 38/);
+   assert.deepEqual(illustrationErrors,[]);
+   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 14 image routes (fixture)');
+  }finally{await illustrationContext.close()}
   const context=await browser.newContext({viewport,acceptDownloads:true});
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
