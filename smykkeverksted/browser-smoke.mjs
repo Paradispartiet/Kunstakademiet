@@ -87,15 +87,34 @@ try{
     assert.ok(await illustrations.count()>0);
     for(const figure of await illustrations.all()){
      assert.ok(await figure.isVisible());
-     assert.ok(await figure.locator('svg[role="img"]').count());
+     assert.ok(await figure.locator('svg[role="img"], img[alt]').count());
     }
     await area.locator(':scope > .choices button').nth(correct).click();
     assert.match(await area.locator(':scope > [role="status"]').textContent(),/Riktig!/);
     if(index<17)await area.getByRole('button',{name:'Neste leksjon',exact:true}).click();
    }
    assert.match(await studyPage.locator('#progressText').textContent(),/18 \/ 18/);
+   await studyPage.locator('[data-tab="gemology"]').click();
+   const gemModules=await studyPage.evaluate(()=>globalThis.JewelryGemology.modules.map(m=>({id:m.id,title:m.title,answer:m.answer})));
+   assert.equal(gemModules.length,18);
+   for(const module of gemModules){
+    await studyPage.locator('#gemNav').getByRole('button',{name:module.title,exact:true}).click();
+    const article=studyPage.locator('#gemArticle');
+    const figures=article.locator('[data-gem-study="'+module.id+'"] figure');
+    assert.ok(await figures.count()>0,module.id);
+    for(const figure of await figures.all()){
+     assert.ok(await figure.isVisible());
+     assert.ok(await figure.locator('svg[role="img"], img[alt]').count());
+     assert.ok(await figure.locator('figcaption').count());
+     const fits=await figure.evaluate(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2});
+     assert.ok(fits,module.id+' figure overflows');
+    }
+    await article.locator(':scope > .choices button').nth(module.answer).click();
+    assert.match(await article.locator('#gemFeedback').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#gemProgress').textContent(),/18 \/ 27/);
    assert.deepEqual(illustrationErrors,[]);
-   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 14 image routes (fixture)');
+   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
   const context=await browser.newContext({viewport,acceptDownloads:true});
   const page=await context.newPage(),errors=[];
