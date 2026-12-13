@@ -939,5 +939,25 @@ function atlasSwatch(kind,id,finish='polished'){
  return '<svg viewBox="0 0 120 80" role="img" aria-label="Skjematisk fasettstein"><path d="M26 12H94L108 35 60 70 12 35Z" fill="'+m.color+'" stroke="#38464a" stroke-width=".8"/><path d="M26 12L39 35 60 70 81 35 94 12M12 35H108M39 35L60 12 81 35" fill="none" stroke="#fff" opacity=".75"/><path d="M26 12L39 35 12 35ZM60 12L39 35 81 35Z" fill="#fff" opacity=".22"/><path d="M39 35L60 70 81 35Z" fill="#000" opacity=".15"/></svg>'
 }
 const atlas={gems:atlasGems,metals:atlasMetals,elements:atlasElements,finishes:atlasFinishes,get:atlasFind,mass:atlasMass,swatch:atlasSwatch};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas};
+
+const harmonyMetals={gold:{name:'Gult gull',color:'#ccab53'},silver:{name:'Sølv',color:'#c5d0d8'},rose:{name:'Roségull',color:'#d69c88'}};
+const harmonyStones={emerald:{name:'Smaragd',color:'#278f67'},ruby:{name:'Rubin',color:'#ad284e'},sapphire:{name:'Safir',color:'#355cb4'},diamond:{name:'Diamant',color:'#dbe9ef'},none:{name:'Ingen stein',color:null}};
+const harmonyPresets=[
+ {id:'botanica',name:'Botanica',note:'Grønt og turkis med varm metallramme.',metal:'gold',stone:'emerald',accent:'diamond',a:'green',b:'turquoise',pattern:'alternate'},
+ {id:'nordlys',name:'Nordlys',note:'Kjølig blågrønt med lys metallramme.',metal:'silver',stone:'sapphire',accent:'diamond',a:'blue',b:'turquoise',pattern:'alternate'},
+ {id:'granate',name:'Granate',note:'Rødt, fiolett og roségull.',metal:'rose',stone:'ruby',accent:'diamond',a:'red',b:'purple',pattern:'pairs'},
+ {id:'contrast',name:'Kontrast',note:'Rød og grønn fargekontrast med nøytral ramme.',metal:'silver',stone:'ruby',accent:'emerald',a:'red',b:'green',pattern:'alternate'},
+ {id:'sunset',name:'Solnedgang',note:'Varme rav-, rød- og gulltoner.',metal:'gold',stone:'ruby',accent:'none',a:'amber',b:'red',pattern:'pairs'},
+ {id:'nocturne',name:'Nocturne',note:'Mørk emalje og lys stein mot sølv.',metal:'silver',stone:'diamond',accent:'none',a:'black',b:'ivory',pattern:'alternate'}
+];
+const harmonyDefaults={metal:'gold',stone:'emerald',accent:'diamond',a:'green',b:'turquoise',pattern:'alternate'};
+const harmonyPatterns={alternate:'Vekselvis A/B',pairs:'To og to A/A/B/B',border:'A med B i ytterkant'};
+function harmonyNormalize(raw){const x=raw&&typeof raw==='object'?raw:{},palette=root.JewelryEnamel.palette,choose=(v,o,d)=>Object.hasOwn(o,v)?v:d;return {metal:choose(x.metal,harmonyMetals,'gold'),stone:choose(x.stone,harmonyStones,'emerald'),accent:choose(x.accent,harmonyStones,'diamond'),a:choose(x.a,palette,'green'),b:choose(x.b,palette,'turquoise'),pattern:choose(x.pattern,harmonyPatterns,'alternate')}}
+function harmonyHsl(hex){const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255),[r,g,b]=rgb,max=Math.max(...rgb),min=Math.min(...rgb),delta=max-min,l=(max+min)/2;let h=0;if(delta){h=max===r?(g-b)/delta:max===g?(b-r)/delta+2:(r-g)/delta+4;h=(h*60+360)%360}return {h,s:delta?delta/(1-Math.abs(2*l-1)):0,l}}
+function harmonyCompare(raw){const d=harmonyNormalize(raw),p=root.JewelryEnamel.palette,a=harmonyHsl(p[d.a].color),b=harmonyHsl(p[d.b].color),distance=Math.min(Math.abs(a.h-b.h),360-Math.abs(a.h-b.h)),neutral=a.s<.2||b.s<.2,relation=neutral?'noytral':distance<15?'naer':distance<=60?'analog':distance>=150?'motsetning':'kontrast';return {distance:neutral?null:distance,lightness:Math.abs(a.l-b.l),relation}}
+function harmonyEnamel(raw,base){const d=harmonyNormalize(raw),m=root.JewelryEnamel,e=m.normalize(base),n=e.colors.length;const colors=Array.from({length:n},(_,i)=>{if(d.pattern==='pairs')return Math.floor(i/2)%2?d.b:d.a;if(d.pattern==='border'){if(e.motif==='mosaic')return i<4||i>=12||i%4===0||i%4===3?d.b:d.a;return i===0||i===n-1?d.b:d.a}return i%2?d.b:d.a});return m.normalize({...e,colors})}
+function harmonyDesign(raw,base,normalizeDesign){const d=harmonyNormalize(raw);return normalizeDesign({...base,metal:d.metal,stone:d.stone,accent:d.accent})}
+function harmonySwatches(raw){const d=harmonyNormalize(raw),p=root.JewelryEnamel.palette;return [{role:'Metall',...harmonyMetals[d.metal]},{role:'Hovedstein',...harmonyStones[d.stone]},{role:'Aksentstein',...harmonyStones[d.accent]},{role:'Emalje A',...p[d.a]},{role:'Emalje B',...p[d.b]}]}
+const harmony={metals:harmonyMetals,stones:harmonyStones,presets:harmonyPresets,patterns:harmonyPatterns,defaults:harmonyDefaults,normalize:harmonyNormalize,hsl:harmonyHsl,compare:harmonyCompare,enamel:harmonyEnamel,design:harmonyDesign,swatches:harmonySwatches};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony};
 })(globalThis);
