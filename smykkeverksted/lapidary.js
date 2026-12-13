@@ -28,7 +28,7 @@ function answer(raw,id,index){const p=passed(raw),l=lessons.find(l=>l.id===id),c
 const labDefaults={material:'diamond',table:57,crown:34,pavilion:41,girdle:3,offset:0,angle:0,absorption:0,mode:'single'};
 function labNormalize(raw){const x=raw&&typeof raw==='object'?raw:{};return {material:Object.hasOwn(materials,x.material)?x.material:'diamond',table:clamp(x.table,40,75,57),crown:clamp(x.crown,15,55,34),pavilion:clamp(x.pavilion,20,60,41),girdle:clamp(x.girdle,1,8,3),offset:clamp(x.offset,-.9,.9,0),angle:clamp(x.angle,-50,50,0),absorption:clamp(x.absorption,0,.02,0),mode:x.mode==='bundle'?'bundle':'single'}}
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,s)=>[a[0]*s,a[1]*s],sub=(a,b)=>add(a,mul(b,-1)),cross=(a,b)=>a[0]*b[1]-a[1]*b[0],unit=a=>mul(a,1/Math.hypot(...a));
-function labProfile(raw){const d=labNormalize(raw),g=geometry({...d,style:'brilliant'}),t=d.table*.5,h=g.crownHeight,p=g.pavilionDepth,b=g.girdle;
+function labProfile(raw){const d=labNormalize(raw),g=geometry({...d,style:'brilliant'}),t=d.table*.5,h=g.crownHeight,p=g.pavilionDepth,b=d.girdle;
 return [[-t,-h],[t,-h],[50,0],[50,b],[0,b+p],[-50,b],[-50,0]]}
 function labInterface(direction,normal,n1,n2){const i=unit(direction),n=unit(normal),cos=Math.max(0,Math.min(1,-dot(i,n))),eta=n1/n2,k=1-eta*eta*(1-cos*cos),reflected=unit(add(i,mul(n,2*cos)));if(k< -1e-12)return {total:true,reflected,refracted:null,reflectance:1,incidence:deg(Math.acos(cos))};
 const ct=Math.sqrt(Math.max(0,k)),transmitted=unit(add(mul(i,eta),mul(n,eta*cos-ct))),ds=n1*cos+n2*ct,dp=n2*cos+n1*ct,rs=ds===0?1:((n1*cos-n2*ct)/ds)**2,rp=dp===0?1:((n2*cos-n1*ct)/dp)**2;
@@ -37,9 +37,10 @@ function labTrace(raw,offset){const d=labNormalize(raw),p=labProfile(d),ri=mater
 const rays=[{from:sub(entry,mul(incident,24)),to:entry,power:1,kind:'incoming'},{from:entry,to:add(entry,mul(first.reflected,22)),power:first.reflectance,kind:'surface'}],events=[{face:0,kind:'entry',incidence:first.incidence,reflectance:first.reflectance}],budget={surface:first.reflectance,top:0,side:0,absorption:0,remaining:0};
 let pos=entry,dir=first.refracted,power=1-first.reflectance;
 for(let bounce=0;bounce<18&&power>1e-6;bounce++){
- let hit=null;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],edge=sub(b,a),den=cross(dir,edge);if(Math.abs(den)<1e-10)continue;const delta=sub(a,pos),t=cross(delta,edge)/den,u=cross(delta,dir)/den;if(t>1e-6&&u>=-1e-9&&u<=1+1e-9&&(!hit||t<hit.t))hit={i,t,edge,point:add(pos,mul(dir,t))}}
+ let hit=null;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],edge=sub(b,a),den=cross(dir,edge);if(Math.abs(den)<1e-10)continue;const delta=sub(a,pos),t=cross(delta,edge)/den,u=cross(delta,dir)/den;if(t>1e-6&&u>=-1e-9&&u<=1+1e-9&&(!hit||t<hit.t))hit={i,t,u,edge,point:add(pos,mul(dir,t))}}
  if(!hit)break;
  const after=power*Math.exp(-d.absorption*hit.t);budget.absorption+=power-after;rays.push({from:pos,to:hit.point,power:after,kind:'internal'});
+ if(hit.u<1e-8||hit.u>1-1e-8){events.push({face:hit.i,kind:'corner'});power=after;break;}
  const n=unit([-hit.edge[1],hit.edge[0]]),s=labInterface(dir,n,ri,1),out=after*(1-s.reflectance),kind=s.total?'total':'split';
  events.push({face:hit.i,kind,incidence:s.incidence,reflectance:s.reflectance});
  if(out>1e-9&&s.refracted){const zone=hit.i===0||hit.i===1||hit.i===6?'top':'side';budget[zone]+=out;rays.push({from:hit.point,to:add(hit.point,mul(s.refracted,25)),power:out,kind:zone})}
