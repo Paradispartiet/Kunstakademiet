@@ -1273,3 +1273,26 @@ return checks;
 `)({getItem:()=>null},assert,portfolio,gemCluster);
 assert.ok(backupModel.isOptional('gemCluster.state'));assert.ok(backupModel.isOptional('gemCluster.passed'));assert.ok(html.includes("'gemCluster.state':gemClusterState"));assert.ok(html.includes("'gemCluster.passed':gemClusterPassed"));
 console.log({clusterChecks,clusterStudioChecks,layouts:6,questions:6});
+
+const clusterFitChecks=new Function('localStorage','assert','m',prefix+`
+let checks=0;
+for(const type of Object.keys(options.type))for(const side of ['left','right','both'])for(const layout of Object.keys(m.gemCluster.layouts)){
+ const d=normalize({...defaults,type,gemCluster:{...m.gemCluster.generate(layout,7,'opal','ruby'),side}}),r=m.construction.clusterReport(d,2),copy=JSON.stringify(d);
+ assert.equal(r.clusterCount,type==='earrings'&&side==='both'?14:7);
+ assert.ok(r.external.length>0);
+ assert.ok(r.internal.every(p=>p.a.startsWith('gemCluster:')&&p.b.startsWith('gemCluster:')));
+ assert.ok(r.external.every(p=>p.a.startsWith('gemCluster:')!==p.b.startsWith('gemCluster:')));
+ assert.ok(r.pairs.every(p=>r.zones.find(z=>z.id===p.a).side===r.zones.find(z=>z.id===p.b).side));
+ const svg=m.construction.overlay(d,render(d),2);
+ assert.equal((svg.match(/data-construction-zone="gemCluster:/g)||[]).length,r.clusterCount);assert.doesNotMatch(svg,/NaN|undefined|Infinity/);
+ const next=m.construction.clusterSuggest(d,2,normalize);assert.equal(JSON.stringify(d),copy);
+ if(next){assert.deepEqual({...next.design,gemCluster:null},{...d,gemCluster:null});assert.ok(next.after.external+next.after.outside<=next.before.external+next.before.outside);checks+=2}
+ checks+=8;
+}
+const out=m.construction.clusterReport(normalize({...defaults,stone:'none',gemCluster:{stones:[{stone:'opal',x:50,y:50,size:20}],scale:1.2}}),2);
+assert.equal(out.outside.length,1);
+assert.equal(m.construction.clusterReport(normalize(defaults),2).clusterCount,0);
+assert.equal(m.construction.clusterSuggest(normalize(defaults),2,normalize),null);
+return checks+3;
+`)({getItem:()=>null},assert,lex);
+console.log({clusterFitChecks});
