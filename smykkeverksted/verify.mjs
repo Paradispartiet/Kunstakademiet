@@ -1333,3 +1333,11 @@ for(const type of Object.keys(options.type))for(const stone of ['ruby','opal'])f
 return checks;
 `)({getItem:()=>null},assert,portfolio,lex);
 console.log({mountChecks});
+
+const illustratedArticles=artLibrary.images;
+assert.equal(illustratedArticles.length>=8,true);
+assert.equal(new Set(illustratedArticles.map(x=>x.image)).size,illustratedArticles.length);
+for(const p of illustratedArticles){assert.ok(artLibrary.get(p.article));assert.ok(p.alt&&p.accession&&p.creator&&p.institution&&p.rights);assert.ok(p.image.startsWith('https://'));assert.ok(p.source.startsWith('https://'));assert.ok(artLibrary.imagesFor(p.article).some(x=>x.image===p.image));}
+assert.equal(artLibrary.imagesFor('qing').length>=2,true);
+assert.ok(html.includes('dataset.artImageGallery'));assert.ok(html.includes('img.onerror'));assert.ok(html.includes('img.alt=p.alt'));
+console.log({museumPhotographs:illustratedArticles.length,illustratedArticles:new Set(illustratedArticles.map(x=>x.article)).size});
