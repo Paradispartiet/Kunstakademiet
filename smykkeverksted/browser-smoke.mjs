@@ -315,6 +315,26 @@ try{
   await materialCase.locator('button').nth(2).click();
   assert.ok((await materialCase.locator('..').locator('[role="status"]').textContent()).startsWith('Riktig!'));
   assert.equal(await page.locator('#lexProgress').textContent(),materialBefore);
+  await page.locator('#materialAtlas summary').click();
+  assert.equal(await page.locator('#atlasCompare [data-atlas-material]').count(),2);
+  assert.equal(await page.locator('#atlasCompare [data-atlas-material="diamond"]').count(),1);
+  await page.locator('#atlasRight').selectOption('opal');
+  assert.ok((await page.locator('#atlasProperties').textContent()).includes('Brytningsindeks'));
+  assert.ok((await page.locator('#atlasProperties').textContent()).includes('5–6,5'));
+  await page.locator('#atlasKind').selectOption('metal');
+  await page.locator('#atlasRight').selectOption('rose');
+  const atlasPolished=await page.locator('#atlasCompare').innerHTML();
+  await page.locator('#atlasFinish').selectOption('brushed');
+  assert.notEqual(await page.locator('#atlasCompare').innerHTML(),atlasPolished);
+  assert.equal(await page.locator('#atlasMass [data-atlas-element]').count(),4);
+  assert.ok((await page.locator('#atlasMass [data-atlas-element="Pt"]').textContent()).includes('10,75 g'));
+  await page.locator('#atlasVolume').fill('1');
+  assert.ok((await page.locator('#atlasMass [data-atlas-element="Pt"]').textContent()).includes('21,5 g'));
+  await page.locator('#atlasCompare [data-atlas-material="rose"] button').click();
+  assert.ok((await page.locator('#lexArticle').textContent()).includes('Roségull'));
+  assert.equal(await page.locator('#lexProgress').textContent(),materialBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'atlas horizontal overflow');
+
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
