@@ -1296,3 +1296,23 @@ assert.equal(m.construction.clusterSuggest(normalize(defaults),2,normalize),null
 return checks+3;
 `)({getItem:()=>null},assert,lex);
 console.log({clusterFitChecks});
+
+const settingAcademy=lex.settingAcademy;
+let settingChecks=0;
+assert.equal(Object.keys(settingAcademy.types).length,7);assert.equal(settingAcademy.questions.length,8);settingChecks+=2;
+for(const type of Object.keys(settingAcademy.types))for(const count of [3,7,12])for(const radius of [10,24])for(const gap of [0,8]){
+ const d=settingAcademy.normalize({type,count,radius,gap}),g=settingAcademy.geometry(d),copy=JSON.stringify(d);
+ assert.deepEqual(settingAcademy.normalize(d),d);
+ assert.ok(g.stones.every(p=>[p.x,p.y,p.r].every(Number.isFinite)));
+ assert.equal(g.stones.length,type==='halo'?d.count+1:['prong','bezel','tension'].includes(type)?1:d.count);
+ assert.equal(g.prongs.length,type==='prong'?d.count:0);
+ for(const view of ['top','side']){const svg=settingAcademy.render(d,view);assert.ok(svg.includes('<svg'));assert.doesNotMatch(svg,/NaN|undefined|Infinity/)}
+ assert.equal(JSON.stringify(d),copy);settingChecks+=7;
+}
+const settingAnswers=settingAcademy.questions.map(q=>q.answer),settingEarned=settingAcademy.questions.map(q=>q.id);
+assert.deepEqual(settingAcademy.submit([],settingAnswers).passed,settingEarned);
+assert.equal(settingAcademy.submit([],[]).status,'incomplete');settingChecks+=2;
+for(let i=0;i<8;i++){const wrong=settingAnswers.map((v,j)=>i===j?(v+1)%3:v);assert.equal(settingAcademy.submit([],wrong).status,'retry');assert.deepEqual(settingAcademy.submit(settingEarned,wrong).passed,settingEarned);settingChecks+=2}
+assert.ok(backupModel.isOptional('settingAcademy.state'));assert.ok(backupModel.isOptional('settingAcademy.passed'));
+assert.ok(html.includes("'settingAcademy.state':settingStudyState"));assert.ok(html.includes("'settingAcademy.passed':settingStudyPassed"));settingChecks+=4;
+console.log({settingChecks,settingTypes:7,questions:8});
