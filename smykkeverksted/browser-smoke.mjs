@@ -113,8 +113,31 @@ try{
     assert.match(await article.locator('#gemFeedback').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#gemProgress').textContent(),/18 \/ 27/);
+   const gemLevels=await studyPage.evaluate(()=>globalThis.JewelryGemology.levels.map(l=>l.cases.map(id=>{const c=globalThis.JewelryGemology.get(id);return {id,title:c.title,answer:c.answer}})));
+   for(const level of gemLevels)for(const c of level){
+    await studyPage.locator('#gemNav').getByRole('button',{name:c.title,exact:true}).click();
+    const article=studyPage.locator('#gemArticle');
+    const figure=article.locator('figure[data-review-illustration="'+c.id+'"]');
+    assert.ok(await figure.isVisible());
+    assert.ok(await figure.locator('svg[role="img"]').getAttribute('aria-label'));
+    await article.locator(':scope > .choices button').nth(c.answer).click();
+    assert.match(await article.locator('#gemFeedback').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#gemProgress').textContent(),/27 \/ 27/);
+   await studyPage.locator('[data-tab="lapidary"]').click();
+   const lapLessons=await studyPage.evaluate(()=>globalThis.JewelryLapidary.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
+   for(const l of lapLessons){
+    await studyPage.locator('#lapNav').getByRole('button',{name:l.title,exact:true}).click();
+    const article=studyPage.locator('#lapLesson');
+    const figure=article.locator('figure[data-review-illustration="lap:'+l.id+'"]');
+    assert.ok(await figure.isVisible());
+    assert.ok(await figure.locator('svg[role="img"]').count());
+    await article.locator(':scope > .choices button').nth(l.answer).click();
+    assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#lapProgress').textContent(),/8 \/ 11/);
    assert.deepEqual(illustrationErrors,[]);
-   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 14 image routes (fixture)');
+   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
   const context=await browser.newContext({viewport,acceptDownloads:true});
   const page=await context.newPage(),errors=[];
@@ -760,7 +783,8 @@ try{
   assert.equal(await page.locator('#artLibraryNav button').count(),2);
   await page.locator('#artLibrarySearch').fill('Calder');
   await page.locator('#artLibraryNav').getByRole('button',{name:'Alexander Calder – bærbar skulptur'}).click();
-  assert.equal(await page.locator('#artLibraryArticle a').count(),2);
+  assert.equal(await page.locator('#artLibraryArticle a').count(),7);
+  assert.equal(await page.locator('[data-art-work-references="calder"] a').count(),2);
   assert.ok(await page.locator('#artLibraryArticle svg').count()>0);
   const libraryDraft=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#artLibraryArticle fieldset').nth(0).locator('input').nth(1).check();
