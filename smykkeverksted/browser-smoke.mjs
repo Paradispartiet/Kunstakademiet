@@ -337,6 +337,25 @@ try{
 
   await page.locator('[data-tab="academy"]').click();
   await page.locator('[data-tab="home"]').click();
+  await page.locator('[data-tab="lapidary"]').click();
+  const opticalBefore=await page.locator('#lapProgress').textContent();
+  const slipBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.lapidary.draft'));
+  await page.locator('#opticalLab summary').click();
+  await page.locator('#optMode').selectOption('bundle');
+  assert.equal(await page.locator('#optPreview [data-optical-ray="incoming"]').count(),5);
+  await page.locator('#optMaterial').selectOption('quartz');
+  assert.ok((await page.locator('#optCritical').textContent()).includes('1,545'));
+  await page.locator('#opt-pavilion').fill('35');
+  await page.locator('#opt-absorption').fill('0.01');
+  assert.equal(await page.locator('#optBudget [data-opt-budget]').count(),5);
+  assert.ok(await page.locator('#optBudget progress').evaluateAll(els=>Math.abs(els.reduce((s,v)=>s+v.value,0)-1)<1e-8));
+  const opticalDownload=page.waitForEvent('download');await page.locator('#optExport').click();
+  assert.equal((await opticalDownload).suggestedFilename(),'optisk-lysdiagram.svg');
+  assert.equal(await page.locator('#lapProgress').textContent(),opticalBefore);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.lapidary.draft')),slipBefore);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'optical lab horizontal overflow');
+  await page.locator('[data-tab="academy"]').click();
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
