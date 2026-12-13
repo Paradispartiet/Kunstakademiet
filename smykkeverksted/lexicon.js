@@ -959,5 +959,41 @@ function harmonyEnamel(raw,base){const d=harmonyNormalize(raw),m=root.JewelryEna
 function harmonyDesign(raw,base,normalizeDesign){const d=harmonyNormalize(raw);return normalizeDesign({...base,metal:d.metal,stone:d.stone,accent:d.accent})}
 function harmonySwatches(raw){const d=harmonyNormalize(raw),p=root.JewelryEnamel.palette;return [{role:'Metall',...harmonyMetals[d.metal]},{role:'Hovedstein',...harmonyStones[d.stone]},{role:'Aksentstein',...harmonyStones[d.accent]},{role:'Emalje A',...p[d.a]},{role:'Emalje B',...p[d.b]}]}
 const harmony={metals:harmonyMetals,stones:harmonyStones,presets:harmonyPresets,patterns:harmonyPatterns,defaults:harmonyDefaults,normalize:harmonyNormalize,hsl:harmonyHsl,compare:harmonyCompare,enamel:harmonyEnamel,design:harmonyDesign,swatches:harmonySwatches};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony};
+
+const ornamentMotifs={petal:'Kronblad',leaf:'Blad',diamond:'Rombe',arc:'Bue',spiral:'Spiral',star:'Stjernespiss',custom:'Egen vektorform'};
+const ornamentLayouts={radial:'Rotasjonssymmetri',mirror:'Speilsymmetri',border:'Friserytme'};
+const ornamentDefaults={motif:'petal',layout:'radial',count:8,length:72,width:36,rotation:0,inner:14,metal:'gold',color:'green',fill:true,points:[]};
+function ornamentNormalize(raw){const x=raw&&typeof raw==='object'?raw:{},num=(v,min,max,def)=>v!==null&&v!==''&&Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):def,choose=(v,o,d)=>Object.hasOwn(o,v)?v:d,palette=root.JewelryEnamel.palette;
+ const points=Array.isArray(x.points)?x.points.slice(0,32).filter(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==='number'&&Number.isFinite(v))).map(([a,b])=>[num(a,-1,1,0),num(b,0,1,0)]):[];
+ return {motif:choose(x.motif,ornamentMotifs,'petal'),layout:choose(x.layout,ornamentLayouts,'radial'),count:Math.round(num(x.count,2,16,8)),length:num(x.length,30,80,72),width:num(x.width,12,60,36),rotation:num(x.rotation,-180,180,0),inner:num(x.inner,0,20,14),metal:choose(x.metal,harmonyMetals,'gold'),color:choose(x.color,palette,'green'),fill:x.fill!==false,points}}
+function ornamentBase(raw){const d=ornamentNormalize(raw),path=[];const push=(x,y)=>path.push([x,y]);const n=40;
+ if(d.motif==='custom')return {points:d.points.length>=3?d.points:[[0,0],[-.8,.5],[0,1],[.8,.5]],closed:true};
+ if(d.motif==='diamond')return {points:[[0,0],[-1,.5],[0,1],[1,.5]],closed:true};
+ if(d.motif==='star')return {points:[[0,0],[-.45,.28],[-1,.35],[-.35,.58],[0,1],[.35,.58],[1,.35],[.45,.28]],closed:true};
+ if(d.motif==='spiral'){for(let i=0;i<=n;i++){const t=i/n,a=t*3*Math.PI;push(t*Math.sin(a),.5+t*.5*Math.cos(a))}return{points:path,closed:false}}
+ if(d.motif==='arc'){for(let i=0;i<=n;i++){const a=Math.PI*i/n;push(Math.cos(a),Math.sin(a))}return{points:path,closed:false}}
+ for(let i=0;i<=n;i++){const a=2*Math.PI*i/n,t=(1-Math.cos(a))/2;push(Math.sin(a)*(d.motif==='leaf'?.68+.32*t:1),t)}
+ return {points:path,closed:true}
+}
+function ornamentGeometry(raw){const d=ornamentNormalize(raw),b=ornamentBase(d),rot=d.rotation*Math.PI/180,items=[];
+ const transform=(x,y,a,tx,ty)=>[tx+x*Math.cos(a)-y*Math.sin(a),ty+x*Math.sin(a)+y*Math.cos(a)];
+ if(d.layout==='radial'){for(let i=0;i<d.count;i++){const a=rot+i*2*Math.PI/d.count;items.push({points:b.points.map(([x,y])=>transform(x*d.width*.5,d.inner+y*d.length,a,0,0)),closed:b.closed})}}
+ else if(d.layout==='mirror'){const n=Math.max(1,Math.floor(d.count/2)),step=70/n;for(let i=0;i<n;i++)for(const sign of [-1,1])items.push({points:b.points.map(([x,y])=>{const [u,v]=transform(x*d.width*.32,y*d.length*.7,rot,(i+.5)*step,0);return[sign*u,v-25]}),closed:b.closed})}
+ else{const step=180/d.count;for(let i=0;i<d.count;i++)items.push({points:b.points.map(([x,y])=>transform(x*Math.min(step*.43,d.width*.5),y*d.length*.55,rot,-90+step*(i+.5),-20)),closed:b.closed})}
+ return items
+}
+function ornamentRender(raw){const d=ornamentNormalize(raw),g=ornamentGeometry(d),metal=harmonyMetals[d.metal].color,color=root.JewelryEnamel.palette[d.color].color,all=g.flatMap(s=>s.points),max=Math.max(1,...all.flatMap(p=>p.map(Math.abs))),scale=Math.min(1,104/max),at=([x,y])=>[120+x*scale,120-y*scale].map(v=>v.toFixed(3)).join(' ');
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-label="Egen ornamentstudie"><rect width="240" height="260" rx="8" fill="#f3eee3"/><circle cx="120" cy="120" r="108" fill="#fffdf8" stroke="'+metal+'" stroke-width="1.2"/>'+g.map((p,i)=>'<path data-ornament-unit="'+i+'" d="M'+p.points.map(at).join(' L')+(p.closed?' Z':'')+'" fill="'+(p.closed&&d.fill?color:'none')+'" fill-opacity=".72" stroke="'+metal+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>').join('')+'<text x="120" y="251" text-anchor="middle" font-size="9" fill="#675d4e">Konseptuell ornamentstudie</text></svg>'
+}
+const ornamentLessons=[
+ {id:'rotation',q:'Hva kjennetegner rotasjonssymmetri?',choices:['En form gjentas rundt et sentrum','En tilfeldig fargeendring','Alle linjer må være rette'],answer:0,why:'Gjentakelsen skjer ved rotasjon om et sentrum.'},
+ {id:'mirror',q:'Hva innebærer speilsymmetri?',choices:['Alle deler har ulik størrelse','Motivet speiles over en akse','Motivet roteres uten speiling'],answer:1,why:'Tilsvarende punkter ligger på motsatte sider av speilaksen.'},
+ {id:'frieze',q:'Hva skaper rytme i en frise?',choices:['Bare steinens hardhet','Bare metallvalget','Gjentakelse langs en retning'],answer:2,why:'Friserytmen bygger på gjentakelse av en enhet langs en retning.'},
+ {id:'negative-space',q:'Hva er negativt rom i en ornamentkomposisjon?',choices:['Rommet omkring og mellom formene','Kun en mørk metallfarge','En beregnet materialpris'],answer:0,why:'Mellomrommene er en aktiv del av komposisjonen.'},
+ {id:'variation',q:'Hvordan kan et repetert motiv varieres?',choices:['Bare ved å fjerne hele motivet','Gjennom skala, retning og mellomrom','Bare gjennom mineralidentifikasjon'],answer:1,why:'Flere visuelle parametere kan variere uten at motivfamilien forsvinner.'},
+ {id:'construction',q:'Hva må kontrolleres før et digitalt ornament produseres fysisk?',choices:['Kun fargen','Bare antall repetisjoner','Forbindelser, dimensjoner og materialets egenskaper'],answer:2,why:'En visuell komposisjon dokumenterer ikke konstruksjonens holdbarhet.'}
+];
+function ornamentAnswer(id,index){const l=ornamentLessons.find(l=>l.id===id);return l&&Number.isInteger(index)&&index>=0&&index<l.choices.length?{correct:index===l.answer,why:l.why}:null}
+const ornaments={motifs:ornamentMotifs,layouts:ornamentLayouts,defaults:ornamentDefaults,normalize:ornamentNormalize,base:ornamentBase,geometry:ornamentGeometry,render:ornamentRender,lessons:ornamentLessons,answer:ornamentAnswer};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments};
 })(globalThis);
