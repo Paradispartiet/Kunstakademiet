@@ -1033,5 +1033,38 @@ const compositionLessons=[
 ];
 function compositionAnswer(id,index){const l=compositionLessons.find(q=>q.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
 const composition={guides:compositionGuides,features:compositionFeatures,study:compositionStudy,contrast:compositionContrast,overlay:compositionOverlay,lessons:compositionLessons,answer:compositionAnswer};
-root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition};
+
+const constructionLimits={components:[5,20],parts:[4,14],enamelPanel:[8,25],engraving:[8,25],filigree:[8,25],forming:[8,25],casting:[8,25],customOrnament:[8,25],extraOrnaments:[8,25]};
+function constructionZones(d){const out=[],bands=compositionBands[d.type]||compositionBands.ring;
+ const add=(key,index,side,x,y,r,label,movable)=>out.push({id:key+':'+index+':'+side,key,index,side,x,y,r,label,movable});
+ if(d.stone!=='none')for(const [i,[x,y]] of (compositionCenters[d.type]||compositionCenters.ring).entries())add('stone',i,d.type==='earrings'?(i?'right':'left'):'both',x,y,d.size+3,'Hovedstein '+(i+1),false);
+ function place(p,key,index,label,r){if(!p)return;const a=p.angle*Math.PI/180;for(const [i,[x,y,rx,ry]] of bands.entries()){const side=d.type==='earrings'?(i?'right':'left'):'both';if(side!=='both'&&p.side!=='both'&&p.side!==side)continue;add(key,index,side,x+rx*Math.cos(a),y-ry*Math.sin(a),r,label+(side==='left'?' (V)':side==='right'?' (H)':''),true)}}
+ for(const [i,p] of (d.components||[]).entries())place(p,'components',i,'Ekstra stein '+(i+1),p.size+3);
+ for(const [i,p] of (d.parts||[]).entries()){const scale={link:.85,connector:.55,chain:1.5,clasp:1.1,pearl:.6,charm:1.7}[p.kind]||1;place(p,'parts',i,'Komponent '+(i+1)+' · '+p.kind,p.size*scale+2)}
+ for(const [key,label,scale] of [['enamelPanel','Emalje',Math.SQRT2],['engraving','Gravering',Math.SQRT2],['filigree','Filigran',Math.SQRT2],['forming','Metallforming',Math.SQRT2],['casting','Støpt dekor',Math.SQRT2],['customOrnament','Ornament 1',Math.SQRT2]])if(d[key])place(d[key],key,0,label,d[key].size*scale+1);
+ for(const [i,p] of (d.extraOrnaments||[]).entries())place(p,'extraOrnaments',i,'Ornament '+(i+2),p.size*Math.SQRT2+1);
+ return out
+}
+function constructionStudy(d,clearance=2){const zones=constructionZones(d),threshold=Number.isFinite(Number(clearance))?Math.max(0,Math.min(12,Number(clearance))):2,pairs=[];let tested=0;
+ for(let i=0;i<zones.length;i++)for(let j=i+1;j<zones.length;j++){const a=zones[i],b=zones[j];if(a.side!==b.side)continue;const gap=Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r;tested++;if(gap<threshold-1e-8)pairs.push({a:a.id,b:b.id,gap,status:gap< -1e-8?'overlap':'near'})}
+ pairs.sort((a,b)=>a.gap-b.gap||a.a.localeCompare(b.a)||a.b.localeCompare(b.b));return{zones,pairs,tested,threshold}
+}
+function constructionAdjust(d,id,angle,size,normalizeDesign){const z=constructionZones(d).find(z=>z.id===id&&z.movable);if(!z)return null;const p=Array.isArray(d[z.key])?d[z.key][z.index]:d[z.key],limits=constructionLimits[z.key],n=(v,f,min,max)=>v!==null&&v!==''&&Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):f,next={...p,angle:n(angle,p.angle,-180,180),size:n(size,p.size,...limits)};
+ const value=Array.isArray(d[z.key])?d[z.key].map((v,i)=>i===z.index?next:v):next;return normalizeDesign({...d,[z.key]:value})
+}
+function constructionSuggest(d,id,clearance,normalizeDesign){const z=constructionZones(d).find(z=>z.id===id&&z.movable);if(!z)return null;const p=Array.isArray(d[z.key])?d[z.key][z.index]:d[z.key],study=constructionStudy(d,clearance),related=s=>s.pairs.filter(q=>q.a===id||q.b===id||s.zones.some(v=>v.key===z.key&&v.index===z.index&&(q.a===v.id||q.b===v.id))),score=s=>{const q=related(s);return [q.length,q.reduce((v,p)=>v+Math.max(0,s.threshold-p.gap),0)]};let best=null,rank=score(study);
+ for(let offset=15;offset<=180;offset+=15)for(const sign of [1,-1]){const angle=((p.angle+offset*sign+180)%360+360)%360-180,design=constructionAdjust(d,id,angle,p.size,normalizeDesign),s=constructionStudy(design,clearance),r=score(s);if(r[0]<rank[0]||(r[0]===rank[0]&&r[1]<rank[1]-1e-8)){rank=r;best={angle,size:p.size,before:related(study).length,after:r[0],design}}}return best
+}
+function constructionOverlay(d,svg,clearance=2){const s=constructionStudy(d,clearance),hit=new Set(s.pairs.filter(p=>p.status==='overlap').flatMap(p=>[p.a,p.b])),near=new Set(s.pairs.flatMap(p=>[p.a,p.b]));return svg.replace('</svg>','<g data-construction-overlay="1">'+s.zones.map(z=>'<circle data-construction-zone="'+z.id+'" cx="'+z.x+'" cy="'+z.y+'" r="'+z.r+'" fill="none" stroke="'+(hit.has(z.id)?'#ab3434':near.has(z.id)?'#ad7723':'#527d74')+'" stroke-width="1.3" stroke-dasharray="4 3"/>').join('')+'</g></svg>')}
+const constructionLessons=[
+{id:'envelope',q:'Hva betyr to overlappende kontrollsirkler?',choices:['Mulig overlapping i skissen, som må undersøkes.','Bevis på fysisk brudd.','At steinene har samme mineraltype.'],answer:0,why:'En kontrollsirkel er en grov omhylling, ikke eksakt geometri.'},
+{id:'gap',q:'Hva betyr negativ beregnet avstand mellom to kontrollsoner?',choices:['De er garantert sammenloddet.','Sirklene overlapper i projeksjonen.','Smykket veier mindre.'],answer:1,why:'Senteravstanden er mindre enn summen av sonenes radier.'},
+{id:'depth',q:'Kan en 2D-skisse alene avgjøre om to komponenter kolliderer i 3D?',choices:['Ja, alltid.','Ja, hvis de har samme farge.','Nei, høyde og faktisk form må også vurderes.'],answer:2,why:'Projiserte former kan overlappe selv om de ligger på ulike høyder.'},
+{id:'placement',q:'Hva kan undersøkes først ved uønsket overlapp mellom ornamenter?',choices:['Plassering og størrelse.','Kun metallfinheten.','Kun prisen.'],answer:0,why:'Å flytte eller skalere kan skape mer plass.'},
+{id:'intent',q:'Er all overlapping i et smykkedesign en feil?',choices:['Ja, uten unntak.','Nei, sammenføyninger og dekorlag kan være tilsiktet.','Bare hvis metallet er gull.'],answer:1,why:'Designets hensikt og konstruksjon avgjør om overlapping er ønsket.'},
+{id:'strength',q:'Hva gjenstår etter en skisse uten varsler?',choices:['Ingenting, smykket er godkjent.','Bare å velge et navn.','Kontroll av fysisk geometri, forbindelser og materialer.'],answer:2,why:'En avstandssjekk kan ikke dokumentere styrke eller passform.'}
+];
+function constructionAnswer(id,index){const l=constructionLessons.find(l=>l.id===id);return l&&Number.isInteger(index)&&index>=0&&index<3?{correct:index===l.answer,why:l.why}:null}
+const construction={zones:constructionZones,study:constructionStudy,adjust:constructionAdjust,suggest:constructionSuggest,overlay:constructionOverlay,lessons:constructionLessons,answer:constructionAnswer};
+root.JewelryLexicon={entries,categories,get,search,normalize,answer,studioIds,profiles,practice,atlas,harmony,ornaments,composition,construction};
 })(globalThis);
