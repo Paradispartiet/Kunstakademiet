@@ -1465,6 +1465,21 @@ try{
   assert.ok((await asanteGallery.textContent()).includes('1935.310'));
   assert.ok((await asanteGallery.textContent()).includes('CC0 1.0'));
   await page.locator('[data-tab="home"]').click();
+  // Pulje 117: monthly progress, personal goal, persisted activity and backup.
+  const studyDate=await page.evaluate(()=>{const date=globalThis.JewelryStudyProgress.dateKey(new Date());localStorage.setItem('smykkeverksted.v1.master.studyWeek',JSON.stringify({goal:150,days:{[date]:{free:10,'workshop:design':20}}}));return date});
+  await page.locator('[data-tab="academy"]').click();
+  const study=page.locator('#masterStudyProgress');
+  await study.waitFor();assert.ok((await study.locator('[data-study-month-date="'+studyDate+'"]').textContent()).includes('30 min'));
+  await study.getByRole('button',{name:'Forrige måned'}).click();assert.equal(await study.locator('[data-study-month-date="'+studyDate+'"]').count(),0);
+  await study.getByRole('button',{name:'Neste måned'}).click();
+  await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
+  await study.getByRole('button',{name:'Lagre personlig mål'}).click();
+  await study.getByLabel('Veiledende minutter per måned',{exact:true}).selectOption('900');
+  assert.equal(await study.getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
+  await page.reload();await page.locator('[data-tab="academy"]').click();
+  assert.equal(await study.getByLabel('Veiledende minutter per måned',{exact:true}).inputValue(),'900');
+  assert.equal(await study.getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
+  await page.locator('[data-tab="home"]').click();
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
@@ -1472,6 +1487,8 @@ try{
   const fullBytes=await readFile(await fullFile.path()),fullData=JSON.parse(fullBytes.toString('utf8'));
   assert.equal(fullData.schema,'kunstakademiet.smykkeverksted.backup');
   assert.equal(fullData.data['notes.0'],'Bevar meg');
+  assert.deepEqual(fullData.data['master.studyWeek'].days[studyDate],{free:10,'workshop:design':20});
+  assert.equal(fullData.data['master.studyGoals'].minutes,900);assert.equal(fullData.data['master.studyGoals'].goal,'Mestre innfatning');
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);
@@ -1510,6 +1527,8 @@ try{
    assert.equal(await restored.locator('#homeBar').getAttribute('value'),before);
    const restoredData=await restored.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('smykkeverksted.v1.')).map(([k,v])=>[k.slice('smykkeverksted.v1.'.length),JSON.parse(v)])));
    assert.deepEqual(restoredData,fullData.data);
+   await restored.locator('[data-tab="academy"]').click();assert.equal(await restored.locator('#masterStudyProgress').getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
+   assert.ok((await restored.locator('[data-study-month-date="'+studyDate+'"]').textContent()).includes('30 min'));
    assert.equal(await restored.evaluate(()=>localStorage.getItem('unrelated.test')),'behold');
    await restored.locator('[data-tab="gallery"]').click();assert.equal(await restored.locator('#portfolio article').count(),fullData.data.portfolio.length);
    await restored.locator('[data-tab="necklace"]').click();assert.equal(await restored.locator('#nkGallery article').count(),1);

@@ -1365,11 +1365,11 @@ function renderMasterStudyProgress(area,state,now){
  for(const [key,label,values,actual,suffix] of [['minutes','Veiledende minutter per måned',model.targetMinutes,month.minutes,' min'],['days','Aktive studiedager per måned',model.targetDays,month.active,' dager']]){
   const l=el('label',label),select=el('select');select.setAttribute('aria-label',label);for(const n of values){const opt=el('option',n+suffix);opt.value=String(n);select.append(opt)}select.value=String(goals[key]);l.append(select);
   const bar=el('progress');bar.max=goals[key];bar.value=Math.min(actual,goals[key]);bar.setAttribute('aria-label',label+' oppnådd');goalArea.append(l,el('p',actual+' / '+goals[key]+suffix),bar);
-  select.onchange=()=>{if(write('master.studyGoals',{...goals,[key]:Number(select.value)}))renderMasterStudyProgress(area,state,now);else{select.value=String(goals[key]);status.textContent='Kunne ikke lagre målet.'}};
+  select.onchange=()=>{if(write('master.studyGoals',{...model.normalize(read('master.studyGoals',null)),[key]:Number(select.value)}))renderMasterStudyProgress(area,state,now);else{select.value=String(goals[key]);status.textContent='Kunne ikke lagre målet.'}};
  }
  const personal=el('label','Mitt personlige fagmål'),input=el('textarea');input.maxLength=240;input.value=goals.goal;input.placeholder='For eksempel: Mestre grunnleggende innfatning';personal.append(input);
  const due=el('label','Ønsket måldato'),date=el('input');date.type='date';date.value=goals.deadline;due.append(date);
- const save=el('button','Lagre personlig mål');save.type='button';save.onclick=()=>{const updated=model.normalize({...goals,goal:input.value,deadline:date.value});if(write('master.studyGoals',updated)){status.textContent='Personlig mål lagret.'}else status.textContent='Kunne ikke lagre målet.'};
+ const save=el('button','Lagre personlig mål');save.type='button';save.onclick=()=>{const updated=model.normalize({...model.normalize(read('master.studyGoals',null)),goal:input.value,deadline:date.value});if(write('master.studyGoals',updated)){status.textContent='Personlig mål lagret.'}else status.textContent='Kunne ikke lagre målet.'};
  goalArea.append(personal,due,save,status);area.append(goalArea);
  const habitsBox=el('div');habitsBox.className='master-dashboard';habitsBox.append(el('h4','Studievaner'),el('p','Nåværende rekke: '+habits.current+' dager · Lengste registrerte rekke: '+habits.longest+' dager · Aktive siste 28 dager: '+habits.last28+'/28'));area.append(habitsBox);
  const chart=el('div');chart.className='master-dashboard';chart.append(el('h4','Utvikling siste seks måneder'));const months=Array.from({length:6},(_,i)=>model.month(state,now,i-5)),max=Math.max(1,...months.map(m=>m.minutes));
