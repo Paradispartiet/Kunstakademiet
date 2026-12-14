@@ -2118,5 +2118,7 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(d.master.exams[0].correct,1);assert.equal(d.master.exams[0].attempted,2);assert.equal(d.master.exams[0].certified,false);assert.equal(d.publicQualification,false);assert.equal(d.physicallyApproved,false);assert.equal(d.curriculum.total,293);
  assert.equal(m.dossier({},{rows:[{id:'design',questions:[{}]}]},{design:[true,false]},{}).master.exams[0].attempted,0);
  assert.ok(backupModel.isOptional('master.studyProgram'));assert.ok(html.includes('id="masterStudyProgram"'));assert.ok(html.includes("data['master.studyProgram']=globalThis.JewelryStudy.normalize"));
- console.log({masterStudyProgramChecks:63});
+ const cm=globalThis.JewelryCurriculum,all=cm.overview({}).rows;assert.equal(m.modulesFor('balanced',cm.paths,all).length,20);
+ for(const direction of m.directions.filter(d=>d!=='balanced')){const path=cm.paths.find(p=>p.id===(direction==='enterprise'?'business':direction));assert.ok(path);assert.deepEqual(m.modulesFor(direction,cm.paths,all).map(r=>r.key).sort(),path.keys.slice().sort())}
+ console.log({masterStudyProgramChecks:72});
  }

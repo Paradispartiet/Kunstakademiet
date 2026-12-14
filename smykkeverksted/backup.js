@@ -63,7 +63,8 @@
   const exams=master.rows.map(r=>{const a=profile[r.id],valid=Array.isArray(a)&&a.length===r.questions.length&&a.every(v=>typeof v==='boolean');return {id:r.id,title:r.title,questions:r.questions.length,attempted:valid?a.length:0,correct:valid?a.filter(Boolean).length:0,certified:r.certified===true,evidence:r.evidence===true,ready:r.ready===true}});
   return {curriculum:{current:curriculum.current,total:curriculum.total,badges:curriculum.badges},master:{current:master.current,total:master.total,badges:master.badges,exams},portfolio:{designs:portfolio.designs,projects:portfolio.projects,collections:portfolio.collections,deliveredOrders:portfolio.deliveredOrders},digitalLearningOnly:true,publicQualification:false,physicallyApproved:false};
  }
- root.JewelryStudy={years,directions,ids,normalize,valid,plan,dossier};
+ function modulesFor(direction,paths,rows){const selected=paths.find(p=>p.id===(direction==='enterprise'?'business':direction));return selected?rows.filter(r=>selected.keys.includes(r.key)):rows.slice()}
+ root.JewelryStudy={years,directions,ids,normalize,valid,plan,dossier,modulesFor};
 })(globalThis);
 
 

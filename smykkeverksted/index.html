@@ -1376,7 +1376,7 @@ function renderMasterStudyProgram(state,now){
   for(const item of term.milestones){const line=el('p',(item.complete?'✓ ':'')+titles[item.id]+' · Måldato '+item.date+(item.overdue?' · Måldato passert':''));line.dataset.studyProgramMilestone=item.id;card.append(line)}
   area.append(card)}
  const directionBox=el('div');directionBox.className='master-dashboard';directionBox.append(el('h4','Individuell fagplan – '+directionNames[config.direction]));
- const selected=cm.paths.find(p=>p.id===config.direction),matching=selected?base.rows.filter(r=>selected.keys.includes(r.key)):base.rows;
+ const matching=model.modulesFor(config.direction,cm.paths,base.rows);
  directionBox.append(el('p','Studieretningen fremhever undervisning fra den eksisterende fagplanen. Alle obligatoriske krav gjelder fortsatt.'));
  for(const row of matching){const line=el('div');line.className='master-dashboard-bar';const p=el('progress');p.max=row.target;p.value=row.current;p.setAttribute('aria-label',row.label);const button=el('button','Åpne');button.type='button';button.onclick=()=>jump(row.route,row.route==='academy'?'academyLevels':null);line.append(el('span',row.label),p,el('span',row.current+'/'+row.target));directionBox.append(line,button)}area.append(directionBox);
  const map=el('div');map.className='master-dashboard';map.append(el('h4','Min digitale kompetansemappe'),el('p','Tidligere utdanning: '+dossier.curriculum.current+'/'+dossier.curriculum.total+' læringspunkter · '+dossier.curriculum.badges+'/5 fordypningsprøver.'),el('p','Videregående utdanning: '+dossier.master.current+'/'+dossier.master.total+' læringspunkter · '+dossier.master.badges+'/5 kompetansemerker.'),el('p','Læringspoengene holdes adskilt. Registrert aktivitet gir ikke kompetansemerker.'));
