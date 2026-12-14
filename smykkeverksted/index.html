@@ -1028,7 +1028,7 @@ function masterContext(){
  return {foundation:metrics.school>=6,legacyFinal:old.status(metrics,curriculumPassed).some(s=>s.id==='final'&&s.certified),saved,atelier:atelierState,business:businessState,operations:operationsState};
 }
 function initMaster(){
- const m=globalThis.JewelryLexicon?.master;if(!m)return;masterPassed=m.normalize(read('master.passed',[]));masterProfile=normalizeMasterProfile(read('master.profile',{}));masterPracticeHistory=m.practice.normalize(read('master.practice',{}));masterJournal=m.journal.normalize(read('master.journal',[]));
+ const m=globalThis.JewelryLexicon?.master;if(!m)return;masterPassed=m.normalize(read('master.passed',[]));masterProfile=normalizeMasterProfile(read('master.profile',{}));masterPracticeHistory=m.practice.normalize(read('master.practice',{}));masterJournal=m.journal.normalize(read('master.journal',[]));masterTrainingHistory=masterTrainingNormalize(read('master.freeTraining',[]),[...m.stages,m.final]);
  $('masterExport').onclick=()=>{const o=m.overview(masterContext(),masterPassed);if(!o.rows.find(x=>x.id==='final')?.certified)return;downloadFile(JSON.stringify({schema:'kunstakademiet.smykkeverksted.master-learning-record',version:1,points:o.current,total:o.total,passed:masterPassed,badges:o.rows.filter(x=>x.certified).map(x=>x.title),digitalLearningOnly:true,publicQualification:false,physicallyApproved:false},null,2),'smykke-digitalt-laeringsbevis.json','application/json')};renderMaster();
 }
 function normalizeMasterProfile(raw){
@@ -1073,7 +1073,26 @@ function masterFreeTrainingResult(items,answers){
  const answered=items.filter(x=>Object.hasOwn(answers,x.id));
  return {total:items.length,answered:answered.length,correct:answered.filter(x=>answers[x.id]===x.question.answer).length};
 }
-let masterFreeSubject='all',masterFreeVariants=false,masterFreeAnswers={};
+function masterTrainingNormalize(raw,stages){
+ const limits=Object.fromEntries(['all','ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(key=>[key,masterFreeTrainingBank(stages,key,null).length]));
+ if(!Array.isArray(raw))return [];
+ return raw.filter(e=>e&&Object.hasOwn(limits,e.subject)&&limits[e.subject]>0&&typeof e.variants==='boolean'&&Number.isSafeInteger(e.at)&&e.at>=0&&e.at<=8640000000000000&&e.total===limits[e.subject]&&Number.isInteger(e.correct)&&e.correct>=0&&e.correct<=e.total).slice(-300).map(e=>({subject:e.subject,variants:e.variants,at:e.at,total:e.total,correct:e.correct}));
+}
+function masterTrainingStatistics(records,subject,variants){
+ const rows=records.filter(e=>e.subject===subject&&e.variants===variants),last=rows[rows.length-1];
+ return {sessions:rows.length,answered:rows.reduce((n,e)=>n+e.total,0),correct:rows.reduce((n,e)=>n+e.correct,0),best:rows.length?Math.max(...rows.map(e=>e.correct)):null,last:last?.correct??null,total:last?.total??null};
+}
+function masterTrainingRecord(records,stages,subject,variants,items,answers,at){
+ const result=masterFreeTrainingResult(items,answers),expected=masterFreeTrainingBank(stages,subject,null);
+ if(!expected.length||result.total!==expected.length||result.answered!==result.total||items.some((x,i)=>x.id!==expected[i].id))return null;
+ const entry={subject,variants,at,total:result.total,correct:result.correct};
+ if(!masterTrainingNormalize([entry],stages).length)return null;
+ return masterTrainingNormalize([...records,entry],stages);
+}
+function persistMasterTraining(stages,subject,variants,items,answers){
+ const next=masterTrainingRecord(masterTrainingHistory,stages,subject,variants,items,answers,Date.now());if(!next||!write('master.freeTraining',next))return false;masterTrainingHistory=next;return true;
+}
+let masterFreeSubject='all',masterFreeVariants=false,masterFreeAnswers={},masterTrainingHistory=[];
 function renderMasterFreeTraining(area,m){
  const panel=document.createElement('details');panel.className='panel';panel.dataset.masterFreeTraining='';
  const heading=document.createElement('summary');heading.textContent='Fri treningsmodus';panel.append(heading);area.append(panel);
@@ -1082,19 +1101,23 @@ function renderMasterFreeTraining(area,m){
  const stages=[...m.stages,m.final];
  const render=()=>{
   body.replaceChildren();
-  const intro=document.createElement('p');intro.textContent='Øv fritt før eller etter prøvene. Resultatene gjelder bare denne økten og endrer ikke prøver, repetisjonsintervaller, læringsjournal eller kompetansemerker.';body.append(intro);
+  const intro=document.createElement('p');intro.textContent='Øv fritt før eller etter prøvene. Fullførte treningsøkter lagres separat på denne enheten (inntil 300 økter). Treningen endrer ikke prøver, repetisjonsintervaller, læringsjournal eller kompetansemerker.';body.append(intro);
   const label=document.createElement('label'),select=document.createElement('select');label.textContent='Fagområde';select.dataset.masterFreeSubject='';
   for(const [id,name] of Object.entries(names)){const option=document.createElement('option');option.value=id;option.textContent=name;select.append(option)}select.value=masterFreeSubject;select.onchange=()=>{masterFreeSubject=select.value;masterFreeAnswers={};render()};label.append(select);body.append(label);
   const variantLabel=document.createElement('label'),variant=document.createElement('input');variant.type='checkbox';variant.checked=masterFreeVariants;variant.dataset.masterFreeVariants='';variant.onchange=()=>{masterFreeVariants=variant.checked;masterFreeAnswers={};render()};variantLabel.append(variant,document.createTextNode(' Bruk alternative spørsmål der de finnes'));body.append(variantLabel);
   const items=masterFreeTrainingBank(stages,masterFreeSubject,masterFreeVariants?m.practice.variants:null),result=masterFreeTrainingResult(items,masterFreeAnswers);
   const status=document.createElement('p');status.dataset.masterFreeResult='';status.setAttribute('aria-live','polite');status.textContent=result.answered+' / '+result.total+' besvart · '+result.correct+' riktige';body.append(status);
+  const history=document.createElement('div');history.dataset.masterFreeHistory='';body.append(history);
+  const renderHistory=()=>{history.replaceChildren();const h=document.createElement('h4');h.textContent='Mine treningsrekorder – '+(masterFreeVariants?'alternative':'ordinære')+' spørsmål';history.append(h);for(const [id,name] of Object.entries(names)){const s=masterTrainingStatistics(masterTrainingHistory,id,masterFreeVariants),p=document.createElement('p');p.className='small';p.dataset.masterFreeSubjectRecord=id;p.textContent=name+': '+(s.sessions?s.sessions+' fullførte økter · beste '+s.best+'/'+s.total+' · siste '+s.last+'/'+s.total+' · samlet '+s.correct+'/'+s.answered+' riktige':'Ingen fullførte økter');history.append(p)}const note=document.createElement('p');note.className='small';note.textContent='Rekorder gjelder fullførte økter med nøyaktig dette fagvalget. Alle fag samlet og enkeltfag registreres separat.';history.append(note)};renderHistory();
   const progress=document.createElement('progress');progress.max=Math.max(result.total,1);progress.value=result.answered;progress.setAttribute('aria-label','Treningsøktens fremdrift');body.append(progress);
   const reset=document.createElement('button');reset.type='button';reset.textContent='Start treningsøkten på nytt';reset.onclick=()=>{masterFreeAnswers={};render()};body.append(reset);
   const item=items.find(x=>!Object.hasOwn(masterFreeAnswers,x.id));if(!item){const p=document.createElement('p');p.textContent=items.length?'Treningsøkten er fullført. Du kan starte på nytt eller velge et annet fag.':'Ingen spørsmål tilgjengelig.';body.append(p);return}
   const q=item.question,group=document.createElement('fieldset'),legend=document.createElement('legend'),submit=document.createElement('button'),feedback=document.createElement('div');group.className='panel';group.dataset.masterFreeQuestion=item.id;legend.textContent=q.q;group.append(legend);let selected=-1;
   q.choices.forEach((choice,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='master-free-answer';input.value=String(i);input.onchange=()=>{selected=i;submit.disabled=false};label.append(input,document.createTextNode(' '+choice));group.append(label)});
   submit.type='button';submit.textContent='Kontroller treningssvar';submit.disabled=true;feedback.setAttribute('role','status');
-  submit.onclick=()=>{if(selected<0||Object.hasOwn(masterFreeAnswers,item.id))return;masterFreeAnswers={...masterFreeAnswers,[item.id]:selected};const nextResult=masterFreeTrainingResult(items,masterFreeAnswers);status.textContent=nextResult.answered+' / '+nextResult.total+' besvart · '+nextResult.correct+' riktige';progress.value=nextResult.answered;submit.disabled=true;for(const input of group.querySelectorAll('input'))input.disabled=true;const p=document.createElement('p');p.textContent=(selected===q.answer?'Riktig! ':'Ikke riktig ennå. Riktig svar: '+q.choices[q.answer]+'. ')+q.why;feedback.append(p);appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,'free-',q);const next=document.createElement('button');next.type='button';next.textContent='Fortsett treningen';next.onclick=render;feedback.append(next)};
+  submit.onclick=()=>{if(selected<0||Object.hasOwn(masterFreeAnswers,item.id))return;masterFreeAnswers={...masterFreeAnswers,[item.id]:selected};const nextResult=masterFreeTrainingResult(items,masterFreeAnswers);status.textContent=nextResult.answered+' / '+nextResult.total+' besvart · '+nextResult.correct+' riktige';progress.value=nextResult.answered;submit.disabled=true;for(const input of group.querySelectorAll('input'))input.disabled=true;const p=document.createElement('p');p.textContent=(selected===q.answer?'Riktig! ':'Ikke riktig ennå. Riktig svar: '+q.choices[q.answer]+'. ')+q.why;feedback.append(p);
+  if(nextResult.answered===nextResult.total){const saveNote=document.createElement('p');saveNote.setAttribute('role','status');const save=()=>{if(persistMasterTraining(stages,masterFreeSubject,masterFreeVariants,items,masterFreeAnswers)){saveNote.textContent='Treningsresultatet er lagret.';renderHistory();return true}saveNote.textContent='Kunne ikke lagre treningsresultatet.';return false};feedback.append(saveNote);if(!save()){const retry=document.createElement('button');retry.type='button';retry.textContent='Prøv å lagre igjen';retry.onclick=()=>{if(save())retry.disabled=true};feedback.append(retry)}}
+  appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,'free-',q);const next=document.createElement('button');next.type='button';next.textContent='Fortsett treningen';next.onclick=render;feedback.append(next)};
   group.append(submit,feedback);body.append(group);
  };render();
 }
