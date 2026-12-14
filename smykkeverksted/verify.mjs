@@ -2103,3 +2103,20 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('id="masterSemester"'));assert.ok(html.includes("write('master.semester',next)"));assert.ok(html.includes("data['master.semester']=globalThis.JewelrySemester.normalize"));
  console.log({masterSemesterChecks:36});
  }
+
+ // Pulje 119: multi-year plans, non-overlapping terms and canonical competence dossier.
+ {
+ const m=globalThis.JewelryStudy,now=new Date(2026,11,14,12),today='2026-12-14',c=m.normalize(null,{start:today,weeks:12,focus:'design'},now),history={days:{[today]:{free:10},'2026-12-15':{free:10},'2027-04-01':{free:10}}},p=m.plan(c,{foundation:true,design:true},history,today);
+ assert.deepEqual(c,{start:today,years:2,weeks:12,direction:'balanced'});
+ assert.ok(m.valid(c));assert.ok(!m.valid({...c,years:4}));assert.ok(!m.valid({...c,direction:'unknown'}));assert.ok(!m.valid({...c,start:'2026-02-30'}));assert.ok(!m.valid({...c,extra:true}));
+ assert.equal(p.terms.length,4);assert.equal(p.terms[0].start,today);assert.equal(p.terms[0].state,'active');assert.equal(p.terms[1].state,'future');
+ assert.equal(p.terms[0].minutes,10);assert.equal(p.terms[0].days,1);assert.equal(p.terms[1].minutes,0);
+ assert.equal(p.milestones.length,7);assert.equal(p.completed,2);assert.equal(p.milestones.at(-1).date,p.end);
+ assert.equal(new Set(p.milestones.map(x=>x.id)).size,7);
+ for(const years of m.years)for(const weeks of globalThis.JewelrySemester.lengths){const x=m.plan({...c,years,weeks},{},history,today);assert.equal(x.terms.length,years*2);assert.equal(x.completed,0);assert.ok(x.terms.slice(1).every((t,i)=>t.start>x.terms[i].end));assert.ok(x.milestones.every(a=>a.date>=x.terms[a.term-1].start&&a.date<=x.terms[a.term-1].end))}
+ const d=m.dossier({current:2,total:293,badges:0},{current:0,total:62,badges:0,rows:[{id:'design',title:'Design',questions:[{},{}],certified:false,evidence:true,ready:true}]},{design:[true,false]},{designs:2,projects:1,collections:1,deliveredOrders:0});
+ assert.equal(d.master.exams[0].correct,1);assert.equal(d.master.exams[0].attempted,2);assert.equal(d.master.exams[0].certified,false);assert.equal(d.publicQualification,false);assert.equal(d.physicallyApproved,false);assert.equal(d.curriculum.total,293);
+ assert.equal(m.dossier({},{rows:[{id:'design',questions:[{}]}]},{design:[true,false]},{}).master.exams[0].attempted,0);
+ assert.ok(backupModel.isOptional('master.studyProgram'));assert.ok(html.includes('id="masterStudyProgram"'));assert.ok(html.includes("data['master.studyProgram']=globalThis.JewelryStudy.normalize"));
+ console.log({masterStudyProgramChecks:63});
+ }

@@ -48,9 +48,29 @@
 })(globalThis);
 
 (function(root){
+ const sem=root.JewelrySemester,p=root.JewelryStudyProgress,years=[1,2,3],ids=['foundation','curriculum','design','production','commerce','operations','final'];
+ const directions=['balanced','gem','metal','composition','enterprise'];
+ const validStart=d=>p.validDate(d)&&d>='1900-01-01'&&d<='9995-12-31';
+ function normalize(raw,semester,now){const s=sem.normalize(semester,now);return {start:validStart(raw?.start)?raw.start:validStart(s.start)?s.start:sem.normalize(null,now).start,years:years.includes(raw?.years)?raw.years:2,weeks:sem.lengths.includes(raw?.weeks)?raw.weeks:s.weeks,direction:directions.includes(raw?.direction)?raw.direction:'balanced'}}
+ function valid(x){return x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===4&&validStart(x.start)&&years.includes(x.years)&&sem.lengths.includes(x.weeks)&&directions.includes(x.direction)}
+ function plan(c,evidence,history,today){
+  const terms=Array.from({length:c.years*2},(_,i)=>{const start=sem.shift(c.start,i*182),end=sem.shift(start,c.weeks*7-1);return {index:i+1,year:Math.floor(i/2)+1,semester:i%2+1,start,end,state:today<start?'future':today>end?'past':'active',minutes:0,days:0,milestones:[]}});
+  const milestones=ids.map((id,i)=>{const ordinal=Math.ceil((i+1)*terms.length*c.weeks/ids.length),index=Math.floor((ordinal-1)/c.weeks),week=(ordinal-1)%c.weeks+1,term=terms[index],date=sem.shift(term.start,week*7-1),complete=evidence[id]===true;const result={id,term:index+1,week,date,complete,overdue:!complete&&date<today};term.milestones.push(result);return result});
+  for(const [date,items] of Object.entries(history.days)){if(!p.validDate(date)||date>today)continue;const term=terms.find(t=>date>=t.start&&date<=t.end),values=Object.values(items);if(term&&values.length){term.days++;term.minutes+=values.reduce((a,b)=>a+b,0)}}
+  return {terms,milestones,completed:milestones.filter(m=>m.complete).length,end:terms.at(-1).end};
+ }
+ function dossier(curriculum,master,profile,portfolio){
+  const exams=master.rows.map(r=>{const a=profile[r.id],valid=Array.isArray(a)&&a.length===r.questions.length&&a.every(v=>typeof v==='boolean');return {id:r.id,title:r.title,questions:r.questions.length,attempted:valid?a.length:0,correct:valid?a.filter(Boolean).length:0,certified:r.certified===true,evidence:r.evidence===true,ready:r.ready===true}});
+  return {curriculum:{current:curriculum.current,total:curriculum.total,badges:curriculum.badges},master:{current:master.current,total:master.total,badges:master.badges,exams},portfolio:{designs:portfolio.designs,projects:portfolio.projects,collections:portfolio.collections,deliveredOrders:portfolio.deliveredOrders},digitalLearningOnly:true,publicQualification:false,physicallyApproved:false};
+ }
+ root.JewelryStudy={years,directions,ids,normalize,valid,plan,dossier};
+})(globalThis);
+
+
+(function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='master.studyProgram'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -88,7 +108,7 @@ function registry(ctx){
  check('master.practice',normalized(root.JewelryLexicon.master.practice.normalize));
  check('master.journal',v=>Array.isArray(v)&&exact(root.JewelryLexicon.master.journal.normalize,v));
  check('master.freeTraining',v=>validTrainingHistory(v,[...root.JewelryLexicon.master.stages,root.JewelryLexicon.master.final]));
- check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);check('master.semester',root.JewelrySemester.valid);
+ check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);check('master.semester',root.JewelrySemester.valid);check('master.studyProgram',root.JewelryStudy.valid);
  check('master.profile',v=>plain(v)&&Object.entries(v).every(([id,a])=>{const m=root.JewelryLexicon.master,s=[...m.stages,m.final].find(x=>x.id===id);return !!s&&Array.isArray(a)&&a.length===s.questions.length&&a.every(x=>typeof x==='boolean')}));
  check('artLibrary.passed',ids(root.JewelryStyles.library.normalize));
  check('gemLight.state',normalized(root.JewelryLexicon.gemLight.normalize));check('gemLight.passed',ids(root.JewelryLexicon.gemLight.passed));

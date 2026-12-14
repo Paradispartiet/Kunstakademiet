@@ -1481,6 +1481,18 @@ try{
   assert.equal(await semester.locator('[data-semester-milestone]').count(),5);
   assert.ok(await semester.locator('[data-semester-milestone="final"]').getByRole('button',{name:'Åpne flervalgsprøve'}).isDisabled());
   assert.ok((await semester.textContent()).includes('30 veiledende minutter'));
+  const program=page.locator('#masterStudyProgram');await program.waitFor();
+  await program.getByLabel('Studiestart').fill(studyDate);
+  await program.getByLabel('Antall studieår').selectOption('3');
+  await program.getByLabel('Uker per planlagt semester').selectOption('12');
+  await program.getByLabel('Studieretning').selectOption('gem');
+  await program.getByRole('button',{name:'Lagre studieplan'}).click();
+  assert.equal(await program.locator('[data-study-program-term]').count(),6);
+  assert.equal(await program.locator('[data-study-program-milestone]').count(),7);
+  assert.equal(await program.locator('[data-study-program-exam]').count(),5);
+  assert.equal(await semester.getByLabel('Semesterlengde').inputValue(),'12');
+  const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
+  const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
   await study.getByRole('button',{name:'Lagre personlig mål'}).click();
   await study.getByLabel('Veiledende minutter per måned',{exact:true}).selectOption('900');
@@ -1499,6 +1511,7 @@ try{
   assert.deepEqual(fullData.data['master.studyWeek'].days[studyDate],{free:10,'workshop:design':20});
   assert.equal(fullData.data['master.studyGoals'].minutes,900);assert.equal(fullData.data['master.studyGoals'].goal,'Mestre innfatning');
   assert.deepEqual(fullData.data['master.semester'],{start:studyDate,weeks:12,focus:'production'});
+  assert.deepEqual(fullData.data['master.studyProgram'],{start:studyDate,years:3,weeks:12,direction:'gem'});
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);
@@ -1540,6 +1553,7 @@ try{
    await restored.locator('[data-tab="academy"]').click();assert.equal(await restored.locator('#masterStudyProgress').getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
    assert.ok((await restored.locator('[data-study-month-date="'+studyDate+'"]').textContent()).includes('30 min'));
    assert.equal(await restored.locator('#masterSemester').getByLabel('Semesterlengde').inputValue(),'12');assert.equal(await restored.locator('#masterSemester').getByLabel('Faglig fordypning').inputValue(),'production');
+   assert.equal(await restored.locator('#masterStudyProgram').getByLabel('Antall studieår').inputValue(),'3');assert.equal(await restored.locator('#masterStudyProgram').getByLabel('Studieretning').inputValue(),'gem');
    assert.equal(await restored.evaluate(()=>localStorage.getItem('unrelated.test')),'behold');
    await restored.locator('[data-tab="gallery"]').click();assert.equal(await restored.locator('#portfolio article').count(),fullData.data.portfolio.length);
    await restored.locator('[data-tab="necklace"]').click();assert.equal(await restored.locator('#nkGallery article').count(),1);
