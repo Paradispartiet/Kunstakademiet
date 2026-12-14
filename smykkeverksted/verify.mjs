@@ -1516,3 +1516,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({formingStudyCoverage:8,uniqueAuthoredAssets:168,placements:200,illustratedLearningUnits:127});
+
+ // Støpeverksted: all canonical lesson IDs and accessible original figures.
+ const castingFigures=extractRegistry('castingStudyFigures');
+ const castingStudyModel=new Function(readFileSync(new URL('./casting.js',import.meta.url),'utf8')+';return globalThis.JewelryCasting')();
+ assert.equal(castingStudyModel.lessons.length,8);
+ assert.equal(Object.keys(castingFigures).length,8);
+ for(const lesson of castingStudyModel.lessons){
+  const figure=castingFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({castingStudyCoverage:8,uniqueAuthoredAssets:176,placements:208,illustratedLearningUnits:135});
