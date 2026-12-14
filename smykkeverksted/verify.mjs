@@ -2038,10 +2038,31 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(normalize({date,done:Array.from({length:201},(_,i)=>String(i))},date).done.length,200);
  assert.equal(dateKey(new Date(2026,11,14,12)),date);
  const ui=script.slice(script.indexOf('function renderMasterStudyDay('),script.indexOf('function renderMasterAdvisor(){'));
- assert.ok(ui.includes("write('master.studyDay',next)"));
+ assert.ok(ui.includes("write('master.studyWeek',next)"));
  assert.doesNotMatch(ui,/masterPassed\s*=|masterProfile\s*=|recordMasterJournal\s*\(/);
  assert.ok(html.includes('id="masterStudyDay"'));
  assert.ok(html.includes('renderMasterStudyDay(m,actions,atlas);'));
  assert.ok(html.includes("appendMasterJourney(card,r,'studyday-')"));
  console.log({masterStudyDayChecks:20});
+ }
+
+ // Pulje 116: Monday-based week, rotating topic, migration and historical study goals.
+ {
+ const begin=script.indexOf('function masterStudyDayDate('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const {normalize,calendar,focus}=new Function(script.slice(begin,end)+';return {normalize:masterStudyWeekNormalize,calendar:masterStudyWeekCalendar,focus:masterStudyWeekFocus}')();
+ const date='2026-12-14',now=new Date(2026,11,14,12),raw={goal:200,days:{'2026-12-13':{'free':10},[date]:{'free':10,'workshop:design':20,'bad':20},'2026-02-30':{'free':10},'2026-12-15':{'free':10}}},state=normalize(raw,null,date),week=calendar(state,now),migrated=normalize(null,{date,done:['free','free','workshop:design','bad']},date),atlas=[{id:'a',questions:[{id:'design:0',standard:{state:'unseen'}}]},{id:'b',questions:[{id:'design:1',standard:{state:'unseen'}}]}],selected=focus([],atlas,now),gap={kind:'gap',id:'design:0'};
+ assert.equal(state.goal,200);assert.equal(Object.keys(state.days[date]).length,2);assert.ok(!state.days['2026-02-30']);
+ assert.equal(week.days.length,7);assert.equal(week.days[0].date,date);assert.equal(week.days[6].date,'2026-12-20');
+ assert.equal(week.minutes,30);assert.equal(week.active,1);assert.ok(week.days[1].future);assert.equal(week.days[1].minutes,0);
+ assert.equal(migrated.goal,150);assert.equal(Object.keys(migrated.days[date]).length,2);assert.equal(migrated.days[date]['workshop:design'],20);
+ assert.equal(normalize({days:{[date]:{}}},{date,done:['free']},date).days[date].free,undefined);
+ assert.equal(selected[0].kind,'explore');assert.equal(focus([gap],atlas,now)[0],gap);
+ assert.notEqual(focus([],atlas,new Date(2026,11,15,12))[0].id,selected[0].id);
+ assert.equal(calendar(state,new Date(2026,11,13,12)).days[0].date,'2026-12-07');
+ assert.ok(html.includes('id="masterStudyWeek"'));
+ assert.ok(html.includes("read('master.studyWeek',null),read('master.studyDay',null)"));
+ assert.ok(html.includes("write('master.studyWeek',next)"));
+ assert.ok(html.includes('masterStudyWeekFocus(actions,atlas,now)'));
+ console.log({masterStudyWeekChecks:22});
  }
