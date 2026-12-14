@@ -1073,6 +1073,8 @@ try{
    for(const f of await masterReview.all()){assert.ok(await f.isVisible());assert.ok(await f.locator('svg[role="img"]').getAttribute('aria-label'));assert.ok((await f.locator('figcaption').textContent()).trim());}
 
    assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('19 / 20 riktige'));
+   assert.ok((await mp.locator('[data-master-journal-summary]').textContent()).includes('1 prøveinnleveringer · 0 øvingssvar'));
+   assert.equal(await mp.locator('[data-master-calendar-day="due"]').count(),1);
    assert.ok((await mp.locator('[data-master-profile-area="ornaments"]').textContent()).includes('5 / 6 riktige'));
    assert.ok((await mp.locator('[data-master-profile-area="operations"]').textContent()).includes('Ikke vurdert'));
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.profile')).design),key.map((_,i)=>i!==0));
@@ -1094,6 +1096,9 @@ try{
    assert.ok(await mp.locator('[data-master-next-due]').isVisible());
    const practiceRecord=await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.practice'))['design:0']);
    assert.equal(practiceRecord.attempts,2);assert.equal(practiceRecord.correct,1);assert.equal(practiceRecord.streak,1);assert.equal(practiceRecord.due-practiceRecord.last,86400000);
+   assert.ok((await mp.locator('[data-master-journal-summary]').textContent()).includes('1 prøveinnleveringer · 2 øvingssvar · 1 riktige øvingssvar'));
+   assert.equal(await mp.locator('[data-master-calendar-day="due"]').count(),0);
+   assert.equal(await mp.locator('[data-master-calendar-day]').count(),1);
    assert.equal(await mp.evaluate(()=>localStorage.getItem('smykkeverksted.v1.master.profile')),profileBeforePractice);
    assert.equal(await mp.evaluate(()=>localStorage.getItem('smykkeverksted.v1.master.passed')),passedBeforePractice);
    const reviewItems=mp.locator('#masterExam [data-master-review]');
@@ -1185,6 +1190,11 @@ try{
    assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('20 / 20 riktige'));
    assert.ok(await mp.locator('[data-master-next-due]').isVisible());
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.practice'))['design:0']),practiceRecord);
+   const journal=await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.journal')));
+   assert.deepEqual(journal.map(e=>e.kind),['exam','practice','practice','exam']);
+   assert.deepEqual(journal.filter(e=>e.kind==='exam').map(e=>e.score),[19,20]);
+   assert.ok((await mp.locator('[data-master-journal-stage="design"]').textContent()).includes('første 19/20 · siste 20/20 · beste 20/20'));
+   assert.ok((await mp.locator('[data-master-journal-summary]').textContent()).includes('2 prøveinnleveringer · 2 øvingssvar · 1 riktige øvingssvar'));
    assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'master horizontal overflow');
   }finally{await masterContextTest.close()}
   await page.locator('[data-tab="home"]').click();
