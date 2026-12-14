@@ -1034,15 +1034,29 @@ function initMaster(){
 function normalizeMasterProfile(raw){
  const m=globalThis.JewelryLexicon.master,out={};for(const s of [...m.stages,m.final]){const a=raw?.[s.id];if(Array.isArray(a)&&a.length===s.questions.length&&a.every(x=>typeof x==='boolean'))out[s.id]=[...a]}return out;
 }
+function masterSubjectStatistics(stages,profile,queue,done){
+ const rows={};
+ for(const s of stages)s.questions.forEach((q,i)=>{
+  const key=s.id==='final'?'final':q.id.split(':')[0],d=rows[key]??(rows[key]={total:0,attempted:0,correct:0,gaps:0,practiceAttempts:0,practiceCorrect:0,due:0,scheduled:0,doneToday:0});
+  d.total++;const a=profile[s.id]?.[i];if(typeof a==='boolean'){d.attempted++;d.correct+=Number(a);d.gaps+=Number(!a)}
+ });
+ for(const item of queue){const key=item.s.id==='final'?'final':item.q.id.split(':')[0],d=rows[key];if(!d)continue;
+  d.practiceAttempts+=item.record?.attempts??0;d.practiceCorrect+=item.record?.correct??0;
+  if(item.due){if(done.has(item.id))d.doneToday++;else d.due++}else d.scheduled++;
+ }
+ return rows;
+}
 function renderMasterProfile(){
  const m=globalThis.JewelryLexicon.master,area=$('masterProfile');area.replaceChildren();
  const h=document.createElement('h3'),intro=document.createElement('p');h.textContent='Din kompetanseprofil';intro.textContent='Viser siste innleverte prøve per trinn. Ubesvarte fag er ikke vurdert. Profilen endrer ikke tidligere opptjente kompetansemerker.';area.append(h,intro);
  const groups={ornaments:['Ornamentikk','ornamentAcademy'],composition:['Komposisjon','compositionAcademy'],construction:['Konstruksjon','constructionLab'],production:['Produksjon','productionLab'],calculation:['Kalkulasjon','calculationLab'],atelier:['Kolleksjonsatelier','atelierLab'],business:['Smykkebedriften','businessLab'],operations:['Driftsakademiet','operationsLab'],final:['Digital mesterprøve',null]};
- const data=Object.fromEntries(Object.keys(groups).map(k=>[k,{total:0,attempted:0,correct:0}]));
- for(const s of [...m.stages,m.final])s.questions.forEach((q,i)=>{const d=data[s.id==='final'?'final':q.id.split(':')[0]];d.total++;const a=masterProfile[s.id];if(a){d.attempted++;d.correct+=Number(a[i])}});
+ const data=masterSubjectStatistics([...m.stages,m.final],masterProfile,m.practice.queue(masterProfile,masterPracticeHistory,Date.now()),masterPracticeDone);
  const rows=Object.entries(groups);const totals=Object.values(data).reduce((n,d)=>({attempted:n.attempted+d.attempted,correct:n.correct+d.correct,total:n.total+d.total}),{attempted:0,correct:0,total:0});
  const summary=document.createElement('p');summary.dataset.masterProfileSummary='';summary.textContent=totals.attempted?totals.correct+' / '+totals.attempted+' riktige i siste prøver · '+totals.attempted+' / '+totals.total+' vurdert':'Ingen innleverte prøver ennå · 0 / '+totals.total+' vurdert';area.append(summary);
  for(const [id,[name,target]] of rows){const d=data[id],card=document.createElement('article'),title=document.createElement('h4'),status=document.createElement('p');card.dataset.masterProfileArea=id;card.className='panel';title.textContent=name;status.textContent=d.attempted?d.correct+' / '+d.attempted+' riktige'+(d.correct===d.attempted?' – mestret i siste prøve':' – anbefalt repetisjon'):'Ikke vurdert ('+d.total+' spørsmål)';card.append(title,status);
+ const practice=document.createElement('p');practice.className='small';practice.dataset.masterSubjectPractice=id;practice.textContent=d.practiceAttempts?'Øving: '+d.practiceCorrect+' / '+d.practiceAttempts+' riktige ('+Math.round(100*d.practiceCorrect/d.practiceAttempts)+' %)':'Ingen registrerte øvingssvar';card.append(practice);
+ const schedule=document.createElement('p');schedule.className='small';schedule.dataset.masterSubjectSchedule=id;schedule.textContent=d.gaps+' kunnskapshull i siste prøve · '+d.due+' klar til repetisjon · '+d.scheduled+' planlagt senere'+(d.doneToday?' · '+d.doneToday+' øvd i denne økten':'');card.append(schedule);
+ if(d.due){const review=document.createElement('button');review.type='button';review.textContent='Åpne læringsplanen';review.onclick=()=>{const el=$('masterPlan');el.scrollIntoView({block:'start'})};card.append(review)}
  if(d.attempted){const bar=document.createElement('progress');bar.max=d.attempted;bar.value=d.correct;bar.setAttribute('aria-label',name+' – riktige svar');card.append(bar)}
  if(d.attempted>d.correct&&target){const go=document.createElement('button');go.type='button';go.textContent='Repeter '+name;go.onclick=()=>{tab('design');const el=$(target);el.open=true;el.scrollIntoView({block:'start'})};card.append(go)}area.append(card)}
 }
@@ -1055,7 +1069,7 @@ function renderMasterPlan(){
  const order=q.choices.map((_,i)=>i);order.push(order.shift());let selected=-1;
  for(const j of order){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='master-practice-answer';input.value=String(j);input.onchange=()=>{selected=j;submit.disabled=false};label.append(input,document.createTextNode(' '+q.choices[j]));group.append(label)}
  submit.type='button';submit.textContent='Kontroller øvingssvar';submit.disabled=true;feedback.setAttribute('role','status');
- submit.onclick=()=>{if(selected<0)return;const correct=selected===q.answer,nextHistory=m.practice.record(masterPracticeHistory,item.id,correct,Date.now());if(!write('master.practice',nextHistory)){feedback.textContent='Øvingshistorikken kunne ikke lagres. Prøv igjen.';return}const previousAttempts=masterPracticeHistory[item.id]?.attempts||0;masterPracticeHistory=nextHistory;const journalSaved=(nextHistory[item.id]?.attempts||0)>previousAttempts&&recordMasterJournal({kind:'practice',at:nextHistory[item.id].last,id:item.id,correct});feedback.replaceChildren();if(!journalSaved){const warning=document.createElement('p');warning.textContent='Øvingssvaret kunne ikke registreres i læringsjournalen.';feedback.append(warning)}renderMasterJournal();const p=document.createElement('p');p.textContent=(correct?'Riktig! ':'Ikke riktig ennå. ')+q.why;feedback.append(p);appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,'practice-',q);if(correct){masterPracticeDone.add(item.id);summary.textContent=(queue.length-pending.length+1)+' / '+queue.length+' repetert eller planlagt · '+(pending.length-1)+' gjenstår i dag';const next=document.createElement('button');next.type='button';next.textContent='Fortsett læringsplanen';next.onclick=renderMasterPlan;feedback.append(next);submit.disabled=true;for(const input of group.querySelectorAll('input'))input.disabled=true}};
+ submit.onclick=()=>{if(selected<0)return;const correct=selected===q.answer,nextHistory=m.practice.record(masterPracticeHistory,item.id,correct,Date.now());if(!write('master.practice',nextHistory)){feedback.textContent='Øvingshistorikken kunne ikke lagres. Prøv igjen.';return}const previousAttempts=masterPracticeHistory[item.id]?.attempts||0;masterPracticeHistory=nextHistory;const journalSaved=(nextHistory[item.id]?.attempts||0)>previousAttempts&&recordMasterJournal({kind:'practice',at:nextHistory[item.id].last,id:item.id,correct});feedback.replaceChildren();if(!journalSaved){const warning=document.createElement('p');warning.textContent='Øvingssvaret kunne ikke registreres i læringsjournalen.';feedback.append(warning)}renderMasterJournal();renderMasterProfile();const p=document.createElement('p');p.textContent=(correct?'Riktig! ':'Ikke riktig ennå. ')+q.why;feedback.append(p);appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,'practice-',q);if(correct){masterPracticeDone.add(item.id);summary.textContent=(queue.length-pending.length+1)+' / '+queue.length+' repetert eller planlagt · '+(pending.length-1)+' gjenstår i dag';const next=document.createElement('button');next.type='button';next.textContent='Fortsett læringsplanen';next.onclick=renderMasterPlan;feedback.append(next);submit.disabled=true;for(const input of group.querySelectorAll('input'))input.disabled=true}};
  group.append(submit,feedback);area.append(group);
 }
 function recordMasterJournal(event){
