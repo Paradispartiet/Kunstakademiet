@@ -1046,6 +1046,8 @@ try{
   await page.locator('[data-tab="academy"]').click();
   assert.ok((await page.locator('#masterProgress').textContent()).includes('0 / 62'));
   assert.equal(await page.locator('#masterStages article').count(),5);
+  assert.equal(await page.locator('#masterProfile [data-master-profile-area]').count(),9);
+  assert.ok((await page.locator('[data-master-profile-summary]').textContent()).includes('0 / 58 vurdert'));
   assert.ok(await page.locator('#masterStages article').last().getByRole('button',{name:'Ta prøve (8 spørsmål)'}).isDisabled());
   assert.ok(await page.locator('#masterExport').isDisabled());
   const masterContextTest=await browser.newContext({viewport,acceptDownloads:true});
@@ -1068,6 +1070,10 @@ try{
    assert.equal(await masterReview.count(),20);
    for(const f of await masterReview.all()){assert.ok(await f.isVisible());assert.ok(await f.locator('svg[role="img"]').getAttribute('aria-label'));assert.ok((await f.locator('figcaption').textContent()).trim());}
 
+   assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('19 / 20 riktige'));
+   assert.ok((await mp.locator('[data-master-profile-area="ornaments"]').textContent()).includes('5 / 6 riktige'));
+   assert.ok((await mp.locator('[data-master-profile-area="operations"]').textContent()).includes('Ikke vurdert'));
+   assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.profile')).design),key.map((_,i)=>i!==0));
    const reviewItems=mp.locator('#masterExam [data-master-review]');
    assert.equal(await reviewItems.count(),20);
    assert.equal(await reviewItems.locator('[data-master-study]').count(),20);
@@ -1092,6 +1098,8 @@ try{
    for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(j).check();
    await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
    assert.equal(await mp.locator('#masterExam [data-master-review][data-correct="true"]').count(),20);
+   assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('20 / 20 riktige'));
+   assert.ok((await mp.locator('[data-master-profile-area="ornaments"]').textContent()).includes('6 / 6 riktige'));
    assert.ok(await mp.locator('#masterExam').getByRole('button',{name:'Kun feil (0)'}).isDisabled());
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
@@ -1132,6 +1140,7 @@ try{
    await mp.reload();await mp.locator('[data-tab="academy"]').click();
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.ok(await mp.locator('#masterExport').isDisabled());
+   assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('20 / 20 riktige'));
    assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'master horizontal overflow');
   }finally{await masterContextTest.close()}
   await page.locator('[data-tab="home"]').click();
