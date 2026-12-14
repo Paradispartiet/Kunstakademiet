@@ -1581,3 +1581,18 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({collectionStudyCoverage:6,uniqueAuthoredAssets:202,placements:234,illustratedLearningUnits:161});
+
+ // Ornamentverksted: canonical question IDs and accessible original figures.
+ const ornamentFigures=extractRegistry('ornamentStudyFigures');
+ const ornamentStudyLessons=lex.ornaments.lessons;
+ assert.equal(ornamentStudyLessons.length,6);
+ assert.equal(Object.keys(ornamentFigures).length,6);
+ assert.equal(new Set(Object.values(ornamentFigures).map(f=>f.svg)).size,6);
+ for(const lesson of ornamentStudyLessons){
+  const figure=ornamentFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({ornamentStudyCoverage:6,uniqueAuthoredAssets:208,placements:240,illustratedLearningUnits:167});
+
