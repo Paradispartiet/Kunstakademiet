@@ -1188,8 +1188,14 @@ assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'mas
  assert.deepEqual(p.record(history,id,true,t),history);
  assert.deepEqual(p.normalize({'invalid':history[id],[id]:{...history[id],correct:10000}}),{});
  assert.deepEqual(p.normalize(history),history);
- assert.equal(Object.keys(p.variants).length,6);
- for(const [key,v] of Object.entries(p.variants)){const [stage,index]=key.split(':'),q=master.stages.find(s=>s.id===stage).questions[Number(index)];assert.notEqual(v.q,q.q);assert.equal(v.choices.length,3);assert.ok(v.answer>=0&&v.answer<3&&v.why)}
+ const allStages=[...master.stages,master.final],canonical=allStages.flatMap(s=>s.questions.map((q,i)=>({id:s.id+':'+i,s,q,i})));
+ assert.equal(Object.keys(p.variants).length,58);
+ assert.deepEqual(Object.keys(p.variants).sort(),canonical.map(x=>x.id).sort());
+ assert.equal(new Set(Object.values(p.variants).map(v=>v.q)).size,58);
+ for(const item of canonical){const v=p.variants[item.id];assert.notEqual(v.q,item.q.q);assert.equal(v.choices.length,3);assert.equal(new Set(v.choices).size,3);assert.ok(Number.isInteger(v.answer)&&v.answer>=0&&v.answer<3&&v.why);
+  assert.deepEqual(p.question(item),item.q);
+  const history=p.record({},item.id,true,t),next=p.queue({},history,t)[0];assert.equal(next.id,item.id);assert.deepEqual(p.question(next),v);
+ }
  assert.ok(backupModel.isOptional('master.practice'));
  console.log({masterPracticeIntervals:intervals.length,masterPracticeVariants:Object.keys(p.variants).length});
 }
