@@ -1945,3 +1945,26 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes("'master.freeTraining':masterTrainingHistory"));
  console.log({masterAdaptiveAndBackupChecks:28});
  }
+
+ // Pulje 112: the knowledge atlas distinguishes question modes and last answers.
+ {
+ const begin=script.indexOf('function masterFreeTrainingBank('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const atlas=new Function(script.slice(begin,end)+';return masterKnowledgeAtlas')();
+ const stages=[{id:'design',questions:[{id:'ornaments:a',q:'A'},{id:'ornaments:b',q:'B'},{id:'composition:c',q:'C'}]},{id:'final',questions:[{q:'D'}]}],variants={'design:0':{q:'A2'},'design:1':{q:'B2'},'final:0':{q:'D2'}},records=[{variants:false,answers:{'design:0':true,'design:1':true}},{variants:false,answers:{'design:1':false}},{variants:true,answers:{'design:0':false,'final:0':true}},{variants:false,correct:2}],g=atlas(stages,records,variants),empty=atlas(stages,[],variants);
+ assert.equal(g.length,3);
+ assert.equal(g[0].standard.correct,1);assert.equal(g[0].standard.incorrect,1);
+ assert.equal(g[0].alternate.incorrect,1);assert.equal(g[0].alternate.unseen,1);
+ assert.equal(g[0].questions[1].standard.attempts,2);assert.equal(g[0].questions[1].standard.correct,1);assert.equal(g[0].questions[1].standard.state,'incorrect');
+ assert.equal(g[1].standard.unseen,1);assert.equal(g[1].questions[0].alternate,null);
+ assert.equal(g[2].alternate.correct,1);assert.equal(g[2].standard.unseen,1);
+ assert.equal(empty[0].standard.unseen,2);assert.equal(empty[0].alternate.unseen,2);assert.equal(records.length,4);
+ const actual=atlas([...lex.master.stages,lex.master.final],[],lex.master.practice.variants);
+ assert.equal(actual.length,9);
+ assert.equal(actual.flatMap(x=>x.questions).length,58);
+ assert.equal(actual.reduce((n,x)=>n+x.standard.unseen+x.alternate.unseen,0),116);
+ assert.equal(new Set(actual.flatMap(x=>x.questions.map(q=>q.id))).size,58);
+ assert.ok(html.includes('renderMasterKnowledgeAtlas(atlas,stages,masterTrainingHistory,m.practice.variants,names)'));
+ assert.ok(html.includes('renderHistory();renderAtlas();return true'));
+ console.log({masterKnowledgeAtlasChecks:21});
+ }
