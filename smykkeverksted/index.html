@@ -1117,10 +1117,34 @@ function masterKnowledgeAtlas(stages,records,variants){
  }
  return Object.values(groups);
 }
+function masterJourneyResource(stages,variants,id,mode){
+ const item=masterFreeTrainingBank(stages,'all',null).find(x=>x.id===id);if(!item||!['standard','alternate'].includes(mode))return null;
+ const question=mode==='alternate'?variants?.[id]:item.q;if(!question)return null;
+ const targets={ornaments:['ornamentAcademy','ornLessons'],composition:['compositionAcademy','compLessons'],construction:['constructionLab','conLessons'],production:['productionLab','prodLessons'],calculation:['calculationLab','calcLessons'],atelier:['atelierLab','atelierLessons'],business:['businessLab','businessLessons'],operations:['operationsLab','opsLessons']};
+ const finalLinks=['construction:intent','calculation:reserve','production:pair','calculation:unknown','atelier:inventory','operations:cash','operations:capacity',null];
+ const linked=item.s.id==='final'?finalLinks[item.i]:item.q.id;
+ const bank=linked?.split(':')[0],target=targets[bank],lesson=linked?stages.flatMap(s=>s.questions).find(q=>q.id===linked):null;
+ return {...item,question,mode,route:target?'design':'academy',panel:target?.[0]??'masterAcademy',lessons:target?.[1]??null,lessonTitle:lesson?.q??null};
+}
 function persistMasterTraining(stages,subject,variants,items,answers){
  const next=masterTrainingRecord(masterTrainingHistory,stages,subject,variants,items,answers,Date.now());if(!next||!write('master.freeTraining',next))return false;masterTrainingHistory=next;return true;
 }
 let masterFreeSubject='all',masterFreeVariants=false,masterFreeAnswers={},masterTrainingHistory=[],masterFreeAdaptive=true;
+function appendMasterJourney(parent,resource){
+ const details=document.createElement('details');details.dataset.masterJourney=resource.id+':'+resource.mode;details.className='panel';
+ const heading=document.createElement('summary');heading.textContent='Lær og øv på dette spørsmålet';details.append(heading);parent.append(details);
+ let initialized=false;details.addEventListener('toggle',()=>{if(!details.open||initialized)return;initialized=true;
+  const intro=document.createElement('p');intro.className='small';intro.textContent='Målrettet egenøving. Svar her endrer ikke treningsrekorder, repetisjonsplan eller kompetansemerker.';details.append(intro);
+  const reading=document.createElement('details'),readingTitle=document.createElement('summary');readingTitle.textContent='Fagforklaring og illustrasjon';reading.append(readingTitle);
+  const explanation=document.createElement('p');explanation.textContent=resource.question.why;reading.append(explanation);
+  appendMasterStudyFigure(reading,resource.s.id,resource.q,resource.i,'journey-'+resource.mode+'-',resource.question);details.append(reading);
+  const link=document.createElement('button');link.type='button';link.textContent=resource.lessonTitle?'Åpne tilhørende fagressurs':'Åpne relevant undervisning';link.onclick=()=>{tab(resource.route);const panel=$(resource.panel);if(!panel)return;if(panel.tagName==='DETAILS')panel.open=true;const lessonArea=resource.lessons?$(resource.lessons):null;const card=lessonArea&&[...lessonArea.querySelectorAll('article')].find(a=>a.querySelector('h4')?.textContent===resource.lessonTitle);(card||lessonArea||panel).scrollIntoView({block:'start'})};details.append(link);
+  const group=document.createElement('fieldset'),legend=document.createElement('legend'),feedback=document.createElement('p');legend.textContent=resource.question.q;group.append(legend);feedback.setAttribute('role','status');const buttons=[];
+  const order=resource.question.choices.map((_,i)=>i);order.push(order.shift());
+  for(const i of order){const button=document.createElement('button');button.type='button';button.textContent=resource.question.choices[i];button.onclick=()=>{if(button.disabled)return;const correct=i===resource.question.answer;feedback.textContent=(correct?'Riktig! ':'Ikke riktig ennå. ')+resource.question.why;if(correct)for(const b of buttons)b.disabled=true};buttons.push(button);group.append(button)}
+  group.append(feedback);details.append(group);const reset=document.createElement('button');reset.type='button';reset.textContent='Prøv oppgaven på nytt';reset.onclick=()=>{feedback.textContent='';for(const b of buttons)b.disabled=false};details.append(reset);
+ });
+}
 function renderMasterKnowledgeAtlas(area,stages,records,variants,names){
  area.replaceChildren();
  const heading=document.createElement('summary');heading.textContent='Mitt kunnskapsatlas';area.append(heading);
@@ -1139,7 +1163,7 @@ function renderMasterKnowledgeAtlas(area,stages,records,variants,names){
   }
   const detail=document.createElement('details'),detailTitle=document.createElement('summary');detailTitle.textContent='Se spørsmål og svarstatistikk';detail.append(detailTitle);
   for(const [i,q] of g.questions.entries()){const article=document.createElement('article');article.className='master-atlas-question';article.dataset.masterAtlasQuestion=q.id;const label=document.createElement('strong');label.textContent=(i+1)+'. '+q.question;article.append(label);
-   for(const [mode,name] of [['standard','Ordinær'],['alternate','Alternativ']]){const stat=q[mode];if(!stat)continue;const p=document.createElement('p');p.className='small';p.textContent=name+': '+(mode==='alternate'?q.alternative+' – ':'')+labels[stat.state]+(stat.attempts?' · '+stat.correct+'/'+stat.attempts+' riktige':'');article.append(p)}detail.append(article)}
+   for(const [mode,name] of [['standard','Ordinær'],['alternate','Alternativ']]){const stat=q[mode];if(!stat)continue;const p=document.createElement('p');p.className='small';p.textContent=name+': '+(mode==='alternate'?q.alternative+' – ':'')+labels[stat.state]+(stat.attempts?' · '+stat.correct+'/'+stat.attempts+' riktige':'');article.append(p);const resource=masterJourneyResource(stages,variants,q.id,mode);if(resource)appendMasterJourney(article,resource)}detail.append(article)}
   section.append(detail);area.append(section);
  }
 }
