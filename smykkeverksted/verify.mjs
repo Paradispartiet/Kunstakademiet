@@ -1568,3 +1568,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({necklaceStudyCoverage:6,uniqueAuthoredAssets:196,placements:228,illustratedLearningUnits:155});
+
+ // Kolleksjonsverksted: all canonical lesson IDs and accessible original figures.
+ const collectionFigures=extractRegistry('collectionStudyFigures');
+ const collectionStudyModel=new Function(readFileSync(new URL('./collection-set.js',import.meta.url),'utf8')+';return globalThis.JewelrySet')();
+ assert.equal(collectionStudyModel.lessons.length,6);
+ assert.equal(Object.keys(collectionFigures).length,6);
+ for(const lesson of collectionStudyModel.lessons){
+  const figure=collectionFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({collectionStudyCoverage:6,uniqueAuthoredAssets:202,placements:234,illustratedLearningUnits:161});
