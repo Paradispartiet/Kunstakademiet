@@ -226,8 +226,26 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#cwProgress').textContent(),/8 \/ 11/);
+   await studyPage.locator('[data-tab="chains"]').click();
+   const chainsLessons=await studyPage.evaluate(()=>globalThis.JewelryChains.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
+   assert.equal(chainsLessons.length,8);
+   for(const l of chainsLessons){
+    await studyPage.locator('#chNav').getByRole('button',{name:l.title,exact:true}).click();
+    const article=studyPage.locator('#chLesson');
+    const figure=article.locator('figure[data-chains-study="'+l.id+'"]');
+    assert.ok(await figure.isVisible());
+    assert.ok(await figure.locator('svg[role="img"]').getAttribute('aria-label'));
+    assert.ok((await figure.locator('figcaption').textContent()).trim());
+    const fits=await figure.evaluate(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2});
+    assert.ok(fits,l.id+' figure overflows');
+    await article.locator(':scope > .choices button').nth((l.answer+1)%3).click();
+    assert.match(await article.locator(':scope > [role="status"]').textContent(),/Prøv igjen/);
+    await article.locator(':scope > .choices button').nth(l.answer).click();
+    assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#chProgress').textContent(),/8 \/ 11/);
    assert.deepEqual(illustrationErrors,[]);
-   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 8 enamel lessons, 8 engraving lessons, 8 filigree lessons, 8 forming lessons, 8 casting lessons, 14 image routes (fixture)');
+   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 8 enamel lessons, 8 engraving lessons, 8 filigree lessons, 8 forming lessons, 8 casting lessons, 8 chains lessons, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
   const context=await browser.newContext({viewport,acceptDownloads:true});
   const page=await context.newPage(),errors=[];
