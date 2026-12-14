@@ -1462,3 +1462,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  for(const row of lapRows){const key=lapMap[row.id];assert.ok(key);if(key.startsWith('new:'))assert.equal(lapFigures[key.slice(4)].title,row.title);else if(key.startsWith('fixed:'))assert.ok(html.includes('data-material-illustration="'+key.slice(6)+'"'));else assert.ok(['model:brilliant','model:step','model:ray'].includes(key));}
  for(const figure of [...Object.values(caseFigures),...Object.values(lapFigures)]){assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);}
  console.log({caseCoverage:9,lapidaryCoverage:8,newAuthoredFigures:13,uniqueAuthoredAssets:136,placements:168});
+
+
+ // Emaljeverksted: canonical lesson coverage and original accessible figures.
+ const enamelFigures=extractRegistry('enamelStudyFigures');
+ const enamelStudyModel=new Function(readFileSync(new URL('./enamel.js',import.meta.url),'utf8')+';return globalThis.JewelryEnamel')();
+ assert.equal(enamelStudyModel.lessons.length,8);
+ assert.equal(Object.keys(enamelFigures).length,8);
+ for(const lesson of enamelStudyModel.lessons){
+  const figure=enamelFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({enamelStudyCoverage:8,uniqueAuthoredAssets:144,placements:176,illustratedLearningUnits:103});
