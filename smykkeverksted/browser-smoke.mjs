@@ -1161,6 +1161,24 @@ try{
    assert.deepEqual(allMasterFigures.collisions,[]);
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
    console.log('Master review renderer coverage:',viewport.width,allMasterFigures.stageCounts);
+   const variantFigures=await mp.evaluate(()=>{
+    const m=globalThis.JewelryLexicon.master,host=document.createElement('section');
+    document.getElementById('masterExam').append(host);
+    try{
+     for(const s of [...m.stages,m.final])s.questions.forEach((q,i)=>appendMasterStudyFigure(host,s.id,q,i,'variant-probe-',m.practice.variants[s.id+':'+i]));
+     const figures=[...host.querySelectorAll('[data-master-practice-study]')],issues=[];
+     let reused=0;
+     for(const f of figures){const svg=f.querySelector('svg[role="img"]'),cap=f.querySelector('figcaption');if(!svg||!svg.getAttribute('aria-label')?.trim()||!cap?.textContent.trim()){issues.push(f.dataset.masterPracticeStudy);continue}
+      if(cap.textContent.startsWith('Relatert fagprinsipp'))reused++;
+      const b=svg.getBoundingClientRect(),p=f.getBoundingClientRect();if(b.width<=0||b.height<=0||b.left<p.left-2||b.right>p.right+2)issues.push(f.dataset.masterPracticeStudy+': bounds');
+     }
+     const ids=[...host.querySelectorAll('[id]')].map(x=>x.id);
+     return {count:figures.length,unique:new Set(figures.map(f=>f.dataset.masterPracticeStudy)).size,reused,issues,collisions:ids.filter(id=>[...document.querySelectorAll('[id]')].filter(x=>x.id===id).length!==1)};
+    }finally{host.remove()}
+   });
+   assert.deepEqual(variantFigures,{count:58,unique:58,reused:35,issues:[],collisions:[]});
+   console.log('Variant illustration renderer coverage:',viewport.width,variantFigures.count);
+
    await mp.reload();await mp.locator('[data-tab="academy"]').click();
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.ok(await mp.locator('#masterExport').isDisabled());
