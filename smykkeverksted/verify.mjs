@@ -2151,7 +2151,7 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
 
  // Pulje 122: chapter coverage, independent reading and quiz results.
  {
- const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),chapters=books.flatMap(b=>b.chapters),questions=chapters.flatMap(c=>c.questions);
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.advancedCatalog(stages),chapters=books.flatMap(b=>b.chapters),questions=chapters.flatMap(c=>c.questions);
  assert.equal(books.length,9);assert.equal(chapters.length,18);assert.equal(questions.length,58);assert.equal(new Set(questions.map(q=>q.id)).size,58);
  assert.ok(chapters.every(c=>c.text.length>180&&c.terms&&c.task&&c.questions.length>=3));
  const c=chapters[0],answers=c.questions.map(x=>x.q.answer),read=m.mark({},c.id,true),pass=m.submit(read,c,answers);
@@ -2163,4 +2163,15 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(backupModel.isOptional('master.books'));assert.ok(html.includes('id="masterBooks"'));
  for(const ch of chapters){const r=m.submit({},ch,ch.questions.map(x=>x.q.answer));assert.equal(r.score,ch.questions.length);assert.ok(m.valid(r.state))}
  console.log({books:9,chapters:18,canonicalQuestions:58});
+ }
+
+ // Pulje 123: independent foundation books, distinct chapter and question IDs.
+ {
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),base=m.foundationCatalog(),chapters=books.flatMap(b=>b.chapters),qs=chapters.flatMap(c=>c.questions);
+ assert.equal(books.length,14);assert.equal(base.length,5);assert.equal(chapters.length,28);assert.equal(qs.length,88);
+ assert.equal(new Set(chapters.map(c=>c.id)).size,28);assert.equal(new Set(qs.map(q=>q.id)).size,88);
+ const modules=globalThis.JewelryCurriculum.overview({}).rows;
+ for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,2);for(const c of b.chapters){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
+ const old=m.mark({},'ornaments-1',true),combined=m.mark(old,'foundation-gemology-1',true);assert.deepEqual(m.normalize(combined),combined);assert.deepEqual(combined['ornaments-1'],old['ornaments-1']);
+ console.log({foundationBooks:5,foundationChapters:10,newQuestions:30,totalBooks:14});
  }
