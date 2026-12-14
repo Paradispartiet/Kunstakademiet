@@ -1786,3 +1786,23 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.deepEqual(full.filter(n=>n.tag==='progress').map(n=>n.max),[8,8,8,5,5]);
  console.log({masterDashboardScenarios:8});
  }
+
+ // Pulje 106: journal filters preserve event order and stored history.
+ {
+ const begin=script.indexOf('function filterMasterJournal('),end=script.indexOf('function renderMasterJournal(){',begin);
+ assert.ok(begin>=0&&end>begin);
+ const filter=new Function(script.slice(begin,end)+';return filterMasterJournal')();
+ const now=1700000000000,d=86400000,events=[{kind:'exam',stage:'a',at:now},{kind:'practice',id:'b:1',at:now-d},{kind:'practice',id:'a:0',at:now-8*d},{kind:'exam',stage:'b',at:now-31*d},{kind:'exam',stage:'a',at:now-7*d},{kind:'practice',id:'b:0',at:now+1}];
+ const f=(kind,stage,days)=>filter(events,{kind,stage,days},now);
+ assert.deepEqual(f('all','all','all'),events);
+ assert.equal(f('exam','all','all').length,3);
+ assert.equal(f('practice','a','all').length,1);
+ assert.equal(f('all','a','all').length,3);
+ assert.equal(f('all','all','7').length,3);
+ assert.equal(f('all','all','30').length,4);
+ assert.equal(f('exam','a','7').length,2);
+ assert.equal(f('exam','b','7').length,0);
+ assert.equal(filter([],{},now).length,0);
+ assert.equal(events.length,6);
+ console.log({masterHistoryFilterScenarios:10});
+ }
