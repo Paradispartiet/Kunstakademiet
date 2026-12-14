@@ -1806,3 +1806,33 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(events.length,6);
  console.log({masterHistoryFilterScenarios:10});
  }
+
+ // Pulje 107: subject statistics distinguish exams, practice and scheduling.
+ {
+ const begin=script.indexOf('function masterSubjectStatistics('),end=script.indexOf('function renderMasterProfile(){',begin);
+ assert.ok(begin>=0&&end>begin);
+ const stats=new Function(script.slice(begin,end)+';return masterSubjectStatistics')();
+ const stages=[{id:'design',questions:[{id:'ornaments:a'},{id:'ornaments:b'},{id:'composition:a'}]},{id:'final',questions:[{}]}];
+ const profile={design:[true,false,false]},queue=[{s:stages[0],q:stages[0].questions[1],id:'design:1',due:true,record:{attempts:3,correct:2}},{s:stages[0],q:stages[0].questions[2],id:'design:2',due:false,record:{attempts:1,correct:1}},{s:stages[1],q:{},id:'final:0',due:true}];
+ const x=stats(stages,profile,queue,new Set(['final:0'])),empty=stats(stages,{},[],new Set());
+ assert.equal(Object.keys(x).length,3);
+ assert.equal(x.ornaments.total,2);
+ assert.equal(x.ornaments.attempted,2);
+ assert.equal(x.ornaments.correct,1);
+ assert.equal(x.ornaments.gaps,1);
+ assert.equal(x.ornaments.practiceAttempts,3);
+ assert.equal(x.ornaments.practiceCorrect,2);
+ assert.equal(x.ornaments.due,1);
+ assert.equal(x.composition.scheduled,1);
+ assert.equal(x.composition.gaps,1);
+ assert.equal(x.final.attempted,0);
+ assert.equal(x.final.doneToday,1);
+ assert.equal(x.final.due,0);
+ assert.equal(empty.ornaments.attempted,0);
+ assert.equal(empty.ornaments.practiceAttempts,0);
+ assert.equal(empty.final.total,1);
+ const all=stats([...lex.master.stages,lex.master.final],{},[],new Set());
+ assert.equal(Object.keys(all).length,9);
+ assert.equal(Object.values(all).reduce((n,r)=>n+r.total,0),58);
+ console.log({masterSubjectStatisticsScenarios:18});
+ }
