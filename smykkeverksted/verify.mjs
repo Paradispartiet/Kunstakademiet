@@ -1694,3 +1694,15 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({operationsStudyCoverage:6,uniqueAuthoredAssets:252,placements:284,illustratedLearningUnits:211});
+
+ // Master exam review: reuse specialist assets; new figures for the final exam only.
+ const masterFinalFigures=extractRegistry('masterFinalStudyFigures');
+ const masterStudyBanks={ornaments:extractRegistry('ornamentStudyFigures'),composition:extractRegistry('compositionStudyFigures'),construction:extractRegistry('constructionStudyFigures'),production:extractRegistry('productionStudyFigures'),calculation:extractRegistry('calculationStudyFigures'),atelier:extractRegistry('atelierStudyFigures'),business:extractRegistry('businessStudyFigures'),operations:extractRegistry('operationsStudyFigures')};
+ let masterReuse=0;
+ for(const stage of lex.master.stages)for(const q of stage.questions){const [bank,id]=q.id.split(':');assert.equal(masterStudyBanks[bank][id].title,q.q);masterReuse++}
+ assert.equal(masterReuse,50);
+ assert.equal(Object.keys(masterFinalFigures).length,8);
+ assert.equal(new Set(Object.values(masterFinalFigures).map(f=>f.svg)).size,8);
+ for(const [i,q] of lex.master.final.questions.entries()){const f=masterFinalFigures[i];assert.equal(f.title,q.q);assert.ok(f.caption);assert.match(f.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);assert.match(f.svg,/<\/svg>$/);assert.doesNotMatch(f.svg,/<script|<image\b|\bon\w+=/i)}
+ assert.ok(html.includes('appendMasterStudyFigure(feedback,s.id,q,i)'));
+ console.log({masterStudyCoverage:58,reusedAssets:50,newAssets:8,uniqueAuthoredAssets:260,placements:342,illustratedLearningUnits:269});
