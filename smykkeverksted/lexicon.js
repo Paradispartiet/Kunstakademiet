@@ -1237,7 +1237,39 @@ function masterSubmit(ctx,raw,id,answers){
  const score=q.reduce((n,x,i)=>n+Number(x.answer===answers[i]),0);return{passed:score===q.length?masterNormalize([...passed,id]):passed,status:score===q.length?"passed":"retry",score,total:q.length};
 }
 function masterOverview(ctx,raw){const rows=masterStatus(ctx,raw),points=s=>s.questions.length+(s.id==="final"?0:1);return{rows,current:rows.filter(s=>s.certified).reduce((n,s)=>n+points(s),0),total:rows.reduce((n,s)=>n+points(s),0),badges:rows.filter(s=>s.certified).length}}
-const master={stages:masterStages,final:masterFinal,evidence:masterEvidence,normalize:masterNormalize,status:masterStatus,submit:masterSubmit,overview:masterOverview};
+const masterPracticeDay=86400000;
+const masterPracticeIntervals=[1,3,7,14,30];
+function masterPracticeNormalize(raw){
+ const out={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+ for(const s of [...masterStages,masterFinal])for(let i=0;i<s.questions.length;i++){const id=s.id+':'+i,a=raw[id];if(!a||typeof a!=='object')continue;
+  const {attempts,correct,streak,last,due}=a;
+  if([attempts,correct,streak,last,due].every(Number.isSafeInteger)&&attempts>=1&&attempts<=1000000&&correct>=0&&correct<=attempts&&streak>=0&&streak<=Math.min(correct,masterPracticeIntervals.length)&&last>=0&&due>=last&&due-last<=30*masterPracticeDay)out[id]={attempts,correct,streak,last,due};
+ }return out;
+}
+function masterPracticeRecord(raw,id,correct,now){
+ const out=masterPracticeNormalize(raw);if(typeof correct!=='boolean'||!Number.isSafeInteger(now)||now<0||now>Number.MAX_SAFE_INTEGER-30*masterPracticeDay||![...masterStages,masterFinal].some(s=>s.questions.some((_,i)=>id===s.id+':'+i)))return out;
+ const prev=out[id]||{attempts:0,correct:0,streak:0,last:0,due:0};
+ if(now<prev.last||prev.attempts>=1000000)return out;
+ // Early voluntary repetitions are recorded but do not accelerate the interval ladder.
+ const streak=correct?(now>=prev.due?Math.min(prev.streak+1,masterPracticeIntervals.length):prev.streak):0;
+ const due=correct?(now>=prev.due?now+masterPracticeIntervals[Math.max(0,streak-1)]*masterPracticeDay:prev.due):now;
+ out[id]={attempts:prev.attempts+1,correct:prev.correct+Number(correct),streak,last:now,due};return out;
+}
+function masterPracticeQueue(profile,history,now){
+ const h=masterPracticeNormalize(history),out=[];
+ for(const s of [...masterStages,masterFinal])s.questions.forEach((q,i)=>{const id=s.id+':'+i,record=h[id],gap=profile?.[s.id]?.[i]===false;if(gap||record)out.push({s,q,i,id,record,gap,due:!record||record.due<=now})});
+ return out.sort((a,b)=>Number(b.due)-Number(a.due)||(a.record?.due||0)-(b.record?.due||0));
+}
+const masterPracticeVariants=Object.freeze({
+ 'design:0':{q:'En rosett består av seks like blader fordelt jevnt rundt en midtstein. Hvilket prinsipp beskriver plasseringen?',choices:['Rotasjonssymmetri','Tilfeldig asymmetri','Perspektivisk forkortning'],answer:0,why:'Bladene gjentas ved rotasjon rundt rosettens sentrum.'},
+ 'design:1':{q:'To øredobber er speilbilder av hverandre. Hvilken geometrisk operasjon forbinder motivene?',choices:['Skalering','Speiling om en akse','Bare parallellforskyvning'],answer:1,why:'Speiling plasserer tilsvarende punkter på motsatt side av en akse.'},
+ 'design:2':{q:'En bord langs et armbånd består av det samme bladmotivet med jevne mellomrom. Hva skaper rytmen?',choices:['Metallets tetthet','Steinenes brytningsindeks','Gjentakelse langs borden'],answer:2,why:'Friserytmen oppstår når en motivenhet gjentas langs en retning.'},
+ 'design:3':{q:'En designer gjør åpningene mellom metallmotivene større uten å endre motivene. Hva er endret?',choices:['Det negative rommet','Metallets karat','Steinens hardhet'],answer:0,why:'Åpningene mellom formene er komposisjonens negative rom.'},
+ 'design:4':{q:'Et bladmotiv beholdes, men hvert andre blad er mindre og rotert. Hva er designgrepet?',choices:['Mineralidentifikasjon','Variasjon i skala og retning','Endring av legering'],answer:1,why:'Skala og retning kan varieres innenfor samme motivfamilie.'},
+ 'design:5':{q:'En digital brosje har svært tynne forbindelser mellom ornamentene. Hva bør vurderes før fysisk fremstilling?',choices:['Bare bakgrunnsfargen','Bare antallet blader','Dimensjoner, forbindelser og materialegenskaper'],answer:2,why:'En digital visning alene dokumenterer ikke mekanisk holdbarhet.'}
+});
+function masterPracticeQuestion(item){const v=masterPracticeVariants[item.id];return v&&item.record&&item.record.attempts>0?v:item.q}
+const master={stages:masterStages,final:masterFinal,evidence:masterEvidence,normalize:masterNormalize,status:masterStatus,submit:masterSubmit,overview:masterOverview,practice:{normalize:masterPracticeNormalize,record:masterPracticeRecord,queue:masterPracticeQueue,question:masterPracticeQuestion,variants:masterPracticeVariants}};
 const lightQuestions=[{"id":"star","q":"Hva skaper stjernen i en stjernesafir?","choices":["Maling","Orienterte inneslutninger som danner kryssende lysbånd","Metallstempel"],"answer":1,"why":"Orienterte inneslutninger kan gi kryssende lysbånd."},{"id":"eye","q":"Hva kan skje når en katteøyestein beveges relativt til lyset?","choices":["Lysstripen flytter seg","Mineralet skifter art","Steinen blir alltid rød"],"answer":0,"why":"Lysstripen avhenger av relativ orientering."},{"id":"glow","q":"Hva kjennetegner adularescens?","choices":["Seks skarpe stråler","Gravert linje","Bevegelig diffus glød"],"answer":2,"why":"Månestein kan vise en diffus, retningsavhengig glød."},{"id":"change","q":"Hva sammenlignes ved alexandrittens fargeskifte?","choices":["Metalllegeringer","Lyskilder med forskjellig spektrum","Steinvekter"],"answer":1,"why":"Fargeskiftet knyttes til lyskildens spektrum."},{"id":"cut","q":"Hvorfor brukes ofte cabochon ved asterisme og katteøye?","choices":["Buet overflate kan fremheve lysbåndene","Den garanterer høy pris","Den fjerner alle inneslutninger"],"answer":0,"why":"Kuppelform og orientering kan fremheve lysfigurene."},{"id":"zones","q":"Hva skiller ametrinens fargesoner fra alexandrittens fargeskifte?","choices":["Ingen forskjell","Sonene er metallbelegg","Sonene er ulike fargeområder i materialet"],"answer":2,"why":"Fargesoner er romlige variasjoner i materialet."},{"id":"play","q":"Kan opalens fargespill variere med betraktningsvinkelen?","choices":["Nei","Ja","Bare hvis den er malt"],"answer":1,"why":"Lys og orientering påvirker fargespillet."},{"id":"model","q":"Hva dokumenterer dette laboratoriet?","choices":["En illustrasjon av et prinsipp","En laboratorieidentifikasjon","En målt optisk respons"],"answer":0,"why":"Modellen erstatter ikke fysisk observasjon."}];
 function lightNormalize(raw){const x=raw&&typeof raw==='object'?raw:{},clamp=(v,lo,hi,d)=>typeof v==='number'&&Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d;return{stone:Object.hasOwn(studioGems,x.stone)?x.stone:'star-sapphire',source:x.source==='warm'?'warm':'day',angle:clamp(x.angle,-60,60,0),light:clamp(x.light,-60,60,0),strength:clamp(x.strength,0,100,75),metal:['gold','silver','rose'].includes(x.metal)?x.metal:'silver'}}
 function lightSample(raw,cut){const s=lightNormalize(raw),g=studioGems[s.stone],relative=s.light-s.angle,shift=Math.max(-43,Math.min(43,relative*.65)),kind=cut==='facet'?'facet':'cabochon',visibility=s.strength/100*(kind==='cabochon'?1:.22),colors=g.effect==='change'&&s.source==='warm'?['#581f42','#c78293']:g.effect==='zones'?['#503078','#b28ad1']:[g.dark,g.light];return{...s,cut:kind,effect:g.effect,relative,shift,visibility,colors}}
