@@ -1596,3 +1596,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({ornamentStudyCoverage:6,uniqueAuthoredAssets:208,placements:240,illustratedLearningUnits:167});
 
+ // Komposisjonsakademi: canonical question IDs and accessible original figures.
+ const compositionFigures=extractRegistry('compositionStudyFigures');
+ const compositionStudyLessons=lex.composition.lessons;
+ assert.equal(compositionStudyLessons.length,8);
+ assert.equal(Object.keys(compositionFigures).length,8);
+ assert.equal(new Set(Object.values(compositionFigures).map(f=>f.svg)).size,8);
+ for(const lesson of compositionStudyLessons){
+  const figure=compositionFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({compositionStudyCoverage:8,uniqueAuthoredAssets:216,placements:248,illustratedLearningUnits:175});
+
