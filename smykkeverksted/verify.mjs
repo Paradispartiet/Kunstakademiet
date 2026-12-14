@@ -1652,3 +1652,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({calculationStudyCoverage:6,uniqueAuthoredAssets:234,placements:266,illustratedLearningUnits:193});
 
+ // Atelierakademi: canonical question IDs and accessible original figures.
+ const atelierFigures=extractRegistry('atelierStudyFigures');
+ const atelierStudyLessons=lex.atelier.lessons;
+ assert.equal(atelierStudyLessons.length,6);
+ assert.equal(Object.keys(atelierFigures).length,6);
+ assert.equal(new Set(Object.values(atelierFigures).map(f=>f.svg)).size,6);
+ for(const lesson of atelierStudyLessons){
+  const figure=atelierFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({atelierStudyCoverage:6,uniqueAuthoredAssets:240,placements:272,illustratedLearningUnits:199});
+
