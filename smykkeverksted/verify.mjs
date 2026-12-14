@@ -1968,3 +1968,28 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('renderHistory();renderAtlas();return true'));
  console.log({masterKnowledgeAtlasChecks:21});
  }
+
+ // Pulje 113: question-specific learning journeys and verified resource targets.
+ {
+ const begin=script.indexOf('function masterFreeTrainingBank('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const {bank,resource}=new Function(script.slice(begin,end)+';return {bank:masterFreeTrainingBank,resource:masterJourneyResource}')();
+ const stages=[...lex.master.stages,lex.master.final],variants=lex.master.practice.variants,items=bank(stages,'all',null),resources=items.flatMap(x=>['standard','alternate'].map(mode=>resource(stages,variants,x.id,mode)));
+ assert.equal(resources.length,116);assert.ok(resources.every(Boolean));
+ assert.equal(new Set(resources.map(x=>x.id+':'+x.mode)).size,116);
+ for(const r of resources){
+  assert.ok(r.question.q&&r.question.why&&r.question.choices.length===3);
+  assert.ok(html.includes('id="'+r.panel+'"'));
+  if(r.lessons){assert.ok(html.includes('id="'+r.lessons+'"'));assert.ok(r.lessonTitle);assert.ok(stages.flatMap(s=>s.questions).some(q=>q.q===r.lessonTitle))}
+  assert.equal(r.question,r.mode==='alternate'?variants[r.id]:r.q);
+ }
+ assert.equal(resource(stages,variants,'final:0','standard').panel,'constructionLab');
+ assert.equal(resource(stages,variants,'final:7','standard').panel,'masterAcademy');
+ assert.equal(resource(stages,{},'design:0','alternate'),null);
+ assert.equal(resource(stages,variants,'missing','standard'),null);
+ assert.equal(resource(stages,variants,'design:0','invalid'),null);
+ const ui=script.slice(script.indexOf('function appendMasterJourney('),script.indexOf('function renderMasterKnowledgeAtlas('));
+ assert.ok(ui.includes('appendMasterStudyFigure('));
+ assert.doesNotMatch(ui,/\b(?:write|recordMasterJournal|persistMasterTraining)\s*\(|masterPracticeHistory|masterPassed|masterProfile/);
+ console.log({masterJourneyResources:resources.length,masterJourneyTargets:new Set(resources.map(x=>x.panel)).size});
+ }
