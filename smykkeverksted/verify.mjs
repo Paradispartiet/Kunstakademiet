@@ -1666,3 +1666,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({atelierStudyCoverage:6,uniqueAuthoredAssets:240,placements:272,illustratedLearningUnits:199});
 
+ // Smykkebedrift: canonical question IDs and accessible original figures.
+ const businessFigures=extractRegistry('businessStudyFigures');
+ const businessStudyLessons=lex.business.lessons;
+ assert.equal(businessStudyLessons.length,6);
+ assert.equal(Object.keys(businessFigures).length,6);
+ assert.equal(new Set(Object.values(businessFigures).map(f=>f.svg)).size,6);
+ for(const lesson of businessStudyLessons){
+  const figure=businessFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({businessStudyCoverage:6,uniqueAuthoredAssets:246,placements:278,illustratedLearningUnits:205});
+
