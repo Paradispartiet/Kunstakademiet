@@ -2151,7 +2151,7 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
 
  // Pulje 122: chapter coverage, independent reading and quiz results.
  {
- const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.advancedCatalog(stages),chapters=books.flatMap(b=>b.chapters),questions=chapters.flatMap(c=>c.questions);
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.advancedCatalog(stages),chapters=books.flatMap(b=>b.chapters.slice(0,2)),questions=chapters.flatMap(c=>c.questions);
  assert.equal(books.length,9);assert.equal(chapters.length,18);assert.equal(questions.length,58);assert.equal(new Set(questions.map(q=>q.id)).size,58);
  assert.ok(chapters.every(c=>c.text.length>180&&c.terms&&c.task&&c.questions.length>=3));
  const c=chapters[0],answers=c.questions.map(x=>x.q.answer),read=m.mark({},c.id,true),pass=m.submit(read,c,answers);
@@ -2168,12 +2168,12 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  // Pulje 123: independent foundation books, distinct chapter and question IDs.
  {
  const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),base=m.foundationCatalog(),chapters=books.flatMap(b=>b.chapters),qs=chapters.flatMap(c=>c.questions);
- assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,210);assert.equal(qs.length,938);
- assert.equal(new Set(chapters.map(c=>c.id)).size,210);assert.equal(new Set(qs.map(q=>q.id)).size,938);
+ assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,242);assert.equal(qs.length,1098);
+ assert.equal(new Set(chapters.map(c=>c.id)).size,242);assert.equal(new Set(qs.map(q=>q.id)).size,1098);
  const modules=globalThis.JewelryCurriculum.overview({}).rows;
- for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,['foundation-gemology','foundation-lapidary','foundation-styles','foundation-bench','foundation-enamel','foundation-engraving','foundation-filigree','foundation-forming','foundation-casting','foundation-beads','foundation-chains','foundation-necklace','foundation-sets','foundation-design','foundation-economy','foundation-school','foundation-lexicon','foundation-brand','foundation-photo'].includes(b.id)?10:2);for(const c of b.chapters.slice(0,2)){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
+ for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,['foundation-gemology','foundation-lapidary','foundation-styles','foundation-bench','foundation-enamel','foundation-engraving','foundation-filigree','foundation-forming','foundation-casting','foundation-beads','foundation-chains','foundation-necklace','foundation-sets','foundation-design','foundation-economy','foundation-school','foundation-lexicon','foundation-brand','foundation-photo','foundation-foundationExams'].includes(b.id)?10:2);for(const c of b.chapters.slice(0,2)){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
  const old=m.mark({},'ornaments-1',true),combined=m.mark(old,'foundation-gemology-1',true);assert.deepEqual(m.normalize(combined),combined);assert.deepEqual(combined['ornaments-1'],old['ornaments-1']);
- console.log({foundationBooks:20,foundationChapters:192,foundationQuestions:880,totalBooks:29});
+ console.log({foundationBooks:20,foundationChapters:200,foundationQuestions:920,totalBooks:29});
  }
 
  // Pulje 124: technical foundation volumes extend the existing registry.
@@ -2415,3 +2415,59 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
  console.log({photoChapters:10,photoQuestions:46,newQuestions:40});
  }
+
+// Pulje 146: foundationExams expansion with independent assessments.
+ {
+ const m=globalThis.JewelryBooks,book=m.foundationCatalog().find(b=>b.id==='foundation-foundationExams'),extra=book.chapters.slice(2);
+ assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,46);
+ const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
+ let state=old;
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(gia\.edu|udir\.no|metmuseum\.org|vam\.ac\.uk|getty\.edu|designcouncil\.org\.uk)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
+ console.log({foundationExamsChapters:10,foundationExamsQuestions:46,newQuestions:40});
+ }
+
+// Pulje 147: ornaments expansion with independent assessments.
+ {
+ const m=globalThis.JewelryBooks,book=m.advancedCatalog([...globalThis.JewelryLexicon.master.stages,globalThis.JewelryLexicon.master.final]).find(b=>b.id==='ornaments'),extra=book.chapters.slice(2);
+ assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,46);
+ const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
+ let state=old;
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(gia\.edu|udir\.no|metmuseum\.org|vam\.ac\.uk|getty\.edu|designcouncil\.org\.uk)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
+ console.log({ornamentsChapters:10,ornamentsQuestions:46,newQuestions:40});
+ }
+
+// Pulje 148: composition expansion with independent assessments.
+ {
+ const m=globalThis.JewelryBooks,book=m.advancedCatalog([...globalThis.JewelryLexicon.master.stages,globalThis.JewelryLexicon.master.final]).find(b=>b.id==='composition'),extra=book.chapters.slice(2);
+ assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,48);
+ const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
+ let state=old;
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(gia\.edu|udir\.no|metmuseum\.org|vam\.ac\.uk|getty\.edu|designcouncil\.org\.uk)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
+ console.log({compositionChapters:10,compositionQuestions:46,newQuestions:40});
+ }
+
+// Pulje 149: construction expansion with independent assessments.
+ {
+ const m=globalThis.JewelryBooks,book=m.advancedCatalog([...globalThis.JewelryLexicon.master.stages,globalThis.JewelryLexicon.master.final]).find(b=>b.id==='construction'),extra=book.chapters.slice(2);
+ assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,46);
+ const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
+ let state=old;
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(gia\.edu|udir\.no|metmuseum\.org|vam\.ac\.uk|getty\.edu|designcouncil\.org\.uk)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
+ console.log({constructionChapters:10,constructionQuestions:46,newQuestions:40});
+ }
+
+// Pulje 146–149: original advanced exam bank remains canonical; new chapters use independent question IDs and progress.
+{
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.advancedCatalog(stages),canonical=books.flatMap(b=>b.chapters.slice(0,2)),extra=books.flatMap(b=>b.chapters.slice(2));
+ assert.equal(canonical.flatMap(c=>c.questions).length,58);assert.equal(extra.length,24);assert.equal(extra.flatMap(c=>c.questions).length,120);
+ assert.deepEqual(canonical.flatMap(c=>c.questions).map(q=>q.id).sort(),stages.flatMap(st=>st.questions.map((q,i)=>st.id+':'+i)).sort());
+ for(const c of canonical){const stage=stages.find(st=>st.id===c.stage);for(const q of c.questions)assert.deepEqual(q.q,stage.questions[q.index]);}
+ const old=m.submit(m.mark({},canonical[0].id,true),canonical[0],canonical[0].questions.map(q=>q.q.answer)).state;let state=old;
+ for(const c of extra){assert.equal(c.stage,undefined);assert.ok(c.questions.every(q=>q.id.startsWith(c.id+':')));const pass=m.submit(m.mark(state,c.id,true),c,c.questions.map(q=>q.q.answer));assert.equal(pass.score,5);state=pass.state;}
+ assert.deepEqual(state[canonical[0].id],old[canonical[0].id]);assert.deepEqual(m.normalize(state),state);assert.ok(m.valid(state));
+ console.log({canonicalExamQuestions:58,newIndependentAdvancedQuestions:120,newAdvancedChapters:24});
+}
