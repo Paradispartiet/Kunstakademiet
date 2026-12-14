@@ -2168,18 +2168,18 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  // Pulje 123: independent foundation books, distinct chapter and question IDs.
  {
  const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),base=m.foundationCatalog(),chapters=books.flatMap(b=>b.chapters),qs=chapters.flatMap(c=>c.questions);
- assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,90);assert.equal(qs.length,338);
- assert.equal(new Set(chapters.map(c=>c.id)).size,90);assert.equal(new Set(qs.map(q=>q.id)).size,338);
+ assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,98);assert.equal(qs.length,378);
+ assert.equal(new Set(chapters.map(c=>c.id)).size,98);assert.equal(new Set(qs.map(q=>q.id)).size,378);
  const modules=globalThis.JewelryCurriculum.overview({}).rows;
- for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,['foundation-gemology','foundation-lapidary','foundation-styles','foundation-bench'].includes(b.id)?10:2);for(const c of b.chapters.slice(0,2)){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
+ for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,['foundation-gemology','foundation-lapidary','foundation-styles','foundation-bench','foundation-enamel'].includes(b.id)?10:2);for(const c of b.chapters.slice(0,2)){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
  const old=m.mark({},'ornaments-1',true),combined=m.mark(old,'foundation-gemology-1',true);assert.deepEqual(m.normalize(combined),combined);assert.deepEqual(combined['ornaments-1'],old['ornaments-1']);
- console.log({foundationBooks:20,foundationChapters:72,foundationQuestions:280,totalBooks:29});
+ console.log({foundationBooks:20,foundationChapters:80,foundationQuestions:320,totalBooks:29});
  }
 
  // Pulje 124: technical foundation volumes extend the existing registry.
  {
  const m=globalThis.JewelryBooks,ids=['enamel','engraving','filigree','forming','casting'],volumes=m.foundationCatalog().filter(b=>ids.includes(b.route));
- assert.equal(volumes.length,5);const chapters=volumes.flatMap(b=>b.chapters);assert.equal(chapters.length,10);assert.equal(chapters.flatMap(c=>c.questions).length,30);
+ assert.equal(volumes.length,5);const chapters=volumes.flatMap(b=>b.chapters.slice(0,2));assert.equal(chapters.length,10);assert.equal(chapters.flatMap(c=>c.questions).length,30);
  for(const c of chapters){assert.ok(c.id.startsWith('foundation-'));assert.ok(c.text.length>400);assert.equal(new Set(c.questions.map(x=>x.q.answer)).size,3);const first=m.submit({},c,c.questions.map(x=>x.q.answer));assert.equal(first.score,3);const retry=m.submit(first.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,3);assert.equal(retry.state[c.id].attempts,2);assert.ok(m.valid(retry.state));}
  const prior=m.mark({},'foundation-gemology-1',true),next=m.mark(prior,'foundation-enamel-1',true);assert.deepEqual(next['foundation-gemology-1'],prior['foundation-gemology-1']);assert.ok(m.valid(next));
  console.log({technicalVolumes:5,newChapters:10,newQuestions:30});
@@ -2249,4 +2249,15 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(udir\.no|gia\.edu)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
  assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
  console.log({benchChapters:10,benchQuestions:46,newQuestions:40});
+ }
+
+// Pulje 131: enamel techniques, verified resources and separate assessments.
+ {
+ const m=globalThis.JewelryBooks,book=m.foundationCatalog().find(b=>b.id==='foundation-enamel'),extra=book.chapters.slice(2);
+ assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,46);
+ const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
+ let state=old;
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/www\.(vam\.ac\.uk|metmuseum\.org|ganoksin\.com)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
+ console.log({enamelChapters:10,enamelQuestions:46,newQuestions:40});
  }
