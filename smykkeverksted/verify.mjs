@@ -2122,3 +2122,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  for(const direction of m.directions.filter(d=>d!=='balanced')){const path=cm.paths.find(p=>p.id===(direction==='enterprise'?'business':direction));assert.ok(path);assert.deepEqual(m.modulesFor(direction,cm.paths,all).map(r=>r.key).sort(),path.keys.slice().sort())}
  console.log({masterStudyProgramChecks:72});
  }
+
+ // Pulje 120: linked term uses canonical program dates; activity and milestone status are read-only.
+ {
+ const m=globalThis.JewelryStudy,c={start:'2026-12-14',years:2,weeks:12,direction:'gem'},today='2027-06-16',history={days:{'2026-12-13':{free:10},'2026-12-14':{free:10},'2026-12-20':{'workshop:design':20},'2026-12-21':{free:10},'2027-06-14':{free:10},'2027-06-17':{free:10}}},evidence={foundation:true};
+ const original=JSON.stringify({c,history,evidence}),plan=m.plan(c,evidence,history,today),first=m.termDetail(c,evidence,history,today,1),second=m.termDetail(c,evidence,history,today,2);
+ assert.equal(first.index,1);assert.equal(first.activity.length,12);assert.equal(first.minutes,40);assert.equal(first.days,3);assert.equal(first.activity[0].minutes,30);assert.equal(first.activity[1].minutes,10);
+ assert.equal(second.start,'2027-06-14');assert.equal(second.minutes,10);assert.equal(second.activity[0].days,1);
+ assert.deepEqual(first.milestones,plan.terms[0].milestones);assert.deepEqual(first.activity.flatMap(w=>w.milestones),first.milestones);
+ assert.equal(first.completed,first.milestones.filter(x=>x.complete).length);
+ assert.equal(m.termDetail(c,evidence,history,today,0),null);assert.equal(m.termDetail(c,evidence,history,today,5),null);assert.equal(m.termDetail(c,evidence,history,today,1.5),null);assert.equal(m.termDetail({...c,weeks:1},evidence,history,today,1),null);
+ for(const years of m.years)for(const weeks of globalThis.JewelrySemester.lengths){const cfg={...c,years,weeks},p=m.plan(cfg,evidence,history,today);for(const t of p.terms){const d=m.termDetail(cfg,evidence,history,today,t.index);assert.equal(d.activity.length,weeks);assert.equal(d.activity.reduce((n,w)=>n+w.minutes,0),t.minutes);assert.equal(d.activity.reduce((n,w)=>n+w.days,0),t.days);assert.deepEqual(d.activity.flatMap(w=>w.milestones),t.milestones)}}
+ assert.equal(JSON.stringify({c,history,evidence}),original);assert.ok(html.includes('data')&&html.includes('card.dataset.linkedTermMilestone=item.id'));assert.ok(html.includes('masterLinkedTerm=term.index'));
+ console.log({linkedStudyTermConfigurations:9});
+ }

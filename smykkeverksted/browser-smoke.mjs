@@ -1491,6 +1491,15 @@ try{
   assert.equal(await program.locator('[data-study-program-milestone]').count(),7);
   assert.equal(await program.locator('[data-study-program-exam]').count(),5);
   assert.equal(await semester.getByLabel('Semesterlengde').inputValue(),'12');
+  await program.locator('[data-study-program-term="1"]').getByRole('button',{name:'Åpne dette semesteret'}).click();
+  assert.equal(await semester.locator('[data-linked-term-week]').count(),12);
+  assert.equal(await semester.locator('[data-linked-term-milestone]').count(),await program.locator('[data-study-program-term="1"] [data-study-program-milestone]').count());
+  assert.ok((await semester.textContent()).includes('30 veiledende min'));
+  await semester.getByRole('button',{name:'Neste studiesemester'}).click();
+  assert.equal(await semester.locator('[data-linked-term-milestone]').count(),await program.locator('[data-study-program-term="2"] [data-study-program-milestone]').count());
+  await semester.getByRole('button',{name:'Vis egen semesterplan'}).click();
+  assert.equal(await semester.getByLabel('Faglig fordypning').inputValue(),'production');
+  assert.equal(await semester.locator('[data-semester-milestone]').count(),5);
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');

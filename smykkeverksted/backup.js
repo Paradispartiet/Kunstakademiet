@@ -64,7 +64,15 @@
   return {curriculum:{current:curriculum.current,total:curriculum.total,badges:curriculum.badges},master:{current:master.current,total:master.total,badges:master.badges,exams},portfolio:{designs:portfolio.designs,projects:portfolio.projects,collections:portfolio.collections,deliveredOrders:portfolio.deliveredOrders},digitalLearningOnly:true,publicQualification:false,physicallyApproved:false};
  }
  function modulesFor(direction,paths,rows){const selected=paths.find(p=>p.id===(direction==='enterprise'?'business':direction));return selected?rows.filter(r=>selected.keys.includes(r.key)):rows.slice()}
- root.JewelryStudy={years,directions,ids,normalize,valid,plan,dossier,modulesFor};
+
+ function termDetail(config,evidence,history,today,index){
+  if(!valid(config)||!Number.isInteger(index)||index<1||index>config.years*2)return null;
+  const term=plan(config,evidence,history,today).terms[index-1];
+  const activity=Array.from({length:config.weeks},(_,i)=>({week:i+1,start:sem.shift(term.start,i*7),end:sem.shift(term.start,i*7+6),minutes:0,days:0,activities:0,milestones:term.milestones.filter(m=>m.week===i+1)}));
+  for(const [date,items] of Object.entries(history.days)){if(!p.validDate(date)||date<term.start||date>term.end||date>today)continue;const values=Object.values(items);if(!values.length)continue;const i=Math.floor((Date.parse(date+'T12:00:00Z')-Date.parse(term.start+'T12:00:00Z'))/604800000);activity[i].minutes+=values.reduce((a,b)=>a+b,0);activity[i].days++;activity[i].activities+=values.length}
+  return {...term,activity,completed:term.milestones.filter(m=>m.complete).length};
+ }
+ root.JewelryStudy={years,directions,ids,normalize,valid,plan,dossier,modulesFor,termDetail};
 })(globalThis);
 
 

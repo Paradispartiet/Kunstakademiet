@@ -1366,7 +1366,7 @@ function renderMasterStudyProgram(state,now){
  const years=select(model.years.map(n=>[n,n+' studieår']),config.years),weeks=select(globalThis.JewelrySemester.lengths.map(n=>[n,n+' uker']),config.weeks);
  const directionNames={balanced:'Helhetlig smykkekunst',gem:'Edelstein og slip',metal:'Metallkunst og gullsmedteknikk',composition:'Lenker, perler og kolleksjonsdesign',enterprise:'Smykkebedrift og økonomi'};
  const direction=select(model.directions.map(id=>[id,directionNames[id]]),config.direction),save=el('button','Lagre studieplan'),notice=el('p');save.type='button';notice.setAttribute('role','status');notice.textContent=model.valid(raw)?'Studieplanen er lagret lokalt.':'Forslag basert på semesterplanen – lagre for å fastsette studiestart.';
- save.onclick=()=>{const next={start:start.value,years:Number(years.value),weeks:Number(weeks.value),direction:direction.value};if(!model.valid(next)){notice.textContent='Kontroller startdato og studieinnstillinger.';return}if(!write('master.studyProgram',next)){notice.textContent='Kunne ikke lagre studieplanen.';return}renderMasterStudyProgram(state,now)};
+ save.onclick=()=>{const next={start:start.value,years:Number(years.value),weeks:Number(weeks.value),direction:direction.value};if(!model.valid(next)){notice.textContent='Kontroller startdato og studieinnstillinger.';return}if(!write('master.studyProgram',next)){notice.textContent='Kunne ikke lagre studieplanen.';return}renderMasterStudyProgram(state,now);renderMasterSemester(state,now)};
  controls.append(label('Studiestart',start),label('Antall studieår',years),label('Uker per planlagt semester',weeks),label('Studieretning',direction),save,notice);area.append(controls);
  const summary=el('div');summary.className='master-dashboard';summary.append(el('h4','Studieoversikt'),el('p',config.start+' – '+plan.end+' · '+plan.terms.length+' semestre'),el('p',plan.completed+'/7 overordnede milepæler oppfylt totalt, inkludert før studiestart.'));
  const bar=el('progress');bar.max=7;bar.value=plan.completed;bar.setAttribute('aria-label','Studiets milepæler');summary.append(bar,el('p','Hvert studieår planlegges som to semesterstarter med 26 ukers mellomrom. Planen endrer ikke eksisterende semesterinnstillinger eller prøvekrav.'));area.append(summary);
@@ -1374,7 +1374,7 @@ function renderMasterStudyProgram(state,now){
  for(const term of plan.terms){const card=el('article');card.className='panel';card.dataset.studyProgramTerm=String(term.index);card.append(el('h4','Studieår '+term.year+' · Semester '+term.semester),el('p',term.start+' – '+term.end+' · '+({active:'Pågående',past:'Avsluttet',future:'Kommende'}[term.state])),el('p',term.minutes+' veiledende min · '+term.days+' registrerte studiedager'));
   if(!term.milestones.length)card.append(el('p','Fordypning, repetisjon og porteføljearbeid.'));
   for(const item of term.milestones){const line=el('p',(item.complete?'✓ ':'')+titles[item.id]+' · Måldato '+item.date+(item.overdue?' · Måldato passert':''));line.dataset.studyProgramMilestone=item.id;card.append(line)}
-  area.append(card)}
+  const open=el('button','Åpne dette semesteret');open.type='button';open.onclick=()=>{masterLinkedTerm=term.index;renderMasterLinkedTerm(state,now);$('masterSemester').scrollIntoView({block:'start'})};card.append(open);area.append(card)}
  const directionBox=el('div');directionBox.className='master-dashboard';directionBox.append(el('h4','Individuell fagplan – '+directionNames[config.direction]));
  const matching=model.modulesFor(config.direction,cm.paths,base.rows);
  directionBox.append(el('p','Studieretningen fremhever undervisning fra den eksisterende fagplanen. Alle obligatoriske krav gjelder fortsatt.'));
@@ -1385,7 +1385,38 @@ function renderMasterStudyProgram(state,now){
  const gallery=el('button','Åpne min kolleksjon');gallery.type='button';gallery.onclick=()=>jump('gallery');const journal=el('button','Åpne læringsjournal');journal.type='button';journal.onclick=()=>jump('academy','masterJournal');const exp=el('button','Eksporter kompetanseoversikt (JSON)');exp.type='button';exp.onclick=()=>downloadFile(JSON.stringify({schema:'kunstakademiet.smykkeverksted.study-dossier',version:1,plan:config,...dossier},null,2),'smykke-kompetanseoversikt.json','application/json');map.append(gallery,journal,exp,el('p','Eksporten er en statusoversikt, ikke offentlig læringsbevis eller fysisk faglig godkjenning. Designfiler og notater finnes i den fulle sikkerhetskopien.'));area.append(map);
 }
 
+
+let masterLinkedTerm=null;
+function renderMasterLinkedTerm(state,now){
+ const area=$('masterSemester'),study=globalThis.JewelryStudy,m=globalThis.JewelryLexicon.master,cm=globalThis.JewelryCurriculum,raw=read('master.studyProgram',null),config=study.normalize(raw,read('master.semester',null),now),today=masterStudyDayDate(now),ctx=masterContext(),rows=m.status(ctx,masterPassed);
+ const evidence={foundation:ctx.foundation,curriculum:ctx.legacyFinal,...Object.fromEntries(rows.map(r=>[r.id,r.certified]))},term=study.termDetail(config,evidence,state,today,masterLinkedTerm);
+ if(!term){masterLinkedTerm=null;renderMasterSemester(state,now);return}
+ const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+ const button=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
+ const jump=(route,panel)=>{tab(route);const target=$(panel||route);if(target?.tagName==='DETAILS')target.open=true;target?.scrollIntoView({block:'start'})};
+ area.replaceChildren();area.append(el('h3','Mitt semester – fra studieplanen'),el('p','Studieår '+term.year+' · Semester '+term.semester+' · '+term.start+' – '+term.end),el('p','Viser valgte semester fra Mitt studium, med de samme måldatoene. Din separate semesterplan er bevart.'));
+ const nav=el('div');nav.className='actions';const prev=button('Forrige studiesemester',()=>{masterLinkedTerm--;renderMasterLinkedTerm(state,now)}),next=button('Neste studiesemester',()=>{masterLinkedTerm++;renderMasterLinkedTerm(state,now)});
+ prev.disabled=term.index===1;next.disabled=term.index===config.years*2;
+ nav.append(prev,next,button('Vis egen semesterplan',()=>{masterLinkedTerm=null;renderMasterSemester(state,now)}),button('Tilbake til Mitt studium',()=>{$('masterStudyProgram').scrollIntoView({block:'start'})}));area.append(nav);
+ const summary=el('div');summary.className='master-dashboard';summary.append(el('h4','Semesterets status'),el('p',term.minutes+' veiledende min · '+term.days+' registrerte studiedager'),el('p',term.completed+'/'+term.milestones.length+' planlagte milepæler oppfylt totalt, også før semesterstart.'),el('p','Planlagte datoer åpner ikke prøver. Aktivitet er ikke dokumentert fagkompetanse.'));area.append(summary);
+ const labels={foundation:'Minst seks grunnleksjoner',curriculum:'Tidligere avsluttende prøve',...Object.fromEntries(rows.map(r=>[r.id,r.title]))};
+ area.append(el('h4','Dette semesterets faglige milepæler'));
+ if(!term.milestones.length)area.append(el('p','Ingen formell milepæl planlagt. Bruk perioden til fordypning, repetisjon og porteføljearbeid.'));
+ for(const item of term.milestones){const row=rows.find(r=>r.id===item.id),card=el('article');card.className='panel';card.dataset.linkedTermMilestone=item.id;card.append(el('h4',labels[item.id]),el('p','Uke '+item.week+' · Måldato '+item.date+(item.overdue?' · Måldato passert':'')),el('p',item.complete?'Oppfylt':row?.ready?'Klar til prøve':'Forutsetninger eller oppgave gjenstår'));
+ if(row){card.append(el('p',row.task),el('p',row.questions.length+' flervalgsspørsmål – alle må besvares riktig.'),button('Åpne faglig ressurs',()=>jump(row.route,row.panel)));
+ const exam=button('Åpne flervalgsprøve',()=>{if(!m.status(masterContext(),masterPassed).find(r=>r.id===item.id)?.ready){renderMasterLinkedTerm(state,now);return}masterSelected=item.id;renderMasterExam();$('masterExam').scrollIntoView({block:'start'})});exam.disabled=!row.ready;card.append(exam)}
+ else if(item.id==='foundation')card.append(button('Åpne smykkeskolen',()=>jump('school')));
+ else card.append(button('Se fordypningsprøver',()=>jump('academy','curriculumPaths')));
+ area.append(card)}
+ const focus=el('div');focus.className='master-dashboard';focus.append(el('h4','Faglig arbeid i semesteret'),el('p','Arbeid med studieplanens valgte fagretning, dokumenterte kunnskapshull og praktiske designoppgaver.'));
+ for(const row of study.modulesFor(config.direction,cm.paths,cm.overview(curriculumMetrics()).rows)){const line=el('div');line.className='actions';line.append(el('span',row.label+' · '+row.current+'/'+row.target),button('Åpne fag',()=>jump(row.route,row.route==='academy'?'academyLevels':null)));focus.append(line)}
+ focus.append(button('Åpne individuell læringsplan',()=>{$('masterPlan').scrollIntoView({block:'start'})}));area.append(focus);
+ const graph=el('div');graph.className='master-dashboard';graph.append(el('h4','Ukeplan og registrert aktivitet'));
+ const max=Math.max(1,...term.activity.map(w=>w.minutes));for(const w of term.activity){const line=el('div');line.className='master-dashboard-bar';line.dataset.linkedTermWeek=String(w.week);const p=el('progress');p.max=max;p.value=w.minutes;p.setAttribute('aria-label','Studiesemester uke '+w.week+' – veiledende minutter');line.append(el('span','Uke '+w.week),p,el('span',w.start>today?'Kommende':w.minutes+' min · '+w.days+' d'));graph.append(line);for(const item of w.milestones)graph.append(el('p','Uke '+w.week+': '+labels[item.id]+' · '+item.date))}area.append(graph,el('p','Aktivitet beregnes fra inntil 180 registrerte datoer. Eldre registreringer kan mangle.'));
+}
+
 function renderMasterSemester(state,now){
+ if(masterLinkedTerm!==null){renderMasterLinkedTerm(state,now);return}
  const area=$('masterSemester'),model=globalThis.JewelrySemester,m=globalThis.JewelryLexicon.master,rows=m.status(masterContext(),masterPassed),raw=read('master.semester',null),config=model.normalize(raw,now),today=masterStudyDayDate(now),plan=model.plan(config,rows,state,today);
  const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
  area.replaceChildren();area.append(el('h3','Mitt semester'),el('p','Individuell studieplan. Datoene er egne mål, ikke bookede eksamener. Kompetansemerker krever de eksisterende oppgavene og beståtte flervalgsprøver.'));
@@ -1395,7 +1426,7 @@ function renderMasterSemester(state,now){
  const labels={balanced:'Balansert fagløp',design:'Smykkekunst og konstruksjon',production:'Produksjon og kalkulasjon',commerce:'Kolleksjon og smykkebedrift',operations:'Økonomi og driftsledelse'};
  const focusLabel=el('label','Faglig fordypning'),focus=el('select');for(const id of model.focuses){const option=el('option',labels[id]);option.value=id;focus.append(option)}focus.value=config.focus;focusLabel.append(focus);
  const save=el('button','Lagre semesterplan'),notice=el('p');save.type='button';notice.setAttribute('role','status');notice.textContent=model.valid(raw)?'Semesterplanen er lagret lokalt.':'Forslag – lagre for å fastsette semesterstart.';
- save.onclick=()=>{const next={start:start.value,weeks:Number(duration.value),focus:focus.value};if(!model.valid(next)){notice.textContent='Velg gyldig startdato, semesterlengde og fordypning.';return}if(!write('master.semester',next)){notice.textContent='Kunne ikke lagre semesterplanen.';return}renderMasterSemester(state,now)};
+ save.onclick=()=>{const next={start:start.value,weeks:Number(duration.value),focus:focus.value};if(!model.valid(next)){notice.textContent='Velg gyldig startdato, semesterlengde og fordypning.';return}if(!write('master.semester',next)){notice.textContent='Kunne ikke lagre semesterplanen.';return}renderMasterSemester(state,now);renderMasterStudyProgram(state,now)};
  controls.append(startLabel,durationLabel,focusLabel,save,notice);area.append(controls);
  const metrics=el('div');metrics.className='master-dashboard';metrics.append(el('h4','Semesteroversikt'),el('p',config.start+' – '+plan.end+' · '+(today<config.start?'Ikke startet':today>plan.end?'Avsluttet':'Uke '+plan.elapsed+' av '+config.weeks)),el('p',plan.minutes+' veiledende minutter · '+plan.days+' registrerte studiedager i semesteret'),el('p',plan.certified+'/5 kompetansemerker oppnådd totalt, også før semesterstart.'));
  const bar=el('progress');bar.max=5;bar.value=plan.certified;bar.setAttribute('aria-label','Kompetansemerker totalt');metrics.append(bar,el('p','Aktivitet beregnes fra inntil 180 lagrede datoer. Eldre registreringer kan mangle.'));area.append(metrics);
