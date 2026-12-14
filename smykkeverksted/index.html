@@ -837,7 +837,7 @@ function renderHomeGroups(){const m=globalThis.JewelryHome;if(!m)return;const o=
 
 let backupPending=null,backupStudioReady=false;
 function backupRegistry(){return globalThis.JewelryBackup.registry({defaults,options,normalize,lessonCount:lessons.length,challengeCount:challenges.length})}
-function backupSnapshot(r){const data={'studio.draft':design(),portfolio:saved,passed:[...passed],challenges:[...completed],'bench.progress':benchState,'lex.passed':lexState,'styles.passed':styleState,'economy.inputs':econState,'economy.passed':econPassed,'academy.passed':academyPassed,'brand.profile':brandState,'brand.passed':brandPassed,'photo.settings':photoState,'photo.passed':photoPassed,'beads.draft':beadState,'beads.saved':beadSaved,'beads.passed':beadPassed,'gemology.passed':gemPassed,'lapidary.draft':lapState,'lapidary.passed':lapPassed,'enamel.draft':enState,'enamel.saved':enSaved,'enamel.passed':enPassed,'engraving.draft':grState,'engraving.saved':grSaved,'engraving.passed':grPassed,'filigree.draft':fiState,'filigree.saved':fiSaved,'filigree.passed':fiPassed,'forming.draft':mfState,'forming.saved':mfSaved,'forming.passed':mfPassed,'casting.draft':cwState,'casting.saved':cwSaved,'casting.passed':cwPassed,'chains.draft':chState,'chains.saved':chSaved,'chains.passed':chPassed,'necklace.draft':nkState,'necklace.saved':nkSaved,'necklace.passed':nkPassed,'sets.draft':setState,'sets.saved':setSaved,'sets.passed':setPassed,'curriculum.passed':curriculumPassed,'home.last':read('home.last',''),'ornament.library':ornLibrary,'atelier.state':atelierState,'business.state':businessState,'operations.state':operationsState,'master.passed':masterPassed,'master.profile':masterProfile,'master.practice':masterPracticeHistory,'master.journal':masterJournal,'artLibrary.passed':artLibraryPassed,'gemLight.state':gemLightState,'gemLight.passed':gemLightPassed,'gemCluster.state':gemClusterState,'gemCluster.passed':gemClusterPassed,'settingAcademy.state':settingStudyState,'settingAcademy.passed':settingStudyPassed};
+function backupSnapshot(r){const data={'studio.draft':design(),portfolio:saved,passed:[...passed],challenges:[...completed],'bench.progress':benchState,'lex.passed':lexState,'styles.passed':styleState,'economy.inputs':econState,'economy.passed':econPassed,'academy.passed':academyPassed,'brand.profile':brandState,'brand.passed':brandPassed,'photo.settings':photoState,'photo.passed':photoPassed,'beads.draft':beadState,'beads.saved':beadSaved,'beads.passed':beadPassed,'gemology.passed':gemPassed,'lapidary.draft':lapState,'lapidary.passed':lapPassed,'enamel.draft':enState,'enamel.saved':enSaved,'enamel.passed':enPassed,'engraving.draft':grState,'engraving.saved':grSaved,'engraving.passed':grPassed,'filigree.draft':fiState,'filigree.saved':fiSaved,'filigree.passed':fiPassed,'forming.draft':mfState,'forming.saved':mfSaved,'forming.passed':mfPassed,'casting.draft':cwState,'casting.saved':cwSaved,'casting.passed':cwPassed,'chains.draft':chState,'chains.saved':chSaved,'chains.passed':chPassed,'necklace.draft':nkState,'necklace.saved':nkSaved,'necklace.passed':nkPassed,'sets.draft':setState,'sets.saved':setSaved,'sets.passed':setPassed,'curriculum.passed':curriculumPassed,'home.last':read('home.last',''),'ornament.library':ornLibrary,'atelier.state':atelierState,'business.state':businessState,'operations.state':operationsState,'master.passed':masterPassed,'master.profile':masterProfile,'master.practice':masterPracticeHistory,'master.journal':masterJournal,'master.freeTraining':masterTrainingHistory,'artLibrary.passed':artLibraryPassed,'gemLight.state':gemLightState,'gemLight.passed':gemLightPassed,'gemCluster.state':gemClusterState,'gemCluster.passed':gemClusterPassed,'settingAcademy.state':settingStudyState,'settingAcademy.passed':settingStudyPassed};
  for(const k of Object.keys(r).filter(globalThis.JewelryBackup.isNote)){const v=localStorage.getItem(globalThis.JewelryBackup.prefix+k);if(v!==null)data[k]=JSON.parse(v)}return data
 }
 function backupClear(){backupPending=null;$('backupPreview').hidden=true;$('backupConsent').checked=false;$('backupRestore').disabled=true}
@@ -1074,25 +1074,40 @@ function masterFreeTrainingResult(items,answers){
  return {total:items.length,answered:answered.length,correct:answered.filter(x=>answers[x.id]===x.question.answer).length};
 }
 function masterTrainingNormalize(raw,stages){
- const limits=Object.fromEntries(['all','ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(key=>[key,masterFreeTrainingBank(stages,key,null).length]));
+ const banks=Object.fromEntries(['all','ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(key=>[key,masterFreeTrainingBank(stages,key,null).map(x=>x.id)]));
  if(!Array.isArray(raw))return [];
- return raw.filter(e=>e&&Object.hasOwn(limits,e.subject)&&limits[e.subject]>0&&typeof e.variants==='boolean'&&Number.isSafeInteger(e.at)&&e.at>=0&&e.at<=8640000000000000&&e.total===limits[e.subject]&&Number.isInteger(e.correct)&&e.correct>=0&&e.correct<=e.total).slice(-300).map(e=>({subject:e.subject,variants:e.variants,at:e.at,total:e.total,correct:e.correct}));
+ const out=[];
+ for(const e of raw){if(!e||!Object.hasOwn(banks,e.subject)||!banks[e.subject].length||typeof e.variants!=='boolean'||!Number.isSafeInteger(e.at)||e.at<0||e.at>8640000000000000||e.total!==banks[e.subject].length||!Number.isInteger(e.correct)||e.correct<0||e.correct>e.total)continue;
+ const row={subject:e.subject,variants:e.variants,at:e.at,total:e.total,correct:e.correct};
+ if(Object.hasOwn(e,'answers')){const ids=banks[e.subject],a=e.answers;if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==ids.length||!ids.every(id=>Object.hasOwn(a,id)&&typeof a[id]==='boolean')||ids.filter(id=>a[id]).length!==e.correct)continue;row.answers=Object.fromEntries(ids.map(id=>[id,a[id]]))}
+ out.push(row);
+ }return out.slice(-300);
 }
 function masterTrainingStatistics(records,subject,variants){
  const rows=records.filter(e=>e.subject===subject&&e.variants===variants),last=rows[rows.length-1];
  return {sessions:rows.length,answered:rows.reduce((n,e)=>n+e.total,0),correct:rows.reduce((n,e)=>n+e.correct,0),best:rows.length?Math.max(...rows.map(e=>e.correct)):null,last:last?.correct??null,total:last?.total??null};
 }
 function masterTrainingRecord(records,stages,subject,variants,items,answers,at){
- const result=masterFreeTrainingResult(items,answers),expected=masterFreeTrainingBank(stages,subject,null);
- if(!expected.length||result.total!==expected.length||result.answered!==result.total||items.some((x,i)=>x.id!==expected[i].id))return null;
- const entry={subject,variants,at,total:result.total,correct:result.correct};
+ const expected=masterFreeTrainingBank(stages,subject,null),ids=new Set(items.map(x=>x.id));
+ if(!expected.length||items.length!==expected.length||ids.size!==expected.length||expected.some(x=>!ids.has(x.id))||items.some(x=>!Object.hasOwn(answers,x.id)||!Number.isInteger(answers[x.id])||answers[x.id]<0||answers[x.id]>=(x.question.choices?.length??3)))return null;
+ const detail=Object.fromEntries(items.map(x=>[x.id,answers[x.id]===x.question.answer])),entry={subject,variants,at,total:items.length,correct:Object.values(detail).filter(Boolean).length,answers:detail};
  if(!masterTrainingNormalize([entry],stages).length)return null;
  return masterTrainingNormalize([...records,entry],stages);
+}
+function masterTrainingQuestionStats(records,variants){
+ const stats={};
+ for(const e of records)if(e.variants===variants&&e.answers)for(const [id,correct] of Object.entries(e.answers)){const d=stats[id]??(stats[id]={attempts:0,correct:0,last:null});d.attempts++;d.correct+=Number(correct);d.last=correct}
+ return stats;
+}
+function masterAdaptiveOrder(items,stats){
+ const rank=x=>stats[x.id]?.last===false?0:!stats[x.id]?1:2;
+ const rate=x=>stats[x.id]?stats[x.id].correct/stats[x.id].attempts:0;
+ return [...items].sort((a,b)=>rank(a)-rank(b)||rate(a)-rate(b));
 }
 function persistMasterTraining(stages,subject,variants,items,answers){
  const next=masterTrainingRecord(masterTrainingHistory,stages,subject,variants,items,answers,Date.now());if(!next||!write('master.freeTraining',next))return false;masterTrainingHistory=next;return true;
 }
-let masterFreeSubject='all',masterFreeVariants=false,masterFreeAnswers={},masterTrainingHistory=[];
+let masterFreeSubject='all',masterFreeVariants=false,masterFreeAnswers={},masterTrainingHistory=[],masterFreeAdaptive=true;
 function renderMasterFreeTraining(area,m){
  const panel=document.createElement('details');panel.className='panel';panel.dataset.masterFreeTraining='';
  const heading=document.createElement('summary');heading.textContent='Fri treningsmodus';panel.append(heading);area.append(panel);
@@ -1105,7 +1120,9 @@ function renderMasterFreeTraining(area,m){
   const label=document.createElement('label'),select=document.createElement('select');label.textContent='Fagområde';select.dataset.masterFreeSubject='';
   for(const [id,name] of Object.entries(names)){const option=document.createElement('option');option.value=id;option.textContent=name;select.append(option)}select.value=masterFreeSubject;select.onchange=()=>{masterFreeSubject=select.value;masterFreeAnswers={};render()};label.append(select);body.append(label);
   const variantLabel=document.createElement('label'),variant=document.createElement('input');variant.type='checkbox';variant.checked=masterFreeVariants;variant.dataset.masterFreeVariants='';variant.onchange=()=>{masterFreeVariants=variant.checked;masterFreeAnswers={};render()};variantLabel.append(variant,document.createTextNode(' Bruk alternative spørsmål der de finnes'));body.append(variantLabel);
-  const items=masterFreeTrainingBank(stages,masterFreeSubject,masterFreeVariants?m.practice.variants:null),result=masterFreeTrainingResult(items,masterFreeAnswers);
+  const adaptiveLabel=document.createElement('label'),adaptive=document.createElement('input');adaptive.type='checkbox';adaptive.checked=masterFreeAdaptive;adaptive.dataset.masterFreeAdaptive='';adaptive.onchange=()=>{masterFreeAdaptive=adaptive.checked;render()};adaptiveLabel.append(adaptive,document.createTextNode(' Prioriter tidligere feil og deretter ubesvarte spørsmål'));body.append(adaptiveLabel);
+  const bank=masterFreeTrainingBank(stages,masterFreeSubject,masterFreeVariants?m.practice.variants:null),stats=masterTrainingQuestionStats(masterTrainingHistory,masterFreeVariants),items=masterFreeAdaptive?masterAdaptiveOrder(bank,stats):bank,result=masterFreeTrainingResult(items,masterFreeAnswers);
+  const coverage=document.createElement('p');coverage.className='small';coverage.dataset.masterFreeCoverage='';coverage.textContent=bank.filter(x=>stats[x.id]).length+' / '+bank.length+' spørsmål med registrert svarhistorikk · '+bank.filter(x=>stats[x.id]?.last===false).length+' sist besvart feil. Historikk bygger på fullførte økter med spørsmålsdata.';body.append(coverage);
   const status=document.createElement('p');status.dataset.masterFreeResult='';status.setAttribute('aria-live','polite');status.textContent=result.answered+' / '+result.total+' besvart · '+result.correct+' riktige';body.append(status);
   const history=document.createElement('div');history.dataset.masterFreeHistory='';body.append(history);
   const renderHistory=()=>{history.replaceChildren();const h=document.createElement('h4');h.textContent='Mine treningsrekorder – '+(masterFreeVariants?'alternative':'ordinære')+' spørsmål';history.append(h);for(const [id,name] of Object.entries(names)){const s=masterTrainingStatistics(masterTrainingHistory,id,masterFreeVariants),p=document.createElement('p');p.className='small';p.dataset.masterFreeSubjectRecord=id;p.textContent=name+': '+(s.sessions?s.sessions+' fullførte økter · beste '+s.best+'/'+s.total+' · siste '+s.last+'/'+s.total+' · samlet '+s.correct+'/'+s.answered+' riktige':'Ingen fullførte økter');history.append(p)}const note=document.createElement('p');note.className='small';note.textContent='Rekorder gjelder fullførte økter med nøyaktig dette fagvalget. Alle fag samlet og enkeltfag registreres separat.';history.append(note)};renderHistory();
