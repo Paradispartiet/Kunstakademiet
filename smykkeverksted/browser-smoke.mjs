@@ -136,8 +136,26 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#lapProgress').textContent(),/8 \/ 11/);
+   await studyPage.locator('[data-tab="enamel"]').click();
+   const enamelLessons=await studyPage.evaluate(()=>globalThis.JewelryEnamel.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
+   assert.equal(enamelLessons.length,8);
+   for(const l of enamelLessons){
+    await studyPage.locator('#enNav').getByRole('button',{name:l.title,exact:true}).click();
+    const article=studyPage.locator('#enLesson');
+    const figure=article.locator('figure[data-enamel-study="'+l.id+'"]');
+    assert.ok(await figure.isVisible());
+    assert.ok(await figure.locator('svg[role="img"]').getAttribute('aria-label'));
+    assert.ok((await figure.locator('figcaption').textContent()).trim());
+    const fits=await figure.evaluate(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2});
+    assert.ok(fits,l.id+' figure overflows');
+    await article.locator(':scope > .choices button').nth((l.answer+1)%3).click();
+    assert.match(await article.locator(':scope > [role="status"]').textContent(),/Prøv igjen/);
+    await article.locator(':scope > .choices button').nth(l.answer).click();
+    assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
+   }
+   assert.match(await studyPage.locator('#enProgress').textContent(),/8 \/ 11/);
    assert.deepEqual(illustrationErrors,[]);
-   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 14 image routes (fixture)');
+   console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 8 enamel lessons, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
   const context=await browser.newContext({viewport,acceptDownloads:true});
   const page=await context.newPage(),errors=[];
@@ -949,7 +967,7 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),clusterBeforeTransfer);
   await page.locator('[data-tab="home"]').click();
   await page.locator('[data-tab="design"]').click();
-  await page.locator('#settingAcademy summary').click();
+  await page.locator('#settingAcademy > summary').click();
   assert.equal(await page.locator('#settingStudyType option').count(),7);
   const beforeSettingStudy=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#settingStudyType').selectOption('channel');
@@ -971,7 +989,7 @@ try{
   await page.locator('#settingStudyQuiz').getByRole('button',{name:'Lever innfatningsprøve'}).click();
   assert.ok(await page.locator('#settingStudyCert').isEnabled());
   const settingState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.settingAcademy.state')));
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#settingAcademy summary').click();
+  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#settingAcademy > summary').click();
   assert.equal(await page.locator('#settingStudyType').inputValue(),'halo');
   assert.ok(await page.locator('#settingStudyCert').isEnabled());
   await page.locator('[data-tab="home"]').click();
