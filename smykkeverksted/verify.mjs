@@ -1836,3 +1836,27 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(Object.values(all).reduce((n,r)=>n+r.total,0),58);
  console.log({masterSubjectStatisticsScenarios:18});
  }
+
+ // Pulje 108: subject selection retains order, schedule and session completion.
+ {
+ const begin=script.indexOf('function masterSubjectQueue('),end=script.indexOf('function renderMasterPlan(){',begin);
+ assert.ok(begin>=0&&end>begin);
+ const select=new Function(script.slice(begin,end)+';return masterSubjectQueue')();
+ const rows=[{id:'design:0',s:{id:'design'},q:{id:'ornaments:a'},due:true},{id:'design:1',s:{id:'design'},q:{id:'composition:a'},due:true},{id:'design:2',s:{id:'design'},q:{id:'ornaments:b'},due:false},{id:'final:0',s:{id:'final'},q:{},due:true}];
+ const done=new Set(['design:0']);
+ assert.equal(select(rows,'all',done).rows.length,4);
+ assert.deepEqual(select(rows,'all',done).pending.map(x=>x.id),['design:1','final:0']);
+ assert.equal(select(rows,'ornaments',done).rows.length,2);
+ assert.equal(select(rows,'ornaments',done).pending.length,0);
+ assert.equal(select(rows,'ornaments',new Set()).pending[0].id,'design:0');
+ assert.equal(select(rows,'composition',done).pending[0].id,'design:1');
+ assert.equal(select(rows,'final',done).pending[0].id,'final:0');
+ assert.equal(select(rows,'business',done).rows.length,0);
+ assert.equal(select([],'all',done).pending.length,0);
+ assert.equal(rows.length,4);assert.equal(done.size,1);
+ const stages=[...lex.master.stages,lex.master.final],profile=Object.fromEntries(stages.map(s=>[s.id,s.questions.map(()=>false)]));
+ const queue=lex.master.practice.queue(profile,{},1700000000000);
+ assert.equal(select(queue,'all',new Set()).pending.length,58);
+ assert.deepEqual(['ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(id=>select(queue,id,new Set()).pending.length),[6,8,6,6,6,6,6,6,8]);
+ console.log({masterSubjectQueueScenarios:12});
+ }
