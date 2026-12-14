@@ -2086,3 +2086,20 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('id="masterStudyProgress"'));assert.ok(html.includes("data['master.studyWeek']=masterStudyWeekNormalize"));assert.ok(html.includes("data['master.studyGoals']=studyModel.normalize"));
  console.log({masterStudyProgressChecks:27});
  }
+
+ // Pulje 118: semester scheduling is independent of existing certification gates.
+ {
+ const m=globalThis.JewelrySemester,now=new Date(2026,11,14,12),today='2026-12-14',c=m.normalize(null,now),rows=[{id:'design',certified:true,ready:true,evidence:true},{id:'production',certified:false,ready:true,evidence:true}],history={days:{'2026-12-13':{free:10},'2026-12-14':{free:10,'workshop:design':20},'2026-12-15':{free:10}}},p=m.plan(c,rows,history,today);
+ assert.deepEqual(c,{start:today,weeks:16,focus:'balanced'});
+ assert.ok(m.valid(c));assert.ok(!m.valid({...c,weeks:8}));assert.ok(!m.valid({...c,start:'2026-02-30'}));assert.ok(!m.valid({...c,focus:'bad'}));assert.ok(!m.valid({...c,extra:true}));
+ assert.equal(p.end,'2027-04-04');assert.equal(p.elapsed,1);assert.equal(p.milestones.length,5);assert.deepEqual(p.milestones.map(x=>x.week),[4,7,10,13,16]);
+ assert.equal(p.milestones[0].date,'2027-01-10');assert.equal(p.certified,1);assert.equal(p.milestones[1].ready,true);assert.equal(p.milestones[4].ready,false);
+ assert.equal(p.minutes,30);assert.equal(p.days,1);assert.equal(p.activity.length,16);assert.equal(p.activity[0].activities,2);
+ assert.equal(m.plan(c,rows,history,'2026-12-13').elapsed,0);assert.equal(m.plan(c,rows,history,'2027-04-05').elapsed,16);
+ assert.equal(m.plan(c,rows,history,'2027-02-01').milestones[1].overdue,true);
+ assert.equal(m.plan({...c,focus:'production'},rows,history,today).milestones[1].focus,true);
+ for(const weeks of [12,16,20]){const x=m.plan({...c,weeks},rows,history,today);assert.equal(x.activity.length,weeks);assert.equal(x.milestones[4].date,x.end);assert.equal(x.certified,1)}
+ assert.equal(m.shift('2024-02-28',1),'2024-02-29');assert.ok(backupModel.isOptional('master.semester'));
+ assert.ok(html.includes('id="masterSemester"'));assert.ok(html.includes("write('master.semester',next)"));assert.ok(html.includes("data['master.semester']=globalThis.JewelrySemester.normalize"));
+ console.log({masterSemesterChecks:36});
+ }

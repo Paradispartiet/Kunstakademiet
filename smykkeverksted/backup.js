@@ -28,9 +28,29 @@
 })(globalThis);
 
 (function(root){
+ const progress=root.JewelryStudyProgress,ids=['design','production','commerce','operations','final'],lengths=[12,16,20],focuses=['balanced','design','production','commerce','operations'];
+ const shift=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ const validStart=d=>progress.validDate(d)&&d>='1900-01-01'&&d<='9998-12-31';
+ function defaultStart(now){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);d.setDate(d.getDate()-(d.getDay()+6)%7);return progress.dateKey(d)}
+ function normalize(raw,now){return {start:validStart(raw?.start)?raw.start:defaultStart(now),weeks:lengths.includes(raw?.weeks)?raw.weeks:16,focus:focuses.includes(raw?.focus)?raw.focus:'balanced'}}
+ function valid(raw){return raw!==null&&typeof raw==='object'&&!Array.isArray(raw)&&Object.keys(raw).length===3&&validStart(raw.start)&&lengths.includes(raw.weeks)&&focuses.includes(raw.focus)}
+ function plan(config,rows,history,today){
+  const end=shift(config.start,config.weeks*7-1),elapsed=today<config.start?0:today>end?config.weeks:Math.min(config.weeks,Math.floor((Date.parse(today+'T12:00:00Z')-Date.parse(config.start+'T12:00:00Z'))/604800000)+1);
+  const milestones=ids.map((id,i)=>{
+   const row=rows.find(r=>r.id===id),week=Math.ceil((i+1)*config.weeks/ids.length),date=shift(config.start,week*7-1);
+   return {id,week,date,certified:row?.certified===true,evidence:row?.evidence===true,ready:row?.ready===true,overdue:date<today&&row?.certified!==true,focus:config.focus===id};
+  });
+  const activity=Array.from({length:config.weeks},(_,i)=>({week:i+1,start:shift(config.start,i*7),end:shift(config.start,i*7+6),minutes:0,days:0,activities:0}));
+  for(const [date,items] of Object.entries(history.days)){if(!progress.validDate(date)||date<config.start||date>end||date>today)continue;const values=Object.values(items);if(!values.length)continue;const i=Math.floor((Date.parse(date+'T12:00:00Z')-Date.parse(config.start+'T12:00:00Z'))/604800000);activity[i].minutes+=values.reduce((a,b)=>a+b,0);activity[i].days++;activity[i].activities+=values.length}
+  return {end,elapsed,milestones,activity,certified:milestones.filter(x=>x.certified).length,minutes:activity.reduce((a,b)=>a+b.minutes,0),days:activity.reduce((a,b)=>a+b.days,0)};
+ }
+ root.JewelrySemester={lengths,focuses,normalize,valid,plan,shift};
+})(globalThis);
+
+(function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -68,7 +88,7 @@ function registry(ctx){
  check('master.practice',normalized(root.JewelryLexicon.master.practice.normalize));
  check('master.journal',v=>Array.isArray(v)&&exact(root.JewelryLexicon.master.journal.normalize,v));
  check('master.freeTraining',v=>validTrainingHistory(v,[...root.JewelryLexicon.master.stages,root.JewelryLexicon.master.final]));
- check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);
+ check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);check('master.semester',root.JewelrySemester.valid);
  check('master.profile',v=>plain(v)&&Object.entries(v).every(([id,a])=>{const m=root.JewelryLexicon.master,s=[...m.stages,m.final].find(x=>x.id===id);return !!s&&Array.isArray(a)&&a.length===s.questions.length&&a.every(x=>typeof x==='boolean')}));
  check('artLibrary.passed',ids(root.JewelryStyles.library.normalize));
  check('gemLight.state',normalized(root.JewelryLexicon.gemLight.normalize));check('gemLight.passed',ids(root.JewelryLexicon.gemLight.passed));
