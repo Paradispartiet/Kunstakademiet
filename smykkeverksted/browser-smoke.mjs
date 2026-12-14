@@ -1075,6 +1075,40 @@ try{
    await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
+   // Master review renderer: every canonical question, independent of exam unlocks.
+   // The preceding UI flow tests actual submission and retry; this probe does not award badges.
+   const allMasterFigures=await mp.evaluate(()=>{
+    const master=globalThis.JewelryLexicon.master,host=document.createElement('section');
+    host.setAttribute('aria-label','Temporary master illustration verification');
+    document.getElementById('masterExam').append(host);
+    try{
+     const rows=[...master.stages,master.final];
+     for(const stage of rows)stage.questions.forEach((q,i)=>appendMasterStudyFigure(host,stage.id,q,i));
+     const figures=[...host.querySelectorAll('figure[data-master-study]')],keys=figures.map(f=>f.dataset.masterStudy);
+     const expected=rows.flatMap(s=>s.questions.map((q,i)=>s.id+':'+i));
+     const ids=[...host.querySelectorAll('[id]')].map(el=>el.id);
+     const issues=[];
+     for(const f of figures){
+      const svg=f.querySelector('svg[role="img"]'),cap=f.querySelector('figcaption');
+      if(!svg||!svg.getAttribute('aria-label')?.trim()||!cap?.textContent.trim()){issues.push(f.dataset.masterStudy+': missing accessible content');continue}
+      const box=svg.getBoundingClientRect(),parent=f.getBoundingClientRect();
+      if(box.width<=0||box.height<=0||box.left<parent.left-2||box.right>parent.right+2)issues.push(f.dataset.masterStudy+': invalid visual bounds');
+      const local=new Set([...svg.querySelectorAll('[id]')].map(el=>el.id));
+      for(const el of [svg,...svg.querySelectorAll('*')])for(const attr of el.attributes){
+       for(const match of attr.value.matchAll(/url\(#([^)]+)\)/g))if(!local.has(match[1]))issues.push(f.dataset.masterStudy+': unresolved SVG reference '+match[1]);
+       if((attr.name==='href'||attr.name==='xlink:href')&&attr.value.startsWith('#')&&!local.has(attr.value.slice(1)))issues.push(f.dataset.masterStudy+': unresolved SVG href');
+      }
+     }
+     const collisions=ids.filter(id=>[...document.querySelectorAll('[id]')].filter(el=>el.id===id).length!==1);
+     return {keys,expected,issues,collisions,stageCounts:rows.map(s=>[s.id,s.questions.length])};
+    }finally{host.remove()}
+   });
+   assert.equal(allMasterFigures.keys.length,58);
+   assert.deepEqual(allMasterFigures.keys,allMasterFigures.expected);
+   assert.deepEqual(allMasterFigures.issues,[]);
+   assert.deepEqual(allMasterFigures.collisions,[]);
+   assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
+   console.log('Master review renderer coverage:',viewport.width,allMasterFigures.stageCounts);
    await mp.reload();await mp.locator('[data-tab="academy"]').click();
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.ok(await mp.locator('#masterExport').isDisabled());
