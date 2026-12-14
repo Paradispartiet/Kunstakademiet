@@ -1638,3 +1638,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({productionStudyCoverage:6,uniqueAuthoredAssets:228,placements:260,illustratedLearningUnits:187});
 
+ // Kalkulasjonsakademi: canonical question IDs and accessible original figures.
+ const calculationFigures=extractRegistry('calculationStudyFigures');
+ const calculationStudyLessons=lex.calculation.lessons;
+ assert.equal(calculationStudyLessons.length,6);
+ assert.equal(Object.keys(calculationFigures).length,6);
+ assert.equal(new Set(Object.values(calculationFigures).map(f=>f.svg)).size,6);
+ for(const lesson of calculationStudyLessons){
+  const figure=calculationFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({calculationStudyCoverage:6,uniqueAuthoredAssets:234,placements:266,illustratedLearningUnits:193});
+
