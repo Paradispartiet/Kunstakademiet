@@ -1732,3 +1732,20 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  for(const [i,q] of lex.master.final.questions.entries()){const f=masterFinalFigures[i];assert.equal(f.title,q.q);assert.ok(f.caption);assert.match(f.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);assert.match(f.svg,/<\/svg>$/);assert.doesNotMatch(f.svg,/<script|<image\b|\bon\w+=/i)}
  assert.ok(html.includes('appendMasterStudyFigure(feedback,s.id,q,i)'));
  console.log({masterStudyCoverage:58,reusedAssets:50,newAssets:8,uniqueAuthoredAssets:260,placements:342,illustratedLearningUnits:269});
+ const scenarioFigures=extractRegistry('masterVariantStudyFigures');
+ assert.equal(Object.keys(scenarioFigures).length,23);
+ assert.equal(new Set(Object.values(scenarioFigures).map(f=>f.svg)).size,23);
+ const variantRows=[...lex.master.stages,lex.master.final];
+ let variantCoverage=0;
+ for(const s of variantRows)for(const [i,q] of s.questions.entries()){
+  const key=s.id+':'+i,v=lex.master.practice.variants[key],f=scenarioFigures[key];
+  assert.ok(v);
+  if(f){assert.equal(f.title,v.q);assert.ok(f.caption);assert.match(f.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);assert.match(f.svg,/<\/svg>$/);assert.doesNotMatch(f.svg,/<script|<image\b|\bon\w+=/i)}
+  else if(s.id==='final')assert.equal(masterFinalFigures[i].title,q.q);
+  else {const [bank,id]=q.id.split(':');assert.equal(masterStudyBanks[bank][id].title,q.q)}
+  variantCoverage++;
+ }
+ assert.equal(variantCoverage,58);
+ assert.ok(html.includes('appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,\'practice-\',q)'));
+ console.log({variantCoverage,newScenarioAssets:23,reusedVariantAssets:35});
+
