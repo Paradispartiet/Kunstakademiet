@@ -1060,11 +1060,17 @@ try{
    await mp.reload();await mp.locator('[data-tab="academy"]').click();
    await mp.locator('#masterStages article').first().getByRole('button',{name:'Ta prøve (20 spørsmål)'}).click();
    const key=await mp.evaluate(()=>globalThis.JewelryLexicon.master.stages[0].questions.map(q=>q.answer));
+   assert.equal(await mp.locator('#masterExam [data-master-study]').count(),0);
    for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(i===0?(j+1)%3:j).check();
    await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
    assert.ok((await mp.locator('#masterExam [role="status"]').textContent()).includes('19/20'));
+   const masterReview=mp.locator('#masterExam [data-master-study]');
+   assert.equal(await masterReview.count(),20);
+   for(const f of await masterReview.all()){assert.ok(await f.isVisible());assert.ok(await f.locator('svg[role="img"]').getAttribute('aria-label'));assert.ok((await f.locator('figcaption').textContent()).trim());}
+
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('0 / 62'));
    await mp.locator('#masterExam').getByRole('button',{name:'Ny prøve'}).click();
+   assert.equal(await mp.locator('#masterExam [data-master-study]').count(),0);
    for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(j).check();
    await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
