@@ -1555,3 +1555,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({beadStudyCoverage:6,uniqueAuthoredAssets:190,placements:222,illustratedLearningUnits:149});
+
+ // Halskjedestudio: all canonical lesson IDs and accessible original figures.
+ const necklaceFigures=extractRegistry('necklaceStudyFigures');
+ const necklaceStudyModel=new Function(readFileSync(new URL('./necklace.js',import.meta.url),'utf8')+';return globalThis.JewelryNecklace')();
+ assert.equal(necklaceStudyModel.lessons.length,6);
+ assert.equal(Object.keys(necklaceFigures).length,6);
+ for(const lesson of necklaceStudyModel.lessons){
+  const figure=necklaceFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({necklaceStudyCoverage:6,uniqueAuthoredAssets:196,placements:228,illustratedLearningUnits:155});
