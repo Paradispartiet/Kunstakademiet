@@ -1199,6 +1199,23 @@ assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'mas
  assert.ok(backupModel.isOptional('master.practice'));
  console.log({masterPracticeIntervals:intervals.length,masterPracticeVariants:Object.keys(p.variants).length});
 }
+{
+ const j=master.journal,t=1700000000000,day=86400000;
+ const e1={kind:'exam',at:t,stage:'design',score:19,total:20},e2={kind:'practice',at:t+1,id:'design:0',correct:false},e3={kind:'practice',at:t+2,id:'design:0',correct:true},e4={kind:'exam',at:t+3,stage:'design',score:20,total:20};
+ let journal=[];for(const e of [e1,e2,e3,e4])journal=j.record(journal,e);
+ assert.deepEqual(journal,[e1,e2,e3,e4]);
+ const o=j.overview(journal);assert.equal(o.exams,2);assert.equal(o.practice,2);assert.equal(o.practiceCorrect,1);assert.equal(o.stages.length,5);
+ assert.deepEqual(o.stages[0],{id:'design',title:master.stages[0].title,attempts:2,first:19,latest:20,best:20,total:20});
+ assert.equal(o.stages[1].latest,null);assert.deepEqual(o.entries,[e4,e3,e2,e1]);
+ assert.deepEqual(j.normalize([e1,{...e1,score:21},{...e1,total:19},{...e2,id:'invalid'},{...e3,correct:1},{...e1,at:-1}]),[e1]);
+ assert.equal(j.record(Array.from({length:j.limit},(_,i)=>({...e1,at:t+i})),{...e4,at:t+j.limit}).length,j.limit);
+ const profile={design:master.stages[0].questions.map((_,i)=>i>=2)},h=master.practice.record({},'design:0',true,t);
+ const cal=j.calendar(profile,h,t);
+ assert.equal(cal.length,2);assert.equal(cal[0].key,'due');assert.equal(cal[0].count,1);assert.equal(cal[1].at,t+day);assert.equal(cal[1].count,1);
+ assert.equal(j.calendar(profile,h,t+day)[0].count,2);
+ assert.ok(backupModel.isOptional('master.journal'));assert.ok(html.includes("'master.journal':masterJournal"));
+ console.log({masterJournalLimit:j.limit,masterJournalStages:o.stages.length});
+}
 console.log({masterChecks,masterPoints:62,existingPoints:293});
 
 const artLibrary=globalThis.JewelryStyles.library;let artLibraryChecks=0;
