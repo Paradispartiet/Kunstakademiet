@@ -2168,12 +2168,12 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  // Pulje 123: independent foundation books, distinct chapter and question IDs.
  {
  const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),base=m.foundationCatalog(),chapters=books.flatMap(b=>b.chapters),qs=chapters.flatMap(c=>c.questions);
- assert.equal(books.length,19);assert.equal(base.length,10);assert.equal(chapters.length,38);assert.equal(qs.length,118);
- assert.equal(new Set(chapters.map(c=>c.id)).size,38);assert.equal(new Set(qs.map(q=>q.id)).size,118);
+ assert.equal(books.length,24);assert.equal(base.length,15);assert.equal(chapters.length,48);assert.equal(qs.length,148);
+ assert.equal(new Set(chapters.map(c=>c.id)).size,48);assert.equal(new Set(qs.map(q=>q.id)).size,148);
  const modules=globalThis.JewelryCurriculum.overview({}).rows;
  for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,2);for(const c of b.chapters){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
  const old=m.mark({},'ornaments-1',true),combined=m.mark(old,'foundation-gemology-1',true);assert.deepEqual(m.normalize(combined),combined);assert.deepEqual(combined['ornaments-1'],old['ornaments-1']);
- console.log({foundationBooks:10,foundationChapters:20,foundationQuestions:60,totalBooks:19});
+ console.log({foundationBooks:15,foundationChapters:30,foundationQuestions:90,totalBooks:24});
  }
 
  // Pulje 124: technical foundation volumes extend the existing registry.
@@ -2183,4 +2183,13 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  for(const c of chapters){assert.ok(c.id.startsWith('foundation-'));assert.ok(c.text.length>400);assert.equal(new Set(c.questions.map(x=>x.q.answer)).size,3);const first=m.submit({},c,c.questions.map(x=>x.q.answer));assert.equal(first.score,3);const retry=m.submit(first.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,3);assert.equal(retry.state[c.id].attempts,2);assert.ok(m.valid(retry.state));}
  const prior=m.mark({},'foundation-gemology-1',true),next=m.mark(prior,'foundation-enamel-1',true);assert.deepEqual(next['foundation-gemology-1'],prior['foundation-gemology-1']);assert.ok(m.valid(next));
  console.log({technicalVolumes:5,newChapters:10,newQuestions:30});
+ }
+
+ // Pulje 125: composition and design volumes cover five more curriculum modules.
+ {
+ const m=globalThis.JewelryBooks,ids=['beads','chains','necklace','sets','design'],volumes=m.foundationCatalog().filter(b=>ids.includes(b.id.replace('foundation-','')));
+ assert.equal(volumes.length,5);const chapters=volumes.flatMap(b=>b.chapters);assert.equal(chapters.length,10);assert.equal(chapters.flatMap(c=>c.questions).length,30);
+ for(const c of chapters){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(new Set(c.questions.map(x=>x.q.answer)).size,3);const first=m.submit({},c,c.questions.map(x=>x.q.answer));assert.equal(first.score,3);const retry=m.submit(first.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,3);assert.equal(retry.state[c.id].attempts,2);assert.ok(m.valid(retry.state));}
+ const prior=m.mark({},'foundation-enamel-1',true),next=m.mark(prior,'foundation-beads-1',true);assert.deepEqual(next['foundation-enamel-1'],prior['foundation-enamel-1']);assert.ok(m.valid(next));
+ console.log({designVolumes:5,newChapters:10,newQuestions:30});
  }

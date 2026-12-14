@@ -1512,7 +1512,7 @@ try{
   assert.ok((await finalSubject.textContent()).includes('Fagmålet er lagret.'));
   await subjects.getByLabel('Velg videregående fag').selectOption('all');
   const books=page.locator('#masterBooks');await books.waitFor();
-  assert.equal(await books.getByLabel('Velg fagbok').locator('option').count(),19);
+  assert.equal(await books.getByLabel('Velg fagbok').locator('option').count(),24);
   await books.getByLabel('Velg fagbok').selectOption('ornaments');
   const chapter=books.locator('[data-book-chapter="ornaments-1"]');
   await chapter.locator('summary').first().click();
@@ -1537,6 +1537,14 @@ try{
   for(const field of await enamelChapter.locator('fieldset').all())await field.locator('input').first().check();
   await enamelChapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
   assert.ok((await enamelChapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
+  await books.getByLabel('Velg fagbok').selectOption('foundation-beads');
+  const beadsChapter=books.locator('[data-book-chapter="foundation-beads-1"]');
+  await beadsChapter.locator('summary').first().click();
+  await beadsChapter.getByLabel('Marker kapittel som lest').check();
+  await beadsChapter.getByText('Kapittelprøve – 3 flervalgsspørsmål',{exact:true}).click();
+  for(const field of await beadsChapter.locator('fieldset').all())await field.locator('input').first().check();
+  await beadsChapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
+  assert.ok((await beadsChapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1562,6 +1570,7 @@ try{
   assert.equal(fullData.data['master.books']['ornaments-1'].read,true);assert.equal(fullData.data['master.books']['ornaments-1'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-gemology-1'].read,true);assert.equal(fullData.data['master.books']['foundation-gemology-1'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-enamel-1'].read,true);assert.equal(fullData.data['master.books']['foundation-enamel-1'].attempts,1);
+  assert.equal(fullData.data['master.books']['foundation-beads-1'].read,true);assert.equal(fullData.data['master.books']['foundation-beads-1'].attempts,1);
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);
