@@ -1321,7 +1321,34 @@ const masterPracticeVariants=Object.freeze({
  "final:7":{"q":"En student har bestått alle digitale prøver. Hva kan læringsbeviset dokumentere?","choices":["Offentlig godkjenning som gullsmedmester","Gjennomførte digitale læringskrav, ikke offentlig yrkeskvalifikasjon","Sikker fysisk fremstilling av alle modeller"],"answer":1,"why":"Det interne beviset dokumenterer digital læring, ikke formell yrkesgodkjenning."}
 });
 function masterPracticeQuestion(item){const v=masterPracticeVariants[item.id];return v&&item.record&&item.record.attempts>0?v:item.q}
-const master={stages:masterStages,final:masterFinal,evidence:masterEvidence,normalize:masterNormalize,status:masterStatus,submit:masterSubmit,overview:masterOverview,practice:{normalize:masterPracticeNormalize,record:masterPracticeRecord,queue:masterPracticeQueue,question:masterPracticeQuestion,variants:masterPracticeVariants}};
+const masterJournalLimit=2000;
+function masterJournalNormalize(raw){
+ if(!Array.isArray(raw))return [];
+ const rows=[...masterStages,masterFinal],out=[];
+ for(const e of raw.slice(-masterJournalLimit)){
+  if(!e||!Number.isSafeInteger(e.at)||e.at<0||e.at>8640000000000000)continue;
+  if(e.kind==='exam'){
+   const s=rows.find(s=>s.id===e.stage);
+   if(s&&Number.isInteger(e.score)&&e.score>=0&&e.score<=s.questions.length&&e.total===s.questions.length)out.push({kind:'exam',at:e.at,stage:s.id,score:e.score,total:e.total});
+  }else if(e.kind==='practice'&&typeof e.correct==='boolean'&&rows.some(s=>s.questions.some((_,i)=>e.id===s.id+':'+i)))out.push({kind:'practice',at:e.at,id:e.id,correct:e.correct});
+ }return out;
+}
+function masterJournalRecord(raw,event){return masterJournalNormalize([...masterJournalNormalize(raw),event])}
+function masterJournalOverview(raw){
+ const entries=masterJournalNormalize(raw),exams=entries.filter(e=>e.kind==='exam'),practice=entries.filter(e=>e.kind==='practice');
+ const stages=[...masterStages,masterFinal].map(s=>{const items=exams.filter(e=>e.stage===s.id),first=items[0],last=items[items.length-1];return {id:s.id,title:s.title,attempts:items.length,first:first?.score??null,latest:last?.score??null,best:items.length?Math.max(...items.map(e=>e.score)):null,total:s.questions.length}});
+ return {exams:exams.length,practice:practice.length,practiceCorrect:practice.filter(e=>e.correct).length,stages,entries:entries.slice().reverse()};
+}
+function masterJournalCalendar(profile,history,now){
+ const queue=masterPracticeQueue(profile,history,now),groups=new Map();
+ for(const item of queue){const due=item.record?.due??now,date=new Date(due);
+  if(!Number.isFinite(date.getTime()))continue;
+  const key=item.due?'due':date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+  if(!groups.has(key))groups.set(key,{key,due:item.due,at:due,count:0});
+  groups.get(key).count++;
+ }return [...groups.values()];
+}
+const master={stages:masterStages,final:masterFinal,evidence:masterEvidence,normalize:masterNormalize,status:masterStatus,submit:masterSubmit,overview:masterOverview,journal:{normalize:masterJournalNormalize,record:masterJournalRecord,overview:masterJournalOverview,calendar:masterJournalCalendar,limit:masterJournalLimit},practice:{normalize:masterPracticeNormalize,record:masterPracticeRecord,queue:masterPracticeQueue,question:masterPracticeQuestion,variants:masterPracticeVariants}};
 const lightQuestions=[{"id":"star","q":"Hva skaper stjernen i en stjernesafir?","choices":["Maling","Orienterte inneslutninger som danner kryssende lysbånd","Metallstempel"],"answer":1,"why":"Orienterte inneslutninger kan gi kryssende lysbånd."},{"id":"eye","q":"Hva kan skje når en katteøyestein beveges relativt til lyset?","choices":["Lysstripen flytter seg","Mineralet skifter art","Steinen blir alltid rød"],"answer":0,"why":"Lysstripen avhenger av relativ orientering."},{"id":"glow","q":"Hva kjennetegner adularescens?","choices":["Seks skarpe stråler","Gravert linje","Bevegelig diffus glød"],"answer":2,"why":"Månestein kan vise en diffus, retningsavhengig glød."},{"id":"change","q":"Hva sammenlignes ved alexandrittens fargeskifte?","choices":["Metalllegeringer","Lyskilder med forskjellig spektrum","Steinvekter"],"answer":1,"why":"Fargeskiftet knyttes til lyskildens spektrum."},{"id":"cut","q":"Hvorfor brukes ofte cabochon ved asterisme og katteøye?","choices":["Buet overflate kan fremheve lysbåndene","Den garanterer høy pris","Den fjerner alle inneslutninger"],"answer":0,"why":"Kuppelform og orientering kan fremheve lysfigurene."},{"id":"zones","q":"Hva skiller ametrinens fargesoner fra alexandrittens fargeskifte?","choices":["Ingen forskjell","Sonene er metallbelegg","Sonene er ulike fargeområder i materialet"],"answer":2,"why":"Fargesoner er romlige variasjoner i materialet."},{"id":"play","q":"Kan opalens fargespill variere med betraktningsvinkelen?","choices":["Nei","Ja","Bare hvis den er malt"],"answer":1,"why":"Lys og orientering påvirker fargespillet."},{"id":"model","q":"Hva dokumenterer dette laboratoriet?","choices":["En illustrasjon av et prinsipp","En laboratorieidentifikasjon","En målt optisk respons"],"answer":0,"why":"Modellen erstatter ikke fysisk observasjon."}];
 function lightNormalize(raw){const x=raw&&typeof raw==='object'?raw:{},clamp=(v,lo,hi,d)=>typeof v==='number'&&Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d;return{stone:Object.hasOwn(studioGems,x.stone)?x.stone:'star-sapphire',source:x.source==='warm'?'warm':'day',angle:clamp(x.angle,-60,60,0),light:clamp(x.light,-60,60,0),strength:clamp(x.strength,0,100,75),metal:['gold','silver','rose'].includes(x.metal)?x.metal:'silver'}}
 function lightSample(raw,cut){const s=lightNormalize(raw),g=studioGems[s.stone],relative=s.light-s.angle,shift=Math.max(-43,Math.min(43,relative*.65)),kind=cut==='facet'?'facet':'cabochon',visibility=s.strength/100*(kind==='cabochon'?1:.22),colors=g.effect==='change'&&s.source==='warm'?['#581f42','#c78293']:g.effect==='zones'?['#503078','#b28ad1']:[g.dark,g.light];return{...s,cut:kind,effect:g.effect,relative,shift,visibility,colors}}
