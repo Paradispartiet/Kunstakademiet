@@ -1624,3 +1624,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({constructionStudyCoverage:6,uniqueAuthoredAssets:222,placements:254,illustratedLearningUnits:181});
 
+ // Produksjonsakademi: canonical question IDs and accessible original figures.
+ const productionFigures=extractRegistry('productionStudyFigures');
+ const productionStudyLessons=lex.production.lessons;
+ assert.equal(productionStudyLessons.length,6);
+ assert.equal(Object.keys(productionFigures).length,6);
+ assert.equal(new Set(Object.values(productionFigures).map(f=>f.svg)).size,6);
+ for(const lesson of productionStudyLessons){
+  const figure=productionFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({productionStudyCoverage:6,uniqueAuthoredAssets:228,placements:260,illustratedLearningUnits:187});
+
