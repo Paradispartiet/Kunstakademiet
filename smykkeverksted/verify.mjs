@@ -1993,3 +1993,31 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.doesNotMatch(ui,/\b(?:write|recordMasterJournal|persistMasterTraining)\s*\(|masterPracticeHistory|masterPassed|masterProfile/);
  console.log({masterJourneyResources:resources.length,masterJourneyTargets:new Set(resources.map(x=>x.panel)).size});
  }
+
+ // Pulje 114: advisor recommendations are based on evidence and never unlock exams.
+ {
+ const begin=script.indexOf('function masterAdvisorRecommendations('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const recommend=new Function(script.slice(begin,end)+';return masterAdvisorRecommendations')();
+ const atlas=[{id:'ornaments',questions:[{id:'design:0',standard:{state:'incorrect',attempts:4,correct:1},alternate:{state:'unseen'}},{id:'design:1',standard:{state:'incorrect',attempts:2,correct:1},alternate:{state:'correct'}}]}],due=[{id:'design:0',s:{id:'design'},q:{id:'ornaments:a'},due:true}],row={id:'design',title:'Design',task:'Oppgave',route:'design',panel:'',certified:false,evidence:false,ready:false},ctx={foundation:false,legacyFinal:false};
+ const fn=(a=atlas,q=due,d=new Set(),r=[row],c=ctx)=>recommend(a,q,d,r,c);
+ assert.deepEqual(fn().map(x=>x.kind),['repetition','gap','foundation']);
+ assert.equal(fn()[1].id,'design:0');assert.equal(fn()[0].subject,'ornaments');assert.equal(fn()[0].count,1);
+ assert.equal(fn(atlas,due,new Set(['design:0']))[0].kind,'gap');
+ assert.equal(fn([],[],new Set(),[{...row,ready:true,evidence:true}],ctx)[0].kind,'exam');
+ assert.equal(fn([],[],new Set(),[row],{foundation:true})[0].kind,'task');
+ assert.equal(fn([],[],new Set(),[{...row,id:'final'}],ctx)[0].kind,'legacy');
+ assert.equal(fn([],[],new Set(),[{...row,certified:true}],ctx)[0].kind,'review');
+ assert.equal(fn([{id:'ornaments',questions:[{id:'design:0',standard:{state:'unseen'},alternate:null}]}],[],new Set(),[],ctx)[0].kind,'explore');
+ assert.equal(fn([],[],new Set(),[{...row,certified:true,ready:true}],ctx)[0].kind,'review');
+ assert.equal(fn(atlas,[{...due[0],due:false}],new Set(),[],ctx)[0].kind,'gap');
+ assert.equal(fn(atlas,[],new Set(),[],ctx).length,1);
+ assert.equal(fn([],[],new Set(),[],ctx)[0].kind,'review');
+ const actual=lex.master.overview({foundation:false,legacyFinal:false},[]).rows;
+ assert.equal(recommend([],[],new Set(),actual,ctx)[0].kind,'foundation');
+ assert.ok(html.includes('id="masterAdvisor"'));
+ assert.ok(html.includes('id="curriculumPaths"'));
+ assert.ok(html.includes('renderMasterJournal();renderMasterProfile();renderMasterAdvisor();'));
+ assert.ok(html.includes('if(!current?.ready){renderMasterAdvisor();return}'));
+ console.log({masterAdvisorChecks:19});
+ }
