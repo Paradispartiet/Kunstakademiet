@@ -1913,3 +1913,35 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(script.includes("masterTrainingNormalize(read('master.freeTraining',[]),[...m.stages,m.final])"));
  console.log({masterTrainingRecordChecks:20});
  }
+
+ // Pulje 111: adaptive priority, legacy sessions and validated backup.
+ {
+ const begin=script.indexOf('function masterFreeTrainingBank('),end=script.indexOf('function persistMasterTraining(',begin);
+ const {bank,normalize,record,stats,order}=new Function(script.slice(begin,end)+';return {bank:masterFreeTrainingBank,normalize:masterTrainingNormalize,record:masterTrainingRecord,stats:masterTrainingQuestionStats,order:masterAdaptiveOrder}')();
+ const stages=[{id:'design',questions:[{id:'ornaments:a',answer:0},{id:'ornaments:b',answer:1},{id:'composition:c',answer:2}]}],items=bank(stages,'all',null),answers={'design:0':0,'design:1':0,'design:2':2};
+ const legacy={subject:'all',variants:false,at:1,total:3,correct:2},r=record([legacy],stages,'all',false,[...items].reverse(),answers,2),st=stats(r,false);
+ assert.equal(r.length,2);assert.ok(!Object.hasOwn(r[0],'answers'));
+ assert.equal(r[1].answers['design:1'],false);
+ assert.equal(st['design:0'].attempts,1);assert.equal(st['design:1'].last,false);
+ assert.equal(order(items,st)[0].id,'design:1');assert.equal(items[0].id,'design:0');
+ assert.deepEqual(stats(r,true),{});
+ assert.equal(normalize([{...r[1],correct:3}],stages).length,0);
+ assert.equal(normalize([{...r[1],answers:{'design:0':true}}],stages).length,0);
+ assert.equal(record([],stages,'all',false,[items[0],items[0],items[2]],answers,2),null);
+ assert.equal(record([],stages,'all',false,items,{'design:0':0,'design:1':0,'design:2':99},2),null);
+ assert.equal(order(items,{'design:0':{last:true,attempts:1,correct:1}})[0].id,'design:1');
+ const bs=backupSource.indexOf('function validTrainingHistory('),be=backupSource.indexOf('function registry(ctx)',bs);
+ const valid=new Function(backupSource.slice(bs,be)+';return validTrainingHistory')();
+ assert.ok(valid(r,stages));assert.ok(valid([],stages));assert.ok(!valid([null],stages));
+ assert.ok(!valid([{...r[1],correct:3}],stages));assert.ok(!valid([{...r[1],answers:{'design:0':true,'unknown':false,'design:2':true}}],stages));
+ assert.ok(!valid([{...r[1],extra:1}],stages));assert.ok(!valid(Array(301).fill(legacy),stages));assert.ok(!valid([{...legacy,subject:'bad'}],stages));
+ const registry={'master.freeTraining':v=>valid(v,stages)},data={'master.freeTraining':r};
+ assert.ok(backupModel.isOptional('master.freeTraining'));
+ const serialized=backupModel.serialize(data,registry);assert.ok(serialized.ok);
+ assert.deepEqual(backupModel.parse(serialized.text,registry).data,data);
+ assert.ok(backupModel.validate({},registry).ok);
+ const map=new Map(),store={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ assert.ok(backupModel.restore(store,data,registry).ok);assert.deepEqual(JSON.parse(map.get(backupModel.prefix+'master.freeTraining')),r);
+ assert.ok(html.includes("'master.freeTraining':masterTrainingHistory"));
+ console.log({masterAdaptiveAndBackupChecks:28});
+ }
