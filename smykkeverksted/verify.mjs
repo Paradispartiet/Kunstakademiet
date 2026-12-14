@@ -1173,6 +1173,26 @@ assert.equal(master.evidence({...masterCtx,operations:{...masterCtx.operations,e
 assert.equal(master.status({...masterCtx,foundation:false},[])[0].ready,false);
 assert.equal(master.status(masterCtx,[])[1].ready,false);
 assert.ok(backupModel.isOptional('master.passed'));assert.ok(html.includes("'master.passed':masterPassed"));assert.ok(html.includes('initMaster();'));masterChecks+=8;
+{
+ const p=master.practice,day=86400000,t=1700000000000,id='design:0',profile={design:master.stages[0].questions.map((_,i)=>i!==0)};
+ assert.equal(p.queue(profile,{},t).length,1);
+ assert.equal(p.queue(profile,{},t)[0].due,true);
+ let history=p.record({},id,false,t);
+ assert.deepEqual(history[id],{attempts:1,correct:0,streak:0,last:t,due:t});
+ assert.equal(p.question(p.queue(profile,history,t)[0]).q,p.variants[id].q);
+ const intervals=[1,3,7,14,30,30];let now=t;
+ for(const interval of intervals){history=p.record(history,id,true,now);assert.equal(history[id].due,now+interval*day);assert.equal(p.queue({},history,now)[0].due,false);assert.equal(p.queue({},history,history[id].due)[0].due,true);now=history[id].due}
+ const early=p.record(history,id,true,history[id].last+1000);assert.equal(early[id].streak,history[id].streak);assert.equal(early[id].due,history[id].due);
+ const reset=p.record(early,id,false,early[id].last+1000);assert.equal(reset[id].streak,0);assert.equal(reset[id].last,reset[id].due);
+ assert.deepEqual(p.record(history,'invalid',true,now),history);
+ assert.deepEqual(p.record(history,id,true,t),history);
+ assert.deepEqual(p.normalize({'invalid':history[id],[id]:{...history[id],correct:10000}}),{});
+ assert.deepEqual(p.normalize(history),history);
+ assert.equal(Object.keys(p.variants).length,6);
+ for(const [key,v] of Object.entries(p.variants)){const [stage,index]=key.split(':'),q=master.stages.find(s=>s.id===stage).questions[Number(index)];assert.notEqual(v.q,q.q);assert.equal(v.choices.length,3);assert.ok(v.answer>=0&&v.answer<3&&v.why)}
+ assert.ok(backupModel.isOptional('master.practice'));
+ console.log({masterPracticeIntervals:intervals.length,masterPracticeVariants:Object.keys(p.variants).length});
+}
 console.log({masterChecks,masterPoints:62,existingPoints:293});
 
 const artLibrary=globalThis.JewelryStyles.library;let artLibraryChecks=0;
