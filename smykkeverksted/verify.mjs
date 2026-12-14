@@ -1476,3 +1476,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({enamelStudyCoverage:8,uniqueAuthoredAssets:144,placements:176,illustratedLearningUnits:103});
+
+
+ // Graveringsverksted: all canonical lesson IDs and accessible original figures.
+ const engravingFigures=extractRegistry('engravingStudyFigures');
+ const engravingStudyModel=new Function(readFileSync(new URL('./engraving.js',import.meta.url),'utf8')+';return globalThis.JewelryEngraving')();
+ assert.equal(engravingStudyModel.lessons.length,8);
+ assert.equal(Object.keys(engravingFigures).length,8);
+ for(const lesson of engravingStudyModel.lessons){
+  const figure=engravingFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({engravingStudyCoverage:8,uniqueAuthoredAssets:152,placements:184,illustratedLearningUnits:111});
