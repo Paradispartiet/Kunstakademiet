@@ -1766,3 +1766,23 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('appendMasterStudyFigure(feedback,item.s.id,item.q,item.i,\'practice-\',q)'));
  console.log({variantCoverage,newScenarioAssets:23,reusedVariantAssets:35});
 
+
+ // Pulje 105: graphical journal is derived from existing data, including empty state.
+ {
+ const begin=script.indexOf('function journalDashboard('),end=script.indexOf('function renderMasterJournal(){',begin);
+ assert.ok(begin>=0&&end>begin);
+ const render=new Function(script.slice(begin,end)+';return journalDashboard')();
+ const doc={createElement(tag){return {tag,dataset:{},children:[],attrs:{},append(...c){this.children.push(...c)},setAttribute(k,v){this.attrs[k]=v}}}};
+ const flat=n=>[n,...n.children.flatMap(flat)];
+ const empty=flat(render(doc,{exams:0,practice:0,practiceCorrect:0,stages:[{id:'x',title:'Prøve',attempts:0}]},[]));
+ const full=flat(render(doc,{exams:3,practice:4,practiceCorrect:3,stages:[{id:'x',title:'Prøve',attempts:3,total:8,first:2,latest:6,best:7}]},[{due:true,count:2},{due:false,count:5,at:Date.UTC(2026,11,15)}]));
+ assert.ok(empty.some(n=>n.textContent==='–'));
+ assert.ok(empty.some(n=>n.textContent==='Ingen oppgaver planlagt.'));
+ assert.equal(empty.filter(n=>n.tag==='progress').length,0);
+ assert.ok(full.some(n=>n.textContent==='75 %'));
+ assert.ok(full.some(n=>n.textContent==='2'));
+ assert.deepEqual(full.filter(n=>n.tag==='progress').map(n=>n.value),[2,6,7,2,5]);
+ assert.ok(full.filter(n=>n.tag==='progress').every(n=>n.attrs['aria-label']&&n.value<=n.max));
+ assert.deepEqual(full.filter(n=>n.tag==='progress').map(n=>n.max),[8,8,8,5,5]);
+ console.log({masterDashboardScenarios:8});
+ }
