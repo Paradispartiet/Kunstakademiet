@@ -401,6 +401,23 @@ try{
     await article.locator('.choices button').nth(l.answer).click();
     assert.match(await article.locator('[role="status"]').textContent(),/Riktig!/);
    }
+   const businessPanel=studyPage.locator('#businessLab');
+   await businessPanel.evaluate(el=>{el.open=true});
+   const businessLessons=await studyPage.evaluate(()=>globalThis.JewelryLexicon.business.lessons.map(l=>({id:l.id,q:l.q,answer:l.answer})));
+   assert.equal(businessLessons.length,6);
+   for(const l of businessLessons){
+    const article=studyPage.locator('#businessLessons > article').filter({has:studyPage.locator('[data-business-study="'+l.id+'"]')});
+    const figure=article.locator('figure[data-business-study="'+l.id+'"]');
+    assert.ok(await figure.isVisible());
+    assert.ok(await figure.locator('svg[role="img"]').getAttribute('aria-label'));
+    assert.ok((await figure.locator('figcaption').textContent()).trim());
+    const fits=await figure.evaluate(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2});
+    assert.ok(fits,l.id+' figure overflows');
+    await article.locator('.choices button').nth((l.answer+1)%3).click();
+    assert.match(await article.locator('[role="status"]').textContent(),/Prøv igjen/);
+    await article.locator('.choices button').nth(l.answer).click();
+    assert.match(await article.locator('[role="status"]').textContent(),/Riktig!/);
+   }
    assert.deepEqual(illustrationErrors,[]);
    console.log('Illustration smoke passed:',viewport.width,viewport.height,'38 articles, 4 challenges, 18 school lessons, 18 gem modules, 9 cases, 8 lapidary lessons, 8 enamel lessons, 8 engraving lessons, 8 filigree lessons, 8 forming lessons, 8 casting lessons, 8 chains lessons, 6 bead lessons, 6 necklace lessons, 6 collection lessons, 6 ornament lessons, 8 composition lessons, 6 construction lessons, 6 production lessons, 6 calculation lessons, 6 atelier lessons, 14 image routes (fixture)');
   }finally{await illustrationContext.close()}
