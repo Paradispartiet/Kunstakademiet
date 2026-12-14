@@ -1542,3 +1542,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({chainsStudyCoverage:8,uniqueAuthoredAssets:184,placements:216,illustratedLearningUnits:143});
+
+ // Perleverksted: all canonical lesson IDs and accessible original figures.
+ const beadFigures=extractRegistry('beadStudyFigures');
+ const beadStudyModel=new Function(readFileSync(new URL('./beads.js',import.meta.url),'utf8')+';return globalThis.JewelryBeads')();
+ assert.equal(beadStudyModel.lessons.length,6);
+ assert.equal(Object.keys(beadFigures).length,6);
+ for(const lesson of beadStudyModel.lessons){
+  const figure=beadFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({beadStudyCoverage:6,uniqueAuthoredAssets:190,placements:222,illustratedLearningUnits:149});
