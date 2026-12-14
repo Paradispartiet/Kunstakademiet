@@ -1887,3 +1887,29 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.doesNotMatch(ui,/\b(?:write|recordMasterJournal)\s*\(|masterPracticeHistory|masterPracticeDone|masterPassed|masterProfile/);
  console.log({masterFreeTrainingScenarios:16});
  }
+
+ // Pulje 110: completed free-training sessions have independent local records.
+ {
+ const begin=script.indexOf('function masterFreeTrainingBank('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const {bank,normalize,stats,record}=new Function(script.slice(begin,end)+';return {bank:masterFreeTrainingBank,normalize:masterTrainingNormalize,stats:masterTrainingStatistics,record:masterTrainingRecord}')();
+ const stages=[{id:'design',questions:[{id:'ornaments:a',answer:0},{id:'composition:a',answer:1}]},{id:'final',questions:[{answer:2}]}],items=bank(stages,'all',null),answers={'design:0':0,'design:1':1,'final:0':0};
+ const r=record([],stages,'all',false,items,answers,100),s=stats(r,'all',false),empty=stats(r,'all',true),rec=record(r,stages,'all',false,items,{'design:0':0,'design:1':1,'final:0':2},200);
+ assert.equal(r.length,1);assert.equal(r[0].correct,2);
+ assert.deepEqual(s,{sessions:1,answered:3,correct:2,best:2,last:2,total:3});
+ assert.equal(empty.best,null);assert.equal(empty.sessions,0);
+ assert.equal(record(r,stages,'all',false,items,{},200),null);
+ assert.equal(record(r,stages,'all',false,items,answers,-1),null);
+ assert.equal(normalize([{...r[0],total:4}],stages).length,0);
+ assert.equal(normalize([{...r[0],subject:'wrong'}],stages).length,0);
+ assert.equal(normalize(Array(301).fill(r[0]),stages).length,300);
+ assert.equal(stats(rec,'all',false).best,3);assert.equal(stats(rec,'all',false).last,3);assert.equal(stats(rec,'all',false).sessions,2);assert.equal(r.length,1);
+ const actual=[...lex.master.stages,lex.master.final],a=bank(actual,'all',null),b=bank(actual,'ornaments',lex.master.practice.variants),aAnswers=Object.fromEntries(a.map(x=>[x.id,x.question.answer])),bAnswers=Object.fromEntries(b.map(x=>[x.id,x.question.answer]));
+ const aa=record([],actual,'all',false,a,aAnswers,300),bb=record(aa,actual,'ornaments',true,b,bAnswers,400);
+ assert.equal(stats(bb,'all',false).best,58);assert.equal(stats(bb,'ornaments',true).best,6);assert.equal(stats(bb,'ornaments',false).sessions,0);
+ const persist=script.slice(end,script.indexOf('let masterFreeSubject=',end));
+ assert.ok(persist.includes("write('master.freeTraining',next)"));
+ assert.doesNotMatch(persist,/masterPracticeHistory|masterPracticeDone|masterPassed|masterProfile|recordMasterJournal/);
+ assert.ok(script.includes("masterTrainingNormalize(read('master.freeTraining',[]),[...m.stages,m.final])"));
+ console.log({masterTrainingRecordChecks:20});
+ }
