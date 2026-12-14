@@ -1860,3 +1860,30 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.deepEqual(['ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(id=>select(queue,id,new Set()).pending.length),[6,8,6,6,6,6,6,6,8]);
  console.log({masterSubjectQueueScenarios:12});
  }
+
+ // Pulje 109: free training is a separate in-memory learning activity.
+ {
+ const begin=script.indexOf('function masterFreeTrainingBank('),end=script.indexOf('let masterFreeSubject=',begin);
+ assert.ok(begin>=0&&end>begin);
+ const {bank,result}=new Function(script.slice(begin,end)+';return {bank:masterFreeTrainingBank,result:masterFreeTrainingResult}')();
+ const stages=[{id:'design',questions:[{id:'ornaments:a',answer:1},{id:'composition:b',answer:2}]},{id:'final',questions:[{answer:0}]}],v={'design:0':{answer:2}},all=bank(stages,'all',v),a={'design:0':2,'final:0':1,unknown:0};
+ assert.equal(all.length,3);
+ assert.equal(all[0].question,v['design:0']);
+ assert.equal(all[1].question,stages[0].questions[1]);
+ assert.equal(bank(stages,'ornaments',{}).length,1);
+ assert.equal(bank(stages,'final',v)[0].id,'final:0');
+ assert.equal(bank(stages,'business',v).length,0);
+ assert.deepEqual(result(all,a),{total:3,answered:2,correct:1});
+ assert.equal(result(all,{}).answered,0);
+ assert.equal(result([],a).correct,0);
+ assert.equal(Object.keys(a).length,3);
+ const actual=[...lex.master.stages,lex.master.final],original=bank(actual,'all',null),alternate=bank(actual,'all',lex.master.practice.variants);
+ assert.equal(original.length,58);
+ assert.equal(alternate.length,58);
+ assert.equal(new Set(original.map(x=>x.id)).size,58);
+ assert.deepEqual(['ornaments','composition','construction','production','calculation','atelier','business','operations','final'].map(id=>bank(actual,id,null).length),[6,8,6,6,6,6,6,6,8]);
+ assert.deepEqual(result(original,Object.fromEntries(original.map(x=>[x.id,x.question.answer]))),{total:58,answered:58,correct:58});
+ const ui=script.slice(end,script.indexOf('function renderMasterPlan(){',end));
+ assert.doesNotMatch(ui,/\b(?:write|recordMasterJournal)\s*\(|masterPracticeHistory|masterPracticeDone|masterPassed|masterProfile/);
+ console.log({masterFreeTrainingScenarios:16});
+ }
