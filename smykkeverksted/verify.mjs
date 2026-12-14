@@ -1490,3 +1490,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({engravingStudyCoverage:8,uniqueAuthoredAssets:152,placements:184,illustratedLearningUnits:111});
+
+ // Filigranverksted: all canonical lesson IDs and accessible original figures.
+ const filigreeFigures=extractRegistry('filigreeStudyFigures');
+ const filigreeStudyModel=new Function(readFileSync(new URL('./filigree.js',import.meta.url),'utf8')+';return globalThis.JewelryFiligree')();
+ assert.equal(filigreeStudyModel.lessons.length,8);
+ assert.equal(Object.keys(filigreeFigures).length,8);
+ for(const lesson of filigreeStudyModel.lessons){
+  const figure=filigreeFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({filigreeStudyCoverage:8,uniqueAuthoredAssets:160,placements:192,illustratedLearningUnits:119});
