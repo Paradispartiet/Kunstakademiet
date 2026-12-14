@@ -1603,6 +1603,16 @@ try{
   for(const field of await advancedEnamelChapter.locator('fieldset').all())await field.locator('input').first().check();
   await advancedEnamelChapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
   assert.ok((await advancedEnamelChapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
+  await books.getByLabel('Velg fagbok').selectOption('foundation-engraving');
+  assert.equal(await books.locator('[data-book-chapter]').count(),10);
+  const advancedEngravingChapter=books.locator('[data-book-chapter="foundation-engraving-3"]');
+  await advancedEngravingChapter.locator('summary').first().click();
+  assert.equal(await advancedEngravingChapter.locator('[data-book-diagram] svg').count(),1);
+  await advancedEngravingChapter.getByLabel('Marker kapittel som lest').check();
+  await advancedEngravingChapter.getByText('Kapittelprøve – 5 flervalgsspørsmål',{exact:true}).click();
+  for(const field of await advancedEngravingChapter.locator('fieldset').all())await field.locator('input').first().check();
+  await advancedEngravingChapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
+  assert.ok((await advancedEngravingChapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1635,6 +1645,7 @@ try{
   assert.equal(fullData.data['master.books']['foundation-styles-3'].read,true);assert.equal(fullData.data['master.books']['foundation-styles-3'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-bench-3'].read,true);assert.equal(fullData.data['master.books']['foundation-bench-3'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-enamel-3'].read,true);assert.equal(fullData.data['master.books']['foundation-enamel-3'].attempts,1);
+  assert.equal(fullData.data['master.books']['foundation-engraving-3'].read,true);assert.equal(fullData.data['master.books']['foundation-engraving-3'].attempts,1);
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);
