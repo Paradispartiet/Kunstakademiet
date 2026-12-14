@@ -2136,3 +2136,15 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(JSON.stringify({c,history,evidence}),original);assert.ok(html.includes('data')&&html.includes('card.dataset.linkedTermMilestone=item.id'));assert.ok(html.includes('masterLinkedTerm=term.index'));
  console.log({linkedStudyTermConfigurations:9});
  }
+
+ // Pulje 121: one subject plan for each canonical subject and no new certification gates.
+ {
+ const m=globalThis.JewelrySubjectPlan,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],rows=lex.status({},[]),subjects=m.build(stages,rows,{},{},[]);
+ assert.equal(subjects.length,9);assert.equal(subjects.reduce((n,s)=>n+s.total,0),58);assert.equal(new Set(subjects.flatMap(s=>s.questions.map(q=>q.id))).size,58);
+ assert.ok(subjects.every(s=>s.attempted===0&&s.correct===0&&!s.stageCertified));assert.ok(subjects.every(s=>s.goal&&s.task&&s.panel&&html.includes('id="'+s.panel+'"')));
+ const stage=stages[0],profile={[stage.id]:stage.questions.map((_,i)=>i===0)},first=subjects[0],id=first.questions[0].id;
+ const atlas=[{id:first.id,questions:[{id,standard:{state:'incorrect'},alternate:{state:'correct'}}]}],s=m.build(stages,rows,profile,{[first.id]:{due:2,doneToday:1,practiceAttempts:3,practiceCorrect:2}},atlas)[0];
+ assert.equal(s.correct,1);assert.equal(s.attempted,s.total);assert.equal(s.due,2);assert.equal(s.modeTotal,2);assert.equal(s.seen,2);assert.equal(s.incorrect,1);assert.equal(s.practiceCorrect,2);assert.equal(s.stageCertified,false);
+ const goal={ornaments:'Mestre rytme'};assert.ok(m.validGoals(goal));assert.deepEqual(m.normalizeGoals({...goal,unknown:'x',final:'  '}),goal);assert.deepEqual(m.normalizeGoals({ornaments:' x '}),{ornaments:'x'});assert.ok(!m.validGoals({unknown:'x'}));assert.ok(!m.validGoals({ornaments:' x '}));assert.ok(!m.validGoals({ornaments:'x'.repeat(241)}));assert.ok(m.validGoals({}));assert.ok(backupModel.isOptional('master.subjectGoals'));
+ console.log({subjectPlanSubjects:subjects.length,subjectPlanQuestions:58,subjectPlanChecks:23});
+ }

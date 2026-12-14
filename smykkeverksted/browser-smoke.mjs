@@ -1500,6 +1500,17 @@ try{
   await semester.getByRole('button',{name:'Vis egen semesterplan'}).click();
   assert.equal(await semester.getByLabel('Faglig fordypning').inputValue(),'production');
   assert.equal(await semester.locator('[data-semester-milestone]').count(),5);
+  const subjects=page.locator('#masterSubjectPlan');await subjects.waitFor();
+  assert.equal(await subjects.locator('[data-subject-plan-card]').count(),9);
+  assert.equal(await subjects.locator('[data-subject-foundation]').count(),20);
+  await subjects.getByLabel('Velg videregående fag').selectOption('final');
+  const finalSubject=subjects.locator('[data-subject-plan-card="final"]');
+  assert.equal(await finalSubject.locator('[data-subject-plan-question]').count(),8);
+  assert.equal(await finalSubject.getByRole('button',{name:'Åpne trinnets formelle prøve'}).isDisabled(),true);
+  await finalSubject.getByLabel('Mitt mål i Digital mesterprøve').fill('Sammenligne design og kalkyle');
+  await finalSubject.getByRole('button',{name:'Lagre fagmål'}).click();
+  assert.ok((await finalSubject.textContent()).includes('Fagmålet er lagret.'));
+  await subjects.getByLabel('Velg videregående fag').selectOption('all');
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1521,6 +1532,7 @@ try{
   assert.equal(fullData.data['master.studyGoals'].minutes,900);assert.equal(fullData.data['master.studyGoals'].goal,'Mestre innfatning');
   assert.deepEqual(fullData.data['master.semester'],{start:studyDate,weeks:12,focus:'production'});
   assert.deepEqual(fullData.data['master.studyProgram'],{start:studyDate,years:3,weeks:12,direction:'gem'});
+  assert.deepEqual(fullData.data['master.subjectGoals'],{final:'Sammenligne design og kalkyle'});
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);

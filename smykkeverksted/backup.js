@@ -76,10 +76,39 @@
 })(globalThis);
 
 
+
+(function(root){
+ const catalog={
+ ornaments:{name:'Ornamentikk',goal:'Forstå ornamentets rytme, symmetri og forbindelse med grunnformen.',task:'Utvikle et eget ornament og vurder hvordan det kan festes til et smykke.',panel:'ornamentAcademy'},
+ composition:{name:'Komposisjon',goal:'Anvende visuell balanse, proporsjoner og hierarki i smykkedesign.',task:'Lag to alternative komposisjoner og sammenlign form, rytme og visuell vekt.',panel:'compositionAcademy'},
+ construction:{name:'Konstruksjon',goal:'Skille konseptuell geometri fra fysisk styrke, klaring og festemetode.',task:'Undersøk et digitalt design for overlapp, forbindelser og bevegelige deler.',panel:'constructionLab'},
+ production:{name:'Produksjon',goal:'Planlegge materialbehov, arbeidsrekkefølge og kvalitetskontroll.',task:'Bygg en produksjonsmappe for et valgt digitalt smykke.',panel:'productionLab'},
+ calculation:{name:'Kalkulasjon',goal:'Beregne innkjøpsbehov, kostnader, marginer og prisgrunnlag.',task:'Fullfør en kalkyle med dokumenterte materialpriser og arbeidskostnader.',panel:'calculationLab'},
+ atelier:{name:'Kolleksjonsatelier',goal:'Koble designvarianter, materiallinjer og produksjonsmapper til en kolleksjon.',task:'Planlegg minst to ulike smykketyper med et sammenhengende uttrykk.',panel:'atelierLab'},
+ business:{name:'Smykkebedriften',goal:'Forstå produktpresentasjon, ordrebehandling og prisgrunnlag.',task:'Opprett en simulert ordre og kontroller produktbeskrivelse og leveringsvilkår.',panel:'businessLab'},
+ operations:{name:'Driftsakademiet',goal:'Samordne budsjett, lager, kontantstrøm og produksjonskapasitet.',task:'Lag et månedsbudsjett og registrer relevante lager- og ordrehendelser.',panel:'operationsLab'},
+ final:{name:'Digital mesterprøve',goal:'Integrere smykkedesign, produksjon, kalkulasjon og drift i helhetlige vurderinger.',task:'Gjennomgå de fire spesialisttrinnene og tidligere avsluttende prøve.',panel:'masterAcademy'}
+ };
+ function normalizeGoals(raw){const out={};for(const id of Object.keys(catalog)){const value=raw?.[id];if(typeof value==='string'&&value.trim())out[id]=value.trim().slice(0,240)}return out}
+ function validGoals(raw){return raw!==null&&typeof raw==='object'&&!Array.isArray(raw)&&Object.keys(raw).every(k=>Object.hasOwn(catalog,k)&&typeof raw[k]==='string'&&raw[k].length>0&&raw[k].length<=240&&raw[k]===raw[k].trim())}
+ function build(stages,rows,profile,stats,atlas){
+  const subjects=[];
+  for(const [id,meta] of Object.entries(catalog)){
+   const stage=stages.find(s=>s.id==='final'?id==='final':s.keys?.includes(id));if(!stage)continue;
+   const row=rows.find(r=>r.id===stage.id),group=atlas.find(g=>g.id===id),q=stage.questions.map((question,i)=>({question,i})).filter(x=>stage.id==='final'||x.question.id.split(':')[0]===id);
+   const questions=q.map(({question,i})=>({id:stage.id+':'+i,text:question.q,exam:typeof profile[stage.id]?.[i]==='boolean'?profile[stage.id][i]:null,standard:group?.questions.find(x=>x.id===stage.id+':'+i)?.standard??null,alternate:group?.questions.find(x=>x.id===stage.id+':'+i)?.alternate??null}));
+   const modes=questions.flatMap(q=>[q.standard,q.alternate]).filter(Boolean);
+   const s=stats[id]??{};
+   subjects.push({id,...meta,stage:stage.id,stageTitle:stage.title,stageTask:stage.task,stageReady:row?.ready===true,stageCertified:row?.certified===true,questions,total:questions.length,attempted:questions.filter(q=>q.exam!==null).length,correct:questions.filter(q=>q.exam===true).length,due:s.due??0,practiceAttempts:s.practiceAttempts??0,practiceCorrect:s.practiceCorrect??0,modeTotal:modes.length,seen:modes.filter(x=>x.state!=='unseen').length,incorrect:modes.filter(x=>x.state==='incorrect').length});
+  }return subjects;
+ }
+ root.JewelrySubjectPlan={catalog,normalizeGoals,validGoals,build};
+})(globalThis);
+
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='master.studyProgram'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='master.studyProgram'||k==='master.subjectGoals'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -117,7 +146,7 @@ function registry(ctx){
  check('master.practice',normalized(root.JewelryLexicon.master.practice.normalize));
  check('master.journal',v=>Array.isArray(v)&&exact(root.JewelryLexicon.master.journal.normalize,v));
  check('master.freeTraining',v=>validTrainingHistory(v,[...root.JewelryLexicon.master.stages,root.JewelryLexicon.master.final]));
- check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);check('master.semester',root.JewelrySemester.valid);check('master.studyProgram',root.JewelryStudy.valid);
+ check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);check('master.semester',root.JewelrySemester.valid);check('master.studyProgram',root.JewelryStudy.valid);check('master.subjectGoals',root.JewelrySubjectPlan.validGoals);
  check('master.profile',v=>plain(v)&&Object.entries(v).every(([id,a])=>{const m=root.JewelryLexicon.master,s=[...m.stages,m.final].find(x=>x.id===id);return !!s&&Array.isArray(a)&&a.length===s.questions.length&&a.every(x=>typeof x==='boolean')}));
  check('artLibrary.passed',ids(root.JewelryStyles.library.normalize));
  check('gemLight.state',normalized(root.JewelryLexicon.gemLight.normalize));check('gemLight.passed',ids(root.JewelryLexicon.gemLight.passed));
