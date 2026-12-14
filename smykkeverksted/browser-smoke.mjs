@@ -1511,6 +1511,16 @@ try{
   await finalSubject.getByRole('button',{name:'Lagre fagmål'}).click();
   assert.ok((await finalSubject.textContent()).includes('Fagmålet er lagret.'));
   await subjects.getByLabel('Velg videregående fag').selectOption('all');
+  const books=page.locator('#masterBooks');await books.waitFor();
+  assert.equal(await books.getByLabel('Velg fagbok').locator('option').count(),9);
+  await books.getByLabel('Velg fagbok').selectOption('ornaments');
+  const chapter=books.locator('[data-book-chapter="ornaments-1"]');
+  await chapter.locator('summary').first().click();
+  await chapter.getByLabel('Marker kapittel som lest').check();
+  await chapter.getByText('Kapittelprøve – 3 flervalgsspørsmål',{exact:true}).click();
+  for(const field of await chapter.locator('fieldset').all())await field.locator('input').first().check();
+  await chapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
+  assert.ok((await chapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1533,6 +1543,7 @@ try{
   assert.deepEqual(fullData.data['master.semester'],{start:studyDate,weeks:12,focus:'production'});
   assert.deepEqual(fullData.data['master.studyProgram'],{start:studyDate,years:3,weeks:12,direction:'gem'});
   assert.deepEqual(fullData.data['master.subjectGoals'],{final:'Sammenligne design og kalkyle'});
+  assert.equal(fullData.data['master.books']['ornaments-1'].read,true);assert.equal(fullData.data['master.books']['ornaments-1'].attempts,1);
   assert.equal(fullData.data.portfolio.length>=2,true);
   assert.equal(fullData.data['necklace.saved'].length,1);
   assert.equal(fullData.data['sets.saved'].length,1);

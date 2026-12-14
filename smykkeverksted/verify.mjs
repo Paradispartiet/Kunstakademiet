@@ -2148,3 +2148,19 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  const goal={ornaments:'Mestre rytme'};assert.ok(m.validGoals(goal));assert.deepEqual(m.normalizeGoals({...goal,unknown:'x',final:'  '}),goal);assert.deepEqual(m.normalizeGoals({ornaments:' x '}),{ornaments:'x'});assert.ok(!m.validGoals({unknown:'x'}));assert.ok(!m.validGoals({ornaments:' x '}));assert.ok(!m.validGoals({ornaments:'x'.repeat(241)}));assert.ok(m.validGoals({}));assert.ok(backupModel.isOptional('master.subjectGoals'));
  console.log({subjectPlanSubjects:subjects.length,subjectPlanQuestions:58,subjectPlanChecks:23});
  }
+
+ // Pulje 122: chapter coverage, independent reading and quiz results.
+ {
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),chapters=books.flatMap(b=>b.chapters),questions=chapters.flatMap(c=>c.questions);
+ assert.equal(books.length,9);assert.equal(chapters.length,18);assert.equal(questions.length,58);assert.equal(new Set(questions.map(q=>q.id)).size,58);
+ assert.ok(chapters.every(c=>c.text.length>180&&c.terms&&c.task&&c.questions.length>=3));
+ const c=chapters[0],answers=c.questions.map(x=>x.q.answer),read=m.mark({},c.id,true),pass=m.submit(read,c,answers);
+ assert.ok(m.valid(read));assert.equal(read[c.id].attempts,0);assert.equal(pass.score,3);assert.equal(pass.state[c.id].best,3);assert.equal(pass.state[c.id].read,true);
+ const retry=m.submit(pass.state,c,answers.map((a,i)=>(a+1)%c.questions[i].q.choices.length));
+ assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,3);assert.equal(retry.state[c.id].last,0);assert.equal(retry.state[c.id].attempts,2);
+ assert.equal(m.submit({},c,[]),null);assert.equal(m.submit({},c,[-1,-1,-1]),null);assert.deepEqual(m.mark({},'unknown',true),{});
+ assert.ok(!m.valid({[c.id]:{read:true,attempts:0,best:3,last:3}}));assert.ok(!m.valid({unknown:read[c.id]}));assert.ok(m.valid(retry.state));assert.deepEqual(m.normalize({...read,unknown:read[c.id]}),read);
+ assert.ok(backupModel.isOptional('master.books'));assert.ok(html.includes('id="masterBooks"'));
+ for(const ch of chapters){const r=m.submit({},ch,ch.questions.map(x=>x.q.answer));assert.equal(r.score,ch.questions.length);assert.ok(m.valid(r.state))}
+ console.log({books:9,chapters:18,canonicalQuestions:58});
+ }
