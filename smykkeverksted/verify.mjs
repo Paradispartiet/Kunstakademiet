@@ -1680,3 +1680,17 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  }
  console.log({businessStudyCoverage:6,uniqueAuthoredAssets:246,placements:278,illustratedLearningUnits:205});
 
+
+ // Driftsakademi: canonical question IDs and accessible original figures.
+ const operationsFigures=extractRegistry('operationsStudyFigures');
+ const operationsStudyLessons=lex.operations.lessons;
+ assert.equal(operationsStudyLessons.length,6);
+ assert.equal(Object.keys(operationsFigures).length,6);
+ assert.equal(new Set(Object.values(operationsFigures).map(f=>f.svg)).size,6);
+ for(const lesson of operationsStudyLessons){
+  const figure=operationsFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.q);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({operationsStudyCoverage:6,uniqueAuthoredAssets:252,placements:284,illustratedLearningUnits:211});
