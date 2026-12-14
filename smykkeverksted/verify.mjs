@@ -2021,3 +2021,27 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('if(!current?.ready){renderMasterAdvisor();return}'));
  console.log({masterAdvisorChecks:19});
  }
+
+ // Pulje 115: adaptive daily study plan, local date and self-reported completion.
+ {
+ const begin=script.indexOf('function masterStudyDayPlan('),end=script.indexOf('function persistMasterTraining(',begin);
+ assert.ok(begin>=0&&end>begin);
+ const {plan,normalize,dateKey}=new Function(script.slice(begin,end)+';return {plan:masterStudyDayPlan,normalize:masterStudyDayNormalize,dateKey:masterStudyDayDate}')();
+ const atlas=[{id:'ornaments',questions:[{id:'design:0'}]}],gap={kind:'gap',subject:'composition',id:'design:6',mode:'alternate'},rep={kind:'repetition',subject:'ornaments'},task={kind:'task',stage:'production',route:'design',panel:'atelierLab',task:'Lag mappe'},blocks=plan([gap,rep,task],atlas),empty=plan([],atlas),date='2026-12-14';
+ assert.equal(blocks.length,4);assert.equal(blocks.reduce((n,x)=>n+x.minutes,0),50);
+ assert.equal(blocks[0].key,'repeat:ornaments');assert.equal(blocks[1].id,'design:6');assert.equal(blocks[2].mode,'alternate');
+ assert.equal(blocks[3].panel,'atelierLab');assert.equal(blocks[3].task,'Lag mappe');
+ assert.equal(empty[0].key,'free');assert.equal(empty[1].id,'design:0');assert.equal(empty[3].panel,'ornamentAcademy');
+ assert.equal(plan([],[]).length,2);
+ assert.deepEqual(normalize({date,done:['a','a',2,'b']},date).done,['a','b']);
+ assert.equal(normalize({date:'2026-12-13',done:['a']},date).done.length,0);
+ assert.equal(normalize({date,done:Array.from({length:201},(_,i)=>String(i))},date).done.length,200);
+ assert.equal(dateKey(new Date(2026,11,14,12)),date);
+ const ui=script.slice(script.indexOf('function renderMasterStudyDay('),script.indexOf('function renderMasterAdvisor(){'));
+ assert.ok(ui.includes("write('master.studyDay',next)"));
+ assert.doesNotMatch(ui,/masterPassed\s*=|masterProfile\s*=|recordMasterJournal\s*\(/);
+ assert.ok(html.includes('id="masterStudyDay"'));
+ assert.ok(html.includes('renderMasterStudyDay(m,actions,atlas);'));
+ assert.ok(html.includes("appendMasterJourney(card,r,'studyday-')"));
+ console.log({masterStudyDayChecks:20});
+ }
