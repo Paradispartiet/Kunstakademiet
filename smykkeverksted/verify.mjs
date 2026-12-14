@@ -2066,3 +2066,23 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.ok(html.includes('masterStudyWeekFocus(actions,atlas,now)'));
  console.log({masterStudyWeekChecks:22});
  }
+
+ // Pulje 117: monthly activity, goals, streaks and optional backup fields.
+ {
+ const m=globalThis.JewelryStudyProgress,now=new Date(2026,11,14,12),state={goal:150,days:{'2026-11-30':{free:10},'2026-12-12':{free:10},'2026-12-13':{'workshop:design':20},'2026-12-14':{free:10},'2026-12-15':{free:10}}};
+ const dec=m.month(state,now),nov=m.month(state,now,-1);
+ assert.equal(dec.days.length,31);assert.equal(dec.leading,1);assert.equal(dec.minutes,40);assert.equal(dec.active,3);assert.equal(dec.activities,3);
+ assert.equal(dec.days[14].future,true);assert.equal(dec.days[14].minutes,0);assert.equal(nov.minutes,10);
+ assert.equal(m.month(state,new Date(2024,1,1,12)).days.length,29);
+ assert.deepEqual(m.habits(state,now),{current:3,longest:3,last28:4});
+ assert.equal(m.habits(state,new Date(2026,11,16,12)).current,4);
+ assert.deepEqual(m.normalize(null),{minutes:600,days:12,goal:'',deadline:''});
+ assert.equal(m.normalize({minutes:1,days:100,deadline:'2026-02-30'}).deadline,'');
+ assert.equal(m.normalize({goal:'a'.repeat(241)}).goal.length,240);
+ assert.ok(m.validGoals({minutes:900,days:16,goal:'Innfatning',deadline:'2027-02-01'}));assert.ok(!m.validGoals({minutes:10,days:16,goal:'',deadline:''}));
+ assert.ok(m.validWeek(state));assert.ok(!m.validWeek({goal:150,days:{'2026-12-14':{free:100}}}));assert.ok(!m.validWeek({goal:150,days:{'2026-02-30':{free:10}}}));
+ assert.ok(m.validLegacy({date:'2026-12-14',done:['free']}));assert.ok(!m.validLegacy({date:'2026-12-14',done:['bad']}));
+ for(const k of ['master.studyWeek','master.studyDay','master.studyGoals'])assert.ok(backupModel.isOptional(k));
+ assert.ok(html.includes('id="masterStudyProgress"'));assert.ok(html.includes("data['master.studyWeek']=masterStudyWeekNormalize"));assert.ok(html.includes("data['master.studyGoals']=studyModel.normalize"));
+ console.log({masterStudyProgressChecks:27});
+ }

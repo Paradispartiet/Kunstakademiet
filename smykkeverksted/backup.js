@@ -1,8 +1,36 @@
 'use strict';
+
+(function(root){
+ const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+ const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const minutes=k=>k==='free'||/^repeat:(ornaments|composition|construction|production|calculation|atelier|business|operations|final)$/.test(k)||/^(theory|quiz):(design|production|commerce|operations|final):\d+:(standard|alternate)$/.test(k)?10:/^workshop:(design|production|commerce|operations|final)$/.test(k)?20:0;
+ const weekGoals=[50,100,150,200,250,350];
+ const validWeek=x=>plain(x)&&Object.keys(x).length===2&&weekGoals.includes(x.goal)&&plain(x.days)&&Object.keys(x.days).length<=180&&Object.entries(x.days).every(([d,items])=>validDate(d)&&plain(items)&&Object.entries(items).every(([k,n])=>minutes(k)>0&&minutes(k)===n));
+ const validLegacy=x=>plain(x)&&Object.keys(x).length===2&&validDate(x.date)&&Array.isArray(x.done)&&x.done.length<=200&&x.done.every(k=>typeof k==='string'&&minutes(k)>0);
+ const targetMinutes=[150,300,450,600,900,1200,1500],targetDays=[4,8,12,16,20,24,28];
+ function normalize(raw){return {minutes:targetMinutes.includes(raw?.minutes)?raw.minutes:600,days:targetDays.includes(raw?.days)?raw.days:12,goal:typeof raw?.goal==='string'?raw.goal.slice(0,240):'',deadline:validDate(raw?.deadline)?raw.deadline:''}}
+ const validGoals=x=>plain(x)&&Object.keys(x).length===4&&Object.entries(normalize(x)).every(([k,v])=>Object.hasOwn(x,k)&&x[k]===v);
+ function month(state,now,offset=0){
+  const first=new Date(now.getFullYear(),now.getMonth()+offset,1,12),year=first.getFullYear(),m=first.getMonth(),today=dateKey(now),length=new Date(year,m+1,0,12).getDate();
+  const days=Array.from({length},(_,i)=>{const date=dateKey(new Date(year,m,i+1,12)),future=date>today,items=future?[]:Object.values(state.days[date]??{});return {date,future,active:items.length>0,minutes:items.reduce((a,b)=>a+b,0),count:items.length}});
+  return {year,month:m,leading:(first.getDay()+6)%7,days,minutes:days.reduce((a,b)=>a+b.minutes,0),active:days.filter(d=>d.active).length,activities:days.reduce((a,b)=>a+b.count,0)};
+ }
+ function habits(state,now){
+  const today=dateKey(now),active=Object.keys(state.days).filter(d=>validDate(d)&&d<=today&&Object.keys(state.days[d]).length).sort(),set=new Set(active),day=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+  if(!set.has(today))day.setDate(day.getDate()-1);
+  let current=0;while(set.has(dateKey(day))){current++;day.setDate(day.getDate()-1)}
+  let longest=0,run=0,previous=null;for(const d of active){const stamp=Date.parse(d+'T12:00:00Z');run=previous!==null&&stamp-previous===86400000?run+1:1;longest=Math.max(longest,run);previous=stamp}
+  let last28=0;for(let i=0;i<28;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i,12);if(set.has(dateKey(d)))last28++}
+  return {current,longest,last28};
+ }
+ root.JewelryStudyProgress={dateKey,validDate,validWeek,validLegacy,targetMinutes,targetDays,normalize,validGoals,month,habits};
+})(globalThis);
+
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
+const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -40,6 +68,7 @@ function registry(ctx){
  check('master.practice',normalized(root.JewelryLexicon.master.practice.normalize));
  check('master.journal',v=>Array.isArray(v)&&exact(root.JewelryLexicon.master.journal.normalize,v));
  check('master.freeTraining',v=>validTrainingHistory(v,[...root.JewelryLexicon.master.stages,root.JewelryLexicon.master.final]));
+ check('master.studyWeek',root.JewelryStudyProgress.validWeek);check('master.studyDay',root.JewelryStudyProgress.validLegacy);check('master.studyGoals',root.JewelryStudyProgress.validGoals);
  check('master.profile',v=>plain(v)&&Object.entries(v).every(([id,a])=>{const m=root.JewelryLexicon.master,s=[...m.stages,m.final].find(x=>x.id===id);return !!s&&Array.isArray(a)&&a.length===s.questions.length&&a.every(x=>typeof x==='boolean')}));
  check('artLibrary.passed',ids(root.JewelryStyles.library.normalize));
  check('gemLight.state',normalized(root.JewelryLexicon.gemLight.normalize));check('gemLight.passed',ids(root.JewelryLexicon.gemLight.passed));
