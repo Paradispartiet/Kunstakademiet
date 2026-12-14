@@ -1068,11 +1068,31 @@ try{
    assert.equal(await masterReview.count(),20);
    for(const f of await masterReview.all()){assert.ok(await f.isVisible());assert.ok(await f.locator('svg[role="img"]').getAttribute('aria-label'));assert.ok((await f.locator('figcaption').textContent()).trim());}
 
+   const reviewItems=mp.locator('#masterExam [data-master-review]');
+   assert.equal(await reviewItems.count(),20);
+   assert.equal(await reviewItems.locator('[data-master-study]').count(),20);
+   const wrongReview=reviewItems.filter({has:mp.locator('[data-master-review-target]')});
+   assert.equal(await wrongReview.count(),1);
+   assert.equal(await wrongReview.getAttribute('data-correct'),'false');
+   assert.ok((await wrongReview.textContent()).includes('Ditt svar:'));
+   assert.ok((await wrongReview.textContent()).includes('Riktig svar:'));
+   await mp.locator('#masterExam').getByRole('button',{name:'Kun feil (1)'}).click();
+   assert.equal(await mp.locator('#masterExam [data-master-review]:visible').count(),1);
+   assert.equal(await mp.locator('#masterExam').getByRole('button',{name:'Kun feil (1)'}).getAttribute('aria-pressed'),'true');
+   await wrongReview.locator('[data-master-review-target]').click();
+   assert.ok(await mp.locator('#design').isVisible());
+   assert.ok(await mp.locator('#ornamentAcademy').evaluate(el=>el.open));
+   await mp.locator('[data-tab="academy"]').click();
+   assert.equal(await mp.locator('#masterExam [data-master-review]:visible').count(),1);
+   await mp.locator('#masterExam').getByRole('button',{name:'Alle svar (20)'}).click();
+   assert.equal(await mp.locator('#masterExam [data-master-review]:visible').count(),20);
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('0 / 62'));
    await mp.locator('#masterExam').getByRole('button',{name:'Ny prøve'}).click();
    assert.equal(await mp.locator('#masterExam [data-master-study]').count(),0);
    for(const [i,j] of key.entries())await mp.locator('#masterExam fieldset').nth(i).locator('input').nth(j).check();
    await mp.locator('#masterExam').getByRole('button',{name:'Lever prøve'}).click();
+   assert.equal(await mp.locator('#masterExam [data-master-review][data-correct="true"]').count(),20);
+   assert.ok(await mp.locator('#masterExam').getByRole('button',{name:'Kun feil (0)'}).isDisabled());
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.deepEqual(await mp.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.passed'))),['design']);
    // Master review renderer: every canonical question, independent of exam unlocks.
