@@ -1503,3 +1503,16 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
   assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
  }
  console.log({filigreeStudyCoverage:8,uniqueAuthoredAssets:160,placements:192,illustratedLearningUnits:119});
+
+ // Metallformingsverksted: all canonical lesson IDs and accessible original figures.
+ const formingFigures=extractRegistry('formingStudyFigures');
+ const formingStudyModel=new Function(readFileSync(new URL('./forming.js',import.meta.url),'utf8')+';return globalThis.JewelryForming')();
+ assert.equal(formingStudyModel.lessons.length,8);
+ assert.equal(Object.keys(formingFigures).length,8);
+ for(const lesson of formingStudyModel.lessons){
+  const figure=formingFigures[lesson.id];
+  assert.ok(figure);assert.equal(figure.title,lesson.title);
+  assert.ok(figure.caption);assert.match(figure.svg,/<svg[^>]*role="img" aria-label="[^"]+"/);
+  assert.match(figure.svg,/<\/svg>$/);assert.doesNotMatch(figure.svg,/<script|<image\b|\bon\w+=/i);
+ }
+ console.log({formingStudyCoverage:8,uniqueAuthoredAssets:168,placements:200,illustratedLearningUnits:127});
