@@ -1855,10 +1855,16 @@ try{
   for(const bookId of bookIds){
    await books.getByLabel('Velg fagbok').selectOption(bookId);
    assert.equal(await books.locator('[data-book-chapter]').count(),10,bookId);
+   // Chapter and V3 content are intentionally built lazily by native details toggle events.
+   await books.locator('[data-book-chapter]').evaluateAll(chapters=>{for(const c of chapters)c.open=true;});
+   await page.waitForFunction(()=>document.querySelectorAll('#masterBooks [data-book-deep-study]').length===10);
+   await books.locator('[data-book-deep-study]').evaluateAll(panels=>{for(const p of panels)p.open=true;});
+   await page.waitForFunction(()=>document.querySelectorAll('#masterBooks [data-book-deep-study] fieldset').length===30);
    const rendered=await books.locator('[data-book-chapter]').evaluateAll(chapters=>chapters.map(c=>({id:c.getAttribute('data-book-chapter'),panels:c.querySelectorAll('[data-book-deep-study]').length,questions:c.querySelectorAll('[data-book-deep-study] fieldset').length})));
    for(const c of rendered){assert.equal(c.panels,1,c.id);assert.equal(c.questions,3,c.id);assert.ok(!v3RenderedIds.has(c.id),c.id);v3RenderedIds.add(c.id);}
   }
   assert.equal(v3RenderedIds.size,290);
+  await books.getByLabel('Velg fagbok').selectOption(bookIds.find(id=>id!=='final'));
   await books.getByLabel('Velg fagbok').selectOption('final');
   const lastV3Chapter=books.locator('[data-book-chapter="final-10"]');await lastV3Chapter.locator('summary').first().click();
   const lastV3=lastV3Chapter.locator('[data-book-deep-study]');await lastV3.locator('summary').click();
