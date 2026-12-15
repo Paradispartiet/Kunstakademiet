@@ -1848,6 +1848,29 @@ try{
   await books.getByLabel('Velg fagbok').selectOption('foundation-bench');
   const fineChapter=books.locator('[data-book-chapter="foundation-bench-3"]');await fineChapter.locator('summary').first().click();const fine=fineChapter.locator('[data-book-deep-study]');await fine.locator('summary').click();assert.ok((await fine.locator('[data-deep-lab]').textContent()).includes('7,02 g'));await fine.getByLabel('Finhet (tusendeler)').fill('750');assert.ok((await fine.locator('[data-deep-lab]').textContent()).includes('9,00 g'));for(const field of await fine.locator('fieldset').all())await field.locator('input').first().check();await fine.getByRole('button',{name:'Lever fordypningsprøve'}).click();assert.ok((await fine.locator('[data-deep-result]').textContent()).includes('1 forsøk'));
   const clearanceChapter=books.locator('[data-book-chapter="foundation-bench-4"]');await clearanceChapter.locator('summary').first().click();const clearance=clearanceChapter.locator('[data-book-deep-study]');await clearance.locator('summary').click();assert.ok((await clearance.locator('[data-deep-lab]').textContent()).includes('0,10 mm'));await clearance.getByLabel('Største del (mm)').fill('4');assert.ok((await clearance.locator('[data-deep-lab]').textContent()).includes('mulig dimensjonskonflikt'));
+  // Full V3 UI catalog coverage and final chapter assessment.
+  const bookIds=await books.getByLabel('Velg fagbok').locator('option').evaluateAll(options=>options.map(o=>o.value));
+  assert.equal(bookIds.length,29);
+  const v3RenderedIds=new Set();
+  for(const bookId of bookIds){
+   await books.getByLabel('Velg fagbok').selectOption(bookId);
+   assert.equal(await books.locator('[data-book-chapter]').count(),10,bookId);
+   const rendered=await books.locator('[data-book-chapter]').evaluateAll(chapters=>chapters.map(c=>({id:c.getAttribute('data-book-chapter'),panels:c.querySelectorAll('[data-book-deep-study]').length,questions:c.querySelectorAll('[data-book-deep-study] fieldset').length})));
+   for(const c of rendered){assert.equal(c.panels,1,c.id);assert.equal(c.questions,3,c.id);assert.ok(!v3RenderedIds.has(c.id),c.id);v3RenderedIds.add(c.id);}
+  }
+  assert.equal(v3RenderedIds.size,290);
+  await books.getByLabel('Velg fagbok').selectOption('final');
+  const lastV3Chapter=books.locator('[data-book-chapter="final-10"]');await lastV3Chapter.locator('summary').first().click();
+  const lastV3=lastV3Chapter.locator('[data-book-deep-study]');await lastV3.locator('summary').click();
+  const lastAnswers=await page.evaluate(()=>globalThis.JewelryBooks.deepStudy('final-10').questions.map(q=>q.q.answer));
+  const lastFields=await lastV3.locator('fieldset').all();assert.equal(lastFields.length,3);
+  for(let i=0;i<lastFields.length;i++)await lastFields[i].locator('input').nth(lastAnswers[i]).check();
+  await lastV3.getByRole('button',{name:'Lever fordypningsprøve'}).click();
+  assert.ok((await lastV3.locator('[data-deep-result]').textContent()).includes('1 forsøk'));
+  assert.ok((await lastV3Chapter.locator('[data-book-result]').textContent()).includes('Ingen kapittelprøve'));
+  const lastV3State=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.master.books'))['final-10-v3']);
+  assert.equal(lastV3State.best,3);assert.equal(lastV3State.attempts,1);
+  console.log('Complete V3 UI catalog passed:',viewport.width,viewport.height,v3RenderedIds.size,'chapters');
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1901,6 +1924,7 @@ try{
   assert.equal(fullData.data['master.books']['production-3'].read,true);assert.equal(fullData.data['master.books']['production-3'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-lapidary-1-v3'].attempts,1);
   assert.equal(fullData.data['master.books']['foundation-bench-3-v3'].attempts,1);
+  assert.equal(fullData.data['master.books']['final-10-v3'].best,3);assert.equal(fullData.data['master.books']['final-10-v3'].attempts,1);
   assert.equal(fullData.data['master.books']['calculation-3'].read,true);assert.equal(fullData.data['master.books']['calculation-3'].attempts,1);
   assert.equal(fullData.data['master.books']['atelier-3'].read,true);assert.equal(fullData.data['master.books']['atelier-3'].attempts,1);
   assert.equal(fullData.data['master.books']['business-3'].read,true);assert.equal(fullData.data['master.books']['business-3'].attempts,1);
