@@ -2168,8 +2168,8 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  // Pulje 123: independent foundation books, distinct chapter and question IDs.
  {
  const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages),base=m.foundationCatalog(),chapters=books.flatMap(b=>b.chapters),qs=chapters.flatMap(c=>c.questions);
- assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,258);assert.equal(qs.length,1178);
- assert.equal(new Set(chapters.map(c=>c.id)).size,258);assert.equal(new Set(qs.map(q=>q.id)).size,1178);
+ assert.equal(books.length,29);assert.equal(base.length,20);assert.equal(chapters.length,290);assert.equal(qs.length,1338);
+ assert.equal(new Set(chapters.map(c=>c.id)).size,290);assert.equal(new Set(qs.map(q=>q.id)).size,1338);
  const modules=globalThis.JewelryCurriculum.overview({}).rows;
  for(const b of base){assert.ok(modules.some(r=>b.id==='foundation-'+r.key&&b.route===r.route));assert.equal(b.chapters.length,['foundation-gemology','foundation-lapidary','foundation-styles','foundation-bench','foundation-enamel','foundation-engraving','foundation-filigree','foundation-forming','foundation-casting','foundation-beads','foundation-chains','foundation-necklace','foundation-sets','foundation-design','foundation-economy','foundation-school','foundation-lexicon','foundation-brand','foundation-photo','foundation-foundationExams'].includes(b.id)?10:2);for(const c of b.chapters.slice(0,2)){assert.ok(c.text.length>400&&c.task&&c.terms);assert.equal(c.questions.length,3);assert.ok(c.questions.every(x=>x.q.choices.length===3&&x.q.answer>=0&&x.q.answer<3&&x.q.why));const read=m.mark({},c.id,true),r=m.submit(read,c,c.questions.map(x=>x.q.answer));assert.ok(m.valid(r.state));assert.equal(r.score,3);assert.equal(r.state[c.id].read,true)}}
  const old=m.mark({},'ornaments-1',true),combined=m.mark(old,'foundation-gemology-1',true);assert.deepEqual(m.normalize(combined),combined);assert.deepEqual(combined['ornaments-1'],old['ornaments-1']);
@@ -2463,13 +2463,13 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
 // Pulje 146–149: original advanced exam bank remains canonical; new chapters use independent question IDs and progress.
 {
  const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.advancedCatalog(stages),canonical=books.flatMap(b=>b.chapters.slice(0,2)),extra=books.flatMap(b=>b.chapters.slice(2));
- assert.equal(canonical.flatMap(c=>c.questions).length,58);assert.equal(extra.length,40);assert.equal(extra.flatMap(c=>c.questions).length,200);
+ assert.equal(canonical.flatMap(c=>c.questions).length,58);assert.equal(extra.length,72);assert.equal(extra.flatMap(c=>c.questions).length,360);
  assert.deepEqual(canonical.flatMap(c=>c.questions).map(q=>q.id).sort(),stages.flatMap(st=>st.questions.map((q,i)=>st.id+':'+i)).sort());
  for(const c of canonical){const stage=stages.find(st=>st.id===c.stage);for(const q of c.questions)assert.deepEqual(q.q,stage.questions[q.index]);}
  const old=m.submit(m.mark({},canonical[0].id,true),canonical[0],canonical[0].questions.map(q=>q.q.answer)).state;let state=old;
  for(const c of extra){assert.equal(c.stage,undefined);assert.ok(c.questions.every(q=>q.id.startsWith(c.id+':')));const pass=m.submit(m.mark(state,c.id,true),c,c.questions.map(q=>q.q.answer));assert.equal(pass.score,5);state=pass.state;}
  assert.deepEqual(state[canonical[0].id],old[canonical[0].id]);assert.deepEqual(m.normalize(state),state);assert.ok(m.valid(state));
- console.log({canonicalExamQuestions:58,newIndependentAdvancedQuestions:200,newAdvancedChapters:40});
+ console.log({canonicalExamQuestions:58,newIndependentAdvancedQuestions:360,newAdvancedChapters:72});
 }
 
 // Pulje 150: production expansion with independent assessments.
@@ -2487,3 +2487,6 @@ const first=book.chapters[0],old=m.submit(m.mark({},first.id,true),first,first.q
 for(const c of book.chapters.slice(2)){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3&&c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/(www\.|info\.)(gia\.edu|altinn\.no|justervesenet\.no|ganoksin\.com)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(q=>q.q.answer));assert.equal(pass.score,5);const retry=m.submit(pass.state,c,c.questions.map(q=>(q.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state;}
 assert.deepEqual(state[first.id],old[first.id]);assert.deepEqual(m.normalize(state),state);assert.ok(m.valid(state));console.log({calculationChapters:10,calculationQuestions:46,newQuestions:40});
 }
+
+// Pulje 152–155: final four V2 volumes and complete catalog.
+{const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,stages=[...lex.stages,lex.final],books=m.catalog(stages);assert.equal(books.length,29);assert.ok(books.every(b=>b.chapters.length===10));let state={};for(const book of books){for(const c of book.chapters){const pass=m.submit(m.mark(state,c.id,true),c,c.questions.map(q=>q.q.answer));assert.equal(pass.score,c.questions.length);assert.ok(m.valid(pass.state));state=pass.state;}}assert.equal(Object.keys(state).length,290);assert.deepEqual(m.normalize(state),state);for(const id of ['atelier','business','operations','final']){const book=books.find(b=>b.id===id);assert.equal(book.chapters.flatMap(c=>c.questions).length,id==='final'?48:46);const prior=state[book.chapters[0].id];for(const c of book.chapters.slice(2)){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length===3&&c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.equal(r.sources.length,2);assert.ok(r.sources.every(x=>/^https:\/\/(www\.gia\.edu|info\.altinn\.no|www\.designcouncil\.org\.uk)\//.test(x[1])));const retry=m.submit(state,c,c.questions.map(q=>(q.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state;}assert.deepEqual(state[book.chapters[0].id],prior);}assert.deepEqual(m.normalize(state),state);console.log({completeBooks:29,completeChapters:290,completeQuestions:1338,canonicalExamQuestions:58});}
