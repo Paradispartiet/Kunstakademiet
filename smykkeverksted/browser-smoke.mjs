@@ -1843,6 +1843,8 @@ try{
   for(const field of await advancedFinalChapter.locator('fieldset').all())await field.locator('input').first().check();
   await advancedFinalChapter.getByRole('button',{name:'Lever kapittelprøve'}).click();
   assert.ok((await advancedFinalChapter.locator('[data-book-result]').textContent()).includes('1 forsøk'));
+  await books.getByLabel('Velg fagbok').selectOption('foundation-lapidary');
+  const deepChapter=books.locator('[data-book-chapter="foundation-lapidary-1"]');await deepChapter.locator('summary').first().click();const deep=deepChapter.locator('[data-book-deep-study]');await deep.locator('summary').click();await deep.getByLabel('Brytningsindeks').fill('2');assert.ok((await deep.locator('[data-deep-lab]').textContent()).includes('30,00°'));for(const field of await deep.locator('fieldset').all())await field.locator('input').first().check();await deep.getByRole('button',{name:'Lever fordypningsprøve'}).click();assert.ok((await deep.locator('[data-deep-result]').textContent()).includes('1 forsøk'));assert.ok((await deepChapter.locator('[data-book-result]').textContent()).includes('Ingen kapittelprøve'));
   const dossierEvent=page.waitForEvent('download');await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();const dossierFile=await dossierEvent;
   const dossier=JSON.parse((await readFile(await dossierFile.path())).toString('utf8'));assert.equal(dossier.plan.years,3);assert.equal(dossier.publicQualification,false);assert.equal(dossier.master.exams.length,5);
   await study.getByLabel('Mitt personlige fagmål').fill('Mestre innfatning');
@@ -1894,6 +1896,7 @@ try{
   assert.equal(fullData.data['master.books']['composition-3'].read,true);assert.equal(fullData.data['master.books']['composition-3'].attempts,1);
   assert.equal(fullData.data['master.books']['construction-3'].read,true);assert.equal(fullData.data['master.books']['construction-3'].attempts,1);
   assert.equal(fullData.data['master.books']['production-3'].read,true);assert.equal(fullData.data['master.books']['production-3'].attempts,1);
+  assert.equal(fullData.data['master.books']['foundation-lapidary-1-v3'].attempts,1);
   assert.equal(fullData.data['master.books']['calculation-3'].read,true);assert.equal(fullData.data['master.books']['calculation-3'].attempts,1);
   assert.equal(fullData.data['master.books']['atelier-3'].read,true);assert.equal(fullData.data['master.books']['atelier-3'].attempts,1);
   assert.equal(fullData.data['master.books']['business-3'].read,true);assert.equal(fullData.data['master.books']['business-3'].attempts,1);
