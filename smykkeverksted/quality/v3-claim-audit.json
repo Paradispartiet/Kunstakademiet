@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 240,
-    "quizItemsFullyReviewed": 720,
+    "chaptersFullyClaimReviewed": 250,
+    "quizItemsFullyReviewed": 750,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 240,
-    "paragraphsReviewed": 960
+    "chaptersWithParagraphReview": 250,
+    "paragraphsReviewed": 1000
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -7646,73 +7646,518 @@
     },
     {
       "id": "foundation-filigree-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "SNL and V&A define filigree as ornament assembled from fine metal wires; curves, twisted and interlaced patterns are supported. A wire may contribute both ornament and construction.",
+          "V&A explicitly distinguishes self-supporting and metal-backed filigree. Open areas allow transmitted light where no opaque backing intervenes; the backing changes geometry and appearance.",
+          "Distinguish projected wire outlines from planned joints. Free ends and narrow transitions are candidate inspection locations, not established defects.",
+          "GIA quality criteria concern actual workmanship. A digital contact map cannot establish joint integrity or suitability for wear."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Metalltråd",
+            "rationale": "Metal wire is the characteristic material.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Lysvirkning og konstruksjonsforhold",
+            "rationale": "Backing changes optical and construction conditions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, det viser et planlagt kontrollsted",
+            "rationale": "A marked contact is a planned inspection location, not proof of a joint.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigran",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigran",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Contemporary use of wire, points and openings can draw on historical design principles; documenting references and transformations is a course attribution rule.",
+          "Distinguish visual quality, contact geometry and actual physical suitability; GIA benchmarks address workmanship separately from aesthetics.",
+          "CCI emphasizes preservation of original metal finishes and condition assessment. Record deformation, missing elements and known repairs before intervention; no treatment instructions proposed.",
+          "Portfolio records selected learning evidence and unresolved checks, not formal trade certification or actual physical competence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Dokumenterte referanser og egne designvalg",
+            "rationale": "Document sources and own design decisions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Estetisk vurdering og fysisk kontroll må holdes atskilt",
+            "rationale": "Separate aesthetic and physical assessment.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumenter tilstanden og innhent faglig vurdering",
+            "rationale": "Document condition and obtain competent conservation assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigran",
+          "https://snl.no/drakts%C3%B8lv"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigran",
+          "https://snl.no/drakts%C3%B8lv",
+          "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/metal-objects.html",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A defines granulation using small metal granules; SNL describes wires and beads in Norwegian filigree. Met bracelet directly documents their combination.",
+          "Point spacing and grouping are composition variables that can affect visual density; no universal perceptual preference asserted.",
+          "Ten equal drawn granules are a stipulated model, not measurements of mass, real contact geometry or joint quality.",
+          "Comparing wire, granules and combined motifs is a course design exercise. Physical condition requires separate assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Små metallkorn",
+            "rationale": "Small metal granules are characteristic.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Rytme og visuell tetthet",
+            "rationale": "Spacing affects visual rhythm and density.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, sammenføyningen må undersøkes",
+            "rationale": "Accurate drawing does not establish physical attachment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigrans%C3%B8ljer",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://snl.no/filigrans%C3%B8ljer",
+          "https://www.metmuseum.org/art/collection/search/257569",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Cross-section describes wire geometry; circular, flattened or other profiles can differ in contact geometry. Actual alloy condition is not established by profile name.",
+          "For uniform circular wire A=πd²/4; A(2d)=4A(d). Failure load additionally depends on material, loading, defects and joint geometry.",
+          "π×0.3²=.282743 mm²; π×.15²=.070686 mm². At equal length and density, volume and mass scale with area. For d=.9 mm the area is .636173 mm².",
+          "Record profile, diameter and alloy evidence. Model assumes uniform circular section; no mechanical strength or practical forming limit is certified."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Det firedobles",
+            "rationale": "Doubling diameter quadruples area.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,283 mm²",
+            "rationale": "π×.3²≈.283 mm².",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, materialtilstand og belastningsforhold kreves også",
+            "rationale": "Area alone cannot determine failure load.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigran",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigran",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Spirals and curves are evidenced in filigree, including the Met Fatimid ring. Translation, reflection and rotation are geometric transformations; their compositional effects are design observations.",
+          "360°/6=60° for equally spaced rotated copies about a common center. It does not establish clearance or fit.",
+          "Compare module extents and gaps. Apparent overlap may be intentional or a projection conflict, and needs actual geometry review.",
+          "Document source module and transformation. Exact digital symmetry does not establish manufacturing accuracy or joint quality."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Speiling",
+            "rationale": "Reflection reverses orientation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "60 grader",
+            "rationale": "360/6=60 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Fysisk passform og sammenføyningskvalitet",
+            "rationale": "Digital symmetry does not guarantee physical fit or joints.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigran",
+          "https://snl.no/filigrans%C3%B8ljer"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigran",
+          "https://snl.no/filigrans%C3%B8ljer",
+          "https://www.metmuseum.org/art/collection/search/453187",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A documents self-supporting openwork and backed filigree; SNL describes joining wire to wire or substrate. Backing can form part of construction.",
+          "Contact mapping of joints, free ends, frame transitions and recurrent contact is a course inspection-planning method, not a prescribed external standard.",
+          "Equal outlines do not require equal internal graphs; joint count does not establish joint condition, load capacity or suitability.",
+          "Separate aesthetic review from physical use assessment and preserve unresolved status. GIA benchmarks are specific to assessed workmanship."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Trådarbeid med et underlag som inngår i konstruksjonen",
+            "rationale": "Supported filigree incorporates a backing.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Forbindelser, frie ender og overganger",
+            "rationale": "Map joints, free ends and transitions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, plassering, dimensjoner og faktisk kvalitet teller",
+            "rationale": "Joint location, dimensions and actual quality matter, not only count.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://snl.no/filigran"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://snl.no/filigran",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A granulation and Met bracelet establish metal grains as decorative elements. Size and spacing are composition variables.",
+          "Five collinear non-overlapping spheres of .5 mm diameter plus four .2 mm surface-to-surface gaps give 5×.5+4×.2=3.3 mm end-to-end.",
+          "Different distributions can have equal overall length; comparing the rhythm is a design exercise, not measured perception.",
+          "Calculated placement does not verify physical bonding. Record geometry, material evidence and actual inspection separately."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Kornstørrelse og mellomrom",
+            "rationale": "Granule size and gaps affect rhythm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "3,3 mm",
+            "rationale": "5×.5+4×.2=3.3 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, forbindelsen må undersøkes",
+            "rationale": "Attachment must be evaluated separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/257569",
+          "https://www.metmuseum.org/es/essays/fatimid-jewelry"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.metmuseum.org/art/collection/search/257569",
+          "https://www.metmuseum.org/pt/essays/fatimid-jewelry",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A graph of ornament modules and contacts is an internal analytical model; a crossing in a drawing need not represent a physical joint.",
+          "Frame transitions and free ends exposed to repeated contact may warrant inspection based on actual use; no automatic diagnosis inferred.",
+          "Eight mapped joints establish only eight listed inspection locations. Breaking load and service life require additional geometry, material and relevant test evidence.",
+          "Record observed state and unresolved points; practical work needs appropriate training and risk assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Planlagte eller observerte forbindelsessteder",
+            "rationale": "Map planned or observed joint positions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Tilstand, plassering og brukspåvirkning",
+            "rationale": "Examine condition, location and repeated use/contact.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Som uavklart",
+            "rationale": "Unexamined joint remains unresolved.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigran",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigran",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "SNL documents regional dress-silver traditions and multiple types including brooches, buttons and clasps. Filigree alone does not establish geographic provenance.",
+          "Separating structural elements, ornament, pendants and fastener is a course object-analysis method; particular functions depend on documented item.",
+          "Distinguish modern production from historical objects and reconstructions; historical inspiration does not prove original date or continuity of use.",
+          "Use catalog records and contextual evidence for origin and function. No individual Norwegian object has been authenticated in this review."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Dokumentert drakttradisjon og kontekst",
+            "rationale": "Use documented dress tradition and context.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Produksjonstid og historisk referanse",
+            "rationale": "Distinguish production date from historical reference.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, geografisk tilknytning krever mer dokumentasjon",
+            "rationale": "Filigree is not sufficient evidence of regional origin.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://snl.no/filigrans%C3%B8ljer",
+          "https://snl.no/drakts%C3%B8lv"
+        ],
+        "supplementalSources": [
+          "https://snl.no/filigrans%C3%B8ljer",
+          "https://snl.no/drakts%C3%B8lv",
+          "https://snl.no/tr%C3%B8yespenne",
+          "https://snl.no/Gudbrandsdalens_festbunad"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase225": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met object 257569, Greek Hellenistic gold and glass bracelet with central medallion, second century BCE, has zigzag wire ornament with granules at contact points. Met object 453187, gold filigree ring, 11th century, Egypt or Syria (1982.310), documents Fatimid openwork and scrolling motifs. Both object records opened and checked.",
+          "Compare wire distribution, supporting geometry and motif organization. Catalog descriptions provide evidence; any detailed individual visual assessment should cite actual observed image or object.",
+          "Technical or motif similarity does not establish direct workshop transmission. Chronology, provenance and contextual evidence must support such hypotheses.",
+          "Use exact catalog identifiers and separate documented metadata from interpretation. No direct historical transmission asserted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Trådstruktur, punktornament og komposisjon",
+            "rationale": "Compare wire structure, granulation and composition within documented scope.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Kronologisk, geografisk og materiell dokumentasjon",
+            "rationale": "Chronological, geographic and material evidence strengthens transmission hypotheses.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Oppgi katalogopplysninger og begrunn egne observasjoner",
+            "rationale": "Use catalog metadata and reasoned observations.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/257569",
+          "https://www.metmuseum.org/art/collection/search/453187"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/art/collection/search/257569",
+          "https://www.metmuseum.org/art/collection/search/453187",
+          "https://www.metmuseum.org/pt/essays/fatimid-jewelry"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened V&A and Met catalogue pages retrieved 2026-12-16, and independent arithmetic. Met objects 257569 and 453187 verified by catalogue descriptions; no object examination, physical joint testing, alloy assay, conservation intervention, workshop risk assessment, runtime tests or CI. Composition exercises and contact-map conventions are course-specific.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-1",
