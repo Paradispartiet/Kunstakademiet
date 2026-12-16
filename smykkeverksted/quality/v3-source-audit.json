@@ -7,9 +7,9 @@
     "chapters": 290,
     "uniqueUrls": 121,
     "referencePlacements": 580,
-    "openedAndScopeReviewed": 44,
-    "referencePlacementsCovered": 436,
-    "chaptersWithAtLeastOneReviewedSource": 259,
+    "openedAndScopeReviewed": 68,
+    "referencePlacementsCovered": 497,
+    "chaptersWithAtLeastOneReviewedSource": 277,
     "claimLevelReviewComplete": 0
   },
   "sources": [
@@ -1177,7 +1177,11 @@
         "foundation-bench-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Kjemikalier",
+        "scope": "Arbeidsgiverens kartlegging, risikovurdering, opplæring og eksponeringsreduserende tiltak; stoffspesifikke sikkerhetsdatablader må kontrolleres separat.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1192,7 +1196,11 @@
         "foundation-casting-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Casting Investment Materials and Applications",
+        "scope": "Innstøpingsmaterialer og variasjon i støpepraksis; ikke generell godkjenning av alle materialkombinasjoner.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1207,7 +1215,11 @@
         "foundation-casting-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Identification & Correction of Platinum Casting Defects",
+        "scope": "Identifikasjon og korrigering av støpefeil i platina; ikke direkte generaliserbar til alle legeringer.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1222,7 +1234,11 @@
         "foundation-forming-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Metal Rolling and Drawing",
+        "scope": "Prinsipper for plastisk deformasjon ved valsing og trekking; konkrete prosessgrenser krever legeringsdata.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1237,7 +1253,11 @@
         "foundation-enamel-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Enamel Material",
+        "scope": "Emaljens former, optiske egenskaper og kompatibilitet med metall ved termisk ekspansjon; produktspesifikke parametere må avstemmes separat.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1252,7 +1272,11 @@
         "foundation-beads-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How should I care for my pearls?",
+        "scope": "Skånsom rengjøring, oppbevaring, kjemikalieeksponering og vedlikehold av perlekjeder.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1267,7 +1291,11 @@
         "foundation-bench-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Gemstone Durability: Design to Display",
+        "scope": "Artikkelsammendrag om 31 edelstensarter og holdbarhet ved design, reparasjon, rengjøring og utstilling; fulltekst ikke kontrollert.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1284,7 +1312,11 @@
         "foundation-lapidary-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Colored Stone Darkness & Brightness",
+        "scope": "Optisk lyshet og mørke i fargede fasetterte steiner, avveininger ved slip; ikke diamantstandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1300,7 +1332,11 @@
         "foundation-gemology-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How GIA Analyzes Colored Stones from Start to Finish",
+        "scope": "Laboratorieanalyse av identitet, behandling og mulig geografisk opprinnelse; ikke garanti for at opprinnelse alltid kan bestemmes.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1315,7 +1351,11 @@
         "foundation-beads-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Pearl Quality Factors",
+        "scope": "Sju kvalitetsfaktorer for naturlige og kultiverte perler; matching ved flere perler.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1332,7 +1372,11 @@
         "construction-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Accurate Determination of Finger and Ring Sizes",
+        "scope": "Måleverktøy, ringbredde, ringform og målepraksis; illustrerte detaljer må kontrolleres ved påstandsrevisjon.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1348,7 +1392,11 @@
         "foundation-necklace-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Necklace — Elsa Schiaparelli",
+        "scope": "Katalogoppføring for et bestemt halskjede ca. 1937, med surrealistisk form og kragereferanse; ikke generell halskjedehistorie.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1363,7 +1411,11 @@
         "foundation-foundationExams-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Involver elever og lærlinger i vurderingsarbeidet",
+        "scope": "Egenvurdering og konstruktiv faglig tilbakemelding; pedagogisk inspirasjon, ikke godkjenning av appens sertifikater.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1378,7 +1430,10 @@
         "foundation-necklace-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "pending",
+        "attemptDate": "2026-12-16",
+        "accessIssue": "V&A Wire Works kunne ikke åpnes med nettverktøyet; ikke bekreftet død lenke.",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1393,7 +1448,11 @@
         "foundation-gemology-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "More than the Mohs Scale",
+        "scope": "Skiller ripehardhet, motstand mot brudd og stabilitet; ikke grunnlag for universelle rengjøringsmetoder.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1407,7 +1466,11 @@
         "foundation-filigree-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "draktsølv",
+        "scope": "Norsk draktsølvs historie, regionale variasjoner og håndverksteknikker.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1421,7 +1484,11 @@
         "foundation-design-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Design Across Time",
+        "scope": "Tematisk museumsutstilling med historiske og moderne designobjekter; enkeltobjekter må dokumenteres separat.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1435,7 +1502,11 @@
         "foundation-casting-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Cracks in Jewelry Manufacturing",
+        "scope": "Sprekker under materialbearbeiding, produksjon og reparasjon, særlig gulllegeringer; legeringsspesifikke forhold må bevares.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1449,7 +1520,11 @@
         "foundation-chains-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How to Create a Basic Link Chain",
+        "scope": "Praktisk eksempel på enkel håndlaget lenkekjede; tråddimensjonen er eksempel, ikke universell norm.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1463,7 +1538,11 @@
         "foundation-chains-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Curb and Cable Chains Project",
+        "scope": "Sammenføynings- og monteringsprinsipper for anker- og panserkjeder; ikke standardisert styrkeprøving.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1477,7 +1556,11 @@
         "foundation-forming-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Different Kinds of Line-Folds",
+        "scope": "Foldforming og linjefolders rolle i utvikling av tredimensjonale metallformer.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1491,7 +1574,11 @@
         "foundation-casting-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Identifying and Preventing Wax Defects",
+        "scope": "Feil i voksmodellen som kan forveksles med støpefeil; prosessdiagnostikk.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1505,7 +1592,11 @@
         "foundation-economy-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Jewelers’ Repair Pricing Strategies",
+        "scope": "Erfaringsbaserte prisstrategier fra tre gullsmeder; ikke norske markedspriser.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1519,7 +1610,11 @@
         "foundation-casting-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Sprue System Design",
+        "scope": "Støpekanalenes betydning for fylling og porøsitet; konkrete dimensjoner avhenger av prosess.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
@@ -1533,7 +1628,11 @@
         "foundation-chains-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Tackling Chain and Finding Repair",
+        "scope": "Praktisk reparasjon av lenker og smykkedeler, særlig risiko ved små lenker og varmefølsomme komponenter.",
+        "reviewDate": "2026-12-16",
+        "phase": 196
       },
       "claimLevelReview": "pending"
     },
