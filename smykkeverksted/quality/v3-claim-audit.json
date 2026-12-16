@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "2b68ec97d9812805e9e3823f7b19b724433fa46e",
+  "productionCommit": "12ede23a0fa80f92f3000b8c47b7fe5aff9417f7",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
-    "chaptersWithSourceOrTextCorrection": 28,
+    "chaptersWithSourceOrTextCorrection": 31,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 70,
-    "quizItemsFullyReviewed": 210,
+    "chaptersFullyClaimReviewed": 80,
+    "quizItemsFullyReviewed": 240,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 70,
-    "paragraphsReviewed": 280
+    "chaptersWithParagraphReview": 80,
+    "paragraphsReviewed": 320
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -2161,73 +2161,497 @@
     },
     {
       "id": "foundation-economy-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "NIST density as mass per volume; convert mm³ to matching density units before deriving grams. Alloy density cannot be determined from color.",
+          "12×0.15=1.8 g; 12+1.8=13.8 g. Reserve is a stated assumption, not measured loss.",
+          "13.8×80=1104 NOK; Ganoksin refining article documents variable recovery and settlement costs.",
+          "Separate planned purchase, actual consumption and recoverable scrap; price date and units are course documentation criteria."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Masse gjennom relevant tetthet og enhetsomregning",
+            "rationale": "Convert volume to mass with applicable density.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "13,8 g",
+            "rationale": "13.8 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, reserve er en planlagt buffer",
+            "rationale": "Reserve is a planning buffer.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/",
+          "https://www.ganoksin.com/article/production-jewelers-how-they-survive/"
+        ],
+        "supplementalSources": [
+          "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+          "https://www.ganoksin.com/article/maximizing-refining-returns/"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Altinn budget uses planned figures and actual accounting experience; variance comparison requires consistent scope.",
+          "8600−8000=600; 600/8000=7.5% above plan.",
+          "ASQ explicitly categorizes prevention, appraisal, internal and external failure; rework is an internal failure example. GIA QAB is quality evaluation, not cost taxonomy.",
+          "Budget collects planning assumptions, and actual results require data; no guarantee of sales."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Planlagte og observerte kostnader med samme avgrensning",
+            "rationale": "Planned and actual costs with same scope.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "7,5 % over budsjett",
+            "rationale": "7.5% above budget.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "For å gjøre kvalitetskostnader og avvik synlige",
+            "rationale": "Identify quality costs and causes separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/cost-of-quality/"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Altinn example calculates labor from hours and defined labor rate including social costs; allocation scope must be explicit.",
+          "2.5×400=1000; +600=1600 NOK.",
+          "2400−1600=800; 800/1600=50%; 800/2400=33.33%. University of Maine confirms distinct denominators.",
+          "Partial difference is not net profit without all relevant costs; examples are hypothetical."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Tid multiplisert med definert kostnadssats",
+            "rationale": "Time times specified rate.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "1000 kr",
+            "rationale": "1000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, andre kostnader og avgifter kan gjenstå",
+            "rationale": "Other costs may remain.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/",
+          "https://www.ganoksin.com/article/jewelers-repair-pricing-strategies/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://extension.umaine.edu/publications/3000e/"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Justervesenet specifies fineness stamp in thousandths; 585/1000=58.5% nominal mass fraction. Not a test result for a particular object.",
+          "20×0.585=11.7 g; remainder 8.3 g; other constituent proportions unknown.",
+          "Sum fine metal separately by alloy and element; exclude unrelated components from alloy mass by definition.",
+          "Document weight, nominal/verified fineness and calculation; current marking rules must be checked separately."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Nominelt 58,5 % gull etter masse",
+            "rationale": "58.5% nominal gold by mass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "11,7 g",
+            "rationale": "11.7 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, relevante legeringsposter må skilles ut",
+            "rationale": "Separate relevant alloy masses from total object mass.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.justervesenet.no/tilsyn/edelmetall/",
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Mass yield defined for stipulated operation; separate inventory and recovery boundaries. Ganoksin refining supports tracking scrap and returns.",
+          "30=20+8+2 g; unresolved difference is not confirmed loss.",
+          "30×100=3000 NOK; 3000−600=2400 NOK in stated internal model, not statutory inventory valuation.",
+          "Refining article describes purity, fees and settlement effects; physical mass and realizable value are separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Produktmasse delt på tilført masse",
+            "rationale": "Product mass divided by input mass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "2400 kr",
+            "rationale": "2400 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, måling og andre mulige poster må undersøkes",
+            "rationale": "Investigate unaccounted difference.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/",
+          "https://www.ganoksin.com/article/production-jewelers-how-they-survive/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/maximizing-refining-returns/"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Ganoksin discusses repair pricing and overhead; OpenStax supports allocating costs by defined labor-hour base.",
+          "12000/60=200; 12000/40=300 NOK/h.",
+          "With same cost pool, fewer hours raise allocation rate; avoid adding the same costs twice.",
+          "Time and cost scope are stated assumptions; no market wage or recommended price."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Produktive timer, øvrig tid og kostnadsgrunnlag",
+            "rationale": "Productive hours, other time and cost base.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "300 kr/time",
+            "rationale": "300 NOK/h.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Unngå å belaste samme kostnader på nytt",
+            "rationale": "Avoid charging same costs twice.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/jewelers-repair-pricing-strategies/",
+          "https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-managerial-accounting/pages/6-1-calculate-predetermined-overhead-and-total-cost-under-the-traditional-allocation-method"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-6",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "OpenStax distinguishes traceability and cost behavior within relevant range; direct/indirect is not identical to fixed/variable.",
+          "9000+350×30=19500; /30=650 NOK.",
+          "OpenStax explicitly describes variable indirect materials; classification depends on object and behavior.",
+          "Specify period, object and activity; no double allocation. Altinn ordinary domain substituted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Muligheten til å knytte kostnaden til kostnadsobjektet",
+            "rationale": "Whether cost is attributable to cost object.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "19500 kr",
+            "rationale": "19500 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, klassifiseringene beskriver ulike forhold",
+            "rationale": "Indirect costs may vary.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-managerial-accounting/pages/2-2-identify-and-apply-basic-cost-behavior-patterns",
+          "https://openstax.org/books/principles-managerial-accounting/pages/6-1-calculate-predetermined-overhead-and-total-cost-under-the-traditional-allocation-method"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-7",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "University of Maine pricing guide confirms markup on cost versus margin on selling price; numerator depends on chosen cost scope.",
+          "800×1.25=1000; 200/1000=20%.",
+          "800/(1−0.25)=1066.666… NOK; rounded 1066.67.",
+          "Use consistent tax basis and cost scope; no claimed net profit or market price. Altinn ordinary domain substituted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Salgsprisen",
+            "rationale": "Selling price.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "1000 kr",
+            "rationale": "1000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, nevneren i beregningen er forskjellig",
+            "rationale": "Different denominators.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/"
+        ],
+        "supplementalSources": [
+          "https://extension.umaine.edu/publications/3000e/"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-8",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "Altinn and OpenStax define unit contribution as price less variable costs; consistent tax basis assumed.",
+          "1200−700=500; 15000/500=30 sold units under stated assumptions.",
+          "OpenStax multi-product CVP explains sales mix impact; production and sales can differ with inventory.",
+          "Break-even is conditional planning model, not demand guarantee. Altinn ordinary domain substituted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Pris minus variabel enhetskostnad",
+            "rationale": "Price less unit variable cost.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "30 solgte enheter",
+            "rationale": "30 sold units.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, etterspørselen må vurderes separat",
+            "rationale": "Demand is separate.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-4-perform-break-even-sensitivity-analysis-for-a-multi-product-environment-under-changing-business-situations"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase208": {
+        "date": "2026-12-16",
+        "productionBlob": "4c6275a77de3b80caf068eb34f2bd264140b360e",
+        "paragraphReview": [
+          "OpenStax sensitivity analysis evaluates changes in price, cost and units; scenarios are conditional.",
+          "600×1.2=720; 600+900=1500; 720+900=1620; 120/1500=8%.",
+          "OpenStax product costing tracks raw materials, production and inventory separately from cost of goods sold; cash outlay is distinct.",
+          "Specify varied and fixed assumptions; scenario is not probability forecast."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Resultatets respons på endrede forutsetninger",
+            "rationale": "Model response to assumption changes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "8 %",
+            "rationale": "8%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, materialets andel av samlet kostnad har betydning",
+            "rationale": "Share of total cost matters.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-3-perform-break-even-sensitivity-analysis-for-a-single-product-under-changing-business-situations",
+          "https://openstax.org/books/principles-managerial-accounting/pages/4-2-describe-and-identify-the-three-major-components-of-product-costs-under-job-order-costing"
+        ],
+        "limitations": "Internal theoretical review. All prices and costs are hypothetical, not current market prices. Foreign management-accounting literature supports general models, not Norwegian tax or statutory accounting compliance. Source review used readable web pages and indexed excerpts.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-1",
