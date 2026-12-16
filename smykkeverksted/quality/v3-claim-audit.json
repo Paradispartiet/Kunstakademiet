@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "d6e9bf8e464aafb1ef0ff57dd5d3c154e3914e81",
+  "productionCommit": "97f6ba444d46847aac8ca54947d48e4f033f87ee",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 20,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 5,
-    "quizItemsFullyReviewed": 21,
-    "chaptersPartiallyClaimReviewed": 2,
-    "chaptersWithParagraphReview": 7,
-    "paragraphsReviewed": 28
+    "chaptersFullyClaimReviewed": 14,
+    "quizItemsFullyReviewed": 42,
+    "chaptersPartiallyClaimReviewed": 0,
+    "chaptersWithParagraphReview": 14,
+    "paragraphsReviewed": 56
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -770,7 +770,7 @@
     },
     {
       "id": "foundation-chains-10",
-      "status": "partial",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
       "quizReview": "reviewed",
@@ -812,6 +812,48 @@
         ],
         "supplementalSources": [],
         "openIssue": "Replace or substantiate phrase 'antikke teknikker og motiver'; catalogue directly supports motifs/iconography, not ancient manufacturing processes."
+      },
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "Met 778169 explicitly documents antique iconography, revival of chain weaving and later single-wire innovation versus ancient joined links; 64286 dating carried forward from phase 200.",
+          "Transfer of structural principle is design instruction.",
+          "Portfolio fields are documentation recommendations.",
+          "Digital portfolio is not official vocational qualification or physical strength certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Katalogkontekst og dokumenterte formtrekk",
+            "rationale": "Record catalogue context and observed form.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Overfør et prinsipp og dokumenter egne endringer",
+            "rationale": "Transfer principle and document changes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Utvalgte læringsarbeider og kontrollgrunnlag",
+            "rationale": "Portfolio shows selected learning work.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/778169",
+          "https://www.metmuseum.org/art/collection/search/64286"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/art/collection/search/778169"
+        ],
+        "openIssue": null,
+        "resolvesPhase200": "Replace or substantiate phrase 'antikke teknikker og motiver'; catalogue directly supports motifs/iconography, not ancient manufacturing processes."
       }
     },
     {
@@ -1362,10 +1404,52 @@
     },
     {
       "id": "foundation-gemology-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "GIA Mohs scale is non-linear; toughness and stability are separate; rings exposed to wear.",
+          "GIA sapphire and emerald care confirm comparative durability and filling sensitivity.",
+          "GIA diamond chipping supports exposed corners and protective settings as risk considerations, not guarantees.",
+          "Matrix and avoidance of destructive scratch testing are pedagogical precautions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Den kan fortsatt være sårbar for slag i bestemte retninger",
+            "rationale": "Cleavage can cause directional vulnerability despite hardness.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Avklar behandling og tilstand før rengjøringsmetode velges",
+            "rationale": "Treatment and condition must guide cleaning.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder sprekk, geometri, innfatning og bruk separat",
+            "rationale": "Mohs alone does not resolve crack or setting risks.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/gia-news-research/how-protect-diamond-chipping"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/emerald-care-cleaning",
+          "https://www.gia.edu/sapphire-care-cleaning"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-10",
@@ -1376,10 +1460,52 @@
     },
     {
       "id": "foundation-gemology-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "Observation, measurement and inference distinguished as methodological principles.",
+          "GIA laboratory methods and FTIR support use of RI, specific gravity and additional tests; mounted samples can limit measurement.",
+          "Color does not identify ruby; basic properties do not establish growth history.",
+          "Reporting uncertainty and seeking lab support are appropriate recommendations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Steinen er rød i den valgte belysningen",
+            "rationale": "Red in a given light is observation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Begge er fortsatt mulige; undersøk supplerende egenskaper",
+            "rationale": "Overlapping measurements leave both candidates possible.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Materialhypotesen korund, ikke nødvendigvis dannelseshistorien",
+            "rationale": "Basic data can support corundum without determining growth history.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones",
+          "https://my.gia.edu/gems-gemology/winter-2024-infrared-spectroscopy"
+        ],
+        "supplementalSources": [
+          "https://my.gia.edu/gems-gemology/winter-2024-raman-spectroscopy-and-xrd",
+          "https://www.gia.edu/gems-gemology/winter-2019-analytical-methods-geographic-origin-determination-gemstones"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-3",
@@ -1433,17 +1559,101 @@
     },
     {
       "id": "foundation-gemology-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "Mineralogy text distinguishes cleavage, fracture and parting along structural weaknesses.",
+          "GIA chipping and durability support directional weakness and edge/point exposure.",
+          "Crack by girdle is a hypothetical scenario; actual condition and load require assessment.",
+          "Risk map is a screening tool, not measured fracture load."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Tendens til brudd langs bestemte krystallografiske plan",
+            "rationale": "Cleavage occurs along crystallographic planes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Kontakt og belastning nær sprekken",
+            "rationale": "Crack location and loading matter.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, det identifiserer områder for kontroll",
+            "rationale": "Map identifies review areas without computing breaking load.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-gem-corundum",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_%28Perkins_et_al.%29/03%253A_Mineral_Properties/3.05%253A_Strength_and_Breaking/3.5.02%253A_Cleavage_Fracture_and_Parting",
+          "https://www.gia.edu/gia-news-research/how-protect-diamond-chipping"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "GIA durability defines hardness, toughness and stability separately.",
+          "Different exposure creates different practical requirements.",
+          "GIA treatment and emerald care document filling sensitivity; unknown treatment remains unknown.",
+          "Matrix is a decision aid; critical uncertainty must not be hidden by aggregation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Stabilitet",
+            "rationale": "Stability covers chemical and thermal exposure.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Avklar behandlingen før metode velges",
+            "rationale": "Clarify treatment before cleaning.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Egenskapene beskriver ulike sviktmekanismer",
+            "rationale": "Hardness and toughness concern distinct mechanisms.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-treatment",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/emerald-care-cleaning"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-6",
@@ -1475,10 +1685,51 @@
     },
     {
       "id": "foundation-lapidary-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "OpenStax verifies total internal reflection and incidence measured from normal, n1>n2.",
+          "Critical angles 41.8103°, 30°; optical incidence is not pavilion cutting angle.",
+          "GIA darkness/brightness and face-up study support windowing, obstruction, contrast and color tradeoffs.",
+          "Single-boundary model is explicitly limited; directional properties may matter."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Fra normalen til grenseflaten",
+            "rationale": "Incidence measured from local normal.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "30 grader",
+            "rationale": "arcsin(1/2)=30°.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, lysbaner og fasettenes orientering må vurderes",
+            "rationale": "Pavilion orientation alone does not determine all incident rays.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-darkness-and-brightness",
+          "https://www.gia.edu/gems-gemology/optimizing-face-up-appearance-in-colored-gemstone-faceting"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-10",
@@ -1489,17 +1740,97 @@
     },
     {
       "id": "foundation-lapidary-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "GIA cut quality documents cutter tradeoffs; maximum weight not sole goal.",
+          "4.2/12×100=35%; GIA metric carat 0.2 g.",
+          "Alternative outcomes hypothetical; 3.6 ct gives 30%; neither automatically best.",
+          "Record estimate separately from actual mass; assess condition before recutting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "35 %",
+            "rationale": "35% yield.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "0,72 g",
+            "rationale": "3.6×0.2=0.72 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Sammenlign utbytte, optisk uttrykk, tilstand og brukskrav",
+            "rationale": "Assess optical result, state and use as well as mass.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for",
+          "https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gia-about/4cs-carat"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "GIA cutting styles defines crown, girdle, pavilion and table with variation in layouts.",
+          "4/8×100=50%; reference width specified.",
+          "GIA cutting quality supports multiple optical/geometrical variables.",
+          "Drawing and separate evaluation are pedagogical instructions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Paviljongen",
+            "rationale": "Pavilion is below girdle.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "50 %",
+            "rationale": "50% ratio.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Ja, fasettgeometri og materiale kan være forskjellige",
+            "rationale": "Equal ratio does not determine all ray paths.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions",
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for"
+        ],
+        "supplementalSources": [],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-4",
@@ -1728,7 +2059,7 @@
     },
     {
       "id": "foundation-necklace-3",
-      "status": "partial",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": {
         "checks": [
@@ -1775,6 +2106,49 @@
         ],
         "supplementalSources": [],
         "openIssue": "Add direct source for commercial length categories and variation; no need to change arithmetic."
+      },
+      "phase201": {
+        "date": "2026-12-16",
+        "productionBlob": "9dd844d5ffa17fa15ff20d28c64ec5475096c8b4",
+        "paragraphReview": [
+          "Two commercial guides give single representative lengths versus ranges, and Salma specifies clasp included; guides are not universal standards.",
+          "500−420=80 mm; Salma states placement depends on build, neck and pendant.",
+          "Layering and movement considered as design factors, not universal fit guarantee.",
+          "Measurement convention and fit caveat appropriate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Handelsbetegnelser og intervaller kan variere",
+            "rationale": "Category intervals and typical lengths vary.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "80 mm",
+            "rationale": "80 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kropp og kjedefall påvirker plasseringen",
+            "rationale": "Total chain length does not equal vertical pendant drop.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/jewelry/necklaces",
+          "https://www.salmaluxe.com/guides/necklace-lengths"
+        ],
+        "supplementalSources": [
+          "https://www.salmaluxe.com/guides/necklace-lengths",
+          "https://www.711grados.com/en/necklace-length-guide/"
+        ],
+        "openIssue": null,
+        "resolvesPhase200": "Add direct source for commercial length categories and variation; no need to change arithmetic."
       }
     },
     {
