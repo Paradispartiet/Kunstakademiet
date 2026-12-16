@@ -54,3 +54,40 @@ Dato: 16. desember 2026. Registeroppdatering: 35908a267782ffe77cbed00b72edcd7539
 - Blue Books-oversikten krever konkrete standardavsnitt for påstandskontroll. Generelle metode- og fotokilder dokumenterer ikke tekniske toleranser eller gemmologiske graderinger.
 - Kontroll av registerets totalsummer: 121 adresser, 580 plasseringer og 290 unike kapittel-ID-er. Ingen endringer i faginnhold, fasiter eller brukerdata.
 - 101 URL-er avventer fortsatt fullført virkeområdekontroll, inkludert arkivadressen. Påstandsnivåkontroll fortsatt 0 fullførte kapitler.
+
+## Fase 195 – tredje kildepulje
+
+Dato: 16. desember 2026. Registercommit: 0b1a7e1ccb2e1380f3b9828b14109ad06f546f15.
+
+24 nye kildeadresser åpnet med lesbar fagtekst og vurdert for faglig virkeområde. Totalt 44/121 adresser, 436/580 referanseplasseringer (75,2 %) og 259/290 kapitler med minst én vurdert kilde. 77 adresser gjenstår.
+
+| Kilde | Plasseringer | Virkeområde |
+|---|---:|---|
+| [Tips & tricks for e-commerce product photography](https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks) | 6 | Produktpresentasjon med detaljgjengivelse og karakter; ikke objektiv farge- eller kvalitetsgradering. |
+| [filigran](https://snl.no/filigran) | 6 | Definisjon, trådforming, sammenføyning og historisk utvikling. Ikke kvantitative styrke- eller loddeparametere. |
+| [Pricing Formula for Jewelry Pieces](https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/) | 6 | MJSA-eksempel på prissetting av et konkret smykke; ikke universell prismodell eller norsk avgiftsregel. |
+| [Shaping Non Ferrous Metals](https://www.ganoksin.com/article/shaping-non-ferrous-metals/) | 6 | Verkstedbasert utvikling av volumforming i ikke-jernholdige metaller, særlig kobberlegeringer og rør. Ikke allmenn legeringsstandard. |
+| [Colored Stone Cut Quality: What to Look For](https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for) | 6 | Vurdering av håndverkskvalitet og slip hos fargede fasetterte steiner, med avveininger; ikke diamantgraderingsstandard. |
+| [Pearl — Buyer's Guide](https://www.gia.edu/pearl/buyers-guide) | 6 | Størrelse, form, farge, glans, overflate, perlemorkvalitet og matching. Ikke alene belegg for opprinnelsesdiagnostikk. |
+| [Binding Variety](https://www.ganoksin.com/article/binding-variety/) | 5 | Lenketyper og konstruksjonsvariasjoner; ikke standardiserte lastgrenser. |
+| [Chain Strength and Quality Evaluation](https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/) | 5 | Metoder for styrke- og kvalitetsprøving av lenker og smykker; konkrete testvilkår må bevares, ikke universelle bruddkrav. |
+| [Production Jewelers: How They Survive](https://www.ganoksin.com/article/production-jewelers-how-they-survive/) | 5 | Erfaringsbasert drøfting av produktlinjer, markedsføring og produksjonsvirksomhet; ikke oppdaterte norske kostnadstall. |
+| [Project Management for Jewelers](https://www.ganoksin.com/article/project-management-jewelers/) | 5 | Praktisk prioriterings- og produksjonssystem for spesialbestillinger, tilpassbart til reparasjoner og lagerproduksjon; ikke formell prosjektstandard. |
+| [Edelmetall](https://www.justervesenet.no/tilsyn/edelmetall/) | 5 | Norsk offentlig tilsyn med finhet og ansvarsmerking av gull, sølv og platina; detaljer og unntak må avstemmes mot regelverket. |
+| [Underveisvurdering](https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/) | 5 | Læringsfremmende vurdering og kompetanseinformasjon i skole og opplæring; pedagogisk inspirasjon, ikke akkreditering av appen. |
+| [Do’s & Dont’s Guide](https://cibjo.org/dos-donts-guide/) | 4 | Bransjeveiledning om åpenhet ved salg av edelstener, perler, koraller og kunstige produkter; ikke norsk lov eller fullstendig Blue Book. |
+| [Prototype](https://www.cooperhewitt.org/prototype/) | 4 | Grunnleggende designpedagogikk: enkel modell for utprøving og læring; aktivitetene er for skoleelever, ikke avansert smykketeknisk validering. |
+| [Anticlastic Forming Techniques](https://www.ganoksin.com/article/anticlastic-forming-techniques/) | 4 | Antiklastisk metallforming og konstruktive muligheter; konkrete styrke- og tykkelsespåstander krever materiale- og prosessdata. |
+| [Top 5 Indirect Manufacturing Costs](https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/) | 4 | Skille mellom direkte og indirekte produksjonskostnader; ikke norsk regnskapsstandard. |
+| [Gem Cutting Styles - Definitions](https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions) | 4 | Fagterminologi for fasetteringsstiler samt cabochoner og perler; ikke en universell kvalitetsrangering. |
+| [Direct versus Indirect Casting of Small Bronzes in the Italian Renaissance](https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance) | 4 | Historiske direkte og indirekte støpemetoder og bevaring av originalmodell; ikke moderne gullsmedprosess eller sikkerhetsinstruks. |
+| [Hva er forskjellen mellom domenenavn, firmanavn og varemerke?](https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke) | 4 | Ulike funksjoner og beskyttelsesformer for norske kjennetegn; detaljert rettslig anvendelse krever lovgrunnlag. |
+| [Arts and Crafts enamels](https://www.vam.ac.uk/articles/arts-and-crafts-enamels) | 4 | Emaljeringens historiske teknikk og britisk Arts and Crafts-kontekst; ikke temperaturstandard for bestemte emaljer. |
+| [How was it made? Guilloché enamelling](https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling) | 4 | Mekanisk gravering kombinert med transparent emalje, spesialmaskiner og historisk kontekst; ikke generell graveringsteknikk. |
+| [Lag nødvendige oppstartsbudsjetter](https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter/) | 3 | Realistiske oppstartsbudsjetter, finansieringsbehov og likviditet; ikke verifisering av konkrete regneeksempler. |
+| [Kalkulasjon](https://info.tt02.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/) | 3 | Faste og variable kostnader og bidragsmetode; adressen er på Altinns tt02-miljø og bør erstattes med ordinær produksjonsadresse etter innholdssammenligning. |
+| [filigransøljer](https://snl.no/filigrans%C3%B8ljer) | 3 | Typer filigransøljer i norsk folkedraktsølv; ikke generaliserbar dokumentasjon av alle søljetyper eller produksjonsteknikker. |
+
+- GIA-arkiv-URL forsøkt på nytt; fortsatt utilgjengelig i nettverktøyet, ikke bekreftet død lenke.
+- Altinn tt02-kalkulasjon er lesbar, men registrert med ordinær produksjonsadresse som erstatningskandidat. Ingen automatisk endring av fagreferanser.
+- Registerintegritet: 121 unike URL-strenger, 580 referanseplasseringer, 290 unike kapittel-ID-er. Ingen fagtekst eller fasit endret. Ingen kapittelvis påstandsrevisjon fullført. CI ikke kjørt i denne økten.
