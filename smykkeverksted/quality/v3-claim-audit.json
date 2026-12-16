@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "12ede23a0fa80f92f3000b8c47b7fe5aff9417f7",
+  "productionCommit": "471ba0e9372292dd62a8a0828a736b835081ec2d",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
-    "chaptersWithSourceOrTextCorrection": 31,
+    "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 80,
-    "quizItemsFullyReviewed": 240,
+    "chaptersFullyClaimReviewed": 90,
+    "quizItemsFullyReviewed": 270,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 80,
-    "paragraphsReviewed": 320
+    "chaptersWithParagraphReview": 90,
+    "paragraphsReviewed": 360
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -1002,73 +1002,513 @@
     },
     {
       "id": "foundation-brand-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "OpenStax distinguishes branding assets, intended positioning and consumer perception; course defines intended identity across form, language and actions.",
+          "OpenStax positioning relates offer to target needs; jewelry examples are hypothetical.",
+          "Altinn requires factual and environmental marketing claims to be documented; desired identity is not evidence of actual perception.",
+          "Positioning statement is a hypothesis to evaluate with users; no claim of measured market outcome."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Et sammenhengende ønsket uttrykk gjennom form, språk og handling",
+            "rationale": "Coherent intended expression, not only name.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Relevante behov og brukssituasjoner",
+            "rationale": "Relevant needs and use contexts.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kundeoppfatning må undersøkes",
+            "rationale": "Customer perceptions require investigation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-marketing/pages/9-5-branding-and-brand-development",
+          "https://openstax.org/books/principles-marketing/pages/5-6-product-positioning",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/",
+          "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Brand hierarchy and product roles are course organization method consistent with OpenStax branding and product-mix concepts.",
+          "Patentstyret confirms separate domain, business and trademark functions; journal is internal method.",
+          "Maintain older information for traceability; no requirement to retain false public claims.",
+          "Portfolio and revision routine are course tasks; unresolved legal or market claims remain unresolved."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Kjennetegn, kolleksjoner og deres roller",
+            "rationale": "Signs, collections and roles.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kjennetegnene må vurderes separat",
+            "rationale": "A domain alone is not trademark clearance.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "For å kunne etterprøve hva som gjaldt på et tidligere tidspunkt",
+            "rationale": "Trace what applied at a previous time.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-marketing/pages/9-5-branding-and-brand-development",
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Distinguish creative account from factual claims; Altinn requires substantiation.",
+          "FTC consumer guide distinguishes gold-plated silver from solid gold; used for material terminology, not US law in Norway. GIA distinguishes natural, lab-grown and simulant diamonds; CIBJO overview supports industry terminology.",
+          "Consistent corrections across channels are an internal quality method.",
+          "Claim register links evidence to version; not a certification process."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Fortellingen kan beskrive idé, mens materialpåstanden krever konkret belegg",
+            "rationale": "Facts require evidence beyond story.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Som forgylt sølv med tydelig skille mellom belegg og underlag",
+            "rationale": "Gold-plated silver, distinguishing coating and substrate.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder og oppdater alle berørte kommunikasjonskanaler",
+            "rationale": "Review all affected channels.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/",
+          "https://www.gia.edu/hpht-and-cvd-diamond-growth-processes",
+          "https://4cs.gia.edu/interactive-4cs/more-diamond-info/simulants.html",
+          "https://consumer.ftc.gov/articles/buying-platinum-gold-and-silver-jewelry"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "OpenStax marketing plan connects targeting, positioning and offer decisions.",
+          "6/10=60% of stipulated sample; no inference to whole market.",
+          "Use results as hypotheses; handling suitability requires separate evidence.",
+          "Patentstyret recommends investigating similar signs and product categories."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Identitet, brukerbehov og avgrenset tilbud",
+            "rationale": "Identity, needs and defined offer.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "60 prosent av det undersøkte utvalget",
+            "rationale": "60% of sample.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, relevante bruksegenskaper må vurderes separat",
+            "rationale": "Communication does not validate physical suitability.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan",
+          "https://openstax.org/books/principles-marketing/pages/5-6-product-positioning",
+          "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Patentstyret distinguishes domain, business name and trademark functions and protection.",
+          "Patentstyret explicitly recommends alternative spellings, pronunciation, meaning and relevant goods/services; no-hit search is not clearance.",
+          "Matrix is a proposed decision aid; unresolved rights matter separately.",
+          "Patentstyret provides guidance and preliminary assessment; no actual name clearance performed."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, de har ulike funksjoner og må vurderes separat",
+            "rationale": "Distinct types and functions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Lignende navn, alternative stavemåter og relevant produktområde",
+            "rationale": "Search similar names and goods/services.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, søkets omfang og rettighetsspørsmål må vurderes",
+            "rationale": "Single search does not establish legal clearance.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke",
+          "https://www.patentstyret.no/varemerke/slik-sjekker-du-like-eller-lignende-varemerker"
+        ],
+        "supplementalSources": [
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "UK Space Agency branding guidelines and Cleveland Clinic visual guidelines provide real examples of consistent design rules.",
+          "Cleveland Clinic defines minimum size, clearspace and variants; actual brand-specific values not imported.",
+          "Palette and hierarchy are course examples; consistent rules allow contextual variation.",
+          "Patentstyret distinguishes logo creation from trademark protection; manual is not clearance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Å dokumentere regler for konsistent visuell anvendelse",
+            "rationale": "Consistent application rules.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "For å undersøke lesbarhet og proporsjoner i aktuell bruk",
+            "rationale": "Test legibility in actual usage.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, rettighetsspørsmål må vurderes separat",
+            "rationale": "Rights are a separate issue.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/government/publications/uk-space-agency-communications-resources/branding-guidelines",
+          "https://my.clevelandclinic.org/onbrand/guidelines/design/using-our-logo",
+          "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn requires documentation of factual advertising claims; creative intent distinct.",
+          "GIA confirms lab-grown diamonds are not simulants and simulants are not diamonds; visual similarity not identity.",
+          "Claim register is course-specific evidence tracking.",
+          "Reassess factual descriptions when product changes; internal process not certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Kontrollerbare påstander om materialidentitet og opprinnelse",
+            "rationale": "Material and origin claims.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, identiteten må beskrives presist",
+            "rationale": "Disclose actual identity, not mere resemblance.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Kontroller og oppdater berørte produktpåstander",
+            "rationale": "Recheck claims for changed version.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/",
+          "https://www.gia.edu/hpht-and-cvd-diamond-growth-processes",
+          "https://4cs.gia.edu/interactive-4cs/more-diamond-info/simulants.html"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "OpenStax product lines and mixes supports assortment distinctions; product roles and levels are design decisions.",
+          "3+2+4=9 variants; not count of stocked physical units.",
+          "OpenStax channel choice considers product characteristics and distribution; viewing and sales roles may differ.",
+          "Marketing plan and assumed prices are not observed demand or profit."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utvalget av produkter og varianter",
+            "rationale": "Range of products and variants.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Ni",
+            "rationale": "Nine.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, etterspørsel trenger eget belegg",
+            "rationale": "Demand requires separate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-marketing/pages/9-2-product-items-product-lines-and-product-mixes",
+          "https://openstax.org/books/principles-marketing/pages/17-3-factors-influencing-channel-choice",
+          "https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GOV.UK experience mapping describes user interactions over time, needs and channels; jewelry journey adapted pedagogically.",
+          "Altinn substantiation supports consistent factual communication, not identical visual presentation.",
+          "GOV.UK research supports mapping observations; untested map is hypothesis.",
+          "Iterative research identifies gaps; no single universal journey assumed."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En situasjon der kunden møter prosjektet eller informasjonen",
+            "rationale": "Interaction with project or information.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumenterte materialopplysninger",
+            "rationale": "Documented material information.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, det er en hypotese som kan undersøkes",
+            "rationale": "Hypothesis pending evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/service-manual/user-research/creating-an-experience-map",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/",
+          "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-9",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase209": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "OpenStax marketing plan supports objectives, actions and measures; review product claims under Altinn guidance.",
+          "8/200=0.04 purchases per visit. Google Analytics defines session key-event rate using sessions with an event, not total events; production wording clarified.",
+          "Potential alternative explanations are valid; comparable periods alone do not establish causality.",
+          "GOV.UK A/B guidance describes randomized comparison; observational launch data alone insufficient."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Definisjon, teller og relevant nevner",
+            "rationale": "Define numerator and denominator.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "4 %",
+            "rationale": "Four purchases per 100 visits (4% ratio), not necessarily 4% of visits converting.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, alternative forklaringer må vurderes",
+            "rationale": "Alternative explanations must be considered.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.patentstyret.no/varemerke/",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/",
+          "https://support.google.com/analytics/table/13948007?Hl=en&hl=en",
+          "https://www.gov.uk/guidance/ab-testing-comparative-studies"
+        ],
+        "limitations": "Internal editorial and theoretical review. Web sources reviewed using readable pages and search excerpts. CIBJO guide landing page and Blue Books index reviewed, not full standards. No actual trademark clearance, customer research, legal compliance audit or campaign measurement.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-1",
