@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 130,
-    "quizItemsFullyReviewed": 390,
+    "chaptersFullyClaimReviewed": 140,
+    "quizItemsFullyReviewed": 420,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 130,
-    "paragraphsReviewed": 520
+    "chaptersWithParagraphReview": 140,
+    "paragraphsReviewed": 560
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -735,73 +735,504 @@
     },
     {
       "id": "construction-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Illinois collision-detection material explains bounding-region filtering. For filled circular envelopes of positive radii in a common Euclidean plane, d−r1−r2 is a separation/overlap indicator, not a general signed distance to arbitrary geometry.",
+          "4.6−2−3=−0.4 mm. Positive implies disjoint disks; zero external tangency; negative overlapping interiors, possibly containment; magnitude is not necessarily boundary intersection depth.",
+          "Projection discards depth: two components with identical xy coordinates and disjoint z intervals need not intersect. Review sections or 3D geometry.",
+          "Pair IDs and distance recording are course traceability rules. Approximate envelopes do not establish actual fit, tolerance, or workmanship."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Overlapp mellom omhyllingene",
+            "rationale": "Negative indicator means overlap of filled envelopes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "−0,4 mm",
+            "rationale": "4.6−5=−0.4 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Undersøk faktisk geometri og høydeplassering",
+            "rationale": "Inspect the actual geometry including height.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://msl.cs.uiuc.edu/vr/node262.html",
+          "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Dossier contents are course-defined; NASA verification matrix supports unique requirements and evidence traceability, used as general methodology.",
+          "Separate calculations, prototype observations and physical test results; they answer different evidence questions.",
+          "Model, prototype and final-product gates are course-specific, not prescribed GIA stages. Design Council supports iterative development and GIA assesses workmanship.",
+          "Digital submission can demonstrate design understanding but not independently certify safety. Record unresolved requirements and follow-up."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Komponenter, krav og dokumentasjon",
+            "rationale": "Connect components, requirements and evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Som beregnet med forutsetninger",
+            "rationale": "Label computed dimensions and assumptions, not measured results.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Relevant avklaring før godkjenning",
+            "rationale": "Resolve critical outstanding criteria before approval.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Planned contact and interference are distinguished by design intent; GIA examples of settings show contact quality is assessed relative to workmanship and specific geometry.",
+          "Fixed, moving and clearance interfaces are course classifications; define appropriate requirements for each.",
+          "A coincident CAD face provides geometric information only; GIA's quality benchmarks assess physical execution, not merely a drawing.",
+          "NASA change-management guidance supports reviewing affected requirements and preserving traceability; used as a general engineering analogy, not jewelry regulation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En kontakt som inngår i planlagt funksjon",
+            "rationale": "Intended contact serves a specified design function.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Funksjon og relevant kontrollkrav",
+            "rationale": "Associate interfaces with function and applicable checks.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Planlagt geometrisk kontakt, ikke bekreftet fugekvalitet",
+            "rationale": "Digital contact does not establish bond integrity.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Northwestern Modern Robotics describes body-fixed and reference-frame representations, rotation and translation; reusable geometry is a design application.",
+          "With fixed Cartesian axes and rotation about origin, R90(2,1)=(-1,2); add (5,0) to obtain (4,2).",
+          "Reversing the order gives R90(7,1)=(-1,7), so the operations are not generally commutative. Specify origin, axes, units and convention.",
+          "Multi-view checking is a course method. Identical geometry in different locations may have different interface and load conditions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "For å beskrive komponentgeometri uavhengig av plassering",
+            "rationale": "Local coordinates describe shape independently of placement.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "(4,2)",
+            "rationale": "(-1,2)+(5,0)=(4,2).",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, rekkefølgen kan endre resultatet",
+            "rationale": "Order matters in general.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Illinois and NVIDIA describe broad-phase filtering followed by more detailed collision checks.",
+          "If A⊆BA and B⊆BB and BA∩BB is empty, then A∩B is empty. Conversely overlapping bounding boxes are only candidate collisions.",
+          "Circles/boxes and detailed shapes differ in fidelity; use complete geometry and common frame, including depth when required.",
+          "Record approximation assumptions and unresolved contacts. Model-based exclusion applies only to represented shapes and states, not as-built product."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Å filtrere mulige geometriske konflikter",
+            "rationale": "Broad-phase envelopes filter candidates.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Mulig geometrisk konflikt som må avklares",
+            "rationale": "Overlapping boxes do not prove collision.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "At boksene omslutter relevante former og bruker felles referanse",
+            "rationale": "Valid enclosing regions must share a reference frame.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://msl.cs.uiuc.edu/vr/node262.html",
+          "https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-32-broad-phase-collision-detection-cuda"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Diametral clearance is D_hole−D_pin for the ideal circular fit. Difference extrema follow monotonicity in the independent specified diameter bounds; Springer tolerance study discusses geometric deviations and fits.",
+          "Hole range 3.15–3.25; pin range 2.96–3.04. Min 3.15−3.04=0.11 mm; max 3.25−2.96=0.29 mm.",
+          "For concentric circular cross-sections radial clearance equals half diametral clearance, here 0.055–0.145 mm. Eccentricity and form errors affect local gap.",
+          "Example is hypothetical, not a universal fit standard. Actual dimensions, geometry, material and movement need application-specific verification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Minste hull minus største pinne",
+            "rationale": "Minimum hole minus maximum pin gives the worst-case minimum diametral clearance.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,29 mm",
+            "rationale": "3.25−2.96=0.29 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, formavvik, bevegelse og fysisk funksjon kan kreve kontroll",
+            "rationale": "Positive ideal clearance alone does not establish functional fit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://link.springer.com/article/10.1007/s00170-023-11536-5"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA round and princess-cut setting examples relate stone contour and mounting geometry. Measure the specific stone rather than assume a nominal size describes all dimensions.",
+          "Support, retention and clearance are course contact-map categories; GIA examples vary by setting geometry.",
+          "GIA explicitly illustrates a chipped princess-cut corner and warns that one benchmark does not cover every setting. CAD contact does not establish fracture resistance.",
+          "GIA benchmarks concern workmanship; record measured geometry and require appropriate actual inspection and competence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Omriss, høyde og relevante geometriske trekk",
+            "rationale": "Contour, height and geometrically relevant features are appropriate profile data.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Å skille støtte, fastholding og fri avstand",
+            "rationale": "Contact maps distinguish support, retention and clearance.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, fysisk utførelse og egnethet må kontrolleres",
+            "rationale": "Physical setting quality is not certified by a digital map.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-a-princess-cut-center-stone-in-a-platinum-mounting-with-v-prongs"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-a-princess-cut-center-stone-in-a-platinum-mounting-with-v-prongs"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Load path is the route by which force is transferred through components and joints; a free-body analysis must account for the relevant forces and reactions.",
+          "Illinois MechRef defines average normal stress as internal normal resultant over cross-sectional area. 12/3=4 N/mm²; 1 N/mm²=1 MPa by SI scaling.",
+          "Average axial stress does not determine local peaks, bending, fatigue or failure. LibreTexts axial-loading chapter discusses stress concentrations; strength needs further evidence.",
+          "The computed 4 MPa is not an allowable stress or tested load. Relevant material condition and load cases are required."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Hvordan belastning overføres gjennom deler og forbindelser",
+            "rationale": "Load path describes transfer of loads.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "4 MPa",
+            "rationale": "12/3=4 MPa.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, andre lasttilfeller og materialforhold må vurderes",
+            "rationale": "An axial average alone is not complete strength verification.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong"
+        ],
+        "supplementalSources": [
+          "https://mechref.engr.illinois.edu/sol/stress.html",
+          "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/05%3A_Axial_Loading"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "The swept region is the union of occupied geometries through a motion; OMPL distinguishes state checking from motion validation.",
+          "For a rigid point at perpendicular distance 4 mm from a fixed axis, 90°=π/2 rad, s=4π/2=2π≈6.283 mm.",
+          "Clear end states do not imply clear path. Intermediate samples may also miss a collision; resolution or continuous checking is needed for stronger claims. The five-angle task is exploratory, not exhaustive.",
+          "Digital motion uses assumed geometry and joint behavior; physical contact, wear and function need separate evidence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Rommet komponenten opptar gjennom bevegelsen",
+            "rationale": "Motion envelope is the space occupied across motion.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Omtrent 6,28 mm",
+            "rationale": "4×π/2≈6.28 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Konflikt kan oppstå selv når begge endestillinger er frie",
+            "rationale": "Clear endpoints can conceal an intermediate interference.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://ompl.kavrakilab.org/core/stateValidation.html",
+          "https://ompl.kavrakilab.org/classompl_1_1app_1_1FCLContinuousMotionValidator.html"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase214": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Changing a stone dimension can affect dependent interfaces and prior analyses; NASA requirements management discusses impact assessment and traceability as transferable engineering methods.",
+          "Link checks to component revisions; prior results can be invalidated when assumptions change.",
+          "Review affected direct and indirect dependencies; keep revision history. Geometric and physical evidence have distinct status.",
+          "The listed deviation fields and blocking unresolved critical functions are course-specific quality rules, consistent with traceable verification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Behov for ny kontroll av avhengige komponenter",
+            "rationale": "Changed stone size can require reassessing dependent parts.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Krav, observasjon, versjon og beslutning",
+            "rationale": "Record requirement, observation, version and decision.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Gyldigheten må vurderes på nytt",
+            "rationale": "Reassess validity rather than blindly reuse approval.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+        ],
+        "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-1",
