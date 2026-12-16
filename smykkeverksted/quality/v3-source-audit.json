@@ -7,9 +7,9 @@
     "chapters": 290,
     "uniqueUrls": 121,
     "referencePlacements": 580,
-    "openedAndScopeReviewed": 6,
-    "referencePlacementsCovered": 194,
-    "chaptersWithAtLeastOneReviewedSource": 163,
+    "openedAndScopeReviewed": 20,
+    "referencePlacementsCovered": 325,
+    "chaptersWithAtLeastOneReviewedSource": 210,
     "claimLevelReviewComplete": 0
   },
   "sources": [
@@ -327,7 +327,9 @@
         "ornaments-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "A history of jewellery",
+        "scope": "Historisk utvikling av smykker, materialer, stilarter og eksempler fra museumssamlingen. Ikke teknisk standard."
       },
       "claimLevelReview": "pending"
     },
@@ -353,7 +355,10 @@
         "ornaments-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "pending",
+        "attemptDate": "2026-12-16",
+        "accessIssue": "Arkiv-URL kunne ikke åpnes med nettverktøyet; ikke bekreftet som død lenke.",
+        "replacementCandidate": "https://www.gia.edu/gem-education/program-jewelry-design-technology"
       },
       "claimLevelReview": "pending"
     },
@@ -378,7 +383,9 @@
         "foundation-brand-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Blue Books",
+        "scope": "Bransjens standarder for nomenklatur og gradering av edelstener, perler, edelmetall og ansvarlig innkjøp. Oversiktssiden erstatter ikke kontroll av gjeldende fagbok og avsnitt."
       },
       "claimLevelReview": "pending"
     },
@@ -402,7 +409,9 @@
         "final-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Double Diamond",
+        "scope": "Utforsking, problemdefinisjon, utvikling og utprøving av løsninger. Metodemodell, ikke teknisk konstruksjonsstandard."
       },
       "claimLevelReview": "pending"
     },
@@ -424,7 +433,9 @@
         "composition-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Understanding Formal Analysis – Principles of Design",
+        "scope": "Balanse, vektlegging, bevegelse og øvrige komposisjonsprinsipper. Kunstpedagogisk kilde, ikke mekaniske kriterier."
       },
       "claimLevelReview": "pending"
     },
@@ -445,7 +456,9 @@
         "final-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Faktura (salgsdokumentasjon)",
+        "scope": "Norske fakturakrav, nummerering og dokumentasjonsopplysninger. Ved juridiske detaljpåstander må gjeldende forskrift kontrolleres."
       },
       "claimLevelReview": "pending"
     },
@@ -466,7 +479,9 @@
         "ornaments-2"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "A guide to metalworking techniques",
+        "scope": "Museumsfaglig oversikt over forming, sammenføyning og dekorasjon; samme artikkel som tidligere gjennomgått URL uten avsluttende skråstrek. Ikke verkstedets sikkerhetsstandard."
       },
       "claimLevelReview": "pending"
     },
@@ -486,7 +501,9 @@
         "foundation-photo-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "A guide to effective product photography for ecommerce",
+        "scope": "Lys, reflektorer, makro, vinkler og konsistent produktpresentasjon. Kommersiell veiledning, ikke dokumentasjon av gemmologisk kvalitet."
       },
       "claimLevelReview": "pending"
     },
@@ -506,7 +523,9 @@
         "foundation-lexicon-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "GemKids Glossary",
+        "scope": "Innføring i mineral-, edelstens- og smykkebegreper. Enkeltdefinisjoner må kontrolleres på undersidene; ikke avansert fagstandard."
       },
       "claimLevelReview": "pending"
     },
@@ -526,7 +545,9 @@
         "operations-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Krav til bilag",
+        "scope": "Korrekt og fullstendig norsk regnskapsdokumentasjon, tilknytning til virksomheten og kreditnota. Ikke generell avtalerett."
       },
       "claimLevelReview": "pending"
     },
@@ -546,7 +567,9 @@
         "calculation-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Kalkulasjon",
+        "scope": "Faste og variable kostnader, dekningsbidrag og prisberegning. Individuelle regneeksempler må avstemmes separat."
       },
       "claimLevelReview": "pending"
     },
@@ -566,7 +589,9 @@
         "foundation-photo-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Product photography: Tips & techniques",
+        "scope": "Produktbilder, diffus belysning, kamerainnstillinger og redigering. Ikke belegg for objektiv fargegradering."
       },
       "claimLevelReview": "pending"
     },
@@ -586,7 +611,9 @@
         "calculation-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Jewelry Design & Technology Program",
+        "scope": "Studieprogram med designprinsipper, CAD/CAM, prototyping og produksjon. Studieprogrambeskrivelse, ikke detaljert teknisk lærebok. Kandidat til erstatning for arkiv-URL."
       },
       "claimLevelReview": "pending"
     },
@@ -605,7 +632,9 @@
         "foundation-brand-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Varemerke",
+        "scope": "Norsk varemerkebeskyttelse av kjennetegn, registrering og varighet. Ikke det samme som designregistrering eller opphavsrett."
       },
       "claimLevelReview": "pending"
     },
@@ -624,7 +653,9 @@
         "foundation-sets-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Jewellery – Explore the Collections",
+        "scope": "Europeisk smykkehistorie, samlingsobjekter og historiske eksempler. Konkrete objektpåstander krever individuell katalogoppføring."
       },
       "claimLevelReview": "pending"
     },
