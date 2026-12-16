@@ -2495,12 +2495,27 @@
           "https://www.vam.ac.uk/articles/jewellery-designs"
         ],
         "supplementalSources": [
-          "https://ompl.kavrakilab.org/core/stateValidation.html",
+          "https://ompl.kavrakilab.org/stateValidation.html",
           "https://ompl.kavrakilab.org/classompl_1_1app_1_1FCLContinuousMotionValidator.html"
         ],
         "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 234,
+          "date": "2026-12-16",
+          "originalUrl": "https://ompl.kavrakilab.org/core/stateValidation.html",
+          "replacementUrl": "https://ompl.kavrakilab.org/stateValidation.html",
+          "reason": "CI HTTP 404; current official OMPL documentation opened and checked against state/motion validation claim. Original source provenance preserved here.",
+          "additionalObservation": {
+            "url": "https://ompl.kavrakilab.org/classompl_1_1app_1_1FCLContinuousMotionValidator.html",
+            "ciStatus": 404,
+            "webAccess": "Opened successfully via web retrieval; legacy OMPL.app class documentation explicitly describes continuous collision checking. Retained pending direct recheck.",
+            "alternateSource": "https://github.com/ompl/omplapp/blob/main/demos/SE3RigidBodyPlanning/CollisionCheckers.cpp"
+          }
+        }
+      ]
     },
     {
       "id": "construction-9",
