@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "f6820342095d39b4c77810d683aa6337ed8a6a70",
+  "productionCommit": "2b68ec97d9812805e9e3823f7b19b724433fa46e",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
-    "chaptersWithSourceOrTextCorrection": 27,
+    "chaptersWithSourceOrTextCorrection": 28,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 60,
-    "quizItemsFullyReviewed": 180,
+    "chaptersFullyClaimReviewed": 70,
+    "quizItemsFullyReviewed": 210,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 60,
-    "paragraphsReviewed": 240
+    "chaptersWithParagraphReview": 70,
+    "paragraphsReviewed": 280
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -1661,73 +1661,503 @@
     },
     {
       "id": "foundation-design-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Design Council separates understanding problem from developing alternatives; NASA distinguishes stakeholder needs from verifiable technical requirements, as general methodology.",
+          "Measured task time is observation; universal unsuitability does not follow from a single observed event.",
+          "NASA verifiability and GOV.UK task-based testing support operationalized requirements; example brief is pedagogical.",
+          "Alternative concepts and iterative small-scale tests are consistent with Framework for Innovation; sketches are hypotheses."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Behovet beskriver problemet, løsningen er et mulig svar",
+            "rationale": "Need describes problem, solution is one possible response.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Målt tid og beskrivelse av oppgaven",
+            "rationale": "Measured time and task description.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Med relevante brukstester og dokumenterte kriterier",
+            "rationale": "Relevant task-based testing with documented criteria.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+          "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Altinn confirms factual and environmental marketing claims require documentation; cultural reference care and user considerations are ethical course principles.",
+          "EU JRC life-cycle overview covers extraction, production, transport, use and end-of-life, including burden across stages.",
+          "UL repairability overview identifies access, connectors, spare parts and disassembly for electronics; used only as transferable design method, not jewelry standard or legal requirement.",
+          "Journal and separate hypotheses support traceability; environmental benefit requires a defined comparison and supporting data."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Flere faser fra råmaterialer til bruk og eventuell gjenvinning",
+            "rationale": "Multiple life-cycle stages.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Når tilgang, reservedeler og kompatibilitet ivaretas",
+            "rationale": "Access, parts and compatibility matter.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, relevant sammenligningsgrunnlag og data kreves",
+            "rationale": "Modularity alone cannot demonstrate a quantified environmental benefit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://rmis.jrc.ec.europa.eu/environmental-impacts-along-the-supply-chain-3dfccf",
+          "https://www.ul.com/insights/rating-product-repairability",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/kunde-og-forbrukerrettigheter/hvilke-regler-gjelder-nar-du-skal-markedsfore-varer-til-forbrukere/"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Design Council explicitly describes non-linear iteration and revised understanding.",
+          "Prototype hypothesis and controlled comparison are proposed test methods; GOV.UK describes designing tasks to answer questions.",
+          "24−18=6 seconds; 6/24=25%; hypothetical single trial not generalizable.",
+          "Document version, task and evidence; ambiguous results call for further investigation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Revisjon knyttet til observasjoner og mål",
+            "rationale": "Revision tied to evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "25 %",
+            "rationale": "25%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, representativitet og testforhold må vurderes",
+            "rationale": "One trial cannot establish universal usability.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.cooperhewitt.org/prototype/"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Framework for Innovation names Discover, Define, Develop, Deliver and divergent/convergent process.",
+          "Design Council explicitly states process is not linear and that new findings can return a project to the beginning.",
+          "Jewelry-specific example is a hypothetical application of the four phases.",
+          "Process diagram is not evidence of actual performance; NASA requires verifiable requirements."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Discover, Define, Develop, Deliver",
+            "rationale": "Discover, Define, Develop, Deliver.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Undersøke brukersituasjoner før problemet avgrenses",
+            "rationale": "Investigate users before defining problem.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Ja, prosessen kan være iterativ",
+            "rationale": "Iteration may revise problem definition.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/4-2-technical-requirements-definition/"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "GOV.UK interview and moderated testing guides distinguish interview data from observed task performance.",
+          "Open questioning and voluntary informed consent are methodological safeguards; Datatilsynet confirms data minimization; participation consent is not by itself a complete legal basis determination.",
+          "4/5=80% of the hypothetical sample; no population inference without sampling basis.",
+          "Report sample, conditions and limitations; use inclusive recruitment to cover relevant groups."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Selvrapport beskriver opplevd erfaring, observasjon registrerer hendelser",
+            "rationale": "Self-report and observed behavior provide different evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "80 % av dette utvalget foretrekker A",
+            "rationale": "80% of the sample.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumenter begrensningen og vurder videre undersøkelser",
+            "rationale": "Record missing group coverage and consider further research.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews",
+          "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+          "https://www.datatilsynet.no/rettigheter-og-plikter/personvernprinsippene/grunnleggende-personvernprinsipper/dataminimering/",
+          "https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research",
+          "https://www.gov.uk/service-manual/user-research/find-user-research-participants"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Public Design Atlas defines mood board as collection of images, colors and materials expressing intended character.",
+          "V&A collections FAQ distinguishes permitted uses and copyright restrictions; old object does not automatically grant unrestricted use of photograph.",
+          "V&A design drawings provide observable form and historical context; cultural attribution requires separate evidence.",
+          "Mood board supports visual direction rather than constituting final product; abstraction task is a course method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å undersøke og tydeliggjøre en visuell designretning",
+            "rationale": "Explore and clarify visual direction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Kilde og relevante bruksrettigheter",
+            "rationale": "Check source and applicable rights.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Ved å abstrahere prinsipper og dokumentere egne valg",
+            "rationale": "Abstract principles and document choices.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.cooperhewitt.org/channel/design-across-time/"
+        ],
+        "supplementalSources": [
+          "https://www.designatlas.org/en/practice/mood-board/",
+          "https://www.vam.ac.uk/info/explore-the-collections"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-6",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "University of Cambridge IfM defines morphological chart by product functions and alternative means.",
+          "3×2×4=24 given exactly one option from each category and all combinations permitted; wording clarified in production.",
+          "Cambridge describes systematic combinations; compatibility and physical feasibility remain separate.",
+          "Document alternative selection and unresolved assumptions; course method consistent with divergent exploration."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Å organisere alternative løsninger per funksjon",
+            "rationale": "Organize alternatives by function.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "24",
+            "rationale": "24.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, grensesnitt og funksjon må undersøkes",
+            "rationale": "Combinatorial possibility does not establish physical compatibility.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.ifm.eng.cam.ac.uk/research/dmg/tools-and-techniques/morphological-charts/"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "GIA curriculum covers CAD to engineering specifications; V&A distinguishes sketches and detailed presentation drawings.",
+          "24/2=12 mm at drawing scale 2:1; Autodesk distinguishes 1:1 model geometry from print scale and unit display.",
+          "McNeel STEP import documentation describes unit conversion and tolerances; reference dimensions and version verification are recommended.",
+          "Volume times relevant density estimates homogeneous material mass; actual mass depends on material and production. Digital geometry alone not product verification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Arbeidstegningen kommuniserer definerte geometriske krav",
+            "rationale": "Communicate defined geometry.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "12 mm",
+            "rationale": "12 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, materialer, prosess og kontroller må vurderes",
+            "rationale": "Physical process and verification remain necessary.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-5B6347C1-B458-4336-AB2A-C16AF161B755",
+          "https://docs.mcneel.com/rhino/9/help/en-us/fileio/step_stp_import_export.htm",
+          "https://www.nasa.gov/reference/5-3-product-verification/"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "UK government MCDA guidance supports common comparable value scores, explicit priorities and weighted aggregation; normalization means common meaningful scoring scale, not arbitrary scaling.",
+          "0.50×4+0.30×3+0.20×5=3.9; weights sum to one.",
+          "MCDA guidance explicitly examines ranking robustness under alternative weights and scores.",
+          "Critical noncompensatory requirements are the course's independent approval rule; weighted score does not demonstrate physical safety."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "De uttrykker prioriteringer som påvirker rangeringen",
+            "rationale": "Weights express priorities.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "3,9",
+            "rationale": "3.9.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Kravet må avklares separat før godkjenning",
+            "rationale": "Resolve critical requirement separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/government/publications/green-book-supplementary-guidance-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase207": {
+        "date": "2026-12-16",
+        "productionBlob": "fd69273d089bbf3ce3974b75f95608afb9219b05",
+        "paragraphReview": [
+          "Cooper Hewitt defines prototype as exploratory model; representation suited to research question is course method.",
+          "GOV.UK moderated testing supports carefully designed tasks; comparable conditions improve interpretation.",
+          "6/8=75%; hypothetical sample, not universal performance.",
+          "Document observations and limits; Design Council emphasizes testing and iteration rather than universal approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Spørsmålet som skal undersøkes",
+            "rationale": "The question being investigated.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "75 %",
+            "rationale": "75%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, testen har avgrenset omfang",
+            "rationale": "One task has limited scope.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.cooperhewitt.org/prototype/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+        ],
+        "limitations": "Internal text-level review. User examples hypothetical; general engineering and electronics sources are transferable methods, not jewelry standards. Double Diamond dedicated page returned a verification challenge; equivalent official Framework for Innovation page was readable.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-economy-1",
