@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "9161e804faf009e35953787eb5bd333ac7eaa61c",
+  "productionCommit": "f6820342095d39b4c77810d683aa6337ed8a6a70",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
-    "chaptersWithSourceOrTextCorrection": 21,
+    "chaptersWithSourceOrTextCorrection": 27,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 42,
-    "quizItemsFullyReviewed": 126,
+    "chaptersFullyClaimReviewed": 50,
+    "quizItemsFullyReviewed": 150,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 42,
-    "paragraphsReviewed": 168
+    "chaptersWithParagraphReview": 50,
+    "paragraphsReviewed": 200
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -3195,24 +3195,155 @@
     },
     {
       "id": "foundation-necklace-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Met 156165 identifies Schiaparelli sculptural collar; geometry and gravity are design considerations, not a measured comparison of necklaces.",
+          "Fall depends on support and contact; general mechanical reasoning, not quantified wear data.",
+          "40/200=0.20 under stipulated common projection.",
+          "Drawings and prototypes are design methods; actual comfort requires evaluation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Konstruksjon, tyngdekraft og kontakt med kroppen",
+            "rationale": "Construction, gravity and bodily contact influence the silhouette.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "0,20",
+            "rationale": "0.20.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kontakt, bevegelse og passform må undersøkes",
+            "rationale": "A drawing does not establish comfort.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.metmuseum.org/art/collection/search/156165"
+        ],
+        "supplementalSources": [
+          "https://jesk.or.kr/archive/detail/22",
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/",
+          "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-10",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Cooper Hewitt distinguishes model and prototype functions; fidelity should match the intended design question.",
+          "Criterion-based comparisons and observation logs are proposed learning methods, not validated universal scoring.",
+          "Unknown test outcomes must not be marked passed; documentation is a methodological requirement.",
+          "Portfolio records learning; not an accredited vocational or product certificate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å undersøke avgrensede designspørsmål",
+            "rationale": "Investigate bounded design questions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Definerte kriterier og dokumenterte observasjoner",
+            "rationale": "Explicit criteria and recorded observations.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Som uavklart",
+            "rationale": "Unexamined property remains unresolved.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/"
+        ],
+        "supplementalSources": [
+          "https://www.cooperhewitt.org/prototype/",
+          "https://jesk.or.kr/archive/detail/22"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-2",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Getty principles of emphasis and balance support visual hierarchy; V&A supplies jewelry drawing examples.",
+          "OpenStax establishes torque equilibrium; McGraw Hill suspended-object experiment supports stable center of gravity below a free support in uniform gravity.",
+          "Getty visual weight is distinct from physical mass; balance is a compositional judgment.",
+          "Prototype evaluation is an educational recommendation, not a physical test result."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Hvordan oppmerksomhet fordeles mellom elementer",
+            "rationale": "Hierarchy organizes visual attention.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Under opphengspunktet",
+            "rationale": "Below a freely suspended support in stable equilibrium.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, visuell og mekanisk balanse må vurderes separat",
+            "rationale": "Visual balance and mass distribution are distinct.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://accessphysiotherapy.mhmedical.com/content.aspx?bookid=446&jumpsectionID=41567144&sectionid=41564591",
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-3",
@@ -3310,38 +3441,249 @@
     },
     {
       "id": "foundation-necklace-4",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Ergonomics study of neck-worn devices supports attention to anatomical fit, handling and dynamic evaluation; not a jewelry-specific standard.",
+          "Study shows neck circumference alone is inadequate for its devices; Met describes a sculptural collar; not all bodies or constructions share one geometry.",
+          "Contact map is a screening aid; force and area data are necessary for average pressure, with actual distribution requiring more data.",
+          "Representative prototype evaluation is an educational recommendation; no comfort thresholds imported from the wearable-device study."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Låsens tilgjengelighet under faktisk bruk",
+            "rationale": "Clasp accessibility is a handling consideration.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Kroppsgeometri og bevegelsesbehov varierer",
+            "rationale": "Body geometry and movement requirements differ.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Planlagte områder for videre undersøkelse",
+            "rationale": "Map identifies areas for further investigation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/156165",
+          "https://jesk.or.kr/archive/detail/22"
+        ],
+        "supplementalSources": [
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-5",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Custom Jewel Smith identifies bail opening, width/height and chain end fittings; commercial practical guidance, not a normative tolerance.",
+          "4−3=1 mm, split equally gives 0.5 mm per side under centered model.",
+          "Closed bail requires checking the end that passes through; shape and thickness also matter.",
+          "Document dimensions and test concrete pairing; no universal clearance specified."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Kjedens endestykke eller lås",
+            "rationale": "Chain end or clasp may also have to pass through.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,5 mm",
+            "rationale": "0.5 mm per side.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, orientering, form og toleranser må kontrolleres",
+            "rationale": "One-dimensional clearance does not guarantee fit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://customjewelsmith.com/blog/will-your-pendant-fit-your-chain"
+        ],
+        "supplementalSources": [],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-6",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Getty defines visual balance through distribution of visual weight and discusses symmetry and asymmetry.",
+          "OpenStax torque vector and zero-net-torque conditions; 6×20=4×30=120 g·mm mass-length product; equal opposite moments given same g and perpendicular arms.",
+          "Rigid model does not capture flexible chain contact or movement.",
+          "Prototype and design alternatives are recommendations, not validation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Visuell tyngde påvirkes også av kontrast, form og plassering",
+            "rationale": "Visual weight includes visual factors beyond mass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "4 g",
+            "rationale": "4 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kontakt og bevegelse må undersøkes",
+            "rationale": "Flexible chain contact and motion require separate evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Met 848181 explicitly identifies detachable festoon within a five-piece parure; not evidence of every layered arrangement. History guide describes curved swags.",
+          "410+450+490=1350 mm; end fittings counted according to chosen measurement convention.",
+          "Equal differences in length need not produce equal visible spacing; geometry and contact affect shape.",
+          "View drawings and contact checks are design guidance, not wear approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Hengende buer mellom opphengspunkter",
+            "rationale": "Hanging arcs between supports.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1350 mm",
+            "rationale": "1350 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, fall og kroppskontakt kan endre avstanden",
+            "rationale": "Body contact and fall can change visible spacing.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/848181",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.ajewelleryhistory.com/jewellery/festoon-necklace/",
+          "https://jesk.or.kr/archive/detail/22"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-8",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase205": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Corning describes non-flexing horseshoe collar with hinged decorative cubes; example illustrates rigid base and moving parts, not a fully articulated collar.",
+          "180/6=30 degrees; angular partition is not a joint-travel specification.",
+          "Met 156165 describes sculptural collar; body contact is a separate design criterion.",
+          "Prototype and contact evaluation are recommendations; no universal fit guarantee."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Muligheten for relativ bevegelse mellom moduler",
+            "rationale": "Relative movement between modules.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "30 grader",
+            "rationale": "30 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, passform og bevegelse må kontrolleres",
+            "rationale": "Nominal angle does not establish comfort.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/156165",
+          "https://glasscollection.cmog.org/objects/20761/neck-collar-ensemble"
+        ],
+        "supplementalSources": [
+          "https://jesk.or.kr/archive/detail/22",
+          "https://www.cooperhewitt.org/exhibitions/models-prototypes-gallery/"
+        ],
+        "limitations": "Internal text-level review; no physical prototype, wear, pressure or joint-strength testing. Ergonomic research concerns neck-worn devices, and commercial guidance is not a standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-9",
@@ -3880,6 +4222,6 @@
       "quizReview": "pending"
     }
   ],
-  "openSourceIssue": "V&A Wire Works, 3 referanseplasseringer; ikke erstattet.",
+  "openSourceIssue": "V&A Wire Works could not be opened; original reference replaced in five occurrences, including all three V3 placements (phase 205). Historical source audit retained.",
   "limitations": "Ingen komplett påstandsgodkjenning eller full CI i denne økten."
 }
