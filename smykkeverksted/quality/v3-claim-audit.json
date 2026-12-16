@@ -9,83 +9,528 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 160,
-    "quizItemsFullyReviewed": 480,
+    "chaptersFullyClaimReviewed": 170,
+    "quizItemsFullyReviewed": 510,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 160,
-    "paragraphsReviewed": 640
+    "chaptersWithParagraphReview": 170,
+    "paragraphsReviewed": 680
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
     {
       "id": "atelier-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "BOM explosion and item dimensions support aggregating compatible demand; equal trade names need not establish identical material specification. Separate alloy and unit as course data rules.",
+          "4×2+3×3=17 g; released 12−4=8 g unreserved; 17−8=9 g uncovered, assuming same alloy and no other allocations.",
+          "Reserve addition depends on stated basis; ordered supply and quality-held physical inventory must not be counted as released stock. ERP systems may allow reservations on expected receipts, a different status from physical availability.",
+          "Order-level demand and pegging traceability support following a change back to affected materials."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Vareidentitet, spesifikasjon og enhet",
+            "rationale": "Match item identity, specification and unit.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "9 g",
+            "rationale": "17−(12−4)=9 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, mottak og kontroll må avklares",
+            "rationale": "Ordered supply is not automatically released physical stock.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/reserve-inventory-quantities",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-explosion-bom-version",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/trace-explosion",
+          "https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/supply-chain/warehousing/reservations-0-inventory-available"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "The dossier fields are course-specific; align reporting periods, scope and data definitions for meaningful comparisons.",
+          "8/40×100=20%. Compare using the same time category definition, denominator and suitably comparable order mix.",
+          "A before/after difference is not proof of causation. Changes in mix, material or scale may confound interpretation; ASQ recommends reviewing results and learning from tests.",
+          "Specify action, owner and measurement; ASQ PDCA and Design Council iteration support structured testing. Preserve history and distinguish simulation from observations; critical quality criteria remain separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Definerte perioder, enheter og målegrunnlag",
+            "rationale": "Use consistent periods, units and measurement definitions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "20 prosent",
+            "rationale": "8/40=20%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, alternative forklaringer må vurderes",
+            "rationale": "Improved metric alone does not identify the causal effect.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/pdca-cycle",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "BOMs describe component requirements and shared dependencies; pooling purchases may help coordination while common shortage exposes dependent models.",
+          "If all four models depend on an unavailable common lock, all may be affected, not necessarily every unit if existing released stock suffices. A replacement requires geometry, function and evidence review.",
+          "Dependency matrices are course planning tools consistent with demand tracing and impact assessment. Independent activities can continue if prerequisites and resources permit.",
+          "Separate confirmed from expected supply and record effects on scope, cost and delivery; estimates do not prove future outcomes."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "At flere modeller berøres av samme mangel",
+            "rationale": "Shared critical components expose several models to one shortage.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Geometri, funksjon og dokumentasjon",
+            "rationale": "Check geometry, function and documentation of replacement.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Hvilke modeller og aktiviteter som påvirkes av en komponent",
+            "rationale": "Matrix identifies affected models and activities.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-explosion-bom-version",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/trace-explosion",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Microsoft defines product variants as valid combinations of product dimensions; offered variants are a subset of all theoretical combinations.",
+          "3×2×2=12 combinations if independent; 12−4=8 offered variants if four distinct combinations excluded.",
+          "Shared components can reduce unique item identities conditional on genuine compatibility; variant-specific fit and setting requirements remain independent quality evidence.",
+          "Assortment size can affect inventory and resources, but more variants alone do not prove customer value; review demand and design criteria."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Variant er en designkombinasjon som kan fremstilles flere ganger",
+            "rationale": "Variant is a design combination, whereas unit is an individual produced instance.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "8",
+            "rationale": "12−4=8.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, relevante krav må fortsatt kontrolleres",
+            "rationale": "Common parts do not eliminate variant-specific functional checks.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-information",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-explosion-bom-version",
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Design Council supports testing and iteration; a conceptual collection shows design relationships, whereas physical pilot evidence may help investigate repeatability, not establish it from a single item.",
+          "Predeclared criteria and noncompensatory critical gates are course policy. GIA workmanship benchmarks provide specific actual-item criteria.",
+          "Investigate whether an unresolved fit requirement reflects a shared design rule or variant-specific issue; general change-impact traceability supports scoping.",
+          "Continuation, bounded revision and further review are course decision labels; digital evidence must not be recorded as physical approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Vurdering av pilotresultatene",
+            "rationale": "Define decision criteria before evaluating pilot results.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Om avviket også berører felles konstruksjonsregler",
+            "rationale": "Investigate whether common rules are affected.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kritiske krav trenger selvstendig avklaring",
+            "rationale": "Critical functional requirements need separate resolution.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation",
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Operations scheduling considers resource capacity, material and operation time; an unlimited-resource precedence schedule can be infeasible under finite capacity.",
+          "5+4=9 h demand, 7 h available, aggregate gap=2 h. This is a lower bound on displaced or additional capacity; indivisible operations may require more rescheduling.",
+          "Precedence and inspection dependencies can propagate scheduling changes. Record slack and decisions rather than assume independent tasks.",
+          "Active work, reserved capacity and elapsed throughput time are distinct planning measures; a commitment requires a feasible schedule and material status."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Tilgjengelig kapasitet og aktivitetenes plassering",
+            "rationale": "Resource leveling considers available capacity and activity placement.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "2",
+            "rationale": "5+4−7=2 h minimum aggregate gap.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Berørte avhengigheter og kontrollpunkter",
+            "rationale": "Review dependent activities and inspections.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/trace-explosion"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ASQ describes supplier evaluation against requirements and multiple criteria; weighted score is a course-defined comparative model, not a mandatory standard.",
+          "0.4×4+0.35×5+0.25×3=1.6+1.75+.75=4.10; weights sum to 1, and assume common score orientation and scale.",
+          "Separate unresolved critical material requirements from weighted scores; approving a supplier does not automatically qualify a particular replacement component.",
+          "Date and document inputs. Past performance is evidence for assessment, not a guarantee of future delivery."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Definerte kriterier og begrunnede vekter",
+            "rationale": "Defined criteria and justified weights.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "4,10",
+            "rationale": "4.10/5 on the given scale.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kravet må avklares separat",
+            "rationale": "High score cannot remove a critical unresolved material requirement.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/supplier-quality",
+          "https://asq.org/quality-resources/quality-glossary/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Physical stock, released stock, reservations and purchase orders are distinct states; ERP documentation distinguishes available physical from reserved and ordered quantities.",
+          "50−6=44 released, 44−18=26 available; 30−26=4 uncovered. Held and reserved sets are disjoint by statement.",
+          "Reservation changes uncommitted availability without physical removal; reserved issue must reduce physical stock and release corresponding reservation exactly once to avoid double subtraction.",
+          "GS1 supports event-based traceability; receipt, reservation, issue, release and return are course event types. Preserve audit history and reconcile exceptions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Disponibel beholdning",
+            "rationale": "Reservation reduces available uncommitted quantity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "26",
+            "rationale": "50−6−18=26.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Avstem fysisk beholdning og tilhørende reservasjon",
+            "rationale": "Reconcile physical issue and its corresponding reservation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/reserve-inventory-quantities",
+          "https://learn.microsoft.com/dynamics365/finance/general-ledger/inventory-posting-profiles",
+          "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-",
+          "https://learn.microsoft.com/en-us/troubleshoot/dynamics-365/supply-chain/warehousing/reservations-0-inventory-available"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ASQ defines first-pass yield as conformity without rework, retest or related diversion; later successful rework changes final/current acceptance but not the original first-pass count.",
+          "20/25=80%; (20+3)/25=92%, with 2/25 unresolved. The latter is the acceptance fraction at the reporting cutoff, not necessarily ultimate final yield while cases remain open.",
+          "90 min=1.5 h; 1.5×480=720 NOK illustrative labor cost. Other costs are separate unless included in the rate.",
+          "Use defect data in improvement cycles; maintaining critical requirements is course policy consistent with objective workmanship criteria."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "80 prosent",
+            "rationale": "20/25=80%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "720 kr",
+            "rationale": "1.5×480=720 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, historisk førstegangsmåling beholdes",
+            "rationale": "Rework does not retroactively change first-pass outcome.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/quality-glossary/",
+          "https://asq.org/quality-resources/pdca-cycle",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "atelier-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase217": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Order verification compares item/variant identifiers, quantity and required attributes; visually similar items may be different valid variants.",
+          "GS1 distinguishes events such as packing, shipping and receiving; picked and checked are additional course process statuses with their own evidence.",
+          "5/6 verified does not establish a complete six-unit shipment. A documented partial shipment is distinct from fulfillment of the entire order; record remaining quantity and communication.",
+          "Protection depends on actual surface and component vulnerabilities; no universal packaging design asserted. Preserve original event records and subsequent exceptions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Ordrelinje og identiteten til plukket vare",
+            "rationale": "Match order line to picked item identity and quantity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Forsendelsen er sendt, ikke nødvendigvis mottatt",
+            "rationale": "Shipped does not imply received.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Avklar restordre eller delleveranse og dokumenter omfang",
+            "rationale": "Document partial shipment/backorder and actual scope.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/pim/product-information",
+          "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved public source excerpts and explicit arithmetic. ERP and engineering sources are general methodological support, not mandatory jewelry standards. Chapter 8's final acceptance refers to the reporting cutoff while two units remain unresolved; no physical inventory audit, supplier qualification, workshop observation, legal compliance audit or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-1",
