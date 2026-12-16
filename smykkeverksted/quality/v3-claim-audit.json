@@ -9,8 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 20,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 0,
-    "quizItemsFullyReviewed": 0
+    "chaptersFullyClaimReviewed": 5,
+    "quizItemsFullyReviewed": 21,
+    "chaptersPartiallyClaimReviewed": 2,
+    "chaptersWithParagraphReview": 7,
+    "paragraphsReviewed": 28
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -499,7 +502,7 @@
     },
     {
       "id": "foundation-beads-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": {
         "checks": [
@@ -507,7 +510,46 @@
         ],
         "note": "Met-katalogene bekrefter glassperler og tråd/keramikk. Rutenett er pedagogisk modell."
       },
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "Met 754486 describes patterned glass-bead work; 789446 describes beadwork.",
+          "12×8=96; 96−16=80; no thread-length estimate follows.",
+          "Color substitution preserves count; staggered positions need a different geometric model.",
+          "Met confirms Wiener Werkstätte ca. 1920, glass beads/thread; Scott ca. 1990, glass beads/ceramic. Cultural attribution caution is a method recommendation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Planlagte komponentposisjoner og farger",
+            "rationale": "Grid models positions and colors, not strength or origin",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "80",
+            "rationale": "80 positions",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kontekst og dokumentasjon trengs",
+            "rationale": "Pattern alone cannot establish cultural origin.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/754486",
+          "https://www.metmuseum.org/art/collection/search/789446"
+        ],
+        "supplementalSources": [],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-1",
@@ -728,10 +770,49 @@
     },
     {
       "id": "foundation-chains-10",
-      "status": "pending",
+      "status": "partial",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "Met 64286 verifies Central Java gold chain, 8th–12th century; 778169 verifies 1978 Lalaounis piece and Minoan/Greek inspiration. Specific claim about ancient techniques not established by catalogue alone.",
+          "Design principle transfer is a pedagogical exercise.",
+          "Portfolio fields are documentation recommendations.",
+          "Digital portfolio not physical product certification; internal course scope."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Katalogkontekst og dokumenterte formtrekk",
+            "rationale": "Catalogue context and observable features",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Overfør et prinsipp og dokumenter egne endringer",
+            "rationale": "Transfer principle and document alterations",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Utvalgte læringsarbeider og kontrollgrunnlag",
+            "rationale": "Portfolio documents selected work, not official qualification or breaking load.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/778169",
+          "https://www.metmuseum.org/art/collection/search/64286"
+        ],
+        "supplementalSources": [],
+        "openIssue": "Replace or substantiate phrase 'antikke teknikker og motiver'; catalogue directly supports motifs/iconography, not ancient manufacturing processes."
+      }
     },
     {
       "id": "foundation-chains-2",
@@ -1302,10 +1383,53 @@
     },
     {
       "id": "foundation-gemology-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "USGS Minerals 101 supplies chemical/structural definition; GIA confirms corundum ruby/sapphire and beryl emerald/aquamarine.",
+          "GIA Emerald Description illustrates trade usage versus mineral identification.",
+          "Color alone insufficient; illustrative supplier scenario.",
+          "Separate classification, growth history and treatment; GIA disclosure and treatment pages support this distinction."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Rubin og safir",
+            "rationale": "Both ruby and sapphire are corundum",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Den oppgitte handelsbetegnelsen",
+            "rationale": "Trade name alone does not identify material",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Om de er naturlige eller laboratoriefremstilte",
+            "rationale": "Natural versus lab-grown requires separate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-gem-corundum",
+          "https://www.gia.edu/emerald-description"
+        ],
+        "supplementalSources": [
+          "https://www.usgs.gov/science/science-explorer/minerals/minerals-101",
+          "https://www.gia.edu/gem-treatment",
+          "https://www.gia.edu/gem-lab-disclosure"
+        ],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-4",
@@ -1379,7 +1503,7 @@
     },
     {
       "id": "foundation-lapidary-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": {
         "checks": [
@@ -1389,11 +1513,50 @@
         ],
         "note": "Farge og utbytte støttes av GIA. Tallene er konstruert eksempel."
       },
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "GIA documents color zoning and cutting orientation; trade-offs between weight, clarity and color.",
+          "Illustrative mass calculations 36%, 30%, difference 6 percentage points.",
+          "Design and setting dimensions are independent project constraints.",
+          "Journal fields and model limits are pedagogical recommendations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "36 %",
+            "rationale": "5.4/15 × 100 = 36",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "6 prosentpoeng",
+            "rationale": "36−30=6 percentage points, not relative percent",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Fargefordeling og funksjon kan være viktigere i prosjektet",
+            "rationale": "Color and fit can outweigh yield; lower weight does not guarantee higher value.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research/value-factors-design-cut-quality-colored-gemstone-value-factors",
+          "https://www.gia.edu/gia-news-research-some-factors-that-interact-to-affect-value"
+        ],
+        "supplementalSources": [],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": {
         "checks": [
@@ -1403,7 +1566,46 @@
         ],
         "note": "Formel, grensevinkel og fasiter støttes av OpenStax. Full optisk modell er eksplisitt avgrenset."
       },
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "OpenStax §1.4: n1>n2 and refraction at 90° defines critical incidence.",
+          "arcsin(1/1.5)=41.8103°; arcsin(1/2)=30°; function decreases for n>1.",
+          "Incident angle is measured from the local surface normal.",
+          "One-interface ray experiment explicitly limited; GIA describes complex faceting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den blir mindre",
+            "rationale": "Increasing n decreases arcsin(1/n)",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Totalrefleksjon",
+            "rationale": "35° exceeds 30° for n=2 to air",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Faktiske fasettorienteringer og flere lysbaner",
+            "rationale": "Multiple facet orientations and ray paths are necessary for whole-stone model.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-darkness-and-brightness",
+          "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection"
+        ],
+        "supplementalSources": [],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-6",
@@ -1526,7 +1728,7 @@
     },
     {
       "id": "foundation-necklace-3",
-      "status": "pending",
+      "status": "partial",
       "sourceCorrectionApplied": true,
       "selectedChecks": {
         "checks": [
@@ -1534,7 +1736,46 @@
         ],
         "note": "GemKids bekrefter variasjon i halskjedetyper; ingen standardiserte lengdeintervaller på siden."
       },
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "GemKids confirms multiple necklace styles and lengths but not the assertion about variation of commercial length intervals; seek more direct source.",
+          "500−420=80 mm; total path length and vertical position are different geometric quantities.",
+          "Layering and contact are design considerations, not measured fit claims.",
+          "Measurement convention and fit limitation are pedagogical recommendations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Handelsbetegnelser og intervaller kan variere",
+            "rationale": "Numerical dimension avoids dependence on style names; direct sourcing for varying commercial intervals remains open",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "80 mm",
+            "rationale": "500−420=80",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kropp og kjedefall påvirker plasseringen",
+            "rationale": "Neck geometry and chain shape affect vertical position.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/jewelry/necklaces",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [],
+        "openIssue": "Add direct source for commercial length categories and variation; no need to change arithmetic."
+      }
     },
     {
       "id": "foundation-necklace-4",
@@ -1573,10 +1814,49 @@
     },
     {
       "id": "foundation-necklace-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase200": {
+        "date": "2026-12-16",
+        "productionBlob": "ffb4f52a0f434319de011d0d52ab0d2e7d358d16",
+        "paragraphReview": [
+          "V&A historical survey supports status, adornment, materials and techniques; distinguish interpretation.",
+          "Met 742542 explicitly identifies hand-colored design etching, ca. 1820–50; not physical necklace.",
+          "Abstraction is a design exercise, not historical attribution.",
+          "Documentation guidance avoids unsupported provenance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Dokumenterte opplysninger og egen fortolkning",
+            "rationale": "Separate recorded facts from interpretation",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Ved å overføre et formprinsipp til en ny komposisjon",
+            "rationale": "Transfer a principle and document new composition",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, opprinnelse krever eget belegg",
+            "rationale": "Stylistic similarity does not prove origin.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.metmuseum.org/art/collection/search/742542"
+        ],
+        "supplementalSources": [],
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-1",
