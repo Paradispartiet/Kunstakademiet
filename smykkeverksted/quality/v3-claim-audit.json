@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 200,
-    "quizItemsFullyReviewed": 600,
+    "chaptersFullyClaimReviewed": 210,
+    "quizItemsFullyReviewed": 630,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 200,
-    "paragraphsReviewed": 800
+    "chaptersWithParagraphReview": 210,
+    "paragraphsReviewed": 840
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -3562,73 +3562,516 @@
     },
     {
       "id": "foundation-bench-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A dimensioned drawing specifies intended geometry and functions; GIA workmanship criteria include dimensions and metrics. An illustration alone need not specify manufacturing requirements.",
+          "5.00±0.10 mm gives inclusive lower and upper bounds 4.90 and 5.10 mm, for the stated symmetric dimensional tolerance.",
+          "Place required inspections before dependent operations or concealment. This is a proposed process-planning rule, not a guarantee of defect detection.",
+          "Drawing approval and physical acceptance are separate. Arbeidstilsynet supports risk assessment and task-appropriate training; exact obligations depend on work and equipment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Tillatt målvariasjon",
+            "rationale": "Tolerance specifies permitted dimensional variation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "4,90 mm",
+            "rationale": "5.00−0.10=4.90 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, produktet må kontrolleres",
+            "rationale": "A drawing does not prove actual product conformity.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.arbeidstilsynet.no/hms/risikovurdering/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Distinct passed/failed/not examined statuses are course evidence rules consistent with separating product and educational assessments.",
+          "GIA notes loose stone risks; critical unresolved retention cannot be offset by aesthetics under course quality gates.",
+          "Arbeidstilsynet risk assessment covers chemicals and equipment; documented safety training is required where risk and equipment rules warrant it. Theory alone cannot certify machine-use competence.",
+          "Document follow-up and unresolved issues; Udir's goldsmith curriculum is a distinct formal educational framework. Course completion is not a public credential or physical product approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ikke undersøkt",
+            "rationale": "Not examined.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Kritisk avvik må avklares før godkjenning",
+            "rationale": "Resolve critical issue before physical approval.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Resultater fra læringsaktiviteten",
+            "rationale": "Digital activity demonstrates only assessed learning outcomes.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.arbeidstilsynet.no/hms/risikovurdering/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/",
+          "https://www.udir.no/lk20/gul03-02/kompetansemaal-og-vurdering/kv630"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA benchmarks vary by function and construction; a moving joint requires assessment of relevant motion, while fixed joints have other criteria.",
+          "Visible gaps can be intentional or nonconforming depending on specification; polished appearance alone cannot establish internal joint integrity or mechanical function.",
+          "Distinguish appearance, measurements and function. Unperformed checks remain unresolved under course policy.",
+          "Document actual method and result; a rendering cannot serve as physical load or safety testing."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Planlagt funksjon og konstruksjon",
+            "rationale": "Evaluate against intended construction and function.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Mekanisk funksjon dersom den ikke er undersøkt",
+            "rationale": "Mechanical function remains unverified by polish alone.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Uavklart",
+            "rationale": "Record missing check as unresolved.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Fineness denotes precious-metal mass proportion in thousandths. Nominal 585 corresponds to assumed fraction 0.585; the stamp alone is not exact measured assay.",
+          "12×.585=7.02 g nominal gold; remaining 4.98 g other constituents under the model. Use only relevant alloy mass.",
+          "Separate stones, coatings and other components. Justervesenet oversees permitted fineness and responsibility marks; calculation alone does not prove compliance.",
+          "Document assumed mass, alloy, fineness and provenance. 12×.750=9 g nominal gold; actual assay may differ."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "7,02 g",
+            "rationale": "12×.585=7.02 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "9 g",
+            "rationale": "12×.750=9 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Faktisk finhet og samsvar med merkekrav",
+            "rationale": "Nominal calculation is not assay or marking verification.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.justervesenet.no/tilsyn/edelmetall/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.justervesenet.no/tilsyn/edelmetall/",
+          "https://snl.no/finhetsmerke",
+          "https://www.gia.edu/gems-gemology/summer-2025-lab-notes-gold-plated-gold"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Nominal dimensions and tolerance limits differ; subtraction of opposite extreme values gives bounds for the simplified scalar gap, assuming permissible extremes.",
+          "Nominal 4.00−3.70=.30; min 3.90−3.80=.10; max 4.10−3.60=.50 mm. Arithmetic verified independently.",
+          "Negative minimum indicates possible interference in the scalar model, not guaranteed interference in all assemblies. Reviewed textual algorithm; interactive runtime not executed.",
+          "Other dimensions, form deviations, alignment and motion can affect actual fit. Document measurement basis and check actual components."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "0,30 mm",
+            "rationale": "4.00−3.70=.30 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,10 mm",
+            "rationale": "3.90−3.80=.10 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Mulig dimensjonskonflikt som må undersøkes",
+            "rationale": "Negative minimum flags possible conflict, not guaranteed physical failure.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Plastic deformation is permanent after unloading to the extent of its plastic component. Cambridge explains strain hardening and generally reduced ductility after cold work; alloy and history matter.",
+          "(2.0−1.5)/2.0=.25=25% thickness reduction; no measured hardness implied.",
+          "Cambridge describes recovery/recrystallization during annealing; response varies with material and temperature/time. No universal cycle asserted.",
+          "Identify material condition, inspect dimensions and defects and obtain appropriate practical training. A digital calculation is not a safe forming limit."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Økt motstand mot videre plastisk deformasjon",
+            "rationale": "Cold work can increase resistance to plastic deformation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "25 %",
+            "rationale": "(2−1.5)/2=25%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, legering, tilstand og relevant måling er også nødvendige",
+            "rationale": "Reduction alone does not establish hardness.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.cambridge.org/core/books/abs/materials-for-engineers/annealing/27C1839F854622DD2AD1E8E942564158",
+          "https://www.doitpoms.ac.uk/tlplib/metal-forming-2/printall.php"
+        ],
+        "supplementalSources": [
+          "https://www.doitpoms.ac.uk/tlplib/metal-forming-2/intro.php",
+          "https://www.cambridge.org/core/books/abs/metal-forming/strain-hardening/52F82499593AB2EED715A4D9915189A0",
+          "https://www.cambridge.org/core/books/abs/materials-for-engineers/annealing/27C1839F854622DD2AD1E8E942564158",
+          "https://www.arbeidstilsynet.no/hms/risikovurdering/"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A load-bearing joint transfers forces between components; geometry, materials and service conditions determine relevant design checks. GIA workmanship benchmarks are application-specific.",
+          "Articulated chain links need relative-motion checks; rigid joints require their intended fixed geometry and function.",
+          "Thin sections, transitions and repeated contact are candidate review locations, not calculated failure loads. Actual strength or wear needs suitable evidence.",
+          "Document check method and assessor; no simulated score establishes actual lifetime or strength."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Overfører belastning mellom komponenter",
+            "rationale": "Mechanical connection transfers load.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Kontroll av relativ bevegelse",
+            "rationale": "Relative motion is relevant for articulated links.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Mulige områder for videre undersøkelse",
+            "rationale": "Digital map identifies candidate inspection locations.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA distinguishes hardness, toughness and stability; stone shape and actual condition matter to retention and protection.",
+          "Vulnerable corners may warrant protection; GIA princess-cut guidance notes that setting geometries differ and one benchmark may not fit all cases.",
+          "Loose stones and worn prongs are warning signs. Stop wearing and seek qualified inspection; no self-repair procedure claimed.",
+          "Record dimensions, setting type, contact observations and actual inspection. Unconfirmed retention is not physical approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Steinens form og tilstand",
+            "rationale": "Evaluate contact against stone shape and condition.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Stanse bruk og få den faglig undersøkt",
+            "rationale": "Stop wearing a loose-stone item and obtain professional examination.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, fysisk kontroll er nødvendig",
+            "rationale": "Drawing alone cannot verify retention.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gems-gemology/summer-1987-gemstone-durability-martin",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity"
+        ],
+        "supplementalSources": [
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-a-princess-cut-center-stone-in-a-platinum-mounting-with-v-prongs",
+          "https://www.gia.edu/diamond-care-cleaning?lang=en"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Intentional polished/matte/textured appearance is defined by design specification; GIA covers finishing and polishing workmanship.",
+          "Use comparable viewing conditions; specular reflection depends on geometry and lighting. Check transitions and unintended defects.",
+          "GIA documents gold plating over an alloy with different fineness. Surface coating does not establish bulk composition; contact wear may alter appearance.",
+          "Arbeidstilsynet requires assessment of workplace chemical exposure and suitable prevention/training. No chemical procedure or exposure certification in course."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Dokumentert designhensikt",
+            "rationale": "Documented design intent defines intended texture.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Under like observasjonsvilkår",
+            "rationale": "Use comparable observation conditions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, opplysningene skal holdes atskilt",
+            "rationale": "A coating cannot be represented as bulk alloy.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/gems-gemology/summer-2025-lab-notes-gold-plated-gold",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-bench-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase221": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Pre-intervention condition record is a course traceability method; GIA workmanship and durability guidance support inspecting relevant condition features.",
+          "Observed deformation does not identify cause uniquely; an image alone may omit material and loading history.",
+          "Compare repair, alteration and no intervention against intended function and preservation; scope is a decision to establish before actual work.",
+          "Document actual post-intervention checks, limitations and follow-up against agreed criteria; no actual item inspected."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Tilstanden før inngrep",
+            "rationale": "Record condition before work.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "At delen er bøyd under observasjonen",
+            "rationale": "Observation establishes bent condition, not unique cause.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Dokumentert kontroll mot avtalte kriterier",
+            "rationale": "Document checking against agreed criteria.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gems-gemology/summer-1987-gemstone-durability-martin",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity",
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of production snapshot against public web excerpts retrieved 2026-12-16 and independently derived arithmetic. No physical inspection, assay, machine or chemical procedure validation, full regulatory audit, interactive runtime testing or CI. GIA benchmarks are situation-specific; calculations are hypothetical.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-brand-1",
