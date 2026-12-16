@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 250,
-    "quizItemsFullyReviewed": 750,
+    "chaptersFullyClaimReviewed": 260,
+    "quizItemsFullyReviewed": 780,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 250,
-    "paragraphsReviewed": 1000
+    "chaptersWithParagraphReview": 260,
+    "paragraphsReviewed": 1040
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -8161,73 +8161,519 @@
     },
     {
       "id": "foundation-forming-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Recoverable elastic strain and permanent plastic strain can coexist; Cambridge and Mechanics of Sheet Metal Forming establish the distinction.",
+          "76−70=6 degrees of observed unloading angle change in the stipulated hypothetical sample; angle convention must remain consistent.",
+          "Work hardening raises flow stress; alloy, geometry and loading history matter. A final angle alone cannot resolve the stress distribution.",
+          "Reference geometry and inspection plan are course documentation rules; practical equipment training and defect checks remain separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Reversibel formendring innenfor elastisk område",
+            "rationale": "Elastisk deformasjon går tilbake ved avlastning. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "6 grader",
+            "rationale": "76 minus 70 er 6. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, geometri og materialtilstand påvirker resultatet",
+            "rationale": "Tilbakegang må vurderes for den konkrete situasjonen. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/",
+          "https://www.cambridge.org/core/books/abs/metal-forming/strain-hardening/B0720C849474A986B1BFB143720A4283",
+          "https://www.sciencedirect.com/book/monograph/9780750653008/mechanics-of-sheet-metal-forming",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Multiple viewing directions describe differing silhouettes; use of motion and light is a design interpretation.",
+          "Mass, skin contact, edge condition and use case need separate assessment; GIA workmanship criteria are situation-specific.",
+          "Portfolio scope is an internal documentation rule; record measured versus unresolved properties.",
+          "Digital theory assessment does not certify practical competence, actual quality or a trade qualification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Forståelse av silhuett og romlig geometri",
+            "rationale": "Ulike vinkler synliggjør forskjellige sider av formen. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder den fysiske kanten separat",
+            "rationale": "Fysisk bruksegnethet krever egen vurdering. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Teoretisk læringsresultat innenfor prøvens kriterier",
+            "rationale": "Prøvens dokumentasjon har et avgrenset omfang. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Plastic deformation of dense metals is approximately volume preserving; this does not imply constant local thickness.",
+          "V=200×1=200 mm³; V/A=200/250=0.8 mm for the idealized plate, treating area as representative mid-surface area.",
+          "Principal curvatures have equal sign on an ideal dome and opposite sign on a saddle; orientation convention reverses both signs together.",
+          "Mean thickness cannot identify a local minimum, crack or other defect; separate local measurements required."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Materialvolumet",
+            "rationale": "Modellen forutsetter omtrent bevart volum. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,8 mm",
+            "rationale": "Volum delt på areal gir tykkelse. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, lokale målinger er nødvendige",
+            "rationale": "Et gjennomsnitt kan skjule lokal variasjon. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.sciencedirect.com/book/monograph/9780750653008/mechanics-of-sheet-metal-forming"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Nominal uniaxial stress uses F/A0 and nominal length strain uses ΔL/L0; true stress uses current area. The chapter's introductory description is valid within its idealization.",
+          "(21−20)/20=0.05=5% using the same gauge length reference.",
+          "Strain hardening, ductility and fracture are distinct; a single nominal strain cannot establish a universal forming limit.",
+          "Record units and gauge length; theoretical exercise is not a workshop load specification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Lengdeendring relativt til opprinnelig lengde",
+            "rationale": "Tøyning er en relativ geometrisk endring. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "5 %",
+            "rationale": "Endringen 1 mm delt på 20 mm gir 5 %. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, flere materialdata og faglig vurdering kreves",
+            "rationale": "Materialets respons avhenger av flere forhold. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/",
+          "https://www.cambridge.org/core/books/abs/metal-forming/strain-hardening/B0720C849474A986B1BFB143720A4283",
+          "https://www.sciencedirect.com/book/monograph/9780750653008/mechanics-of-sheet-metal-forming",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin distinguishes hammer functions including planishing; V&A documents hammer forming and surface working.",
+          "Intended hammered texture versus unwanted marks is judged against the design brief; not an externally mandated finish.",
+          "A visually smooth surface does not specify the opposing surface or thickness; multiple defined measurements improve coverage.",
+          "Inspection plan is course-specific; workplace training must be appropriate to equipment and risk."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Jevning av form eller overflate",
+            "rationale": "Planering inngår i overflate- og formbearbeiding. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Planlagt finish og kontrollkriterier",
+            "rationale": "Designkravet gir referanse for vurderingen. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, tykkelsen må undersøkes separat",
+            "rationale": "Utseende og dimensjoner er ulike egenskaper. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/kinds-of-hammers/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/kinds-of-hammers/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Forming sheet into a hollow support can produce a dish or dome; a spherical cap is only one geometric model.",
+          "5/20=0.25 dimensionless; the ratio alone does not determine the radius of a general profile.",
+          "Equal diameter and height do not uniquely define a curve; a local thickness is not determined by exterior profile.",
+          "Profile and measurement plan are course methods; inspect actual condition separately."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Åpning og høyde",
+            "rationale": "Målene gir et geometrisk forhold. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,25",
+            "rationale": "5 delt på 20 er 0,25. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, lokal krumning kan variere",
+            "rationale": "Hovedmål alene bestemmer ikke hele profilen. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A describes raising as shaping sheet into three-dimensional forms; at equal exterior geometry a hollow shell contains less material than a solid.",
+          "4π/3×(10³−9³)=1135.162... mm³ (about 1135 mm³); concentric, uniform, fully closed spheres assumed.",
+          "Enclosed areas can restrict inspection; local point loading and shell geometry matter, not mass alone.",
+          "Record measured and unresolved sections separately; volume is not a strength or process qualification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Stort ytre volum med mindre materialmengde enn en massiv form",
+            "rationale": "Hulrom reduserer materialvolumet ved samme yttergeometri. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Forskjellen representerer det idealiserte metallskallet",
+            "rationale": "Metallskallet er volumet mellom de to kuleflatene. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Lokale tykkelser, overganger og fysisk tilstand",
+            "rationale": "Volum alene beskriver ikke lokal konstruksjonskvalitet. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A distinguishes reverse-side relief and front-side detail working; repoussé and chasing can be combined.",
+          "Hierarchical relief composition is a design-analysis convention; readability depends on viewing conditions and scale, not a universal aesthetic law.",
+          "0,1,2 mm are stipulated heights; they do not specify remaining thickness or reverse shape.",
+          "Front/back/profile observations and technique hypotheses must be distinguished; practical training remains separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Definering av konturer og detaljer",
+            "rationale": "Forsidebearbeiding kan tydeliggjøre relieffets detaljer. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Planlagt relieffgeometri",
+            "rationale": "Høyder beskriver overflatens form. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, flere observasjoner og dokumentasjon kreves",
+            "rationale": "Ulike metoder kan gi lignende synlige trekk. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Rolling changes thickness and length; width change can occur depending on geometry and process, unlike the ideal constant-width model.",
+          "(1.2−0.9)/1.2=0.25=25%; not a recommended pass reduction.",
+          "Texture and local thickness are distinct; record location and method rather than inferring uniformity from an average.",
+          "Risk assessment and appropriate equipment training remain separate; no physical machine settings established."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Opprinnelig tykkelse",
+            "rationale": "Reduksjonen beregnes relativt til startverdien. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "25 %",
+            "rationale": "Differansen 0,3 delt på 1,2 gir 0,25. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, tallet beskriver bare eksempelets dimensjonsendring",
+            "rationale": "Materiale og prosess krever selvstendig vurdering. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/",
+          "https://www.ganoksin.com/article/different-kinds-line-folds/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/metal-rolling-and-drawing/",
+          "https://www.ganoksin.com/article/different-kinds-line-folds/",
+          "https://www.sciencedirect.com/book/monograph/9780750653008/mechanics-of-sheet-metal-forming",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-forming-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase226": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Principal curvature products are positive for same-sign nonzero curvatures and negative for opposite signs; ideal dome and saddle illustrate these.",
+          "Ganoksin line-fold article documents fold-based three-dimensional form and texture; structural function depends on design.",
+          "Principal-direction sketches and reflection comparisons are a course exercise, not material measurements.",
+          "Geometric validity does not establish manufacturability, local thickness or defect-free forming."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Motsatt fortegn i hovedkrumningsretningene",
+            "rationale": "En sadelflate er et typisk eksempel. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "En kuppel",
+            "rationale": "Kuppelen krummer samme vei i begge hovedretninger. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, material og prosess må undersøkes",
+            "rationale": "Geometri alene dokumenterer ikke bearbeidbarhet. Alternative options do not answer the stated question.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.ganoksin.com/article/different-kinds-line-folds/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+          "https://www.ganoksin.com/article/different-kinds-line-folds/",
+          "https://www.sciencedirect.com/book/monograph/9780750653008/mechanics-of-sheet-metal-forming"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz options, using opened Ganoksin articles, indexed V&A, Cambridge, ScienceDirect, GIA and Arbeidstilsynet source excerpts and independently calculated geometry. Course design and documentation exercises are not external standards. No physical forming, alloy analysis, strength test, runtime test or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-1",
