@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 110,
-    "quizItemsFullyReviewed": 330,
+    "chaptersFullyClaimReviewed": 120,
+    "quizItemsFullyReviewed": 360,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 110,
-    "paragraphsReviewed": 440
+    "chaptersWithParagraphReview": 120,
+    "paragraphsReviewed": 480
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -6672,73 +6672,507 @@
     },
     {
       "id": "ornaments-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "For finite rotational order n, the minimal positive angle is 360/n; reflection is a separate symmetry property (Met and frieze study).",
+          "Four evenly spaced congruent motifs with corresponding radial orientations can give order four; alternating distinguishable colors or handedness can reduce symmetry.",
+          "ABAB gives half-turn invariance for equally spaced modules with compatible orientation; 90 degrees exchanges A and B.",
+          "Marking axes and orientation is a course method. Symmetry does not establish mass distribution or mechanical equilibrium."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Sammenfall ved rotasjon på 90 grader",
+            "rationale": "360/4=90 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "180 grader",
+            "rationale": "For evenly spaced ABAB, two steps =180 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, hele mønsterets egenskaper må undersøkes",
+            "rationale": "The entire labelled pattern determines its symmetry.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9620142/"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Parameterized dimensions and repetition are an internal design data model; GIA describes CAD-based jewellery development.",
+          "Separate stable motif and variant IDs is a proposed versioning convention, not a universal external requirement.",
+          "Portfolio fields are course assessment criteria; Design Council supports structured iterative design methods.",
+          "Digital representation does not certify a physical product; GIA describes manufacturing challenges as separate considerations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En definert variabel som kan styre en formvariant",
+            "rationale": "A parameter is a defined variable controlling a variant.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Tolv",
+            "rationale": "3×4=12 variants, assuming four per motif.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Bevar sporbar variantidentitet og dokumenter revisjonen",
+            "rationale": "Preserve variant traceability and document revisions.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met describes geometric units and repetition; material and void interval analysis is a design method.",
+          "240/600=0.4; 600-240=360 mm², assuming disjoint openings within the projected boundary.",
+          "Graph abstraction represents motifs as vertices and connections as edges; area alone cannot determine adjacency.",
+          "Counterexample: a connected pin-jointed quadrilateral can deform; connectivity does not establish rigidity or strength. GIA distinguishes CAD design and manufacturing constraints."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Åpninger og mellomrom i komposisjonen",
+            "rationale": "Negative space is the void or interval in the composition.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "40 prosent",
+            "rationale": "240/600 ×100=40%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, materiale og lokal geometri må vurderes",
+            "rationale": "Connectedness alone does not determine material strength.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.sciencedirect.com/science/article/pii/S0195669822001354"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Planar translation, rotation and reflection preserve length and angle; uniform positive dilation multiplies lengths by k and preserves angles.",
+          "Counterexample: starting at (0,0), translate by (1,0) then rotate 90 degrees about origin gives (0,1); opposite order gives (1,0).",
+          "1.5-1=0.5 and 1.5²=2.25 by two-dimensional scaling.",
+          "Record reference point and operation order; geometric idealization does not certify manufacturability."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Avstander og vinkler",
+            "rationale": "Rotation preserves distances and angles.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "2,25",
+            "rationale": "1.5²=2.25.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, resultatet kan avhenge av rekkefølgen",
+            "rationale": "Translation and rotation do not generally commute.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9620142/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Cambridge NRICH defines frieze analysis via smallest translation length; closed ring uses arc-length periodicity as analogous model.",
+          "60/12=5 mm; two distinct alternating equal modules give 10 mm nominal period.",
+          "An alternating closed cycle requires an even number of positions: odd count makes the first and last labels identical.",
+          "Reference curve and arc length are course requirements; a nondegenerate circular arc is longer than its chord."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Minste positive forskyvning som gjenskaper hele mønsteret",
+            "rationale": "Period is the smallest positive repeat displacement for the stated periodic pattern.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "5 mm",
+            "rationale": "60/12=5 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, en ubrutt veksling krever partall",
+            "rationale": "13 is odd; a closed AB alternation cannot remain uninterrupted.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://nrich.maths.org/articles/frieze-tree",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC9620142/"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Radial organization about a centre is a geometric definition; hierarchy by length/contrast is a design choice.",
+          "360/8=45 degrees; alternating distinct radii repeat every two steps, 90 degrees, for the stated regular layout.",
+          "Regular star stepping visits n/gcd(n,k) vertices per cycle; MathWorld distinguishes star polygons from compound figures.",
+          "Projected intersections need not represent physical joins; e.g. distinct z coordinates can project to the same point."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Organisering omkring et sentrum",
+            "rationale": "Radial composition uses a common centre.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "90 grader",
+            "rationale": "Two 45-degree steps preserve alternating radii.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, kontakt og høyde må avklares",
+            "rationale": "A crossing in a projection is not proof of a joint.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
+          "https://mathworld.wolfram.com/StarPolygon.html"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met describes regular tessellation by repeated polygon tiles; intentional voids can be treated as cells distinct from material.",
+          "Equilateral triangles: 6×60; squares: 4×90; regular hexagons: 3×120, all 360 degrees; standard planar tilings.",
+          "A finite boundary may intersect unit cells; curved surfaces may require geometric adaptation (e.g. sphere cannot be covered isometrically by a single plane).",
+          "Document unit cell and boundary; GIA distinguishes modelling from manufacturing challenges."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Flater dekker planet uten åpninger eller overlapp",
+            "rationale": "Ideal tiling covers without gaps or overlaps (except shared boundaries).",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Tre",
+            "rationale": "360/120=3.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, krumning og randbetingelser kan kreve tilpasning",
+            "rationale": "Curvature and boundary constraints may require adaptation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A Art Nouveau collections document organic contours and vegetal motifs; abstraction by selected features is a design method.",
+          "Binary model assumes each terminal branch produces exactly two new terminal branches: 1→2→4→8.",
+          "A binary construction is not a universal biological model; irregular growth is outside the exercise assumptions.",
+          "Document reference and rules; physical spacing and branch junctions require separate construction review."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utvelgelse og bearbeiding av formprinsipper",
+            "rationale": "Abstraction selects and transforms features.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Åtte",
+            "rationale": "2³=8 terminal endpoints.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, den er en avgrenset geometrisk modell",
+            "rationale": "The binary rule is a limited geometric abstraction.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/collections/art-nouveau",
+          "https://www.vam.ac.uk/articles/objects-of-beauty-art-nouveau-glass-and-jewellery",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Angular resolution literature supports reduced distinguishability with smaller angular detail at fixed viewing distance; actual visibility also depends on contrast and viewing conditions.",
+          "0.8×0.5=0.4 mm; uniform scaling applies equally to nominal openings.",
+          "Display magnification changes angular size, not the specified physical dimension.",
+          "GIA manufacturing context supports separate process assessment; no universal minimum dimension is asserted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Detaljenes faktiske lesbarhet",
+            "rationale": "Downscaling can reduce distinguishability of details.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,4 mm",
+            "rationale": "0.8×0.5=0.4 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, faktisk størrelse, prosess og materiale må vurderes",
+            "rationale": "Zoom is not physical manufacturing validation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.nature.com/articles/s41467-025-64679-2",
+          "https://eyewiki.aao.org/Visual_Acuity_Testing_in_Adults",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase212": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met geometric decoration and V&A jewellery history support comparison of motif and structure; resemblance alone does not establish a causal link.",
+          "Met catalogue examples provide object-specific date, culture and materials; distinguish catalogue statements from own visual observations.",
+          "Independent emergence is a possible alternative hypothesis; documented cultural exchange examples in Met Hellenistic essay show the need for contextual evidence.",
+          "Comparison journal and labeling a new interpretation as modern are course documentation rules, not authentication."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Observerbar visuell likhet",
+            "rationale": "Resemblance supports observation, not causation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Kilder, observerte formtrekk og usikkerhet",
+            "rationale": "Record sources, observations and uncertainty.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, den må beskrives som ny fortolkning",
+            "rationale": "New interpretation should not be misrepresented as an historical object.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
+          "https://www.metmuseum.org/essays/hellenistic-jewelry",
+          "https://www.metmuseum.org/art/collection/search/247589"
+        ],
+        "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-1",
