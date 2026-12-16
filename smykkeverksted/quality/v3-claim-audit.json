@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 190,
-    "quizItemsFullyReviewed": 570,
+    "chaptersFullyClaimReviewed": 200,
+    "quizItemsFullyReviewed": 600,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 190,
-    "paragraphsReviewed": 760
+    "chaptersWithParagraphReview": 200,
+    "paragraphsReviewed": 800
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -2554,73 +2554,518 @@
     },
     {
       "id": "final-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Design Council describes iterative design; GIA benchmarks address design and product engineering. Joint design/function/cost decision overview is a course method.",
+          "3×4=12 g; 12×1.15=13.8 g; 13.8×100=1380 NOK. Reserve is 15% of net, not a 15% process loss. Unit price is hypothetical.",
+          "Requirements change impact review supports updating affected geometry, quantity, costs and checks. Cost saving alone does not demonstrate strength or fit.",
+          "Retaining assumptions, alternatives and unresolved prerequisites is course traceability policy, not physical verification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Formidé, funksjon og materialøkonomi",
+            "rationale": "Coordinate form, function and material economics.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "13,8 g",
+            "rationale": "12×1.15=13.8 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder berørte konstruksjonskrav og kalkyle på nytt",
+            "rationale": "Reassess affected construction requirements and costs.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Portfolio, construction, planning, cost and simulation dossier is a course-defined evidence architecture. Align each evidence type with its assessed outcome/version.",
+          "The curriculum specifies distinct ordinary, V3 and final assessment tracks; this is an internal preservation requirement, not an external accreditation statement. No runtime exam isolation test was run.",
+          "Udir specifies a svenneprøve for Vg3 goldsmith training and holistic assessment of actual work. Mesterbrevnemnda specifies separate formal qualifications and practice pathways. Digital coursework cannot alone confer a public trade/master credential.",
+          "Preserve prior attempts and distinguish assessed theory, documented project deliverables, unresolved and practical requirements. No learner-specific certification has been issued."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Læringsmål, kriterium og relevant versjon",
+            "rationale": "Link outcome, criterion and version.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, de er separate vurderingsspor",
+            "rationale": "The curriculum defines separate assessment tracks; preserve their history.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Relevant praktisk vurdering",
+            "rationale": "Practical performance requires relevant practical assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/learning-outcomes/how-to/constructive-alignment",
+          "https://www.udir.no/lk20/gul03-02/vurderingsordning",
+          "https://www.udir.no/utdanningslopet/videregaende-opplaring/lage-vurdere-fag-svenneprover/",
+          "https://www.mesterbrev.no/bli-mester/sok-mesterbrev/"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "The integrated order/material/resource/payment scenario is a course model; identifiers and event reconciliation enable cross-system traceability. Altinn separates operating and liquidity budgets.",
+          "4000−2500=1500 NOK contribution under stipulated variable costs and comparable tax basis. 1000 NOK cash receipt is a different metric.",
+          "Delivery disruptions can affect dependent plan, customer information and payment timing; document actual versus proposed response separately.",
+          "Constructive alignment links evidence to learning outcomes. A completed simulation may evidence analytical outcomes within its assessed scope, not performed workshop craft."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Ordre, materialflyt, kapasitet og betaling",
+            "rationale": "Connect order, materials, capacity and payment.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1 500 kr",
+            "rationale": "4000−2500=1500 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Analytisk og teoretisk kompetanse innen det undersøkte omfanget",
+            "rationale": "Evidence concerns theoretical/analytical outcomes, not formal mastery or physical performance.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/learning-outcomes/how-to/constructive-alignment",
+          "https://www.udir.no/utdanningslopet/videregaende-opplaring/lage-vurdere-fag-svenneprover/"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Brief fields are prescribed by this course; Design Council supports defining problems and developing solutions.",
+          "Monash and Karolinska guidance align criteria, learning outcomes and assessment evidence; criteria should be set before evaluation.",
+          "Noncompensatory critical requirements are an explicit course design rule, not a universal grading regulation; a high aesthetic score does not demonstrate an unresolved function.",
+          "Record scope changes and impacted evidence, distinguish theoretical tasks from practical performance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Læringsmål, kriterier og relevante bevis",
+            "rationale": "Link outcomes, criteria and evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Før resultatene vurderes",
+            "rationale": "Define criteria before judging results.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kravet må vurderes separat",
+            "rationale": "Critical functional requirements are assessed separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/learning-outcomes/how-to/constructive-alignment",
+          "https://staff.ki.se/education-support/assessment-feedback-and-evaluation/assessment-criteria-and-rubrics"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Design Council describes iterative exploration and development. Portfolio attribution and distinction between own and reference materials are course documentation rules.",
+          "Use a common rubric for alternatives with comparable scope; record trade-offs and uncertainty. Different jewelry types may require different geometry and function.",
+          "A family can share recognizable form principles without identical dimensions; physical suitability remains separate from visual coherence.",
+          "Versioned alternatives document decisions. Final images alone do not evidence every process step."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utvikling, alternativer og beslutningsgrunnlag",
+            "rationale": "Show development, alternatives and rationale.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Et gjenkjennelig formprinsipp",
+            "rationale": "A recognizable design principle can be shared.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "De viser hvordan alternativer ble vurdert mot kriteriene",
+            "rationale": "Rejected alternatives document evaluation against criteria.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/learning-outcomes/how-to/constructive-alignment",
+          "https://staff.ki.se/education-support/assessment-feedback-and-evaluation/assessment-criteria-and-rubrics",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "NASA traceability methodology links requirements to evidence; GIA describes specific workmanship benchmarks. Interface identifiers are a course record convention.",
+          "3.15−3.04=0.11 mm ideal diametral gap at the stated limiting diameters. Concentric radial gap would be 0.055 mm; form deviations, movement and load are not evaluated.",
+          "Tie calculation to model revision and requirement. Absence of digital collision warnings is not evidence of physical load capacity or complete collision freedom.",
+          "Record unresolved issues and appropriate physical evidence requirements; do not equate model review with actual craft certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Geometri, funksjonskrav og relevant kontroll",
+            "rationale": "Link geometry, function and checks.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "0,11 mm",
+            "rationale": "3.15−3.04=0.11 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Fysisk styrke og faktisk funksjon",
+            "rationale": "No collision warning proves neither physical strength nor actual function.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "BOM defines required components; NASA supports consistent requirements baselines and traceability. Dossier contents are course-specific.",
+          "5×2×2=20 stones; +2 reserve=22 before approved inventory offsets.",
+          "Critical dependencies and inspection accessibility determine planned hold points. A hidden joint may need inspection before closure; exact process is task-specific.",
+          "Label estimates, measurements and unresolved data separately; planned work is not evidence of execution."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Modellversjon og definert produksjonsomfang",
+            "rationale": "Consistent model revision and production scope.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "22 steiner",
+            "rationale": "5×2×2+2=22.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Mens relevant tilgang fortsatt finnes",
+            "rationale": "Check while relevant access remains.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics-gp/distribution/glossary-manufacturing",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn distinguishes contribution costing, operating budgets and liquidity; keep scope, units and tax basis consistent.",
+          "1800−1050=750 NOK per unit; 9000/750=12 units at exact break-even under constant unit economics, all sold.",
+          "New variable cost=1200; contribution=600; 9000/600=15 units. Cash delay belongs in separate liquidity scenario.",
+          "Fictional inputs do not establish demand; preserve baseline and unknown cost status."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Variable kostnader, faste kostnader og betalingsstrømmer",
+            "rationale": "Separate variable/fixed costs and cash flow.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "15 enheter",
+            "rationale": "9000/(1800−1050−150)=15.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, etterspørsel krever eget grunnlag",
+            "rationale": "Break-even is required sales, not a demand guarantee.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Order-to-delivery event model and identifier rules are internal course design; inventory documentation distinguishes physical and reserved statuses.",
+          "18−5=13 available. Reserved issue: physical 18−2=16, reservation 5−2=3, available 16−3=13. Assumes all stock released, no other changes.",
+          "Reservation alone has no cash effect; invoice amount is not proof of receipt. Altinn supports separate liquidity planning.",
+          "Trace changes across affected records and label unperformed physical checks correctly; no simulated event constitutes physical evidence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Fysisk beholdning og tilhørende reservasjon",
+            "rationale": "Reconcile physical stock and corresponding reservation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "13",
+            "rationale": "16−3=13.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Uavklart eller ikke gjennomført",
+            "rationale": "Unperformed physical check remains open/not performed.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "final-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase220": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Assessment alignment connects documented decisions with relevant evidence; course oral/written defense includes brief, technical and economic rationale.",
+          "Separate observations, calculations, hypotheses and preferences; uncertainty cannot be transformed into causal evidence by assertion.",
+          "NASA requirements change management supports impact review and traceability. Design Council iteration supports responding to critique.",
+          "Document limitations, strengths and next checks. Reflective revision is an assessment aim, not proof of previously untested performance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Begrunnede valg og relevant dokumentasjon",
+            "rationale": "Reasoned decisions with relevant documentation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Som hypotese med behov for ytterligere undersøkelse",
+            "rationale": "Label uncertain causal explanation as hypothesis.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Begrunnet revisjon og relevant ny kontroll",
+            "rationale": "Revise with rationale and appropriate further checking.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/learning-outcomes/how-to/constructive-alignment",
+          "https://staff.ki.se/education-support/assessment-feedback-and-evaluation/assessment-criteria-and-rubrics",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "limitations": "Theoretical text review against public source excerpts retrieved 2026-12-16 and independent arithmetic. Course rubric and assessment tracks are internal pedagogical definitions; no runtime exam isolation test, learner assessment, physical verification, external accreditation or CI. Norwegian formal qualification requirements verified at general level against Udir and Mesterbrevnemnda.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-1",
