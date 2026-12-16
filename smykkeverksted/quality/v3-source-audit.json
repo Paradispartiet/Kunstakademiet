@@ -1,0 +1,2124 @@
+{
+  "schema": "smykkeverksted.v3.source-audit",
+  "version": 1,
+  "date": "2026-12-16",
+  "sourceCommit": "30c0538d1f64474d17a18e5d2dd1e5f5204e5b12",
+  "counts": {
+    "chapters": 290,
+    "uniqueUrls": 121,
+    "referencePlacements": 580,
+    "openedAndScopeReviewed": 6,
+    "referencePlacementsCovered": 194,
+    "chaptersWithAtLeastOneReviewedSource": 163,
+    "claimLevelReviewComplete": 0
+  },
+  "sources": [
+    {
+      "url": "https://www.vam.ac.uk/articles/jewellery-designs",
+      "labels": [
+        "V&A – smykkedesign"
+      ],
+      "chapters": [
+        "foundation-styles-6",
+        "foundation-styles-9",
+        "foundation-styles-10",
+        "foundation-necklace-1",
+        "foundation-necklace-2",
+        "foundation-necklace-3",
+        "foundation-necklace-5",
+        "foundation-sets-1",
+        "foundation-sets-3",
+        "foundation-sets-4",
+        "foundation-necklace-6",
+        "foundation-necklace-7",
+        "foundation-necklace-10",
+        "foundation-sets-10",
+        "foundation-design-5",
+        "foundation-design-7",
+        "foundation-school-1",
+        "foundation-school-2",
+        "foundation-school-3",
+        "foundation-school-5",
+        "foundation-school-7",
+        "foundation-school-8",
+        "foundation-school-9",
+        "foundation-school-10",
+        "foundation-lexicon-7",
+        "ornaments-1",
+        "ornaments-2",
+        "ornaments-3",
+        "ornaments-4",
+        "ornaments-5",
+        "ornaments-6",
+        "ornaments-7",
+        "ornaments-8",
+        "ornaments-9",
+        "composition-1",
+        "composition-2",
+        "composition-3",
+        "composition-4",
+        "composition-5",
+        "composition-6",
+        "composition-7",
+        "composition-8",
+        "composition-9",
+        "composition-10",
+        "construction-1",
+        "construction-2",
+        "construction-3",
+        "construction-4",
+        "construction-8"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Historiske designtegninger og designprosess. Ikke alene belegg for konstruksjonsberegninger.",
+        "title": "Jewellery designs"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – kvalitetskontroll",
+        "GIA – kvalitetskriterier",
+        "GIA – faglig kvalitetskontroll",
+        "GIA – design og kvalitetskontroll"
+      ],
+      "chapters": [
+        "foundation-gemology-4",
+        "foundation-gemology-5",
+        "foundation-bench-3",
+        "foundation-bench-4",
+        "foundation-bench-1",
+        "foundation-bench-2",
+        "foundation-bench-6",
+        "foundation-bench-8",
+        "foundation-engraving-9",
+        "foundation-engraving-10",
+        "foundation-filigree-7",
+        "foundation-foundationExams-6",
+        "foundation-foundationExams-7",
+        "foundation-foundationExams-8",
+        "construction-4",
+        "construction-7",
+        "construction-8",
+        "construction-9",
+        "production-5",
+        "production-7",
+        "production-10",
+        "atelier-1",
+        "atelier-2",
+        "atelier-4",
+        "atelier-5",
+        "atelier-6",
+        "atelier-8",
+        "business-5",
+        "business-6",
+        "business-9",
+        "operations-6",
+        "operations-8",
+        "final-1",
+        "final-2",
+        "final-5",
+        "final-6",
+        "final-9"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Kvalitetskriterier med hovedvekt på platinasmykker. Ikke generell validering av alle metaller og teknikker.",
+        "title": "Quality Assurance Benchmarks"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark-intro",
+      "labels": [
+        "GIA – kvalitetskriterier",
+        "GIA – faglig kvalitetskontroll",
+        "GIA – design og kvalitetskontroll"
+      ],
+      "chapters": [
+        "foundation-bench-1",
+        "foundation-bench-6",
+        "foundation-bench-9",
+        "foundation-bench-10",
+        "foundation-casting-2",
+        "foundation-forming-10",
+        "foundation-casting-9",
+        "foundation-casting-10",
+        "foundation-economy-10",
+        "foundation-foundationExams-1",
+        "foundation-foundationExams-4",
+        "foundation-foundationExams-5",
+        "foundation-foundationExams-6",
+        "foundation-foundationExams-7",
+        "foundation-foundationExams-8",
+        "foundation-foundationExams-10",
+        "construction-1",
+        "construction-2",
+        "construction-3",
+        "construction-5",
+        "construction-10",
+        "production-1",
+        "production-2",
+        "production-3",
+        "production-9",
+        "atelier-8",
+        "atelier-9",
+        "business-6",
+        "business-9",
+        "final-5",
+        "final-6",
+        "final-10"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Generell introduksjon til kvalitetskriterier, feilårsaker og kontrollbehov.",
+        "title": "What are the Quality Assurance Benchmarks (QABs)?"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+      "labels": [
+        "Altinn – budsjett",
+        "Altinn – kalkulasjon og budsjett",
+        "Altinn – økonomi og dokumentasjon"
+      ],
+      "chapters": [
+        "foundation-economy-8",
+        "foundation-economy-9",
+        "foundation-economy-10",
+        "calculation-8",
+        "calculation-9",
+        "calculation-10",
+        "atelier-1",
+        "atelier-2",
+        "atelier-3",
+        "atelier-5",
+        "atelier-6",
+        "atelier-7",
+        "atelier-10",
+        "business-1",
+        "business-2",
+        "business-4",
+        "business-10",
+        "operations-1",
+        "operations-2",
+        "operations-3",
+        "operations-4",
+        "operations-5",
+        "operations-7",
+        "operations-8",
+        "operations-10",
+        "final-1",
+        "final-2",
+        "final-7",
+        "final-8"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Drifts-, investerings- og likviditetsbudsjett. Ikke alene belegg for juridiske avtalevilkår.",
+        "title": "Budsjett i driftsfasen"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/metalworking-techniques",
+      "labels": [
+        "V&A – metallarbeid",
+        "V&A – metallteknikker"
+      ],
+      "chapters": [
+        "foundation-styles-3",
+        "foundation-enamel-1",
+        "foundation-enamel-5",
+        "foundation-enamel-6",
+        "foundation-enamel-7",
+        "foundation-enamel-8",
+        "foundation-engraving-1",
+        "foundation-engraving-2",
+        "foundation-engraving-3",
+        "foundation-engraving-4",
+        "foundation-engraving-5",
+        "foundation-filigree-1",
+        "foundation-filigree-2",
+        "foundation-filigree-3",
+        "foundation-filigree-5",
+        "foundation-engraving-6",
+        "foundation-engraving-7",
+        "foundation-engraving-8",
+        "foundation-engraving-9",
+        "foundation-engraving-10",
+        "foundation-forming-4",
+        "foundation-casting-4",
+        "foundation-forming-6",
+        "foundation-forming-7"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Museumskontekst og metallarbeidsteknikker; ikke verksteds- eller sikkerhetsgodkjenning.",
+        "title": "A guide to metalworking techniques"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+      "labels": [
+        "Design Council – Double Diamond",
+        "Design Council – designprosess",
+        "Design Council – Framework for Innovation"
+      ],
+      "chapters": [
+        "foundation-sets-2",
+        "foundation-sets-6",
+        "foundation-sets-8",
+        "foundation-sets-9",
+        "foundation-design-1",
+        "foundation-design-2",
+        "foundation-design-3",
+        "foundation-design-4",
+        "foundation-design-6",
+        "foundation-design-8",
+        "foundation-design-9",
+        "foundation-design-10",
+        "ornaments-10",
+        "construction-9",
+        "atelier-10",
+        "business-3",
+        "business-5",
+        "business-8",
+        "operations-7",
+        "final-3",
+        "final-4",
+        "final-9",
+        "final-10"
+      ],
+      "review": {
+        "status": "opened-and-scope-reviewed",
+        "scope": "Designmetodikk, Double Diamond og iterasjon. Ikke alene belegg for tekniske styrkekrav.",
+        "title": "Framework for Innovation"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+      "labels": [
+        "V&A – smykkenes historie"
+      ],
+      "chapters": [
+        "foundation-styles-1",
+        "foundation-styles-2",
+        "foundation-styles-3",
+        "foundation-styles-4",
+        "foundation-styles-5",
+        "foundation-styles-6",
+        "foundation-styles-7",
+        "foundation-necklace-9",
+        "foundation-necklace-10",
+        "foundation-school-1",
+        "foundation-school-3",
+        "foundation-school-5",
+        "foundation-school-9",
+        "ornaments-1",
+        "ornaments-5",
+        "ornaments-7",
+        "ornaments-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://archive.gia.edu/gem-education/program-jewelry-design-technology",
+      "labels": [
+        "GIA – Jewelry Design & Technology",
+        "GIA – design og teknologi"
+      ],
+      "chapters": [
+        "foundation-sets-2",
+        "foundation-sets-4",
+        "foundation-sets-5",
+        "foundation-sets-6",
+        "foundation-sets-7",
+        "foundation-sets-9",
+        "foundation-design-7",
+        "foundation-design-10",
+        "ornaments-3",
+        "ornaments-4",
+        "ornaments-6",
+        "ornaments-8",
+        "ornaments-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://cibjo.org/the-blue-books/",
+      "labels": [
+        "CIBJO – Blue Books"
+      ],
+      "chapters": [
+        "foundation-school-4",
+        "foundation-lexicon-1",
+        "foundation-lexicon-3",
+        "foundation-lexicon-4",
+        "foundation-lexicon-5",
+        "foundation-lexicon-6",
+        "foundation-lexicon-8",
+        "foundation-lexicon-9",
+        "foundation-lexicon-10",
+        "foundation-brand-1",
+        "foundation-brand-2",
+        "foundation-brand-6",
+        "foundation-brand-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "labels": [
+        "Design Council – Double Diamond",
+        "Design Council – designprosess"
+      ],
+      "chapters": [
+        "foundation-design-1",
+        "foundation-design-3",
+        "foundation-design-4",
+        "foundation-design-6",
+        "foundation-design-8",
+        "construction-10",
+        "atelier-3",
+        "atelier-4",
+        "business-3",
+        "final-3",
+        "final-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+      "labels": [
+        "Getty – form- og komposisjonsanalyse"
+      ],
+      "chapters": [
+        "composition-1",
+        "composition-2",
+        "composition-3",
+        "composition-4",
+        "composition-5",
+        "composition-6",
+        "composition-7",
+        "composition-8",
+        "composition-9",
+        "composition-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+      "labels": [
+        "Altinn – økonomi og dokumentasjon"
+      ],
+      "chapters": [
+        "atelier-9",
+        "business-1",
+        "business-2",
+        "business-4",
+        "business-7",
+        "business-8",
+        "business-10",
+        "operations-9",
+        "final-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/metalworking-techniques/",
+      "labels": [
+        "V&A – metallteknikker"
+      ],
+      "chapters": [
+        "foundation-school-2",
+        "foundation-lexicon-2",
+        "foundation-lexicon-4",
+        "foundation-school-6",
+        "foundation-school-7",
+        "foundation-school-8",
+        "foundation-school-10",
+        "foundation-lexicon-8",
+        "ornaments-2"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://business.adobe.com/blog/basics/guide-effective-product-photography",
+      "labels": [
+        "Adobe – produktpresentasjon"
+      ],
+      "chapters": [
+        "foundation-brand-9",
+        "foundation-photo-2",
+        "foundation-photo-4",
+        "foundation-photo-5",
+        "foundation-photo-7",
+        "foundation-photo-8",
+        "foundation-photo-9",
+        "foundation-photo-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://gemkids.gia.edu/resources/glossary",
+      "labels": [
+        "GIA – fagord"
+      ],
+      "chapters": [
+        "foundation-school-4",
+        "foundation-lexicon-1",
+        "foundation-lexicon-2",
+        "foundation-lexicon-3",
+        "foundation-school-6",
+        "foundation-lexicon-6",
+        "foundation-lexicon-7",
+        "foundation-lexicon-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag",
+      "labels": [
+        "Altinn – økonomi og dokumentasjon"
+      ],
+      "chapters": [
+        "atelier-7",
+        "business-7",
+        "operations-1",
+        "operations-2",
+        "operations-5",
+        "operations-6",
+        "operations-9",
+        "operations-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+      "labels": [
+        "Altinn – kalkulasjon og budsjett"
+      ],
+      "chapters": [
+        "calculation-1",
+        "calculation-2",
+        "calculation-3",
+        "calculation-5",
+        "calculation-6",
+        "calculation-8",
+        "calculation-9",
+        "calculation-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+      "labels": [
+        "Adobe – produktfotografi"
+      ],
+      "chapters": [
+        "foundation-photo-1",
+        "foundation-photo-2",
+        "foundation-photo-3",
+        "foundation-photo-4",
+        "foundation-photo-5",
+        "foundation-photo-6",
+        "foundation-photo-8",
+        "foundation-photo-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+      "labels": [
+        "GIA – design og kvalitetskontroll"
+      ],
+      "chapters": [
+        "production-3",
+        "production-4",
+        "production-6",
+        "production-7",
+        "calculation-1",
+        "calculation-2",
+        "calculation-3",
+        "calculation-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.patentstyret.no/varemerke/",
+      "labels": [
+        "Patentstyret – varemerker"
+      ],
+      "chapters": [
+        "foundation-brand-1",
+        "foundation-brand-3",
+        "foundation-brand-5",
+        "foundation-brand-7",
+        "foundation-brand-8",
+        "foundation-brand-9",
+        "foundation-brand-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/collections/jewellery",
+      "labels": [
+        "V&A – smykkesamlingen"
+      ],
+      "chapters": [
+        "foundation-styles-1",
+        "foundation-styles-2",
+        "foundation-styles-7",
+        "foundation-styles-10",
+        "foundation-sets-1",
+        "foundation-sets-3",
+        "foundation-sets-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks",
+      "labels": [
+        "Adobe – produktfotografi",
+        "Adobe – produktbilder"
+      ],
+      "chapters": [
+        "foundation-brand-8",
+        "foundation-photo-1",
+        "foundation-photo-3",
+        "foundation-photo-6",
+        "foundation-photo-7",
+        "foundation-photo-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://snl.no/filigran",
+      "labels": [
+        "Store norske leksikon – filigran"
+      ],
+      "chapters": [
+        "foundation-filigree-1",
+        "foundation-filigree-3",
+        "foundation-filigree-4",
+        "foundation-filigree-5",
+        "foundation-filigree-7",
+        "foundation-filigree-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/pricing-formula-jewelry-pieces/",
+      "labels": [
+        "Ganoksin – priskalkulasjon"
+      ],
+      "chapters": [
+        "foundation-economy-1",
+        "foundation-economy-2",
+        "foundation-economy-3",
+        "foundation-economy-4",
+        "foundation-economy-7",
+        "foundation-economy-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/shaping-non-ferrous-metals/",
+      "labels": [
+        "Ganoksin – metallforming",
+        "Ganoksin – forming av ikke-jernholdige metaller"
+      ],
+      "chapters": [
+        "foundation-forming-1",
+        "foundation-forming-2",
+        "foundation-forming-3",
+        "foundation-forming-5",
+        "foundation-forming-6",
+        "foundation-forming-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for",
+      "labels": [
+        "GIA – slipkvalitet for fargede steiner",
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – vurdering av slipkvalitet",
+        "GIA – vurdering av slip"
+      ],
+      "chapters": [
+        "foundation-lapidary-2",
+        "foundation-lapidary-3",
+        "foundation-lapidary-6",
+        "foundation-lapidary-8",
+        "foundation-lapidary-9",
+        "foundation-lapidary-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/pearl/buyers-guide",
+      "labels": [
+        "GIA – kjøpsveiledning"
+      ],
+      "chapters": [
+        "foundation-beads-1",
+        "foundation-beads-2",
+        "foundation-beads-5",
+        "foundation-beads-6",
+        "foundation-beads-7",
+        "foundation-beads-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/binding-variety/",
+      "labels": [
+        "Ganoksin – lenkefamilier"
+      ],
+      "chapters": [
+        "foundation-chains-1",
+        "foundation-chains-2",
+        "foundation-chains-3",
+        "foundation-chains-4",
+        "foundation-chains-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/",
+      "labels": [
+        "Ganoksin – lenkekvalitet"
+      ],
+      "chapters": [
+        "foundation-chains-2",
+        "foundation-chains-4",
+        "foundation-chains-5",
+        "foundation-chains-7",
+        "foundation-chains-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/production-jewelers-how-they-survive/",
+      "labels": [
+        "Ganoksin – produksjonsøkonomi",
+        "Ganoksin – produksjonsøkonomi og planlegging"
+      ],
+      "chapters": [
+        "foundation-economy-1",
+        "foundation-economy-4",
+        "production-4",
+        "production-8",
+        "calculation-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/project-management-jewelers/",
+      "labels": [
+        "Ganoksin – produksjonsøkonomi og planlegging"
+      ],
+      "chapters": [
+        "production-1",
+        "production-2",
+        "production-5",
+        "production-8",
+        "production-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.justervesenet.no/tilsyn/edelmetall/",
+      "labels": [
+        "Justervesenet – edelmetall"
+      ],
+      "chapters": [
+        "foundation-bench-3",
+        "foundation-economy-3",
+        "production-6",
+        "production-9",
+        "calculation-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+      "labels": [
+        "Udir – underveisvurdering"
+      ],
+      "chapters": [
+        "foundation-foundationExams-1",
+        "foundation-foundationExams-2",
+        "foundation-foundationExams-3",
+        "foundation-foundationExams-9",
+        "foundation-foundationExams-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://cibjo.org/dos-donts-guide/",
+      "labels": [
+        "CIBJO – terminologiveiledning"
+      ],
+      "chapters": [
+        "foundation-lexicon-5",
+        "foundation-lexicon-9",
+        "foundation-brand-2",
+        "foundation-brand-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.cooperhewitt.org/prototype/",
+      "labels": [
+        "Cooper Hewitt – prototyper"
+      ],
+      "chapters": [
+        "foundation-sets-7",
+        "foundation-sets-8",
+        "foundation-design-2",
+        "foundation-design-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/anticlastic-forming-techniques/",
+      "labels": [
+        "Ganoksin – antiklastisk forming"
+      ],
+      "chapters": [
+        "foundation-forming-2",
+        "foundation-forming-5",
+        "foundation-forming-9",
+        "foundation-forming-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/",
+      "labels": [
+        "Ganoksin – indirekte produksjonskostnader",
+        "Ganoksin – produksjonsøkonomi og planlegging"
+      ],
+      "chapters": [
+        "foundation-economy-5",
+        "foundation-economy-6",
+        "calculation-6",
+        "calculation-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions",
+      "labels": [
+        "GIA – slipformer og fasettmønstre",
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – sliptyper og fasettmønstre"
+      ],
+      "chapters": [
+        "foundation-lapidary-2",
+        "foundation-lapidary-3",
+        "foundation-lapidary-6",
+        "foundation-lapidary-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+      "labels": [
+        "The Met – direkte og indirekte støping"
+      ],
+      "chapters": [
+        "foundation-casting-1",
+        "foundation-casting-3",
+        "foundation-casting-4",
+        "foundation-casting-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.patentstyret.no/artikler/hva-er-forskjellen-mellom-domenenavn-foretaksnavn-og-varemerke",
+      "labels": [
+        "Patentstyret – ulike kjennetegn"
+      ],
+      "chapters": [
+        "foundation-brand-3",
+        "foundation-brand-4",
+        "foundation-brand-5",
+        "foundation-brand-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/arts-and-crafts-enamels",
+      "labels": [
+        "V&A – Arts and Crafts-emalje"
+      ],
+      "chapters": [
+        "foundation-enamel-1",
+        "foundation-enamel-2",
+        "foundation-enamel-3",
+        "foundation-enamel-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+      "labels": [
+        "V&A – guilloché-emalje",
+        "V&A – guilloché"
+      ],
+      "chapters": [
+        "foundation-enamel-4",
+        "foundation-engraving-6",
+        "foundation-engraving-7",
+        "foundation-engraving-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter/",
+      "labels": [
+        "Altinn – økonomi og dokumentasjon"
+      ],
+      "chapters": [
+        "operations-3",
+        "operations-4",
+        "final-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://info.tt02.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+      "labels": [
+        "Altinn – kalkulasjon"
+      ],
+      "chapters": [
+        "foundation-economy-6",
+        "foundation-economy-7",
+        "foundation-economy-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://snl.no/filigrans%C3%B8ljer",
+      "labels": [
+        "Store norske leksikon – filigransøljer"
+      ],
+      "chapters": [
+        "foundation-filigree-2",
+        "foundation-filigree-4",
+        "foundation-filigree-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/",
+      "labels": [
+        "Arbeidstilsynet – kjemikalier"
+      ],
+      "chapters": [
+        "foundation-lapidary-9",
+        "foundation-bench-8",
+        "foundation-bench-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+      "labels": [
+        "Ganoksin – innstøpingsmaterialer"
+      ],
+      "chapters": [
+        "foundation-casting-5",
+        "foundation-casting-6",
+        "foundation-casting-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+      "labels": [
+        "Ganoksin – støpeavvik"
+      ],
+      "chapters": [
+        "foundation-casting-2",
+        "foundation-casting-8",
+        "foundation-casting-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/metal-rolling-and-drawing/",
+      "labels": [
+        "Ganoksin – valsing og trekking"
+      ],
+      "chapters": [
+        "foundation-forming-1",
+        "foundation-forming-3",
+        "foundation-forming-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/the-enamel-material/",
+      "labels": [
+        "Ganoksin – emaljematerialet"
+      ],
+      "chapters": [
+        "foundation-enamel-2",
+        "foundation-enamel-3",
+        "foundation-enamel-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/FAQ/gia-faq-about-gemstones-how-to-care-for-pearls",
+      "labels": [
+        "GIA – vedlikehold av perler"
+      ],
+      "chapters": [
+        "foundation-beads-6",
+        "foundation-beads-7",
+        "foundation-beads-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gems-gemology/summer-1987-gemstone-durability-martin",
+      "labels": [
+        "GIA – steinens holdbarhet i smykker"
+      ],
+      "chapters": [
+        "foundation-gemology-10",
+        "foundation-bench-7",
+        "foundation-bench-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-colored-stone-darkness-and-brightness",
+      "labels": [
+        "GIA – lys og mørke i fargede steiner",
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – mørke og lyse partier"
+      ],
+      "chapters": [
+        "foundation-lapidary-1",
+        "foundation-lapidary-5",
+        "foundation-lapidary-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones",
+      "labels": [
+        "GIA – analyse av fargede edelsteiner",
+        "GIA – laboratorieanalyse av fargesteiner"
+      ],
+      "chapters": [
+        "foundation-gemology-2",
+        "foundation-gemology-6",
+        "foundation-gemology-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/pearl-quality-factor",
+      "labels": [
+        "GIA – kvalitetsfaktorer"
+      ],
+      "chapters": [
+        "foundation-beads-2",
+        "foundation-beads-4",
+        "foundation-beads-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – ringstørrelse",
+        "GIA – faglig kvalitetskontroll"
+      ],
+      "chapters": [
+        "foundation-bench-4",
+        "foundation-foundationExams-4",
+        "construction-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/156165",
+      "labels": [
+        "The Met – halskjedesamlingen",
+        "The Met – halskjede"
+      ],
+      "chapters": [
+        "foundation-necklace-1",
+        "foundation-necklace-4",
+        "foundation-necklace-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/",
+      "labels": [
+        "Udir – elevinvolvering"
+      ],
+      "chapters": [
+        "foundation-foundationExams-2",
+        "foundation-foundationExams-3",
+        "foundation-foundationExams-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/blog/museum-life/wire-works",
+      "labels": [
+        "V&A – wire works"
+      ],
+      "chapters": [
+        "foundation-necklace-2",
+        "foundation-necklace-4",
+        "foundation-necklace-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+      "labels": [
+        "GIA – edelsteners holdbarhet",
+        "GIA – edelsteins holdbarhet"
+      ],
+      "chapters": [
+        "foundation-gemology-1",
+        "foundation-gemology-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://snl.no/drakts%C3%B8lv",
+      "labels": [
+        "Store norske leksikon – draktsølv"
+      ],
+      "chapters": [
+        "foundation-filigree-8",
+        "foundation-filigree-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.cooperhewitt.org/channel/design-across-time/",
+      "labels": [
+        "Cooper Hewitt – designhistorie"
+      ],
+      "chapters": [
+        "foundation-sets-10",
+        "foundation-design-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/",
+      "labels": [
+        "Ganoksin – sprekker i smykkeproduksjon"
+      ],
+      "chapters": [
+        "foundation-casting-8",
+        "foundation-casting-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/create-basic-link-chain/",
+      "labels": [
+        "Ganoksin – grunnleggende lenker"
+      ],
+      "chapters": [
+        "foundation-chains-5",
+        "foundation-chains-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/curb-cable-chains-project/",
+      "labels": [
+        "Ganoksin – anker- og panserkjeder"
+      ],
+      "chapters": [
+        "foundation-chains-1",
+        "foundation-chains-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/different-kinds-line-folds/",
+      "labels": [
+        "Ganoksin – foldforming"
+      ],
+      "chapters": [
+        "foundation-forming-8",
+        "foundation-forming-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/",
+      "labels": [
+        "Ganoksin – voksmodellens avvik"
+      ],
+      "chapters": [
+        "foundation-casting-1",
+        "foundation-casting-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/jewelers-repair-pricing-strategies/",
+      "labels": [
+        "Ganoksin – reparasjonsprising"
+      ],
+      "chapters": [
+        "foundation-economy-2",
+        "foundation-economy-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/sprue-system-design/",
+      "labels": [
+        "Ganoksin – støpesystem"
+      ],
+      "chapters": [
+        "foundation-casting-6",
+        "foundation-casting-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/tackling-chain-finding-repair/",
+      "labels": [
+        "Ganoksin – reparasjon av kjeder"
+      ],
+      "chapters": [
+        "foundation-chains-7",
+        "foundation-chains-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gem-lab-disclosure",
+      "labels": [
+        "GIA – opplysninger ved innsending til laboratorium"
+      ],
+      "chapters": [
+        "foundation-gemology-8",
+        "foundation-gemology-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gem-lab-how-gia-identifies-classifies-pearls",
+      "labels": [
+        "GIA – perleidentifikasjon"
+      ],
+      "chapters": [
+        "foundation-beads-3",
+        "foundation-beads-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gem-treatment",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – behandling av edelsteiner"
+      ],
+      "chapters": [
+        "foundation-gemology-5",
+        "foundation-gemology-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gems-gemology/fall-2014-introduction-pleochroism-faceted-gems",
+      "labels": [
+        "GIA – pleokroisme i fasettslipte steiner"
+      ],
+      "chapters": [
+        "foundation-gemology-6",
+        "foundation-gemology-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-gem-corundum",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering"
+      ],
+      "chapters": [
+        "foundation-gemology-3",
+        "foundation-gemology-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-some-factors-that-interact-to-affect-value",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering",
+        "GIA – samvirkende verdifaktorer"
+      ],
+      "chapters": [
+        "foundation-lapidary-4",
+        "foundation-lapidary-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-tips-caring-jewelry",
+      "labels": [
+        "GIA – vedlikehold av smykker"
+      ],
+      "chapters": [
+        "foundation-beads-8",
+        "foundation-beads-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research-value-factors-design-cut-quality-colored-gemstone-value-factors",
+      "labels": [
+        "GIA – gemmologi og kvalitetsvurdering"
+      ],
+      "chapters": [
+        "foundation-lapidary-4",
+        "foundation-lapidary-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity",
+      "labels": [
+        "GIA – undersøkelse av håndverkskvalitet"
+      ],
+      "chapters": [
+        "foundation-bench-2",
+        "foundation-bench-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/pearl",
+      "labels": [
+        "GIA – perler"
+      ],
+      "chapters": [
+        "foundation-beads-1",
+        "foundation-beads-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong",
+      "labels": [
+        "GIA – faglig kvalitetskontroll"
+      ],
+      "chapters": [
+        "construction-6",
+        "construction-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/257569",
+      "labels": [
+        "The Met – hellenistisk armbånd"
+      ],
+      "chapters": [
+        "foundation-filigree-6",
+        "foundation-filigree-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/483898",
+      "labels": [
+        "The Met – halskjedesamlingen",
+        "The Met – halskjede"
+      ],
+      "chapters": [
+        "foundation-necklace-5",
+        "foundation-necklace-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/es/essays/the-printed-image-in-the-west-engraving",
+      "labels": [
+        "The Met – graveringens historie"
+      ],
+      "chapters": [
+        "foundation-engraving-1",
+        "foundation-engraving-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/how-was-it-made-champlev%C3%A9-enamelling",
+      "labels": [
+        "V&A – champlevé"
+      ],
+      "chapters": [
+        "foundation-styles-5",
+        "foundation-enamel-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/what-is-print",
+      "labels": [
+        "V&A – trykkteknikker"
+      ],
+      "chapters": [
+        "foundation-engraving-2",
+        "foundation-engraving-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://my.gia.edu/gems-gemology/winter-2024-infrared-spectroscopy",
+      "labels": [
+        "GIA – infrarød spektroskopi"
+      ],
+      "chapters": [
+        "foundation-gemology-2"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://origin.prod.gemkids.gia.edu/jewelry/necklaces",
+      "labels": [
+        "GIA – halskjeder"
+      ],
+      "chapters": [
+        "foundation-necklace-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://pubs.usgs.gov/gip/gemstones/mineral.html",
+      "labels": [
+        "USGS – mineralgrupper"
+      ],
+      "chapters": [
+        "foundation-gemology-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.cambridge.org/core/books/abs/materials-for-engineers/annealing/27C1839F854622DD2AD1E8E942564158",
+      "labels": [
+        "Cambridge University Press – gløding"
+      ],
+      "chapters": [
+        "foundation-bench-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.doitpoms.ac.uk/tlplib/metal-forming-2/printall.php",
+      "labels": [
+        "DoITPoMS – plastisk forming av metall"
+      ],
+      "chapters": [
+        "foundation-bench-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/box-clasp-fabrication/",
+      "labels": [
+        "Ganoksin – bokslås"
+      ],
+      "chapters": [
+        "foundation-chains-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/enameling-applications-and-preparation/",
+      "labels": [
+        "Ganoksin – emaljeteknikker"
+      ],
+      "chapters": [
+        "foundation-enamel-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/kinds-of-hammers/",
+      "labels": [
+        "Ganoksin – hammertyper"
+      ],
+      "chapters": [
+        "foundation-forming-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/maximizing-refining-returns/",
+      "labels": [
+        "Ganoksin – produksjonsøkonomi og planlegging"
+      ],
+      "chapters": [
+        "calculation-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/special-repair-work/",
+      "labels": [
+        "Ganoksin – reparasjonsarbeid"
+      ],
+      "chapters": [
+        "foundation-chains-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.ganoksin.com/article/steps-graver-preparation/",
+      "labels": [
+        "Ganoksin – stikkel og verktøy"
+      ],
+      "chapters": [
+        "foundation-engraving-3"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gems-gemology-summary-guide-to-phenomenal-gems",
+      "labels": [
+        "GIA – optiske fenomener"
+      ],
+      "chapters": [
+        "foundation-gemology-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gems-gemology/optimizing-face-up-appearance-in-colored-gemstone-faceting",
+      "labels": [
+        "GIA – optimering av fasettslip"
+      ],
+      "chapters": [
+        "foundation-lapidary-1"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research/how-protect-diamond-chipping",
+      "labels": [
+        "GIA – forebygging av avskalling"
+      ],
+      "chapters": [
+        "foundation-gemology-1"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/gia-news-research/optical-effects-phenomenal-cabochons",
+      "labels": [
+        "GIA – optiske effekter i cabochoner"
+      ],
+      "chapters": [
+        "foundation-lapidary-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark/prefinish-platinum",
+      "labels": [
+        "GIA – overflatekontroll"
+      ],
+      "chapters": [
+        "foundation-foundationExams-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.gia.edu/quality-assurance-benchmark/setting-a-princess-cut-center-stone-in-a-platinum-mounting-with-v-prongs",
+      "labels": [
+        "GIA – faglig kvalitetskontroll"
+      ],
+      "chapters": [
+        "construction-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/453187",
+      "labels": [
+        "The Met – filigranring"
+      ],
+      "chapters": [
+        "foundation-filigree-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/459203",
+      "labels": [
+        "The Met – basse-taille-anheng"
+      ],
+      "chapters": [
+        "foundation-enamel-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/64286",
+      "labels": [
+        "The Met – historisk kjede"
+      ],
+      "chapters": [
+        "foundation-chains-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/702563",
+      "labels": [
+        "The Met – plique-à-jour-brosje"
+      ],
+      "chapters": [
+        "foundation-enamel-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/742542",
+      "labels": [
+        "The Met – historisk halskjede"
+      ],
+      "chapters": [
+        "foundation-necklace-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/754486",
+      "labels": [
+        "The Met – perlekunst"
+      ],
+      "chapters": [
+        "foundation-beads-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/778169",
+      "labels": [
+        "The Met – historisk kjede"
+      ],
+      "chapters": [
+        "foundation-chains-10"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/789446",
+      "labels": [
+        "The Met – perlekunst"
+      ],
+      "chapters": [
+        "foundation-beads-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/848181",
+      "labels": [
+        "The Met – halskjede"
+      ],
+      "chapters": [
+        "foundation-necklace-7"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/es/essays/fatimid-jewelry",
+      "labels": [
+        "The Met – fatimidisk smykkekunst"
+      ],
+      "chapters": [
+        "foundation-filigree-6"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/hellenistic-jewelry",
+      "labels": [
+        "The Met – hellenistisk smykkekunst"
+      ],
+      "chapters": [
+        "foundation-styles-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/images-of-antiquity-in-limoges-enamels-in-the-french-renaissance",
+      "labels": [
+        "The Met – Limoges-emaljer"
+      ],
+      "chapters": [
+        "foundation-enamel-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.patentstyret.no/varemerke/slik-sjekker-du-like-eller-lignende-varemerker",
+      "labels": [
+        "Patentstyret – søk etter lignende varemerker"
+      ],
+      "chapters": [
+        "foundation-brand-4"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/an-introduction-to-art-deco",
+      "labels": [
+        "V&A – Art Deco"
+      ],
+      "chapters": [
+        "foundation-styles-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/how-arts-and-crafts-influenced-fashion",
+      "labels": [
+        "V&A – Arts and Crafts"
+      ],
+      "chapters": [
+        "foundation-styles-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/huguenot-enamellers",
+      "labels": [
+        "V&A – hugenottiske emaljekunstnere"
+      ],
+      "chapters": [
+        "foundation-enamel-9"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/objects-of-beauty-art-nouveau-glass-and-jewellery",
+      "labels": [
+        "V&A – Art Nouveau"
+      ],
+      "chapters": [
+        "foundation-styles-8"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    },
+    {
+      "url": "https://www.vam.ac.uk/articles/traditional-indian-jewellery-making",
+      "labels": [
+        "V&A – indisk smykkekunst"
+      ],
+      "chapters": [
+        "foundation-enamel-5"
+      ],
+      "review": {
+        "status": "pending"
+      },
+      "claimLevelReview": "pending"
+    }
+  ],
+  "overlapReview": [
+    {
+      "ids": [
+        "foundation-filigree-7",
+        "foundation-chains-7"
+      ],
+      "assessment": "Samme kontrollprinsipp i to tekniske fag. Behold faglig repetisjon, vurder kontekstspesifikk formulering ved neste revisjon."
+    },
+    {
+      "ids": [
+        "foundation-engraving-10",
+        "foundation-chains-10"
+      ],
+      "assessment": "Samme avgrensning av digital portefølje, men ulike håndverksfag. Behold prinsippet."
+    },
+    {
+      "ids": [
+        "ornaments-2",
+        "composition-2"
+      ],
+      "assessment": "Samme definisjon av negativt rom, forskjellige anvendelsesoppgaver. Behold repetisjon."
+    },
+    {
+      "ids": [
+        "business-2",
+        "final-2"
+      ],
+      "assessment": "Identisk spørsmålsstamme, forskjellige tall og korrekte fasiter 1800 og 1500 kroner. Ikke faglig dublett. Vurder å inkludere tallene i spørsmålsteksten."
+    }
+  ]
+}
