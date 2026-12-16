@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 90,
-    "quizItemsFullyReviewed": 270,
+    "chaptersFullyClaimReviewed": 100,
+    "quizItemsFullyReviewed": 300,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 90,
-    "paragraphsReviewed": 360
+    "chaptersWithParagraphReview": 100,
+    "paragraphsReviewed": 400
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -5027,73 +5027,510 @@
     },
     {
       "id": "foundation-photo-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA and Society of Photographers describe reflection of surrounding illumination in polished jewelry.",
+          "GIA diffused lighting supports softer shadows; broader apparent sources produce broader specular images on appropriately curved surfaces; not a guarantee for all geometries.",
+          "Society of Photographers documents dark-card edge definition against white backgrounds.",
+          "Record conditions and vary one factor for controlled comparison; course method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Metallet reflekterer omgivelsene",
+            "rationale": "Metal reflects surrounding light.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Mykere skygger og bredere refleksjoner",
+            "rationale": "May soften shadows and broaden reflections.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "For å gjøre sammenligningen mer etterprøvbar",
+            "rationale": "Isolate the changed variable.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gia-news-research-six-tips-best-gem-photos",
+          "https://thesocieties.net/blog/2023/10/03/how-to-photograph-shiny-and-reflective-objects/",
+          "https://thesocieties.net/blog/2022/08/29/how-to-photograph-white-objects-on-a-white-background"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe distinguishes hero, detail, scale and lifestyle images; product-version connection is course documentation requirement.",
+          "Adobe describes repeatable product setups; Library of Congress preservation advice supports keeping originals and backup copies.",
+          "Quality checklist and independent critical gates are internal assessment rules; image fidelity does not imply physical quality.",
+          "Portfolio reflects photographic work; material or mechanical approval requires other evidence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Registrerte opptaksinnstillinger og arbeidsrutiner",
+            "rationale": "Record settings and workflow.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "For å sikre at bildet beskriver riktig produkt",
+            "rationale": "Ensure correct product association.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, relevante produktkontroller må utføres separat",
+            "rationale": "Product checks remain separate.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://blogs.loc.gov/thesignal/2014/03/personal-digital-archiving-the-basics-of-scanning/",
+          "https://iptc.org/std/photometadata/specification/IPTC-PhotoMetadata-2025.1.html",
+          "https://www.gia.edu/gia-news-research-six-tips-best-gem-photos"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe's product photography guide distinguishes full-product and close-up/detail views.",
+          "Adobe recommends multiple angles and scale views; Smithsonian textile guidance illustrates scale reference and parallel camera alignment. Same-plane condition follows projective geometry.",
+          "A surface photograph is not an assay or mechanical retention test; hidden structure is not necessarily observable.",
+          "Version binding and distinguishing renders from physical photos are editorial requirements; IPTC source-type supports provenance labeling."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å vise avgrensede egenskaper tydelig",
+            "rationale": "Show specific details clearly.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Et bakside- eller profilbilde",
+            "rationale": "Back or profile view can show visible suspension.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, det kan kreve fysisk inspeksjon",
+            "rationale": "Physical inspection may be required.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://mci.si.edu/photography-textile-purposes-insurance-appraisal-or-conservation-estimate",
+          "https://iptc.org/std/photometadata/specification/IPTC-PhotoMetadata-2025.1.html"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Cambridge in Colour explicitly distinguishes camera position and lens focal length in perspective control; fixed viewpoint assumes unchanged effective projection center and excludes lens distortion.",
+          "Maintaining framing by moving the viewpoint changes near/far size ratios; supported by camera-lens tutorial.",
+          "A tilted circular object projects to an ellipse under orthographic approximation; general perspective projects conics, so oval appearance alone does not prove deformation.",
+          "Record viewpoint, angle and framing; dimensions require a suitable measurement method, not merely uncalibrated photos."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Kameraets posisjon relativt til objektet",
+            "rationale": "Relative viewpoint.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Bildevinkel og utsnitt",
+            "rationale": "Field of view and framing at fixed position.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, projeksjonen kan forklare formen",
+            "rationale": "Projection can explain appearance.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks"
+        ],
+        "supplementalSources": [
+          "https://cdn.cambridgeincolour.com/tutorials/camera-lenses.htm",
+          "https://thesocieties.net/blog/2024/10/10/understanding-perspective-in-photography-how-camera-distance-changes-your-images/"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "MIT computational photography describes shutter time, aperture and ISO gain separately; fixed scene and optical settings imply no extra photon collection from gain alone.",
+          "Ideal irradiance ratio (5.6/8)^2=0.49; compensation 1/0.49≈2.04, consistent with approximately one stop.",
+          "Cambridge in Colour describes depth-of-field versus diffraction trade-off; macro can compound it.",
+          "Highlight, motion and noise checks are practical criteria; no single aperture universally optimal."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Mindre relativ blenderåpning",
+            "rationale": "Larger f-number means smaller relative aperture.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Omtrent dobbelt så lang eksponeringstid",
+            "rationale": "Approximately double exposure time.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, diffraksjon og andre forhold kan begrense skarpheten",
+            "rationale": "Diffraction can reduce resolution.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-10-photography-and-camera-101.html",
+          "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm",
+          "https://www.cambridgeincolour.com/tutorials/macro-photography-intro.htm"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Macro magnification is sensor-image size divided by object size; 1:1 means 5 mm maps to 5 mm in the ideal example.",
+          "Cambridge in Colour focus stacking describes merging focal planes to extend apparent sharp region.",
+          "Alignment and blending errors can produce artifacts; image changes and depth boundaries complicate combination.",
+          "Preserve input frames and document compositing; output is not evidence of hidden physical properties."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Objektets lengde avbildes like stor på sensoren",
+            "rationale": "Equal size on sensor.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Å kombinere skarpe områder fra ulike fokusposisjoner",
+            "rationale": "Merge sharp regions from focus positions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "For å oppdage sammensettingsartefakter",
+            "rationale": "Inspect compositing artifacts against source frames.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://www.cambridgeincolour.com/tutorials/macro-photography-intro.htm",
+          "https://www.cambridgeincolour.com/tutorials/focus-stacking.htm",
+          "https://www.iptc.org/std/photometadata/documentation/userguide/"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA and Society of Photographers support controlling the reflected environment with diffusion and dark cards.",
+          "A diffuser can become an extended visible source depending on geometry; does not inherently enlarge every source.",
+          "Dark cards create contour contrast on reflective objects; controlled highlights convey shape and finish.",
+          "Lighting diagram and highlight check are course methods; removing a real defect would misrepresent condition in documentary use."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Lysmiljøets geometri og smykkets overflate",
+            "rationale": "Geometry and surface determine reflections.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Den kan gi kantkontrast og formlesbarhet",
+            "rationale": "Dark reflections can define edges.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, noen formidler glans og krumning",
+            "rationale": "Some reflections convey curvature and gloss.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gia-news-research-six-tips-best-gem-photos",
+          "https://thesocieties.net/blog/2023/10/03/how-to-photograph-shiny-and-reflective-objects/",
+          "https://thesocieties.net/blog/2022/08/29/how-to-photograph-white-objects-on-a-white-background"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe Camera Raw neutral-reference white balance supports illumination correction; one global transformation generally cannot independently correct distinct local illuminants.",
+          "GIA and Adobe recommend neutral backgrounds/references; consistent illumination supports comparison, not absolute color measurement.",
+          "Adobe Lightroom documentation explains profiles and output color spaces; monitor profile and viewing environment affect appearance.",
+          "Document edits and distinguish accurate representation from gem identification; no color-based material certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Gjengivelsen av belysningens fargekarakter",
+            "rationale": "Rendering of illumination color.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "For å støtte vurdering av fargestikk",
+            "rationale": "Neutral reference supports cast assessment.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, skjerminnstillinger og omgivelseslys kan variere",
+            "rationale": "Display conditions differ.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://helpx.adobe.com/in/camera-raw/desktop/using/make-color-tonal-adjustments-camera.html",
+          "https://helpx.adobe.com/lightroom-classic/desktop/workspace/color-management.html",
+          "https://www.gia.edu/gia-news-research-six-tips-best-gem-photos"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe recommends standardized multiple-angle and scale imagery; consistency reduces unrelated variation.",
+          "Smithsonian scale and parallel-camera guidance illustrates geometric reference; equal depth avoids depth-dependent magnification in simple projection.",
+          "Adobe distinguishes lifestyle and scale shots; one body and camera angle cannot establish universal fit.",
+          "Keep actual measurements separately and label rendering purpose; IPTC source-type supports distinction."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Sammenlignbarhet mellom produktbilder",
+            "rationale": "Comparable presentation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Omtrent i samme plan som detaljen",
+            "rationale": "Approximately the detail plane.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, brukere og kroppsgeometri varierer",
+            "rationale": "One use image does not establish universal fit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.adobe.com/creativecloud/photography/discover/product-photography.html",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://mci.si.edu/photography-textile-purposes-insurance-appraisal-or-conservation-estimate",
+          "https://iptc.org/std/photometadata/specification/IPTC-PhotoMetadata-2025.1.html"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-photo-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase210": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe discusses editing, accurate product details and clean backgrounds; documentary suitability depends on intended evidence.",
+          "Removing a real notch removes visible condition information; background dust removal is a different operation.",
+          "IPTC metadata describes image provenance and descriptive data; user guide documents editable fields, so ordinary metadata alone is not immutable authentication.",
+          "Library of Congress recommends preserving original and editing copy; IPTC source-type guidance supports distinguishing generated and composite media."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "At dokumentasjonen av gjenstandens tilstand blir misvisende",
+            "rationale": "Condition representation can become misleading.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Opplysninger om opptak og produktreferanse",
+            "rationale": "Capture and product-reference information.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Merk den som visualisering",
+            "rationale": "Label as visualization.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://blog.adobe.com/en/publish/2022/04/11/ecommerce-product-photography-tips-tricks",
+          "https://business.adobe.com/blog/basics/guide-effective-product-photography"
+        ],
+        "supplementalSources": [
+          "https://iptc.org/std/photometadata/specification/IPTC-PhotoMetadata-2025.1.html",
+          "https://www.iptc.org/std/photometadata/documentation/userguide/",
+          "https://blogs.loc.gov/thesignal/2014/03/personal-digital-archiving-the-basics-of-scanning/"
+        ],
+        "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-1",
