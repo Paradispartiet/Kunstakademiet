@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 100,
-    "quizItemsFullyReviewed": 300,
+    "chaptersFullyClaimReviewed": 110,
+    "quizItemsFullyReviewed": 330,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 100,
-    "paragraphsReviewed": 400
+    "chaptersWithParagraphReview": 110,
+    "paragraphsReviewed": 440
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -6100,73 +6100,505 @@
     },
     {
       "id": "foundation-styles-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Visible contour, rhythm and material contrast are descriptive criteria; V&A examples distinguish styles by combinations of formal traits.",
+          "V&A documents recurrent natural motifs across historical jewellery; comparison with technique and catalogue is a methodological recommendation.",
+          "Met Medusa catalogue separates cameo and mount dates and identifies a classical motif reused later; similarity cannot establish production date.",
+          "Comparison, counterexample and explicit uncertainty are course methodology, not authentication."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En gjentatt bølgende kontur",
+            "rationale": "Contour is directly observable.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Teknikk, komposisjon og dokumenterte sammenligninger",
+            "rationale": "One motif does not establish attribution; compare other evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, referansen kan være gjenbrukt",
+            "rationale": "Reused historical forms do not date the object.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.metmuseum.org/art/collection/search/230969"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A and MFA document contemporary jewellery exploring body, ideas and unconventional materials.",
+          "Scale, garment and intimacy examples are design hypotheses; Philadelphia Museum Calder exhibition explicitly describes movement activated by wearing.",
+          "MAD and V&A distinguish conceptual work and conventions of wearability; no inference of daily usability or safety.",
+          "Document intent and separately evaluate comfort and safety; course assessment, not physical certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Forholdet mellom kropp, materiale og idé",
+            "rationale": "Body, material and idea can be central.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder kunstnerisk hensikt og bruksegnethet separat",
+            "rationale": "Artistic purpose and usability require separate assessment.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Verkets formål, dokumenterte valg og faktisk uttrykk",
+            "rationale": "Critique should relate criteria to documented intent and actual expression.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/collections/jewellery",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.mfa.org/exhibitions/jewelry-artists",
+          "https://madmuseum.org/exhibition/wear-it-or-not",
+          "https://www.philamuseum.org/exhibitions/calder-jewelry"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Museum objects provide design references; reconstruction versus interpretation is an editorial distinction.",
+          "Transferring repetition across functions is a design exercise; changed scale and use may require construction adaptation.",
+          "A reference journal with object data and changed features is a course traceability requirement.",
+          "V&A collection-use terms distinguish rights for particular images; age of depicted object alone is insufficient."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Bevisste endringer med dokumentert referanse",
+            "rationale": "Documented transformation separates inspiration from copying.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Skala, passform og bruk",
+            "rationale": "Changed format requires scale, fit and use assessment.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, vilkårene for bildet må kontrolleres",
+            "rationale": "Check rights of the specific image.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/info/explore-the-collections"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "AJA review and Met distinguish original use from archaeological discovery and contextual interpretation.",
+          "V&A ancient jewellery and Met examples support material diversity and possible status associations; individual rank is not established by gold alone.",
+          "Met explicitly distinguishes burial-specific items from jewellery worn during life; AJA cautions about distance between burial and original wearer.",
+          "Met identifies tombs as a source of especially well-preserved objects; survival and collection filters are methodological caveats."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Opplysninger om gjenstandens arkeologiske sammenheng",
+            "rationale": "Find context is archaeological association.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Den gravlagtes nøyaktige sosiale rang",
+            "rationale": "Gold alone cannot establish exact social rank.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "De påvirker hvilke materialer og gjenstander som overlever",
+            "rationale": "Differential survival can skew the sample.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://ajaonline.org/online-museum-review/368/",
+          "https://www.metmuseum.org/essays/hellenistic-jewelry"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met documents diverse Hellenistic types, materials, and catalogue contexts; regional attribution requires evidence.",
+          "Met examples combine gold, coloured stones, glass and enamel, including Egyptian motifs on Greek earrings.",
+          "Cross-regional motif similarity allows several hypotheses; object similarity is not alone evidence of direct copying.",
+          "Catalogue-first comparison and qualified hypotheses are course method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Beskriv katalogopplysninger og synlige trekk",
+            "rationale": "Describe before attributing.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Flere former for kontakt eller delte tradisjoner",
+            "rationale": "Several mechanisms can explain shared motifs.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Sammenfallende historisk og materiell dokumentasjon",
+            "rationale": "Independent historical and material evidence strengthens the hypothesis.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/essays/hellenistic-jewelry",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/hellenistic-jewelry"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A historical jewellery discusses religious and secular functions; interpretation depends on context.",
+          "V&A champlevé account identifies specialist medieval metalworking centres and religious commissions; network claim is general, not individual workshop attribution.",
+          "Religious imagery alone cannot establish a specific wearer's convictions; contextual interpretation is required.",
+          "Separate descriptive evidence and interpretation; unknown provenance must remain unknown (editorial rule)."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Historisk og materiell kontekst",
+            "rationale": "Interpret symbols in historical and material context.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Brukerens individuelle overbevisning",
+            "rationale": "Personal belief is not established by depiction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Merk den som ukjent",
+            "rationale": "Unknown provenance should be explicitly marked.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/how-was-it-made-champlev%C3%A9-enamelling"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/how-was-it-made-champlev%C3%A9-enamelling"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A history describes Renaissance jewellery with enamel, classical inspiration and figurative forms.",
+          "V&A Baroque and Rococo introductions support drama/movement and asymmetrical curves as tendencies, not dating rules.",
+          "Centre/diagonal sketches are compositional analysis; stylistic traits can overlap (V&A Rococo continuity with Baroque).",
+          "Catalogue comparison and qualified attribution are course method; later mounting can alter appearance, as Met cameo example demonstrates."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ornamentets plassering rundt et sentrum",
+            "rationale": "Placement around a centre is compositional.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Sammenlign flere trekk og historiske referanser",
+            "rationale": "Asymmetry alone does not date a brooch.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dagens utseende kan avvike fra opprinnelig komposisjon",
+            "rationale": "Later alteration can change observed composition.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/the-baroque-style",
+          "https://www.vam.ac.uk/articles/the-rococo-style-an-introduction",
+          "https://www.metmuseum.org/art/collection/search/230969"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met cameo essay supports Neoclassical revival; V&A history discusses sentimental and revival jewellery. Romantic expression is not an exclusive period rule.",
+          "Met Medusa object explicitly records different cameo and mount dates and reuse of a classical motif.",
+          "Separate component date, motif reference and later mounting when known; Met example supports the distinction.",
+          "A memorial motif is not personal provenance; separate documented identity from interpretation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Bevisst bruk av eldre stilreferanser",
+            "rationale": "Historical revival reuses earlier style.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Dater delene separat når dokumentasjonen tillater det",
+            "rationale": "Date components separately when documented.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, det krever ytterligere dokumentasjon",
+            "rationale": "Memorial motifs alone do not identify a wearer.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/cameo-appearances",
+          "https://www.metmuseum.org/art/collection/search/230969"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A Art Nouveau and Arts and Crafts articles describe organic lines, craft ideals and overlapping examples.",
+          "Insect axial composition is a hypothetical design exercise; V&A records nature-inspired enamel work.",
+          "V&A demonstrates overlap; individual natural motifs or handmade construction cannot alone identify a movement.",
+          "Documented reference and independent sketch are course method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Organisk linjeføring i samspill med motivet",
+            "rationale": "Organic lines interacting with motifs are relevant but not exclusive.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Både form, teknikk og historiske idealer",
+            "rationale": "Compare form, technique and historical ideals.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Overfør formprinsippet og dokumenter egne valg",
+            "rationale": "Transform and document choices rather than misattribute.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/objects-of-beauty-art-nouveau-glass-and-jewellery",
+          "https://www.vam.ac.uk/articles/how-arts-and-crafts-influenced-fashion"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/objects-of-beauty-art-nouveau-glass-and-jewellery",
+          "https://www.vam.ac.uk/articles/how-arts-and-crafts-influenced-fashion",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase211": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A Art Deco introduction and jewellery history support geometry and multiple influences; no single formula.",
+          "Stepped contour and repetition are compositional examples, not historical dating rules.",
+          "MFA studio jewellery and MAD examples support abstract and unconventional modern work; geometric resemblance is insufficient for attribution.",
+          "Describe first, compare catalogue context, qualify attribution; course method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Arkitektonisk rytme",
+            "rationale": "Stepped contour can create architectural rhythm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Kontekst, komposisjon og materialbruk",
+            "rationale": "Context, composition and materials distinguish geometric traditions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, uttrykket har variasjon og sammensatte referanser",
+            "rationale": "Art Deco draws on varied sources and is not a single formula.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/an-introduction-to-art-deco",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/an-introduction-to-art-deco",
+          "https://www.mfa.org/exhibitions/jewelry-artists",
+          "https://madmuseum.org/exhibition/wear-it-or-not"
+        ],
+        "limitations": "Internal theoretical review of the recorded production snapshot using accessible museum texts and indexed excerpts; teaching exercises are not external historical claims. No object authentication, material analysis, exhaustive global ornament survey or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-1",
