@@ -3,17 +3,17 @@
   "version": 1,
   "date": "2026-12-16",
   "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
-  "productionCommit": "97f6ba444d46847aac8ca54947d48e4f033f87ee",
+  "productionCommit": "9161e804faf009e35953787eb5bd333ac7eaa61c",
   "counts": {
     "chapters": 290,
     "quizItems": 870,
-    "chaptersWithSourceOrTextCorrection": 20,
+    "chaptersWithSourceOrTextCorrection": 21,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 14,
-    "quizItemsFullyReviewed": 42,
+    "chaptersFullyClaimReviewed": 24,
+    "quizItemsFullyReviewed": 72,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 14,
-    "paragraphsReviewed": 56
+    "chaptersWithParagraphReview": 24,
+    "paragraphsReviewed": 96
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -1453,10 +1453,52 @@
     },
     {
       "id": "foundation-gemology-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Materialpass fields are documentation recommendations; GIA disclosure distinguishes known and suspected treatment and synthesis.",
+          "Durability and setting risks depend on condition, geometry and exposure; GIA 1987 abstract supports general scope only.",
+          "Cleaning and repair are material-dependent; transfer documentation is an educational recommendation.",
+          "Documentation does not replace laboratory identification or physical inspection."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Uavklart",
+            "rationale": "Unknown treatment must remain unknown.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Innfatningsvalg og kontrollplan",
+            "rationale": "Condition can change setting and inspection needs.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, fysisk kontroll er nødvendig",
+            "rationale": "Physical inspection remains necessary.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/gems-gemology/summer-1987-gemstone-durability-martin"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-lab-disclosure"
+        ],
+        "limitations": "1987 article abstract only; no species-specific advice taken from it.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-2",
@@ -1657,31 +1699,199 @@
     },
     {
       "id": "foundation-gemology-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA Hughes 2014 lines 59–73: propagation along an optic axis is an exception to double refraction.",
+          "1.55−1.54=0.01; direction and method affect observed difference.",
+          "GIA distinguishes differential absorption, color zoning and refractive behavior; colorless anisotropic material need not show visible pleochroism.",
+          "GIA laboratory workflow combines measurements; one difference does not identify species or origin."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ulike brytningsindekser for ulike polarisasjoner under relevante betingelser",
+            "rationale": "Different polarization-dependent indices in relevant directions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "0,01",
+            "rationale": "0.01.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Undersøk andre retninger og metodens begrensninger",
+            "rationale": "Optic-axis direction or measurement limitations can hide birefringence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gems-gemology/fall-2014-introduction-pleochroism-faceted-gems",
+          "https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA Hughes 2014 introduction identifies hue, lightness, saturation and directional factors.",
+          "Color change and pleochroism are distinguished by illuminant versus propagation direction.",
+          "GIA phenomenal gems guide identifies star, cat's eye and diffraction-based opal play-of-color.",
+          "Controlled photography and documentation are recommendations; GIA photography guide discusses light and color balance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Lyskildens spektrale sammensetning",
+            "rationale": "Change spectral illumination.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Kattøyeeffekt",
+            "rationale": "Cat's eye is a band of light.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Kontroller opptaksbetingelsene før materialkonklusjon",
+            "rationale": "Different camera color balance limits comparison.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gems-gemology-summary-guide-to-phenomenal-gems",
+          "https://www.gia.edu/gems-gemology/fall-2014-introduction-pleochroism-faceted-gems"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-photography"
+        ],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA intake records mass and dimensions; report identity relates to specimen.",
+          "GIA colored-stone reports describe identification, detectable treatment and origin when applicable.",
+          "2.15−2.08=0.07 ct; discrepancy scenario is hypothetical, not evidence of fraud.",
+          "GIA Report Data Services describes database verification; physical specimen match is a separate step."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "At identifikator og kjennetegn kan knyttes til den konkrete steinen",
+            "rationale": "Match identifier and physical characteristics.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "0,07 ct",
+            "rationale": "0.07 ct.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Som uavklart i denne dokumentasjonen",
+            "rationale": "Origin not reported remains unresolved in that record.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones",
+          "https://www.gia.edu/gem-lab-disclosure"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/report-data-services",
+          "https://www.gia.edu/gem-lab-service/colored-stone-analysis-report-service"
+        ],
+        "limitations": "Report Check interface not operated; service description and indexed page examined.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA treatment article describes heat, dyes, diffusion, coatings and filling.",
+          "Natural and lab growth are independent of treatment; GIA synthetic and imitation references distinguish material and look-alike.",
+          "GIA treatment guidance describes durability/maintenance limitations of fillings; reduced visibility does not prove mechanical restoration.",
+          "GIA disclosure requires known or suspected treatment on submission; handover checklist is educational."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ja, naturlig dannelse og behandling er separate forhold",
+            "rationale": "Natural stones can be treated.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Avklar behandling, tilstand og egnet arbeidsmetode",
+            "rationale": "Check material condition and treatment before repair.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Mistenkt behandling med oppgitt kilde og usikkerhet",
+            "rationale": "Record suspected treatment with uncertainty and source.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-treatment",
+          "https://www.gia.edu/gem-lab-disclosure"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-synthetic",
+          "https://www.gia.edu/gem-imitation"
+        ],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-1",
@@ -1733,10 +1943,50 @@
     },
     {
       "id": "foundation-lapidary-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA cutting-quality and interacting-value-factors articles support cut and color tradeoffs.",
+          "4/5=80%; 4.5/5=90%; hypothetical.",
+          "Fit constraints follow from dimensions; smaller stone may need different setting.",
+          "Measurement and estimate distinction is pedagogical; simulated results not physical guarantees."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "80 %",
+            "rationale": "80%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Endret innfatning eller annet alternativ",
+            "rationale": "Reassess setting or alternative.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, optikk, mål, tilstand og formål teller også",
+            "rationale": "Mass alone does not resolve cut tradeoffs.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for",
+          "https://www.gia.edu/gia-news-research-some-factors-that-interact-to-affect-value"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-2",
@@ -1940,31 +2190,191 @@
     },
     {
       "id": "foundation-lapidary-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA cutting styles defines brilliant, step and mixed cuts.",
+          "Outline and facet arrangement are separate classification variables.",
+          "GIA cutting quality and color tradeoffs support varying visual results; cut label is not quality guarantee.",
+          "Drawing comparison is design exercise, not validation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Omriss og fasettmønster",
+            "rationale": "Outline and facet pattern.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Rekker med langstrakte fasetter",
+            "rationale": "Rows of elongated facets.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, faktisk geometri, utførelse og optisk uttrykk må vurderes",
+            "rationale": "Pattern alone does not establish quality.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions",
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA cutting styles defines cabochons with curved upper surfaces.",
+          "GIA cabochon article explains internal structures and oriented phenomena; dome alone does not produce them.",
+          "3/10=30%, 5/10=50%; ratios not optical predictions.",
+          "Document shape and light observations; model cannot identify internal inclusions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "En buet, bearbeidet overside",
+            "rationale": "Curved polished upper surface.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "50 %",
+            "rationale": "50%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, materialets indre struktur og orientering er også avgjørende",
+            "rationale": "Internal structure and orientation also matter.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research/optical-effects-phenomenal-cabochons",
+          "https://www.gia.edu/gia-news-research-value-factors-gem-cutting-styles-definitions"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA darkness/brightness discusses windowing and transmission.",
+          "GIA discusses contrast, observer obstruction and absorption/geometric tradeoffs.",
+          "Viewing-angle comparison is a method recommendation, not crack diagnosis.",
+          "Recutting changes mass and geometry; project constraints must be considered."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Et område der bakgrunnen kan bli synlig gjennom steinen",
+            "rationale": "Window can reveal background.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Registrer lysforhold og variasjon før årsaken vurderes",
+            "rationale": "Record viewing conditions before assigning cause.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Lysuttrykk, materialtilstand, massetap og innfatningsmål",
+            "rationale": "Consider appearance, material, mass and fit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-darkness-and-brightness",
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lapidary-9",
-      "status": "pending",
-      "sourceCorrectionApplied": false,
+      "status": "reviewed",
+      "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase202": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA cut quality discusses facet meets and deliberate departures; revised text distinguishes intersection geometry from intended pattern.",
+          "Polish is evaluated independently from shape and symmetry; roughness can scatter light.",
+          "Controlled magnification and illumination are documentation recommendations.",
+          "Arbeidstilsynet describes exposure risks including airborne contaminants; lesson does not provide a safe work procedure."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Fasettplassering og overflatekvalitet",
+            "rationale": "Facet placement and surface quality.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Standardisert belysning og forstørrelse",
+            "rationale": "Comparable light and magnification.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Registrer trekket og undersøk årsaken separat",
+            "rationale": "Record observed pit; investigate cause separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gia-news-research-colored-stone-cut-quality-what-to-look-for",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/"
+        ],
+        "supplementalSources": [],
+        "limitations": null,
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-1",
