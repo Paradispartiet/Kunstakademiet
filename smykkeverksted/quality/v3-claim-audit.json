@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 230,
-    "quizItemsFullyReviewed": 690,
+    "chaptersFullyClaimReviewed": 240,
+    "quizItemsFullyReviewed": 720,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 230,
-    "paragraphsReviewed": 920
+    "chaptersWithParagraphReview": 240,
+    "paragraphsReviewed": 960
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -7133,73 +7133,516 @@
     },
     {
       "id": "foundation-engraving-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met and V&A describe incised engraving lines and decorative surface treatments; contour, direction and tonal variation are composition applications. Separate intended marks from observed damage.",
+          "NIST describes dependence on viewing and illumination; V&A identifies reflective engraved surfaces. Darkness alone does not establish depth; the stated lighting example is conditional.",
+          "Three-line comparison is a design exercise, not physical metrology. Document proposed widths and spacing separately from measured cuts.",
+          "Journal links visual observations with viewing conditions and design intent; Arbeidstilsynet supports risk assessment and appropriate training."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Kontur, retning og tonal kontrast",
+            "rationale": "Lines can organize contour, direction and tone.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Endret refleksjon fra overflaten",
+            "rationale": "Changed reflection is a possible explanation, not a unique diagnosis.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, geometrisk måling eller annet belegg trengs",
+            "rationale": "Darkness alone does not measure groove depth.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.metmuseum.org/es/essays/the-printed-image-in-the-west-engraving"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance",
+          "https://www.arbeidstilsynet.no/hms/risikovurdering/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Portfolio evidence separates photos from measured and condition evidence; these are internal assessment requirements.",
+          "Evaluate lines, legibility, background and form against stated design criteria, not a single universal aesthetic standard.",
+          "CCI notes original finishes and historical use layers may matter and repeated silver polishing removes material. Assess conservation priorities before intervention.",
+          "Record observations, limits and next checks. No digital portfolio alone certifies physical conformity or formal trade qualification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Måledata og undersøkt fysisk tilstand",
+            "rationale": "Separate measurement and physical condition evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Vurder tilstand og bevaringshensyn før inngrep",
+            "rationale": "Assess condition and preservation before intervention.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Utvalgte læringsarbeider og deres dokumentasjon",
+            "rationale": "Digital portfolio evidences selected learning work.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/metal-objects.html",
+          "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-silver.html",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A distinguishes repoussé forming from reverse and front, often combined with chasing to refine details. Front/back descriptions are typical, not exclusive universal rules.",
+          "Traditional cutting engraving removes material, while chasing displaces metal; this distinction is between specified techniques, not every industrial marking process. Combined techniques occur.",
+          "A section depicts recessed and raised geometry; sketches do not establish metal condition or actual thickness.",
+          "Historical technique and condition are distinct evidentiary questions. A front image alone may not identify manufacturing history."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Materialfjernende snitt kontra formendring",
+            "rationale": "Cut engraving removes material, relief forming changes shape.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Fordypninger og opphøyninger",
+            "rationale": "Section shows depressions and raised features.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Ja, teknikkene kan samvirke",
+            "rationale": "Techniques may be combined.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/what-is-print"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving",
+          "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/metal-objects.html"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin describes graver geometry, desired line and material as related. Cross-section and orientation affect the resulting cut.",
+          "V and rounded sections are stipulated idealizations. Actual geometry may differ from tool profile because of material response and motion.",
+          "Tool selection is specific to intended result, material and competence; no universal tool geometry is prescribed.",
+          "Same-scale cross-sections compare opening width and depth. Drawing is not a setting, sharpening procedure or practical safety validation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Formen på furen på tvers av linjen",
+            "rationale": "Cross-section is shape across groove.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Ja, tverrsnittsprofilene kan variere",
+            "rationale": "Same width can coexist with different depth for different profiles; for a fixed ideal V angle the two are related.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, material, utstyr og opplæring må vurderes",
+            "rationale": "Tool use requires separate material, equipment and competence assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/steps-graver-preparation/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/engraving-tools-preparation/",
+          "https://www.ganoksin.com/article/engraving-methods-and-techniques/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met describes hatching and close markings as means to create tonal variation in intaglio printing; direct metal appearance additionally depends on reflectance, not ink transfer.",
+          "Curving lines can suggest volume as a design convention; no empirical perceptual guarantee asserted.",
+          "Count density=10/5=2 lines/mm. Mean centre spacing cannot be inferred without endpoint convention and distribution (ten centres can define nine intervals).",
+          "Scale, reflection and viewing conditions can affect legibility. Record intended density separately from appearance observations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Å skape tone og struktur gjennom linjer",
+            "rationale": "Hatching organizes tone/structure through lines.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "2 linjer/mm",
+            "rationale": "10/5=2 lines/mm by the stated definition.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, refleksjon og øvrig geometri påvirker resultatet",
+            "rationale": "Reflectance and geometry also matter.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/es/essays/the-printed-image-in-the-west-engraving",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met defines intaglio as recessed incision; Walters describes intaglio signet motifs producing relief impressions. Figure/ground is a compositional interpretation.",
+          "Background texture and contrast may support visibility; no necessary relation between depth and contrast.",
+          "Walters explicitly describes mirror-image relief impressions from signet rings. For a conventional face-to-face impression of a recessed motif, signed relief and handedness reverse; compare corresponding viewing directions.",
+          "A depth representation is not a material-loss estimate without baseline and volume integration, nor a test of physical strength or finish."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Motivet er nedsenket i flaten",
+            "rationale": "Intaglio is a recessed motif.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Leseretning og speilvending",
+            "rationale": "Check orientation and mirror reversal of seal text.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, faktisk materiale og dimensjoner må vurderes",
+            "rationale": "Physical strength needs separate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/what-is-print"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving",
+          "https://journal.thewalters.org/volume/75/essay/reading-and-displaying-monograms-on-byzantine-signet-rings/",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "An obliquely viewed planar circle projects to an ellipse in ideal orthographic projection; a motif on an actual curved surface need not be a mathematically exact ellipse.",
+          "C=π×20≈62.83185 mm; C/12≈5.23599 mm≈5.24 mm, assuming a circular cylindrical reference line and equal full modules.",
+          "Check cyclic seam, adjacent elements and margins; equal angular or arc divisions are not proof of perceptual balance.",
+          "Record reference surface and view; cylinder development is a geometric model, not validation of physical processing limits."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Betraktningsvinkelen påvirker projeksjonen",
+            "rationale": "Viewing angle changes projected shape.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Omtrent 5,24 mm",
+            "rationale": "20π/12≈5.24 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Skjøt, referanseflate og faktisk geometri",
+            "rationale": "Check seam, reference surface and actual geometry.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Walters documents Byzantine letter-combination monograms and interpretive ambiguity. Overlap, thickness and spacing are design variables; legibility depends on use.",
+          "Compare exact approved wording and intended graphics before manufacture. Historical letter interpretations may remain uncertain, as Walters illustrates.",
+          "A working seal produces a reflected impression; direct-reading inscriptions need no intentional reversal merely because they are engraved. Exceptions depend on intended use.",
+          "Actual-size trials and version records are course control measures; digital legibility does not verify physical cutting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En komposisjon av bokstaver",
+            "rationale": "Monogram is a composition of letters.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Den avtalte teksten og den planlagte grafiske gjengivelsen",
+            "rationale": "Check agreed text and graphic representation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Avtrykket reverserer stempelets sideorientering",
+            "rationale": "Face-to-face impression reverses handedness.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling"
+        ],
+        "supplementalSources": [
+          "https://journal.thewalters.org/volume/75/essay/reading-and-displaying-monograms-on-byzantine-signet-rings/",
+          "https://www.metmuseum.org/de/perspectives/materials-and-techniques-printmaking-engraving"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A defines guilloché enamelling as mechanical engraving combined with translucent enamel, a decorative surface technique.",
+          "Periodic structures can be described using repeat unit, pitch and direction. Superposed patterns may produce larger visual patterns; reflectance also matters.",
+          "16/8=2 mm per full module if eight complete repeats occupy 16 mm; this is distinct from interval count among individual lines.",
+          "Comparing patterns is a design exercise. Regular appearance may result from other processes and cannot establish provenance alone."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Underlagets mønster og lysrefleksjon",
+            "rationale": "Translucent enamel reveals underlying patterned reflection.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "2 mm",
+            "rationale": "16/8=2 mm per full repeat.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, teknikkidentifikasjon krever ytterligere belegg",
+            "rationale": "Visual regularity alone cannot establish technique.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase224": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Adobe distinguishes geometric vector graphics from pixel-based raster graphics. Machine-specific conversion may differ; neither type implies a universal processing mode.",
+          "Specify actual units, scale and reference point. Vector scalability does not prevent incorrect physical sizing if units or import assumptions differ.",
+          "KEYENCE distinguishes laser interactions including marking and material-removing engraving; conventional mechanical cutting is different. Vendor descriptions are contextual, not settings or safety certification.",
+          "Document file version, units, text and contour. Arbeidstilsynet requires risk assessment for optical radiation and equipment; preview cannot certify safe use."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Geometriske linjer og kurver",
+            "rationale": "Vectors describe geometric shapes/curves.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Filens enheter og faktiske dimensjoner",
+            "rationale": "Check dimensions and units.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, maskin, materiale og kompetanse krever egen vurdering",
+            "rationale": "Preview is not safety approval.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.adobe.com/no/creativecloud/file-types/image/comparison/raster-vs-vector.html",
+          "https://www.keyence.com/products/marker/laser-marker/resources/laser-marking-resources/laser-etching-vs-laser-engraving.jsp",
+          "https://www.ganoksin.com/article/engraving-methods-and-techniques/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/straling/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review against public indexed source excerpts retrieved 2026-12-16 and independent mathematical derivations. Printmaking examples are contextual, not direct metal optical measurements. No physical engraving, optical measurement, conservation intervention, machine settings validation, safety certification, formal learner assessment or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-filigree-1",
