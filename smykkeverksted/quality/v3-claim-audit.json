@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 260,
-    "quizItemsFullyReviewed": 780,
+    "chaptersFullyClaimReviewed": 270,
+    "quizItemsFullyReviewed": 810,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 260,
-    "paragraphsReviewed": 1040
+    "chaptersWithParagraphReview": 270,
+    "paragraphsReviewed": 1080
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -8677,73 +8677,517 @@
     },
     {
       "id": "foundation-foundationExams-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA benchmarks connect defined workmanship criteria with specific inspection contexts; a criterion is distinct from the method of obtaining evidence.",
+          "Udir assessment guidance and formal practical exam guidance support matching evidence to competence. Theory about tolerance does not establish a physical item's conformity.",
+          "Pass, fail and unresolved are internal decision categories. Missing required material data cannot be replaced by unrelated favorable evidence; criteria must be specified.",
+          "Separate requirement, method, observation and decision fields are course documentation conventions rather than externally mandated fields."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Egenskapen som vurderes og forventningen til den",
+            "rationale": "Kriteriet angir vurderingsgrunnlaget. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Forståelse av toleransebegrepet innenfor prøvens rammer",
+            "rationale": "Teori og fysisk inspeksjon gir forskjellige belegg. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Registrer uavklart status og nødvendig videre kontroll",
+            "rationale": "Manglende belegg gir ikke grunnlag for godkjenning. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.udir.no/eksamen-og-prover/eksamen/fag-og-svenneprover/ta-prove/"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A product quality dossier concerns the item; a learning record concerns performance against course goals. GIA and Udir cover these different purposes.",
+          "Mapping objectives to theory, calculations, projects or practice is an internal portfolio model; the evidence category alone does not guarantee adequacy.",
+          "A complete template does not imply verified contents. Critical missing evidence remains explicit, regardless of aggregate score, under the course policy.",
+          "Udir formal trade exam guidance confirms formal qualifications require the relevant formal examination route. Academy course records do not automatically constitute a fagbrev or product certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En elevprestasjon mot definerte mål",
+            "rationale": "Læringsbeviset har et avgrenset formål. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Som uavklart med nødvendig videre kontroll",
+            "rationale": "Kritiske krav må behandles selvstendig. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, formelle yrkeskvalifikasjoner følger egne ordninger",
+            "rationale": "Kursdokumentasjon og offentlig kvalifikasjon er forskjellige. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.udir.no/eksamen-og-prover/eksamen/fag-og-svenneprover/ta-prove/",
+          "https://www.udir.no/utdanningslopet/videregaende-opplaring/lage-vurdere-fag-svenneprover/"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Assessment evidence is bounded by objectives and task design. Multiple choice may test knowledge, a case may test application, and a practical demonstration is separate.",
+          "Completed, passed and demonstrated in practice are distinct course statuses; no automatic equivalence is warranted.",
+          "4/5=0.8=80% of these modules, not 80% of all trade skills.",
+          "Udir supports formative feedback, student participation and progression; retaining attempt history is the academy's recordkeeping choice, subject to appropriate data handling."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å dokumentere en avgrenset prestasjon mot mål",
+            "rationale": "Beviset har et definert omfang. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "80 prosent",
+            "rationale": "4 delt på 5 er 0,8. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, praktisk kompetanse trenger eget belegg",
+            "rationale": "Kompetansetyper må dokumenteres separat. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/"
+        ],
+        "supplementalSources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/",
+          "https://www.udir.no/eksamen-og-prover/eksamen/fag-og-svenneprover/ta-prove/"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Competence goals identify what should be demonstrated; specificity helps identify evidence. Udir's assessment guidance is pedagogical reference, not a claim that this app is formally accredited.",
+          "Drawing a ring is an activity, whereas explaining nominal geometry and fit is evidence of particular competence; a drawing alone does not prove actual fit.",
+          "Mapping tasks to the parts of a goal supports content coverage; a calculation item tests a different aspect from a definition item. No psychometric validation is asserted.",
+          "Predefined criteria and coverage mapping are internal assessment design choices; a single test does not certify all trade competence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Hva eleven skal kunne forstå, anvende eller vurdere",
+            "rationale": "Målet retter vurderingen mot kompetansen. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Beregne innvendig omkrets fra en oppgitt diameter",
+            "rationale": "Anvendelse bruker kunnskapen i en konkret oppgave. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Knytt relevante oppgaver til de ulike delene av målet",
+            "rationale": "Prøvens innhold må samsvare med kompetansemålet. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/"
+        ],
+        "supplementalSources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/",
+          "https://www.udir.no/utdanningslopet/videregaende-opplaring/lage-vurdere-fag-svenneprover/"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A measurement plan identifies measurand, location, method and criterion. NIST describes multiple uncertainty components; instrument resolution alone is not expanded measurement uncertainty.",
+          "18.0±0.1 gives [17.9,18.1] mm. 18.08±0.05 gives [18.03,18.13] mm, crossing the upper limit by 0.03 mm.",
+          "Fluke describes guard bands and differing decision rules. Unresolved status at overlap is the explicitly stipulated conservative nonbinary course rule, not a universal ISO rule.",
+          "Record reading, uncertainty and rule separately. GIA ring sizing guidance is context-specific; the example does not establish actual fit or a mandated jewelry tolerance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Målepunkt, metode og relevant krav",
+            "rationale": "Målingen må kunne knyttes til en definert referanse. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "18,1 mm",
+            "rationale": "18,0 pluss 0,1 gir 18,1. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Uavklart samsvar som krever videre vurdering",
+            "rationale": "Hele usikkerhetsintervallet er ikke innenfor kravet. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+          "https://www.fluke.com/en-us/learn/blog/calibration-software/decision-rules-conformity-assessment",
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA evaluates workmanship including finish. Lighting, angle and magnification affect observability; recording inspection conditions is the course method.",
+          "Matte finish may be desired or inconsistent with a gloss target; assessment depends on specified design and workmanship criteria.",
+          "17/20=85%; 2/20=10% deviations and 1/20=5% unresolved, total 100%. Denominator includes unresolved items.",
+          "Photographs evidence visible features, not automatically hidden connections or internal material condition. Location and follow-up fields are internal documentation choices."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Et definert krav eller en referansefinish",
+            "rationale": "Referansen gjør observasjonen faglig vurderbar. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "85 prosent",
+            "rationale": "17 delt på 20 er 0,85. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, relevante fysiske undersøkelser kan være nødvendige",
+            "rationale": "Foto viser bare det som faktisk kan observeres. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark/prefinish-platinum",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark/prefinish-platinum",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark/prefinish-polish-buff-platinum"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Functional inspection evaluates intended requirements. GIA's specific prong-setting benchmark supports assessment of stone positioning and retention-related workmanship; exact method depends on setting.",
+          "Successful opening does not demonstrate secure retention or closure. These are distinct requirements; no universal load test is implied.",
+          "6/8=75%; 1/8=12.5% rejected and 1/8=12.5% unresolved. All eight are denominator.",
+          "Unresolved connections remain unresolved; practical inspection requires suitable methods and competence, not improvised stress testing."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Om en komponent oppfyller definerte funksjonskrav",
+            "rationale": "Funksjon må knyttes til et krav. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "75 %",
+            "rationale": "6 delt på 8 er 0,75. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, fastholdingen må undersøkes separat",
+            "rationale": "Åpnefunksjon og fastholding er ulike krav. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "A deviation is relative to a defined criterion; severity is related to consequence and risk. GIA's workmanship examples include factors contributing to post-sale failure.",
+          "A loose component is an observation; wear or geometry are hypotheses until separately substantiated.",
+          "ASQ's five whys guidance and 8D distinguish possible causes and verified causes; there is no guarantee of a unique cause or exactly five iterations.",
+          "Record consequences and plausible alternatives with evidence; withholding automatic approval for unresolved critical issues is the course rule."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Forskjell fra et relevant definert krav",
+            "rationale": "Avvik krever et referansekrav. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "En mulig årsakshypotese",
+            "rationale": "Årsaken trenger eget belegg. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, alternative forklaringer og belegg må vurderes",
+            "rationale": "Spørremetoden erstatter ikke undersøkelse. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://asq.org/quality-resources/eight-disciplines-8d",
+          "https://asq.org/quality-resources/five-whys?Sid=1"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ASQ distinguishes correcting a problem, verifying causes and implementing actions to prevent recurrence; linking a repair to an item version is internal traceability practice.",
+          "Changing an eyelet can alter attachment geometry, finish and suspension. Recheck all relevant affected requirements rather than assuming the original symptom exhausts them.",
+          "Four of six have documented closure under the stipulated rule, or 66.7%; the repaired but unchecked item remains open.",
+          "ASQ 8D requires verification of effectiveness; before/after records and status are course conventions, not proof of actual physical repair."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Korrigering endrer forholdet, etterkontroll undersøker resultatet",
+            "rationale": "Handling og belegg må skilles. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Fire",
+            "rationale": "Bare avvik med gjennomført etterkontroll lukkes etter regelen. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Alle relevante krav som påvirkes av endringen",
+            "rationale": "En endring kan få flere konsekvenser. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://asq.org/quality-resources/eight-disciplines-8d"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-foundationExams-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase227": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Udir emphasizes learners' involvement in evaluating their work and understanding what they master; use explicit goals and criteria.",
+          "Feedback can identify a specific misunderstanding and guide further learning. A wrong answer may have multiple causes and needs contextual interpretation.",
+          "3/6=50%; 5/6=83.333...%; improvement is 33.333... percentage points, not a general measure of trade competence.",
+          "Retaining relevant attempt history and best result is an internal course design rule, subject to data handling; further independent application and practical evidence remain separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Definerte læringsmål og kriterier",
+            "rationale": "Kriteriene gir et felles vurderingsgrunnlag. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Omtrent 83,3 %",
+            "rationale": "5 delt på 6 er omtrent 0,833. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, relevant historikk og beste resultat bør bevares",
+            "rationale": "Historikken kan vise læringsutvikling. The two other alternatives do not satisfy the stated question or stipulated decision rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/"
+        ],
+        "supplementalSources": [
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/",
+          "https://www.udir.no/eksamen-og-prover/eksamen/fag-og-svenneprover/ta-prove/"
+        ],
+        "limitations": "Theoretical review of four paragraphs and three questions including all alternatives per chapter, using public indexed Udir, GIA, NIST and ASQ source excerpts and opened Fluke and ASQ 8D pages on 2026-12-16, plus independent arithmetic. Internal decision rules and portfolio schemas are pedagogical conventions, not accredited standards. No empirical assessment validation, practical inspection, formal trade certification, runtime tests or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-gemology-1",
