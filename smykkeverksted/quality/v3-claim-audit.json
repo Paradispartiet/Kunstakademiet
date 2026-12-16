@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 220,
-    "quizItemsFullyReviewed": 660,
+    "chaptersFullyClaimReviewed": 230,
+    "quizItemsFullyReviewed": 690,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 220,
-    "paragraphsReviewed": 880
+    "chaptersWithParagraphReview": 230,
+    "paragraphsReviewed": 920
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -6614,73 +6614,522 @@
     },
     {
       "id": "foundation-enamel-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A describes coloured glass fused to metal; vitreous enamel is glass-based. Colour, line and contrast are legitimate compositional roles, not measured properties of a specific piece.",
+          "V&A distinguishes wire-defined cloisonné compartments from recessed champlevé fields. Identical motifs can use different geometry.",
+          "NIST identifies dependence of material appearance on illumination and viewing conditions. A screen rendering is not a measurement of enamel colour.",
+          "Ganoksin describes thermal-expansion compatibility of metal and glass; material-specific training and risk assessment remain necessary. No firing instructions are certified."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Et glassbasert materiale",
+            "rationale": "Vitreous enamel is glass-based.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Konstruksjonen av fargefeltene",
+            "rationale": "Field construction distinguishes techniques.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, faktisk materiale og lys må vurderes",
+            "rationale": "Actual material and lighting must be assessed.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels",
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/kartlegging-eksponering-for-kjemikalier/"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "CCI condition/handling guidance describes cracks, chips, flaking and deformation; document location, extent and viewing conditions. Compare intended texture before calling it damage.",
+          "Ganoksin lists multiple cracking mechanisms; JAIC studies historic enamel deterioration and treatment history. Visible similarity does not identify cause.",
+          "Separate aesthetic merits and material condition; historical conservation decisions may differ from new-product acceptance. Unresolved critical functional issues cannot be offset by aesthetic score under course policy.",
+          "Document criteria, uncertainty and further investigation. Valuable/damaged objects require competent assessment; digital report is not a treatment or repair prescription."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Avvikets utseende, plassering og omfang",
+            "rationale": "Describe observable appearance, location and extent first.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Årsakene må undersøkes separat",
+            "rationale": "Investigate possible causes separately.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, tilstand og funksjon vurderes selvstendig",
+            "rationale": "Physical condition/function need independent assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.ganoksin.com/article/enameling-applications-and-preparation/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/enameling-applications-and-preparation/",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html",
+          "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass.html",
+          "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/handling-heritage-objects.html"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin describes expansion/contraction compatibility; geometry and material properties can affect response. No universal expansion ratio or firing schedule is asserted.",
+          "Separate supplier/material records from observed specimen results; identical appearance does not demonstrate equal condition or composition.",
+          "Ganoksin lists several possible causes of cracking. Record crack, flaking and surface irregularities as observations rather than infer a single cause.",
+          "Supplier technical and safety data and competent assessment are needed for specific combinations; a sample does not validate every material."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Materialopplysninger og observerte resultater",
+            "rationale": "Separate material information from observations.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Undersøk årsakene separat",
+            "rationale": "Investigate each crack's cause rather than assume identity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kompatibilitet må vurderes konkret",
+            "rationale": "Compatibility is combination-specific.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.ganoksin.com/article/enameling-applications-and-preparation/",
+          "https://www.ganoksin.com/article/origins-evolution-practice-enameling/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/kartlegging-eksponering-for-kjemikalier/",
+          "https://prod.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/stoffkartotek/sikkerhetsdatablad/"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Glass-based vitreous enamel differs from ordinary organic coatings and bulk alloy; colour similarity cannot establish chemical identity.",
+          "CCI describes glass brittleness and damage from impact; exposed edges and substrate deformation are potential inspection concerns, not automatic evidence of a defect.",
+          "Appearance records can describe gloss, distribution and visible irregularity; NIST confirms appearance depends on viewing and illumination. Photos do not establish chemistry.",
+          "Separate documented identity from appearance and physical examination. Museum examples support terminology, not acceptance of an unexamined object."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Utseendet under bestemte forhold",
+            "rationale": "Colour documents appearance under stated conditions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "En utsatt kant med synlig skade",
+            "rationale": "A damaged exposed edge warrants condition review.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, den gir sammenligningsgrunnlag",
+            "rationale": "Museum reference provides comparison, not physical approval.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass.html",
+          "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/handling-heritage-objects.html",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Transparent/translucent enamel permits underlying reflective patterns to influence appearance; opaque enamel obscures the substrate to a greater degree. Actual optical response depends on material.",
+          "V&A guilloché article explicitly describes mechanically engraved patterns under translucent enamel and their optical effect.",
+          "Comparing backgrounds in a digital sketch is a proposed design study, not physical sample evidence; hold relevant viewing conditions comparable.",
+          "NIST distinguishes appearance under varying illumination/viewing. Display emission differs from reflected light, and actual specimens require documented comparison."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Underlagets mønster og refleksjon",
+            "rationale": "Underlying pattern/reflection can contribute.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Under sammenlignbar belysning",
+            "rationale": "Use comparable lighting.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, materialprøve må vurderes",
+            "rationale": "Screen sketch does not predict exact physical colour.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+          "https://www.vam.ac.uk/articles/arts-and-crafts-enamels"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-guilloch%C3%A9-enamelling",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A defines cloisonné by fine metal partitions and notes their decorative outlines. Partition geometry, not colour alone, identifies the construction principle.",
+          "Field size, density and line rhythm are proposed compositional variables; no universal preference or perceptual outcome asserted.",
+          "Field map documents intended boundaries and transitions only. Material compatibility depends on actual glass/metal combination.",
+          "Compare construction with other methods and use catalog evidence; visual style alone does not establish manufacturing technique."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Metallskiller som avgrenser felt",
+            "rationale": "Metal partitions define the fields.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "De bidrar til rytme og kontur",
+            "rationale": "Partitions contribute to rhythm and outline.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, det må undersøkes separat",
+            "rationale": "Field drawing does not verify material compatibility.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.vam.ac.uk/articles/traditional-indian-jewellery-making"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://www.ganoksin.com/article/the-enamel-material/",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A defines champlevé as recessed cells in metal, including carved, etched or cast recesses; exposed intervening metal can be decorative. Distinguish from added cloisonné partitions.",
+          "Colour fields and surrounding metal are compositional choices; proposed comparison of negative space is a design exercise.",
+          "A section can describe planned geometry and interfaces, not prove bonding, compatibility or strength.",
+          "Compare documented references using construction features and catalog descriptions rather than colour alone."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Fordypninger i metallunderlaget",
+            "rationale": "Recesses in the metal define the fields.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Kontrast og kompositorisk sammenheng",
+            "rationale": "Exposed metal contributes to contrast/coherence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Planlagt geometri, ikke bekreftet fysisk styrke",
+            "rationale": "Section documents geometry, not verified strength.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-champlev%C3%A9-enamelling",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/how-was-it-made-champlev%C3%A9-enamelling",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met object 459203 explicitly documents basse-taille on its reverse; JAIC describes low-relief metal beneath translucent enamel and reflected light.",
+          "JAIC describes stronger colour where translucent enamel is thicker in recesses in its historical examples. Colour also depends on glass, substrate and lighting; depth is not a universal prediction.",
+          "Digital profile is a geometric study, not optical or material measurement.",
+          "Catalogued references substantiate technique; actual specimen appearance and damage require separate observation and documentation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Relieff under gjennomskinnelig emalje",
+            "rationale": "Relief beneath translucent enamel.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Emaljens optikk og belysning",
+            "rationale": "Consider enamel optics and lighting as well as depth.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, den viser en geometrisk forutsetning",
+            "rationale": "Section alone cannot determine final colour.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/459203",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/art/collection/search/459203",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met object 702563, Marcus & Co. brooch ca. 1900, is explicitly catalogued as plique-à-jour without permanent backing; V&A and JAIC confirm transmission and stained-glass-like appearance.",
+          "Front versus back illumination is a proposed study of transmitted versus reflected light; actual appearance depends on illumination and sample.",
+          "JAIC notes structural fragility of historical plique-à-jour; CCI describes brittle glass. No quantitative comparison of strength or lifetime inferred.",
+          "Drawing and lighting study are conceptual, not fabrication procedure or proof of durability; relevant physical checks remain separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Feltene mangler permanent bakplate",
+            "rationale": "No permanent backing beneath enamel cells.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Forskjellen mellom frontlys og motlys",
+            "rationale": "Compare front lighting and backlighting.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, fysisk tilstand og konstruksjon må undersøkes",
+            "rationale": "Drawing cannot establish mechanical durability.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/art/collection/search/702563",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/art/collection/search/702563",
+          "https://www.vam.ac.uk/articles/metalworking-techniques",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html",
+          "https://www.canada.ca/en/conservation-institute/services/care-objects/ceramics-glass.html"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-enamel-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase223": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met's Limoges essay and JAIC document Renaissance pictorial enamel compositions; V&A describes painted enamel directly on metal. Painted enamel need not have a partition for each colour.",
+          "French intangible heritage inventory describes traditional Limoges grisaille using white enamel over a dark background. Tonal modeling is the visual principle; not every grisaille uses identical layering.",
+          "A three/five-tone sketch tests intended composition and readability, not firing or layer behavior.",
+          "Record catalog technique and motif; leave unexamined layer structure unknown. No object-specific layer analysis performed."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Tonale lyshetsforskjeller",
+            "rationale": "Tonal lightness contrasts.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Undersøke komposisjonens lesbarhet",
+            "rationale": "Tone sketch investigates composition.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Registrerer den som uavklart",
+            "rationale": "Record unknown layering as unresolved.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/essays/images-of-antiquity-in-limoges-enamels-in-the-french-renaissance",
+          "https://www.vam.ac.uk/articles/huguenot-enamellers"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/images-of-antiquity-in-limoges-enamels-in-the-french-renaissance",
+          "https://pci-lab.fr/fiche-d-inventaire/fiche/507-les-savoir-faire-des-emailleurs-sur-metal",
+          "https://cool.culturalheritage.org/jaic/articles/jaic42-02-007.html",
+          "https://www.vam.ac.uk/articles/huguenot-enamellers"
+        ],
+        "limitations": "Theoretical review using public indexed source excerpts and opened museum/conservation texts retrieved 2026-12-16. Museum object references 459203 and 702563 verified. No actual glass composition analysis, thermal expansion measurement, firing trial, sample colour measurement, physical conservation assessment, workplace risk certification or CI. Source excerpts support general principles, not universal enamel schedules.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-engraving-1",
