@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 120,
-    "quizItemsFullyReviewed": 360,
+    "chaptersFullyClaimReviewed": 130,
+    "quizItemsFullyReviewed": 390,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 120,
-    "paragraphsReviewed": 480
+    "chaptersWithParagraphReview": 130,
+    "paragraphsReviewed": 520
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -229,73 +229,509 @@
     },
     {
       "id": "composition-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty identifies visual weight distribution across objects, colors, textures and space; visual search review shows salience is context dependent. Distance is a compositional variable, not a universal perceptual law.",
+          "Defined pedagogical score × distance: 3×8=24 score-units·mm. Not a validated psychophysical measure.",
+          "Mirror comparisons and observer reports are proposed exercises, not empirical results; reported first notice is not a direct eye-tracking measurement.",
+          "Mechanical equilibrium requires net torque and force balance; a freely suspended rigid object tends toward centre of mass vertically below the pivot, subject to constraints. Visual weighting cannot establish that."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En antatt visuell oppmerksomhetsvirkning",
+            "rationale": "Weight score is a stipulated visual estimate, not mass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "24",
+            "rationale": "3×8=24.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, masse og oppheng må kontrolleres separat",
+            "rationale": "Physical mass, centre of gravity and attachment require separate evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.nature.com/articles/s41562-017-0058",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Design Council describes divergent/convergent design and iteration; portfolio content is a course requirement.",
+          "Stable variant identifiers and comparable presentation conditions are course traceability rules.",
+          "Design Council supports iterative development; preserving rejected alternatives is a documented course practice.",
+          "GIA distinguishes design development and manufacturing considerations; a digital portfolio alone cannot demonstrate physical craft or durability."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utvikling, alternativer og begrunnede revisjoner",
+            "rationale": "Portfolio should show process, alternatives and reasoned revision.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Felles målestokk og dokumenterte endringer",
+            "rationale": "Comparable scale and documented changes improve comparison.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Fysisk produksjonsferdighet og holdbarhet",
+            "rationale": "Physical production competence and durability need other evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty describes contrast and emphasis; local feature contrast can guide attention (Wolfe and Horowitz).",
+          "Matrix is a defined pedagogical rubric, not a validated universal scale.",
+          "Getty identifies space as an element; openings can shape the composition. Fixing the outside contour controls one comparison variable.",
+          "Removing material may reduce load-bearing sections or disconnect paths; exact effect depends on geometry, load and material."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Åpninger og mellomrom som former uttrykket",
+            "rationale": "Negative space is the composition's openings and intervals.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Behold ytre kontur og varier åpningene",
+            "rationale": "Holding outer contour fixed isolates the intended change better than simultaneous changes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Gjenværende tverrsnitt og forbindelser",
+            "rationale": "Remaining cross-sections and connectivity matter for structural assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.nature.com/articles/s41562-017-0058",
+          "https://uwaterloo.ca/writing-and-communication-centre/blog/writing-genre-series-formal-visual-art-analysis",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Visual salience depends on surroundings and other factors; the equal-area example is a possibility, not a quantitative rule.",
+          "Varying only group spread is a proposed controlled design comparison.",
+          "Observer reports can differ with task, attention and experience; no experiment is claimed here.",
+          "Preferred form is a design hypothesis; mass distribution and attachment require physical assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Sterk kontrast og isolasjon",
+            "rationale": "Contrast and isolation can increase visual salience.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Varier gruppens avstand med øvrige egenskaper faste",
+            "rationale": "Vary group spread with other selected features held fixed.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "At visuell vurdering kan variere med observatør og kontekst",
+            "rationale": "Visual judgments can vary by observer and context.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.nature.com/articles/s41562-017-0058",
+          "https://www.nature.com/articles/35058500",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty describes proportion as relative size. Uniform similarity preserves ratios; detail redesign is a separate functional decision.",
+          "For k=1.5, lengths scale k, planar areas k²=2.25 and volumes k³=3.375, if all dimensions scale.",
+          "Constant thickness implies V=A×t for a uniform plate, so volume ratio is 2.25.",
+          "Preserved geometry alone establishes neither comfort nor readability; use-case constraints are separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Forhold mellom tilsvarende lengder",
+            "rationale": "Uniform scaling preserves ratios of corresponding lengths.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "2,25",
+            "rationale": "1.5²=2.25.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "2,25",
+            "rationale": "With unchanged thickness, area factor equals volume factor: 2.25.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty describes emphasis and contrast; attention review distinguishes salience from other attentional factors.",
+          "Changing one contrast while holding other attributes fixed is a design exercise; the direction of gaze is an empirical question.",
+          "Multiple intended focal points are legitimate design choices; orientation is a contextual variable.",
+          "Observer reporting is a proposed method; self-report of noticing is not direct gaze measurement."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å organisere oppmerksomheten mellom former",
+            "rationale": "Hierarchy organizes relative attention.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Endre kontrasten i ett fokuspunkt og behold øvrige trekk",
+            "rationale": "Hold shape and other selected factors fixed while varying contrast.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, det avhenger av hensikten og observasjonen",
+            "rationale": "Multiple focal points may be intentional.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.nature.com/articles/s41562-017-0058"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty describes rhythm as repetition and organized movement; module includes intervals by the course definition.",
+          "360/12=30 degrees, and 12/2=6 AB repeats.",
+          "12=2×5+2: an exact five-position cycle cannot fill 12 without adaptation.",
+          "Articulated chain geometry can vary with posture or articulation; a body model is a proposed validation method."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "En sekvens av elementer og intervaller",
+            "rationale": "Rhythm module includes elements and intervals.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "30 grader",
+            "rationale": "360/12=30 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Planlegg en overgang eller revider modulantallet",
+            "rationale": "A nondivisible module needs a transition, redesign or deliberate break.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty supports color-based emphasis; NIST describes appearance changing with illumination and viewing conditions. Specular highlights can produce local lightness contrast.",
+          "Grayscale representation can help inspect tonal structure; conversion method affects values and is not physical color measurement.",
+          "NIST explicitly describes illumination and viewing dependence; compare under documented common conditions.",
+          "Digital display is not physical sample verification; identify intended viewing and contrast conditions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Lyshetsbasert hierarki",
+            "rationale": "Grayscale can reveal represented lightness hierarchy.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Belysning og observasjonsforhold",
+            "rationale": "Control illumination and viewing conditions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, fysisk farge må undersøkes separat",
+            "rationale": "Digital palette alone cannot confirm physical color.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.nist.gov/publications/chapter-10-color-and-appearance"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Lee et al. identify occlusion as a pictorial depth cue; overlap indicates ordering, not metric separation.",
+          "For parallel ideal layers with stated facing coordinates, clearance=3.5−2=1.5 mm.",
+          "Actual clearance depends on dimensional deviations and relative displacement; nominal value is not a safety threshold.",
+          "Front, side and sectional views are proposed design documentation, not proof of hidden joint strength."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En form som skjuler deler av en annen i synsretningen",
+            "rationale": "Occlusion means one form hides part of another in a viewing direction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1,5 mm",
+            "rationale": "3.5−2=1.5 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Vurdering av toleranser og relevant bevegelse",
+            "rationale": "Allow for tolerance and relevant movement.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10561775/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase213": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "University of Waterloo formal visual analysis connects observed features to interpretive claims; distinction is part of the course rubric.",
+          "0.4×4+0.3×3+0.3×5=1.6+0.9+1.5=4.0; normalized weights sum to one.",
+          "Weights are chosen priorities, not universal standards; varying them is an explicit sensitivity exercise.",
+          "A weighted aesthetic score does not establish a critical joint's function. Independent mandatory checks are a course decision rule."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Observasjon og vurdering",
+            "rationale": "Distinguish observation from evaluation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "4,0",
+            "rationale": "Weighted sum=4.0.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, festet krever separat funksjonsvurdering",
+            "rationale": "A critical attachment needs independent functional evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://uwaterloo.ca/writing-and-communication-centre/blog/writing-genre-series-formal-visual-art-analysis",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "limitations": "Theoretical review against retrieved web source excerpts and explicit arithmetic/geometric derivations. Visual weighting and criteria scores are pedagogical models; no observer experiment, eye tracking, mechanical load testing, material color measurement, physical certification or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "construction-1",
