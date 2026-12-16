@@ -1,0 +1,2074 @@
+{
+  "schema": "smykkeverksted.v3.claim-audit",
+  "version": 1,
+  "date": "2026-12-16",
+  "sourceAuditBaseline": "af8a66c48f883b8b77253eba3d953dd003fa5026",
+  "productionCommit": "d6e9bf8e464aafb1ef0ff57dd5d3c154e3914e81",
+  "counts": {
+    "chapters": 290,
+    "quizItems": 870,
+    "chaptersWithSourceOrTextCorrection": 20,
+    "chaptersWithSelectedChecks": 4,
+    "chaptersFullyClaimReviewed": 0,
+    "quizItemsFullyReviewed": 0
+  },
+  "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
+  "chapters": [
+    {
+      "id": "atelier-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "atelier-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "business-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "calculation-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "composition-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "construction-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "final-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-beads-9",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": {
+        "checks": [
+          80
+        ],
+        "note": "Met-katalogene bekrefter glassperler og tråd/keramikk. Rutenett er pedagogisk modell."
+      },
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-bench-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-brand-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-casting-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-10",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-chains-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-10",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-7",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-design-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-economy-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-enamel-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-engraving-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-filigree-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-forming-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-foundationExams-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-3",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-gemology-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-4",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": {
+        "checks": [
+          "5.4/15*100 = 36",
+          "4.5/15*100 = 30",
+          "36-30 = 6 prosentpoeng"
+        ],
+        "note": "Farge og utbytte støttes av GIA. Tallene er konstruert eksempel."
+      },
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-5",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": {
+        "checks": [
+          41.810314895778596,
+          30.000000000000004,
+          true
+        ],
+        "note": "Formel, grensevinkel og fasiter støttes av OpenStax. Full optisk modell er eksplisitt avgrenset."
+      },
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lapidary-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-lexicon-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-3",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": {
+        "checks": [
+          80
+        ],
+        "note": "GemKids bekrefter variasjon i halskjedetyper; ingen standardiserte lengdeintervaller på siden."
+      },
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-necklace-9",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-photo-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-school-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-2",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-4",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-5",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-6",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-7",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-sets-9",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "foundation-styles-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "operations-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-10",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-3",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-4",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-6",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-8",
+      "status": "pending",
+      "sourceCorrectionApplied": true,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "ornaments-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-1",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-10",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-2",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-3",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-4",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-5",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-6",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-7",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-8",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    },
+    {
+      "id": "production-9",
+      "status": "pending",
+      "sourceCorrectionApplied": false,
+      "selectedChecks": null,
+      "quizReview": "pending"
+    }
+  ],
+  "openSourceIssue": "V&A Wire Works, 3 referanseplasseringer; ikke erstattet.",
+  "limitations": "Ingen komplett påstandsgodkjenning eller full CI i denne økten."
+}
