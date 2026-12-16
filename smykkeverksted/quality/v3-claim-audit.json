@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 21,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 24,
-    "quizItemsFullyReviewed": 72,
+    "chaptersFullyClaimReviewed": 33,
+    "quizItemsFullyReviewed": 99,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 24,
-    "paragraphsReviewed": 96
+    "chaptersWithParagraphReview": 33,
+    "paragraphsReviewed": 132
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -439,66 +439,445 @@
     },
     {
       "id": "foundation-beads-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Norwegian bead/pearl terminology is a pedagogical distinction; GIA defines natural and cultured biological pearls; bead materials include glass, stone and metal in Beadalon FAQ.",
+          "Three-small-one-large repeated group is an illustrative composition principle, not an identification criterion.",
+          "GIA care guide and supplier material distinctions support material-dependent handling; no quantified property claim.",
+          "Separate documented identity, dimensions and design role; unknown components remain unclassified."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Dokumentert identitet for hver komponent",
+            "rationale": "Record actual documented identity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Gjentakelsen av en gruppe",
+            "rationale": "A repeated group produces rhythm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, identiteten krever eget belegg",
+            "rationale": "Color similarity does not identify material.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl",
+          "https://www.gia.edu/pearl/buyers-guide"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/pearl-care-cleaning",
+          "https://orders.beadalon.com/products/learning_center_FAQs.asp"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA pearl care guide confirms heat, chemical and abrasion sensitivity of biological pearls.",
+          "GIA explicitly rejects ultrasound and steam; recommends soft cloth for ordinary care.",
+          "GIA FAQ identifies thread stretching and wear and periodic restringing; condition controls need.",
+          "Preserve historic sequence and record condition before intervention; theoretical assessment not repair qualification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Ultralydrensing",
+            "rationale": "Ultrasonic cleaning.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Rekkefølge, avslutninger og tilstand",
+            "rationale": "Sequence, ends and condition.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, materialidentitet og tilstand må vurderes",
+            "rationale": "Material and condition determine care.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/FAQ/gia-faq-about-gemstones-how-to-care-for-pearls",
+          "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/pearl-care-cleaning"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Nominal length is the sum of axial components, gaps and ends by definition of the idealized model.",
+          "48×8 + 47×0.5 + 15 = 422.5 mm.",
+          "GRIFFIN length guide distinguishes centerline and inner circumference and bead bulk; commercial guidance, not universal fit standard.",
+          "Measure finished strand and document length convention."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Komponentlengder, mellomrom og avslutninger",
+            "rationale": "Add components, gaps and ends.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "422,5 mm",
+            "rationale": "422.5 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, komponentgeometri og fleksibilitet påvirker passformen",
+            "rationale": "Geometry and flexibility influence fit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl/buyers-guide",
+          "https://www.gia.edu/pearl-quality-factor"
+        ],
+        "supplementalSources": [
+          "https://www.griffin1866store.com/blogs/article/necklace-lengths-how-much-griffin-cord-needs"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA defines natural formation versus human intervention in culturing; imitation is distinct.",
+          "GIA FAQ confirms bead and non-bead culturing; GIA 2024 gemstone analysis documents non-nacreous varieties.",
+          "GIA laboratory classification and 2024 study support internal X-ray imaging and multiple observations, not shape-only identification.",
+          "Separate seller information from laboratory data and observations."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Menneskelig initiering av dyrkingsprosessen",
+            "rationale": "Human intervention in culturing.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, dyrkingsmetodene varierer",
+            "rationale": "Not all cultured pearls contain a bead nucleus.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, identiteten krever faglig belegg",
+            "rationale": "Shape alone cannot establish natural origin.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl",
+          "https://www.gia.edu/gem-lab-how-gia-identifies-classifies-pearls"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/FAQ/gia-faq-about-gemstones-difference-natural-cultured-pearl",
+          "https://www.gia.edu/gems-gemology/winter-2024-gemstone-analysis"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA lists seven value factors and limits matching to multi-pearl jewelry.",
+          "GIA distinguishes luster, surface and shape; baroque shapes may be prized.",
+          "Consistent observation and documentary provenance are methodological recommendations; photo cannot resolve all factors.",
+          "Internal design suitability score is not a universal price equation or a laboratory report."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Matching",
+            "rationale": "Matching.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, den kan være tilsiktet",
+            "rationale": "Irregular shape can be intentional.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, den har avgrensede kriterier",
+            "rationale": "Design scoring is not universal pricing.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl-quality-factor",
+          "https://www.gia.edu/gem-lab-how-gia-identifies-classifies-pearls"
+        ],
+        "supplementalSources": [],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA matching section explicitly describes deliberately mixed colors, shapes and sizes, as well as consistent strands.",
+          "6–7–8–7–6 is symmetric in nominal diameter, not necessarily other properties.",
+          "Reordering preserves count and sum under fixed-gap model; balance can change; compare under consistent light.",
+          "Record intended variation and matching; digital plan does not prove material quality."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Både kontrollert ensartethet og planlagt variasjon",
+            "rationale": "Both consistent and deliberately varied arrangements.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Ja",
+            "rationale": "Yes, the opposite positions have equal diameters.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Lik farge, glans og overflate",
+            "rationale": "Does not establish equal color, luster or surface.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl-quality-factor",
+          "https://www.gia.edu/pearl/buyers-guide"
+        ],
+        "supplementalSources": [],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Length model sums axial extent, knots, gaps and endings; axial dimension follows geometry rather than maximum transverse width.",
+          "(420−20−20)/50 = 7.6 mm.",
+          "Beadalon manufacturer FAQ supports wire choice based on hole size, abrasion and flexibility; specific wire products are not general thread standards.",
+          "Measure physical sample; calculated length does not establish connection strength."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utstrekningen langs borekanalen",
+            "rationale": "Length along drill direction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "7,6 mm per komponent",
+            "rationale": "7.6 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, flere material- og bruksegenskaper må vurderes",
+            "rationale": "Diameter alone does not determine suitability.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl/buyers-guide",
+          "https://www.gia.edu/FAQ/gia-faq-about-gemstones-how-to-care-for-pearls"
+        ],
+        "supplementalSources": [
+          "https://www.griffin1866store.com/blogs/article/necklace-lengths-how-much-griffin-cord-needs",
+          "https://www.beadalon.com/products/learning_center_FAQs.asp",
+          "https://www.beadalon.com/content/faq_archive_1.asp"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "GIA care FAQ supports loss limitation in knotted strands; GemTrove commercial guidance supports reducing rubbing; actual function depends on construction.",
+          "40−1=39 inter-bead knots; 39×0.5=19.5 mm.",
+          "GIA care describes stretching and wear; appearance alone is not mechanical test.",
+          "Document inter-bead and end knots separately; physical inspection necessary."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Begrense direkte kontakt mellom perler",
+            "rationale": "Reduce contact.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "39",
+            "rationale": "39.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, faktisk tilstand må vurderes",
+            "rationale": "Appearance alone cannot establish mechanical quality.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl/buyers-guide",
+          "https://www.gia.edu/FAQ/gia-faq-about-gemstones-how-to-care-for-pearls"
+        ],
+        "supplementalSources": [
+          "https://gemtrove.com.au/content/pearl-stringing-and-bead-restringing"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase203": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Clasp transitions have separate wear considerations; Beadalon FAQ archive 6 identifies abrasion at the clasp.",
+          "Accessibility and suitability depend on user and mechanism; no universal size claim.",
+          "18−4=14 mm in stipulated model.",
+          "Condition checklist and qualified repair are recommendations; no strength certification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den har egen bevegelse og konstruksjon",
+            "rationale": "Separate movement and construction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "14 mm",
+            "rationale": "14 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, funksjon, passform og brukerbehov må vurderes",
+            "rationale": "Assess function, fit and user needs.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/pearl/buyers-guide",
+          "https://www.gia.edu/gia-news-research-tips-caring-jewelry"
+        ],
+        "supplementalSources": [
+          "https://www.beadalon.com/content/faq_archive_6.asp",
+          "https://gemtrove.com.au/content/pearl-stringing-and-bead-restringing"
+        ],
+        "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-beads-9",
