@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 180,
-    "quizItemsFullyReviewed": 540,
+    "chaptersFullyClaimReviewed": 190,
+    "quizItemsFullyReviewed": 570,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 180,
-    "paragraphsReviewed": 720
+    "chaptersWithParagraphReview": 190,
+    "paragraphsReviewed": 760
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -8787,73 +8787,508 @@
     },
     {
       "id": "operations-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn distinguishes liquidity from operating budgets; purchase, receipt, payment and consumption are distinct possible events, though they may occur together.",
+          "1000/10=100 NOK/g; 4×100=400 NOK raw-material carrying value removed, assuming constant assigned unit cost, no other adjustments and same batch.",
+          "No additional cash payment results from issuing previously paid material. IAS 2 describes inventory cost and later expense recognition on sale; work-in-progress can retain material cost when applicable. Not a claim that IFRS is compulsory for the workshop.",
+          "Record event identity, quantity, value and evidence. Altinn describes supporting documentation; the model is not a complete bookkeeping system."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En faktisk registrert betaling",
+            "rationale": "Actual payment, not physical issue or anticipated purchase.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "400 kr",
+            "rationale": "4×100=400 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Ingen ny kontantbevegelse oppstår av uttaket alene",
+            "rationale": "No additional cash movement follows from issue alone.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Dossier scope and separation of open/reconciled entries are course reporting rules; ASQ emphasizes trustworthy baseline performance.",
+          "6/40×100=15%, assuming rework included within total production hours. Compare identical time definitions, scope and suitable mix.",
+          "Prioritize evidence, impact and feasibility; a critical quality failure cannot be masked by financial indicators under course gate rules.",
+          "PDCA/DMAIC support defined improvement measures and follow-up; owner and date are course governance fields. Simulation does not constitute formal accounts closure."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Avstemte og uavklarte poster på tvers av driften",
+            "rationale": "Show reconciled and unresolved items across operations.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "15 prosent",
+            "rationale": "6/40=15%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Ansvar, målemetode og oppfølgingstidspunkt",
+            "rationale": "Assign responsibility, measurement and follow-up.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/metrics",
+          "https://asq.org/quality-resources/pdca-cycle",
+          "https://asq.org/quality-resources/dmaic",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn liquidity budgeting and Microsoft finite-capacity/finite-material scheduling address distinct feasibility constraints. Positive margin does not establish near-term ability to pay or produce.",
+          "12000−8000−3000=1000 NOK available for extra payment under stipulated reserve, no other commitments and consistent timing.",
+          "Profitable jobs may still be constrained by capital or hours; compare feasible schedule and payment conditions. This is a planning method, not evidence of specific demand.",
+          "Separate liquidity, resources and materials; 3000 NOK reserve is an internal hypothetical threshold, not a statutory minimum."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Likviditet, materialtilgang og kapasitet",
+            "rationale": "Coordinate liquidity, materials and capacity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1 000 kr",
+            "rationale": "12000−8000−3000=1000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, ressurs- og betalingsforutsetninger må også være avklart",
+            "rationale": "Positive margin alone is insufficient for immediate execution.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operation-scheduling-options"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn distinguishes operating and liquidity budgets, including actual timing of payments. Revenue recognition and cash receipt may differ.",
+          "20000−14000=6000 NOK result. Cash receipt=20000−8000=12000; net cash flow=12000−14000=−2000 NOK under stated conditions.",
+          "The example excludes other receipts, financing, investments, tax and timing differences. A real liquidity plan includes relevant payments and financing.",
+          "Bridge result to cash through the identified 8000 NOK unpaid revenue and other relevant adjustments; projected payment is not bank balance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Inntekter og betalinger kan tilhøre ulike tidspunkter",
+            "rationale": "Income and payments can occur in different periods.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "−2 000 kr",
+            "rationale": "12000−14000=−2000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Relevante forskjeller og uttrykte forutsetninger",
+            "rationale": "Reconcile relevant differences and assumptions.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Rolling forecast updates future estimates as new evidence arrives; retention of past forecasts is a course traceability rule. Altinn supports liquidity planning.",
+          "9000+5000−7000=7000 NOK; with 3000 delayed, receipt=2000 and closing=4000 NOK.",
+          "Move expected 3000 to the revised period exactly once; opening=prior closing for a continuous forecast with the same cash scope.",
+          "Internal warning thresholds and scenarios are course methods, not legal reserves. Forecast is conditional, not confirmation of actual payment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Den oppdaterer fremtidige perioder når grunnlaget endres",
+            "rationale": "Update future periods as inputs change.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "4 000 kr",
+            "rationale": "9000+2000−7000=4000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Flytt den til relevant forventet periode uten dobbeltelling",
+            "rationale": "Move the delayed inflow without double counting.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/lag-nodvendige-oppstartsbudsjetter"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Microsoft's accounts payable matching documentation explicitly compares purchase order, receipt and invoice; quantity and price discrepancies are relevant checks.",
+          "20−18=2 locks; 2×80=160 NOK at purchase-order unit price, not necessarily amount legally owed.",
+          "Mismatch is a review signal. A contractual partial delivery, prepayment or timing difference could explain it; inspect evidence.",
+          "Operational match status is distinct from legal payment obligation. No adjudication of actual invoice dispute or universal payment rule."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Bestilling, mottak og faktura",
+            "rationale": "Purchase order, receipt and invoice.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "160 kr",
+            "rationale": "2×80=160 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, vilkår og dokumentasjon må undersøkes",
+            "rationale": "Review terms and documentation before determining invoice correctness.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Quantity reconciliation is opening plus signed movements; returns to stock are positive when actually received, and corrections may be positive or negative. Microsoft documents physical inventory count and adjustments.",
+          "40+15−12+2=45 g; physical minus expected=44.5−45=−0.5 g.",
+          "Review scope, timing, measurement basis and recorded movements; discrepancy alone does not establish theft or loss.",
+          "Document adjustment reason and retain evidence; Microsoft reason codes and DFØ correction guidance support traceability, the latter as an example from public-sector accounting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Hvordan lagerhendelser forklarer endret beholdning",
+            "rationale": "Bridge explains opening-to-closing movement.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "45 g",
+            "rationale": "40+15−12+2=45 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Undersøk målegrunnlag og relevante hendelser",
+            "rationale": "Investigate measurements and relevant movements before adjustment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-count-adjust-reclassify",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/reason-codes-for-counting-journals",
+          "https://www.dfo.no/kundesider/regnskapstjenester/rutiner-regnskap/arbeidsdeling-og-prosesser-delservice-og-grunntjeneste/71-rutine-retting-og-ompostering-i-hovedbok"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Finite resource and material scheduling considers available hours and inputs. Distinguishing committed versus possible orders is an internal planning rule.",
+          "18/24×100=75% planned load on the stated resource/period, not actual utilization. Material shortage may prevent work.",
+          "Record blocker and resolution point; independent tasks may proceed only if priorities, resources and other dependencies permit.",
+          "Update plan when requirements change; retain historical assumptions and distinguish scheduled from performed labor."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Planlagt ressursbruk som andel av definert tilgjengelig kapasitet",
+            "rationale": "Planned use divided by defined capacity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "75 prosent",
+            "rationale": "18/24=75%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumentert årsak og neste avklaring",
+            "rationale": "Record blocker reason and next resolution point.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operation-scheduling-options",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ASQ performance measurement guidance supports relevant metrics with trustworthy data; denominator, numerator, source and period are explicit course definitions.",
+          "21/24=87.5% for the due-date cohort; excludes orders not due in the period. Define on-time cutoff, partial-delivery rule and treatment of missing evidence before comparison.",
+          "Disclose missing delivery dates and prespecified denominator/unknown treatment. A missing date is not automatically timely or late absent a rule; no silent exclusion.",
+          "Compare consistent definitions and assess mix differences. Before/after metric alone does not establish causality."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Konsistent teller, nevner, periode og relevant grunnlag",
+            "rationale": "Consistent numerator, denominator, period and basis.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "87,5 prosent",
+            "rationale": "21/24=87.5%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Synliggjør datamangelen og dokumenter utvalgsregelen",
+            "rationale": "Disclose missing data and document inclusion rule.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/metrics",
+          "https://asq.org/quality-resources/dmaic"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "operations-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase219": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Risk, owner, timing, procedure and evidence are course control fields; Altinn requires documentation supporting bookkeeping, and duplicate detection is a practical preventive check.",
+          "Matching vendor, invoice number and amount indicates a candidate duplicate, not proof of duplicate payment. Microsoft documents duplicate invoice-number validation.",
+          "Compare original records with payment history and document correction. DFØ guidance illustrates documented correction, not a universal rule that no editable draft may ever be modified.",
+          "Distinguish preventive checks from subsequent reconciliation; design depends on applicable accounting rules and business risks."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Risiko, ansvar, metode og kontrollbevis",
+            "rationale": "Document risk, responsibility, method and evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Et varsel som krever undersøkelse",
+            "rationale": "Candidate duplicate requires investigation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Registrer sporbar korrigering med bevart historikk",
+            "rationale": "Record traceable correction and retain history.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag",
+          "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoice-dates",
+          "https://www.dfo.no/kundesider/regnskapstjenester/rutiner-regnskap/arbeidsdeling-og-prosesser-delservice-og-grunntjeneste/71-rutine-retting-og-ompostering-i-hovedbok"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed excerpts and explicit arithmetic. IAS 2 and public-sector correction guidance are contextual, not a determination of applicable accounting framework. No real cash or inventory reconciliation, legal/accounting compliance audit, measured workshop capacity or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "ornaments-1",
