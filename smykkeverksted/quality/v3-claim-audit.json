@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 270,
-    "quizItemsFullyReviewed": 810,
+    "chaptersFullyClaimReviewed": 280,
+    "quizItemsFullyReviewed": 840,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 270,
-    "paragraphsReviewed": 1080
+    "chaptersWithParagraphReview": 280,
+    "paragraphsReviewed": 1120
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -10165,73 +10165,529 @@
     },
     {
       "id": "foundation-lexicon-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Transparency is an optical property, not a mineral species; GIA's gem identification examples distinguish lookalikes from material identity.",
+          "Alloy describes metallic material with multiple elements; plating/gilding is a surface layer distinct from substrate. V&A documents gilding on metal supports.",
+          "Supplier statement, observation, measurement and identification are internal provenance categories; they do not imply equal evidential strength.",
+          "Preferred term, definition, context and source are course editorial fields consistent with SKOS concept/label separation; neutral descriptions preserve unresolved identity."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "En optisk egenskap",
+            "rationale": "Lysgjennomgang er en egenskap, ikke en entydig identitet. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Oppgi underlag og belegg separat når de er kjent",
+            "rationale": "Belegg og underlag er ulike materialposter. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Bruk en nøytral beskrivelse og registrer usikkerhet",
+            "rationale": "Terminologien må svare til dokumentasjonen. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://gemkids.gia.edu/resources/glossary"
+        ],
+        "supplementalSources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://4cs.gia.edu/en-us/simulants-moissanite-and-lab-grown-diamonds/",
+          "https://www.w3.org/TR/skos-primer/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "SKOS separates concepts from language-tagged preferred and alternative labels; equivalence must be assessed semantically.",
+          "SNL finhet and GIA girdle anatomy support fineness/rondist mappings; prong setting and bezel setting are contextual jewelry terms. Bezel may also name a crown facet, so translation must be context-aware.",
+          "Stable identifier, label, definition, scope, links and version journal are internal record design compatible with SKOS, not proof of implemented SKOS conformance.",
+          "Retain identity for spelling correction when meaning is unchanged; material semantic changes warrant review. Duplicate and cross-reference checks are editorial procedures, not a full lexicon-wide automated audit."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En felles begrepsidentitet",
+            "rationale": "Begrepet kan ha flere språkbetegnelser. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Girdle",
+            "rationale": "Girdle betegner rondisten i steinens slipgeometri. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, identiteten kan bevares ved uendret betydning",
+            "rationale": "Stabile ID-er skiller begrep fra redaksjonell ordlyd. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/",
+          "https://www.w3.org/TR/skos-primer/",
+          "https://snl.no/finhet",
+          "https://hongkong.gia.edu/gia-website/gia-news-research-value-factors-gem-cutting-styles-definitions",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Component and joint are distinct analytical concepts; eyelet and clasp are functional components, with exact construction dependent on item.",
+          "V&A documents different routes to relief, including embossing and chasing; engraving is a technique, relief describes raised or recessed geometry, not a unique process.",
+          "Matte, polished and textured may describe finish or processing context; appearance alone cannot establish process history.",
+          "Component, connection, process and property categories are internal editorial ontology, not a claim of standardized classification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "En komponent",
+            "rationale": "Øskenet er en fysisk del av opphenget. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Metode og overflateform er ulike begreper",
+            "rationale": "Relieff kan frembringes gjennom ulike teknikker. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, lignende utseende kan ha flere forklaringer",
+            "rationale": "Resultat og metode må skilles. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://gemkids.gia.edu/resources/glossary"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.w3.org/TR/skos-primer/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "SKOS supports concepts, broader/narrower relations and labels; properties may apply across classes, depending on ontology.",
+          "GIA explicitly identifies amethyst as a quartz variety, not a separate mineral species; CIBJO nomenclature is a trade reference.",
+          "Definitions, scope notes and related concepts are supported by SKOS; labels are not independent concepts solely because wording differs.",
+          "Example/counterexample checks and revision dates are course editorial rules; CIBJO maintains industry nomenclature resources subject to revision."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Å skille begrepet fra beslektede begreper",
+            "rationale": "Avgrensningen tydeliggjør begrepets omfang. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Ametyst er en variant av kvarts",
+            "rationale": "Variant og mineralart står på ulike begrepsnivåer. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, vurder om de betegner samme begrep",
+            "rationale": "Synonymer kan knyttes til samme begrepspost. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://gemkids.gia.edu/resources/glossary"
+        ],
+        "supplementalSources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.w3.org/TR/skos-primer/",
+          "https://www.gia.edu/amethyst"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "SNL confirms fineness as precious-metal content; 925 parts per thousand equals 92.5% by mass, without specifying other constituents.",
+          "V&A describes gilding as adding gold to a surface; a gold layer does not establish bulk gold composition. Distinguish solid alloy from plated substrate.",
+          "8×925/1000=7.4 g nominal fine silver and 0.6 g other constituents, assuming the full 8 g is the alloy; not an assay.",
+          "Stamp and supplier statement are provenance categories, not independent assay results; separate visual finish from composition."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "92,5 % sølv etter masse",
+            "rationale": "Finheten uttrykker sølvandelen i legeringen. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "7,4 g",
+            "rationale": "8 × 0,925 = 7,4. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, belegget må skilles fra underlaget",
+            "rationale": "Overflatelaget bestemmer ikke hele gjenstandens sammensetning. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/"
+        ],
+        "supplementalSources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://snl.no/finhet"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA's quartz example and CIBJO terminology distinguish mineral identity, varieties and trade nomenclature; mineral identity depends on relevant structural and chemical characteristics.",
+          "GIA confirms laboratory-grown diamond has essentially the same material structure and chemistry as natural diamond but different growth origin; simulants are substitutes with different material identity.",
+          "Treatment can modify properties without changing mineral species; treatment and growth origin are distinct descriptors, and some treatments require disclosure under relevant nomenclature.",
+          "CIBJO and GIA support distinguishing natural, laboratory-grown and imitation; appearance alone cannot establish identity or origin."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Dannelseshistorien",
+            "rationale": "Begge er diamantmateriale, men har forskjellig opprinnelse. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, den kan ligne uten å være diamant",
+            "rationale": "Imitasjon beskriver visuell etterligning, ikke materialidentitet. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, behandling og mineralidentitet er separate spørsmål",
+            "rationale": "En egenskapsendring innebærer ikke nødvendigvis ny mineralart. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/"
+        ],
+        "supplementalSources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/",
+          "https://www.gia.edu/amethyst",
+          "https://4cs.gia.edu/en-us/simulants-moissanite-and-lab-grown-diamonds/",
+          "https://4cs.gia.edu/interactive-4cs/more-diamond-info/synthetics.html"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA distinguishes cutting styles and facet arrangements; cabochon normally has a smooth curved top, and circular outline alone is insufficient to specify cut.",
+          "GIA facet anatomy defines crown above girdle, pavilion below and table as a major top facet; not every cut has this geometry.",
+          "For ordinary optical phase refractive index n=c/v_phase at specified wavelength; dispersion is wavelength dependence of refractive index. Anisotropy and wavelength conditions matter.",
+          "Diagram and scope note are internal editorial methods; visible color effects can occur in different materials and cannot alone identify a gem."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "En større toppfasett",
+            "rationale": "Bordet betegner en fasett i steinens øvre del. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Variasjon i brytning med bølgelengde",
+            "rationale": "Dispersjon knyttes til bølgelengdeavhengig optikk. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, fasettstruktur og profil må også undersøkes",
+            "rationale": "Kontur og full slipgeometri er forskjellige. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/",
+          "https://hongkong.gia.edu/gia-website/gia-news-research-value-factors-gem-cutting-styles-definitions",
+          "https://snl.no/brytning_-_optikk",
+          "https://4cs.gia.edu/interactive-4cs/standalone/anatomy.html?embedPath=%2Fpages%2Fthe-4-cs&embedURL=www.wholesalediamondsdirect.com.au",
+          "https://4cs.gia.edu/en-us/simulants-moissanite-and-lab-grown-diamonds/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA prong setting examples show individual gripping elements; bezel setting uses a surrounding rim (full or partial depending design). Distinguish bezel as setting from bezel as a facet term.",
+          "Prong is a component, bail/eyelet is normally suspension hardware and clasp provides closure; functional descriptions are context-dependent.",
+          "GIA quality benchmarks require actual workmanship and fit/contact assessment; illustrated nominal placement is not evidence of secure retention.",
+          "Norwegian-English labels and scope notes are course editorial rules; workshop usage variation can be documented rather than merged without semantic equivalence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Et gripeelement i innfatningen",
+            "rationale": "Kloen er en del av konstruksjonen. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Bezel setting",
+            "rationale": "Bezel betegner en kantbasert innfatning. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, faktisk kontakt og innfatning må kontrolleres",
+            "rationale": "Illustrasjon og fysisk funksjon må skilles. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.gia.edu/quality-assurance-benchmark/setting-round-center-stone-ring-platinum-prong",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://hongkong.gia.edu/gia-website/gia-news-research-value-factors-gem-cutting-styles-definitions",
+          "https://www.w3.org/TR/skos-primer/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A documents multiple metalworking techniques with distinct principles, so similar appearance alone cannot establish method.",
+          "Metal casting normally fills a mould with molten metal that solidifies; broader casting can include curing materials. Plastic forming leaves permanent deformation; the methods may coexist.",
+          "V&A documents reverse-side embossing, surface chasing, wire filigree and small metal granules; some techniques can be combined.",
+          "Photography alone cannot always distinguish original process, cast reproduction or subsequent working; technique attribution remains an evidence-dependent interpretation."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Permanent geometrisk deformasjon",
+            "rationale": "Plastisk forming endrer metallgeometrien varig. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Små metallkorn",
+            "rationale": "Granulasjon organiserer metallkorn til dekor. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, flere fremstillingsmetoder kan gi lignende resultat",
+            "rationale": "Resultatlikhet er ikke bevis for identisk prosess. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-lexicon-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase228": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ISO quality definition relates characteristics to requirements; GIA benchmarks are situation-specific. Observation, measurement and judgment are distinct documentation categories.",
+          "A deviation is relative to a requirement, not merely a visible irregularity. Condition describes observed or examined state.",
+          "NIST uncertainty glossary supports distinguishing uncertainty of result from allowed variation set by a requirement. The two are not interchangeable.",
+          "Documented, observed, assumed and unresolved are internal status labels; absence of evidence is neither automatic pass nor automatic rejection."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Når den avviker fra et relevant definert krav",
+            "rationale": "Et avvik vurderes mot et krav. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Tvil knyttet til måleresultatet",
+            "rationale": "Måleusikkerhet og toleranse er ulike begreper. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Den merkes som uavklart frem til relevant belegg foreligger",
+            "rationale": "Manglende belegg må skilles fra endelig vurdering. Other alternatives confuse distinct terms, contradict the definition or overstate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/"
+        ],
+        "supplementalSources": [
+          "https://cibjo.org/the-blue-books/",
+          "https://cibjo.org/dos-donts-guide/",
+          "https://committee.iso.org/quality-management",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://pml.nist.gov/cuu/Uncertainty/glossary.html"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives using indexed public excerpts from CIBJO, GIA, V&A, SNL, W3C, ISO and NIST retrieved 2026-12-16 and independent arithmetic. Sources were not exhaustively read, no complete standards conformity review, global lexicon duplicate scan, gem/material testing, runtime testing or CI. Editorial schema and evidence-status labels are course conventions.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-necklace-1",
