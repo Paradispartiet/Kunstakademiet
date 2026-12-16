@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 150,
-    "quizItemsFullyReviewed": 450,
+    "chaptersFullyClaimReviewed": 160,
+    "quizItemsFullyReviewed": 480,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 150,
-    "paragraphsReviewed": 600
+    "chaptersWithParagraphReview": 160,
+    "paragraphsReviewed": 640
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -159,73 +159,504 @@
     },
     {
       "id": "calculation-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Mass density is mass/volume (NIST); for homogeneous components use m=ρV and sum masses. Separate alloy identity and density.",
+          "120 mm³=0.120 cm³, 80 mm³=0.080 cm³; 0.120×10=1.2 g and 0.080×15=1.2 g.",
+          "Net 2.4 g; 2.4×1.10=2.64 g. This is a reserve on net, not a yield loss rate. Allocation by alloy must reflect intended procurement; equal mass need not imply equal unit price.",
+          "Record density source, volume assumptions and reserve basis; verify mass on actual object. Illustrative densities are not certified alloy data."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Legeringene kan ha ulik tetthet",
+            "rationale": "Different alloys may have different density.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "2,4 g",
+            "rationale": "1.2+1.2=2.4 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "På relevante materialposter etter begrunnet behov",
+            "rationale": "Allocate reserves to the relevant material categories.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+          "https://www.nist.gov/pml/owm/si-units-volume"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "OpenStax describes direct-material price and quantity variance decomposition; stated rule uses actual quantity for price and planned price for quantity.",
+          "10×80=800; 12×90=1080; 1080−800=280 NOK adverse cost difference.",
+          "12×(90−80)=120; (12−10)×80=160; 120+160=280. Algebra identity AqAp−SqSp=Aq(Ap−Sp)+Sp(Aq−Sq). Use same material scope; price at purchase and quantity at use can need separate accounting.",
+          "A variance is an arithmetic attribution, not evidence of a causal explanation; investigate independently and preserve history."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "280 kr",
+            "rationale": "1080−800=280 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "120 kr",
+            "rationale": "12×10=120 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "En beregningsmessig fordeling, ikke nødvendigvis årsaken",
+            "rationale": "Arithmetic decomposition does not prove causation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://openstax.org/books/principles-managerial-accounting/pages/8-2-compute-and-evaluate-materials-variances"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Markup=(P−C)/C for positive C; margin=(P−C)/P for positive P, with identical cost scope. Altinn expresses contribution ratio relative to selling price; margin is not automatically contribution margin unless C is variable cost.",
+          "1200−800=400; 400/800=50%; 400/1200=33.333…%.",
+          "Solve (P−800)/P=.4, so P=800/.6=1333.333… NOK. 1333.33 is rounded; if strictly at least 40%, round up to 1333.34 on a 0.01 grid. Keep tax basis consistent.",
+          "The selected cost base determines the meaning of margin. Net profit additionally depends on other relevant expenses and period totals."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Salgsprisen",
+            "rationale": "Selling price is the denominator.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "50 prosent",
+            "rationale": "400/800=50%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Omtrent 1 333,33 kr",
+            "rationale": "800/(1−0.4)=1333.33 approximately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Convert price units before multiplication: kg=1000 g; NIST SI prefix relationships.",
+          "250 mm³=.25 cm³; .25×12=3 g=.003 kg; .003×90000=270 NOK.",
+          "Unit cancellation and retaining precision are sound calculation practices; specify price scope as a course data-quality requirement.",
+          "Dimensionally correct formulas can still contain erroneous input data. Record and verify source values independently."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Gram",
+            "rationale": "cm³×g/cm³=g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "270 kr",
+            "rationale": "3/1000×90000=270 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, inngangsverdien må også dokumenteres",
+            "rationale": "Correct units do not establish correct density.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+          "https://www.nist.gov/pml/owm/si-units-volume"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "For a straight annular cylinder of constant width b, outer and inner cylindrical volumes differ: πb(R²−r²), assuming 0≤r≤R and consistent units.",
+          "5π(81−64)=85π≈267.0354 mm³; .2670354 cm³×10≈2.67035 g.",
+          "0.9×2.67035≈2.40332 g. Factor is stipulated ratio of corrected to ideal volume, at unchanged density, not an empirical universal value.",
+          "Complex profiles need a suitable model or measurements; weighing a prototype verifies mass but does not alone validate geometry or alloy."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Forholdet mellom korrigert og idealisert volum",
+            "rationale": "Correction factor models volume ratio.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Omtrent 2,40 g",
+            "rationale": "2.67×.9≈2.40 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, den krever relevant geometrisk grunnlag",
+            "rationale": "Factor requires profile-specific justification.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.justervesenet.no/tilsyn/edelmetall/"
+        ],
+        "supplementalSources": [
+          "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+          "https://www.nist.gov/pml/owm/si-units-volume"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Defined mass yield y=net/gross; for y=.8 and target 12 g, gross=12/.8=15 g. Remaining 3 g is not automatically recoverable.",
+          "15×100=1500 NOK. 2×70=140 NOK hypothetical net recovery value; remaining 1 g is unresolved in this exercise.",
+          "1500−140=1360 NOK simplified internal net cost. Expected recovery is distinct from actual settlement; not a formal recognition rule under IAS 2.",
+          "Keep physical recovery, actual settlement, costs and estimates distinct to avoid double credit or treating estimates as cash."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Netto dividert med utbytteandelen",
+            "rationale": "Gross=net/y for positive yield.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1 360 kr",
+            "rationale": "1500−140=1360 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Faktisk avregnet betaling",
+            "rationale": "Actual payment differs from estimated recovery credit.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/maximizing-refining-returns/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "IAS 2 overview describes inventory cost guidance; allocating shared acquisition cost is a management calculation. Scope and accounting treatment depend on applicable rules.",
+          "600/(600+400)×150=90; 400/1000×150=60 NOK.",
+          "Value, weight or count allocation can differ; select a justified driver appropriate to purpose and compatible units, not a universal mandatory rule.",
+          "90+60=150 NOK. Reconcile allocations and handle rounding residuals; unknown costs are flagged rather than assumed zero in course model."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den angir hvordan en felleskostnad tilordnes poster",
+            "rationale": "Allocation key defines assignment of shared costs.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "90 kr",
+            "rationale": "600/1000×150=90 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "At summen av fordelte beløp er lik felleskostnaden",
+            "rationale": "Sum of allocations must equal original pool.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/"
+        ],
+        "supplementalSources": [
+          "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Setup time is batch-level in this exercise; processing time varies with produced quantity. Cost per accepted unit uses accepted count; distinguish from formal inventory valuation.",
+          "2+.4×20=10 h; 10×500=5000 NOK.",
+          "5000/18≈277.78 NOK per accepted unit and 5000/20=250 per planned unit, assuming no further work and all stated batch labor allocated for this internal metric.",
+          "Document rework, overhead and actual count. Avoid double counting costs already embedded in hourly rate; this example is not a claim about normal-capacity accounting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Oppstart kan være felles for serien",
+            "rationale": "Setup can be common to batch.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "5 000 kr",
+            "rationale": "10×500=5000 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "18 godkjente enheter",
+            "rationale": "Accepted-unit metric uses 18 accepted units.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/top-5-indirect-manufacturing-costs/",
+          "https://www.ganoksin.com/article/production-jewelers-how-they-survive/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn and OpenStax define unit contribution as sales price minus variable unit cost and its relation to fixed costs and profit.",
+          "1500−900=600 NOK. 10000/600=16.666…; ceiling=17 whole units to reach nonnegative result (17 gives 200 NOK profit, not exact zero).",
+          "(10000+5000)/600=25 units; 25×600−10000=5000. Assumes constant unit economics and fixed costs over relevant range, all units sold.",
+          "Sales requirement is a model, not demand or liquidity forecast. Same tax basis and hypothetical figures."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Salgspris minus variable kostnader",
+            "rationale": "Price less variable costs.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "17",
+            "rationale": "Ceiling of 16.666… is 17 units.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "25",
+            "rationale": "15000/600=25 units.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+          "https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase216": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "HM Treasury Green Book describes sensitivity testing of changed assumptions. No probabilities follow from scenario values alone.",
+          "500+600+100=1200; material 500×1.2=600; total=1300 NOK.",
+          "600×.1=60 additional labor with fixed hourly rate; combined=1360 NOK.",
+          "Retain baseline and isolate changes; combined scenario assumes no interaction beyond specified changes."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Hvordan resultatet påvirkes av endrede forutsetninger",
+            "rationale": "Sensitivity tests outcome under changed assumptions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "1 360 kr",
+            "rationale": "1200+100+60=1360 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, sannsynlighet krever ytterligere grunnlag",
+            "rationale": "Probability requires separate evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "supplementalSources": [
+          "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+        ],
+        "limitations": "Theoretical review of production snapshot using retrieved indexed source excerpts and explicit mathematical derivations. Figures are hypothetical; no current metal price verification, measured prototype mass, audited cost records, full accounting or tax compliance review, or CI. IAS 2 overview is context only; internal calculation examples are not formal accounting policies.",
+        "openIssue": null
+      }
     },
     {
       "id": "composition-1",
