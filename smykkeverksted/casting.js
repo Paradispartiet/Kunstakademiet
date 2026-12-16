@@ -1,0 +1,33 @@
+'use strict';
+(function(root){
+const motifs={drop:'Dråpe',pebble:'Organisk stein',shell:'Skjellform',heart:'Hjerte',petal:'Kronblad',star:'Stjerne'};
+const metals={gold:{name:'Gullfarget',light:'#eacb82',dark:'#94662b'},silver:{name:'Sølvfarget',light:'#e0e6eb',dark:'#73808b'},rose:{name:'Roségullfarget',light:'#edb4a2',dark:'#a96b58'}};
+const stages=[{name:'Voksmodell',body:'En modell definerer den planlagte formen.'},{name:'Støpesystem',body:'Modellen forbindes med et planlagt innløpssystem. Skissen viser bare prinsippet.'},{name:'Form',body:'Et egnet formmateriale omslutter modellen.'},{name:'Hulrom',body:'Når modellen fjernes, etterlater den et hulrom.'},{name:'Metallobjekt',body:'Det ferdige støpeobjektet følger i prinsippet hulrommets form.'},{name:'Etterarbeid',body:'Fysisk kontroll, fjerning av innløp og overflatebearbeiding må utføres faglig.'}];
+const defaults={motif:'drop',metal:'gold',fullness:2,depth:2,elongation:2,rotation:0};
+const clamp=(v,lo,hi,f)=>v!==null&&v!==''&&Number.isFinite(Number(v))?Math.min(hi,Math.max(lo,Number(v))):f;
+function normalize(raw){const x=raw&&typeof raw==='object'?raw:{};return{motif:Object.hasOwn(motifs,x.motif)?x.motif:defaults.motif,metal:Object.hasOwn(metals,x.metal)?x.metal:defaults.metal,fullness:Math.round(clamp(x.fullness,1,4,2)),depth:Math.round(clamp(x.depth,1,4,2)),elongation:Math.round(clamp(x.elongation,1,4,2)),rotation:clamp(x.rotation,-180,180,0)}}
+function outline(raw){const d=normalize(raw),rot=d.rotation*Math.PI/180,c=Math.cos(rot),s=Math.sin(rot);return Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,t=Math.cos(a),v=Math.sin(a);let x=t,y=v;
+ if(d.motif==='drop'){x=t*(.78-.24*v);y=v}
+ if(d.motif==='pebble'){const r=.85+.09*Math.sin(3*a+.5)+.05*Math.cos(5*a);x=r*t;y=r*v}
+ if(d.motif==='shell'){const r=.78+.13*Math.cos(6*a);x=r*t;y=r*v}
+ if(d.motif==='heart'){x=Math.pow(Math.sin(a),3);y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/17}
+ if(d.motif==='petal'){x=t*(.65+.15*Math.cos(2*a));y=v}
+ if(d.motif==='star'){const r=.71+.23*Math.cos(5*a);x=r*t;y=r*v}
+ x*=.7+d.fullness*.06;y*=.62+d.elongation*.085;return [x*c-y*s,x*s+y*c]})}
+function geometry(raw){const d=normalize(raw),edge=outline(d),h=.12+.07*d.depth,layers=[[0,h],[.45,h*.9],[.8,h*.55],[1,0],[.85,-h*.5],[.4,-h*.78],[0,-h*.85]],rings=layers.map(([f,z])=>edge.map(([x,y])=>[x*f,y*f,z])),faces=[];for(let j=0;j<rings.length-1;j++)for(let i=0;i<edge.length;i++){const k=(i+1)%edge.length,a=rings[j],b=rings[j+1];if(layers[j][0]===0)faces.push([a[i],b[i],b[k]]);else if(layers[j+1][0]===0)faces.push([a[i],b[i],a[k]]);else faces.push([a[i],b[i],b[k],a[k]])}return{edge,faces,height:h}}
+function render(raw,stage=0){const d=normalize(raw),g=geometry(d),m=metals[d.metal],n=Math.round(clamp(stage,0,5,0)),points=f=>g.edge.map(([x,y])=>(130+x*85*f)+','+(109+y*85*f)).join(' '),wax=n<3,base=n===3?'#f3eee4':wax?'#4f937f':m.light,edge=n===3?'#88765d':wax?'#245f50':m.dark;let form=n===2||n===3?'<rect x="28" y="13" width="204" height="190" rx="12" fill="#c8bca8" stroke="#8a7962"/>':'';let sprue=n>=1&&n<=4?'<path d="M130 155V203" stroke="'+edge+'" stroke-width="11"/>':'';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" role="img" aria-label="Digital støpestudie"><rect width="260" height="240" rx="8" fill="#f3eee5"/>'+form+sprue+'<polygon data-cast-outline="'+d.motif+'" points="'+points(1)+'" fill="'+base+'" stroke="'+edge+'" stroke-width="2"/>'+(n===3?'':'<polygon points="'+points(.65)+'" fill="'+base+'" stroke="'+edge+'" stroke-opacity=".35"/>')+'<text x="130" y="218" text-anchor="middle" font-size="11" font-family="sans-serif">'+stages[n].name+'</text><text x="130" y="232" text-anchor="middle" font-size="8" font-family="sans-serif">Prinsippskisse – ikke støpeoppskrift</text></svg>'}
+const lessons=[
+{id:'cast-wax',title:'Voksmodell',body:'En formbar eller bearbeidet modell definerer den ønskede geometrien før støping.',q:'Hva er modellens rolle?',choices:['Definere objektets form','Bestemme steinens hardhet','Erstatte fysisk kontroll'],answer:0},
+{id:'cast-lost',title:'Tapt voks',body:'Ved tapt voks fjernes modellen fra formen slik at et hulrom blir igjen.',q:'Hva etterlater voksmodellen?',choices:['En ferdig edelstein','Et hulrom i formen','Et uforandret metallobjekt'],answer:1},
+{id:'cast-sprue',title:'Støpesystem',body:'Et innløpssystem skal gi metallet adgang til hulrommet; utforming krever faglig vurdering.',q:'Hva er innløpets prinsipielle oppgave?',choices:['Å polere metallet','Å endre mineralart','Å føre metall til hulrommet'],answer:2},
+{id:'cast-mould',title:'Formmateriale',body:'Formmateriale må være egnet for den aktuelle faglige prosessen og objektet.',q:'Hva bør formmateriale tilpasses?',choices:['Prosess og modell','Bare produktnavn','Kun farge'],answer:0},
+{id:'cast-volume',title:'Volum og proporsjon',body:'En tykkere modell bruker vanligvis mer materiale. Faktisk volum og masse krever mål og materialdata.',q:'Hva trengs for å beregne metallmasse?',choices:['Kun et bilde','Volum og tetthet','Bare en logo'],answer:1},
+{id:'cast-defects',title:'Støpefeil',body:'Porøsitet, ufullstendig fylling og andre avvik kan oppstå. Årsaken må undersøkes faglig.',q:'Hva bør gjøres ved synlige støpeavvik?',choices:['Ignorere dem','Endre bare fargen','Undersøke og vurdere dem faglig'],answer:2},
+{id:'cast-finish',title:'Etterarbeid',body:'Et støpt objekt krever ofte etterarbeid og kontroll av overflater, kanter og forbindelser.',q:'Hva inngår i ferdigstilling?',choices:['Etterarbeid og kontroll','Kun fotografering','Bare prisfastsettelse'],answer:0},
+{id:'cast-safety',title:'Verksted og sikkerhet',body:'Fysisk støping innebærer betydelige farer fra varme og materialer. Det krever egnet utstyr, opplæring og kvalifisert veiledning.',q:'Hva gir en digital støpemodell?',choices:['Tillatelse til å støpe alene','En konseptuell forståelse','En sikkerhetssertifisering'],answer:1}];
+const tasks=[{id:'cast-task1',title:'Organisk voksmodell',match:{motif:'pebble',fullness:3}},{id:'cast-task2',title:'Skulpturell dråpe',match:{motif:'drop',depth:4,elongation:3}},{id:'cast-task3',title:'Skjell i sølvuttrykk',match:{motif:'shell',metal:'silver'}}];
+function matches(raw,id){const d=normalize(raw),t=tasks.find(t=>t.id===id);return !!t&&Object.entries(t.match).every(([k,v])=>d[k]===v)}
+function passed(raw){return [...new Set(Array.isArray(raw)?raw.filter(id=>[...lessons,...tasks].some(t=>t.id===id)):[])]}
+function answer(raw,id,index){const p=passed(raw),q=lessons.find(q=>q.id===id),correct=!!q&&index===q.answer;return{passed:correct?passed([...p,id]):p,correct}}
+root.JewelryCasting={motifs,metals,stages,defaults,normalize,outline,geometry,render,lessons,tasks,matches,passed,answer};
+})(globalThis);

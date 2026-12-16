@@ -1,0 +1,33 @@
+import {readFile,writeFile,mkdir,readdir,lstat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {join,resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const source=dirname(fileURLToPath(import.meta.url));
+const target=resolve(source,'../smykkeverksted-testpakke');
+const app=join(target,'smykkeverksted');
+const html=await readFile(join(source,'index.html'),'utf8');
+const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(scripts.length,22,'Unexpected app script count: update packaging expectations deliberately');
+assert.equal(new Set(scripts).size,scripts.length);
+assert.ok(scripts.every(s=>/^\.\/[a-z][a-z0-9-]*\.js$/.test(s)),'Only local app scripts are allowed');
+const names=['index.html',...scripts.map(s=>s.slice(2))];
+const smoke=await readFile(join(source,'browser-smoke.mjs'),'utf8');
+for(const name of names){assert.ok(smoke.includes("'"+name+"'"),'Browser test server must serve '+name)}
+const assets=await Promise.all(names.map(async name=>{
+ const path=join(source,name),st=await lstat(path);assert.ok(st.isFile()&&!st.isSymbolicLink(),name+' must be a regular source file');
+ const bytes=await readFile(path);assert.ok(bytes.length>0,name+' must not be empty');if(name.endsWith('.js'))new Function(bytes.toString('utf8'));
+ return {name,bytes,sha256:createHash('sha256').update(bytes).digest('hex')};
+}));
+await mkdir(target);await mkdir(app);
+for(const asset of assets)await writeFile(join(app,asset.name),asset.bytes,{flag:'wx'});
+await writeFile(join(target,'.nojekyll'),'');
+await writeFile(join(target,'index.html'),'<!doctype html><html lang="nb"><meta charset="utf-8"><title>Smykkeverksted – testversjon</title><meta name="viewport" content="width=device-width,initial-scale=1"><p><a href="./smykkeverksted/">Åpne Smykkeverksted</a></p><p>Digital testversjon av Kunstakademiet.</p></html>');
+await writeFile(join(target,'LES-MEG.txt'),'Smykkeverksted – statisk testpakke\n\nPakk ut hele mappen. Start en lokal HTTP-server i mappen, for eksempel: python -m http.server 8000\nÅpne http://localhost:8000/smykkeverksted/ i nettleseren.\nIngen serverkonto, skysynkronisering eller personlige elevdata følger med. Ta en full sikkerhetskopi før du bytter nettadresse eller enhet.\nManifestet identifiserer appfilene.\n');
+const commit=process.env.GITHUB_SHA||null;
+assert.ok(commit===null||/^[0-9a-f]{40}$/.test(commit));
+const manifest={schema:'kunstakademiet.smykkeverksted.testpakke',version:1,commit,files:assets.map(a=>({path:'smykkeverksted/'+a.name,bytes:a.bytes.length,sha256:a.sha256}))};
+await writeFile(join(target,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+assert.deepEqual((await readdir(app)).sort(),names.sort());
+for(const a of manifest.files)assert.equal(createHash('sha256').update(await readFile(join(target,a.path))).digest('hex'),a.sha256);
+console.log(JSON.stringify({testPackageFiles:manifest.files.length,sha256Verified:manifest.files.length,commit}));

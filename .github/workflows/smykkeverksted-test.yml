@@ -1,0 +1,39 @@
+name: Smykkeverksted verification
+on:
+  pull_request:
+    paths:
+      - 'smykkeverksted/**'
+      - '.github/workflows/smykkeverksted-test.yml'
+  push:
+    branches:
+      - 'smykkeverksted/3d-og-grunnkurs'
+    paths:
+      - 'smykkeverksted/**'
+      - '.github/workflows/smykkeverksted-test.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node smykkeverksted/verify.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Build static test package
+        run: node smykkeverksted/package-test.mjs
+      - name: Verify packaged application in Chromium
+        run: node smykkeverksted/browser-smoke.mjs
+        env:
+          SMYKKEVERKSTED_PACKAGED: '1'
+      - name: Upload verified test package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smykkeverksted-testpakke-${{ github.sha }}
+          path: smykkeverksted-testpakke/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
