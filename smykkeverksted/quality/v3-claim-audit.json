@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 21,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 33,
-    "quizItemsFullyReviewed": 99,
+    "chaptersFullyClaimReviewed": 42,
+    "quizItemsFullyReviewed": 126,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 33,
-    "paragraphsReviewed": 132
+    "chaptersWithParagraphReview": 42,
+    "paragraphsReviewed": 168
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -1142,10 +1142,50 @@
     },
     {
       "id": "foundation-chains-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Ganoksin Curb and Cable and Binding Variety document link assembly, orientation and alternative forms.",
+          "Period is a definition in the discrete repeating-pattern model; 1+3=4; finished chain geometry is not specified by count.",
+          "Front and side projections are a pedagogical means to represent interlink orientation; not a physical test.",
+          "Binding Variety explicitly notes variation in international and commercial names; strength must be assessed separately."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den minste gruppen som gjentar seg",
+            "rationale": "Minimal repeating group, not whole length or mass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Fire",
+            "rationale": "1+3=4.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, den konkrete konstruksjonen må undersøkes",
+            "rationale": "Trade name does not establish actual mechanical quality.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/curb-cable-chains-project/",
+          "https://www.ganoksin.com/article/binding-variety/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-10",
@@ -1237,59 +1277,387 @@
     },
     {
       "id": "foundation-chains-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Binding Variety discusses variations in links, dimensions and arrangement; Chain Strength describes construction-dependent flexibility.",
+          "Clasp transitions are separate geometric components; this is a design and inspection recommendation.",
+          "Chain Strength describes tensile and other tests and variation with alloy and size; sketch alone lacks necessary physical inputs.",
+          "Documented use and observations are screening, not mechanical approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Geometri og bevegelse ved kontaktpunkter",
+            "rationale": "Geometry and relative motion at contacts.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Den kan ha annen geometri og funksjon enn resten av kjeden",
+            "rationale": "End geometry and function can differ.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, materiale, forbindelser og belastning må undersøkes",
+            "rationale": "Physical materials, joints and loads require evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/",
+          "https://www.ganoksin.com/article/binding-variety/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Ganoksin describes flat curb orientation; Jewelers of America describes cable, curb and Figaro, including short-long repeats. Norwegian trade names are not assumed to map uniquely to English labels.",
+          "Link shape and orientation jointly determine silhouette; geometric reasoning.",
+          "8×4=32; overlap and orientation prevent inferring length from count alone.",
+          "Front/side view and explicit period are documentation advice; Binding Variety notes nonstandard naming."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En gjentatt kombinasjon av korte og lengre lenker",
+            "rationale": "Short and long links repeat.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "32",
+            "rationale": "32 links.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, lenkegeometri og innbyrdes overlapping påvirker lengden",
+            "rationale": "Effective length depends on geometry and overlap.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/curb-cable-chains-project/",
+          "https://www.ganoksin.com/article/binding-variety/"
+        ],
+        "supplementalSources": [
+          "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/chains/"
+        ],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Binding Variety describes interwoven and king's chains; Jewelers of America describes squared box links; not a normative equivalence of all market names.",
+          "Silhouette is insufficient to determine internal cavities or articulation; JA distinguishes hollow rope variants.",
+          "Module diagram represents link adjacency, not validated joints.",
+          "Comfort and wear depend on specimen; Chain Strength describes variable performance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Elementenes organisering og forbindelser",
+            "rationale": "Organization and connectivity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, den kan ha hulrom og sammensatte lenker",
+            "rationale": "Compact silhouette does not prove solid construction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, størrelse, finish og faktisk bevegelse må vurderes",
+            "rationale": "Actual dimensions, finish and movement matter.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/binding-variety/",
+          "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/"
+        ],
+        "supplementalSources": [
+          "https://www.jewelers.org/find-a-jeweler/buying-guides/jewelry-styles/chains/"
+        ],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Kylie Jones, Designing Chain Maille with Aspect Ratio, explicitly defines ID/wire diameter and notes measured ID may differ from mandrel diameter.",
+          "4/1=4; 4/0.8=5.",
+          "AR is pattern-dependent, not a full clearance or strength calculation; source discusses tighter/looser weaves and fit.",
+          "Record actual measurement convention and tolerance; no universal recommended AR or strength claim."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Innvendig diameter delt på tråddiameter",
+            "rationale": "Inner diameter divided by wire diameter.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "5",
+            "rationale": "5.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, den konkrete sammenkoblingen og geometrien må undersøkes",
+            "rationale": "Weave-specific geometry must be considered.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/create-basic-link-chain/",
+          "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/"
+        ],
+        "supplementalSources": [
+          "https://www.wirejewelry.com/jewelry_making_tips_techniques/Designing-Chain-Maille-with-Aspect-Ratio_319.html"
+        ],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "SNL torus formula 2π²Rr² equals centerline circumference times circular cross-section for the stipulated closed torus.",
+          "π×5=15.70796 mm; π×0.5²=0.785398 mm²; V=12.33701 mm³.",
+          "Ten links give 123.3701 mm³; /1000×10=1.233701 g; 10 g/cm³ explicitly hypothetical.",
+          "Summed wire centerlines are not assembled chain extent; Ganoksin basic-link construction shows interlinking."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Trådens senterlinjediameter",
+            "rationale": "Centerline diameter.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "1,234 g",
+            "rationale": "1.234 g after conversion of mm³ to cm³.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, lenkene overlapper og orienteres i rommet",
+            "rationale": "Overlap and spatial orientation change chain extent.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/create-basic-link-chain/",
+          "https://www.ganoksin.com/article/binding-variety/"
+        ],
+        "supplementalSources": [
+          "https://snl.no/torus_-_matematikk"
+        ],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Ganoksin repair discusses soldered and damaged links, adjacent-link stiffness and local defects; joint-specific inspection is appropriate.",
+          "Photographic contrast alone cannot establish internal condition; distinction between observation and diagnosis.",
+          "Repair source recommends checking other links, measuring and counting; diagram and causal caution are documentation recommendations.",
+          "Uninspected connections remain unresolved; no workshop or physical joint approval from digital exercise."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "De kan ha andre lokale egenskaper enn resten av lenken",
+            "rationale": "Connections can have distinct local properties.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, den må undersøkes nærmere",
+            "rationale": "A dark line is not a definitive diagnosis.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Som uavklart",
+            "rationale": "Unresolved, not passed or failed without inspection.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/tackling-chain-finding-repair/",
+          "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Brepohl Special Repair Work explicitly describes friction and local wear of moving connecting rings.",
+          "(1−0.8)/1=20%; one linear dimension does not determine area or breaking force.",
+          "Local thinning example in Brepohl supports nonuniform wear; average may obscure a local minimum.",
+          "Measurement method and condition assessment required; no universal 20% limit."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Kontaktgeometri, materialtilstand og bruk",
+            "rationale": "Geometry, condition and use affect wear.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "20 %",
+            "rationale": "20% relative to initial dimension.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, geometri, materiale og belastning må vurderes",
+            "rationale": "Breaking force also depends on geometry, material and loading.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/chain-strength-and-quality-evaluation/",
+          "https://www.ganoksin.com/article/special-repair-work/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase204": {
+        "date": "2026-12-16",
+        "productionBlob": "168c7607a12895d7af710d716376e7b6cf4893c5",
+        "paragraphReview": [
+          "Ganoksin Box Clasp Fabrication describes a clasp with inserted tongue and mating housing; repair article treats end connections.",
+          "Opening, closing and retention are distinct functions; motion alone does not demonstrate secure retention.",
+          "Ganoksin repair describes assessment of links and existing damage; checklist is educational.",
+          "Repair decision requires actual condition and material; historical and user considerations are advisory, not a conservation treatment protocol."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Endestykker og kjedens funksjon",
+            "rationale": "End pieces and chain function.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, fastholding må vurderes separat",
+            "rationale": "Retention must be assessed separately.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Dokumentert tilstand, materiale og bruk",
+            "rationale": "Documented condition, material and use.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/box-clasp-fabrication/",
+          "https://www.ganoksin.com/article/tackling-chain-finding-repair/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Text-level internal audit. No physical chain testing, supplier-specific certification or universal strength threshold.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-design-1",
