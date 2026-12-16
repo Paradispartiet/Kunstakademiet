@@ -91,3 +91,40 @@ Dato: 16. desember 2026. Registercommit: 0b1a7e1ccb2e1380f3b9828b14109ad06f546f1
 - GIA-arkiv-URL forsøkt på nytt; fortsatt utilgjengelig i nettverktøyet, ikke bekreftet død lenke.
 - Altinn tt02-kalkulasjon er lesbar, men registrert med ordinær produksjonsadresse som erstatningskandidat. Ingen automatisk endring av fagreferanser.
 - Registerintegritet: 121 unike URL-strenger, 580 referanseplasseringer, 290 unike kapittel-ID-er. Ingen fagtekst eller fasit endret. Ingen kapittelvis påstandsrevisjon fullført. CI ikke kjørt i denne økten.
+
+## Fase 196 – fjerde kildepulje
+
+Dato: 16. desember 2026. Registercommit: 77a15a8bfc3890a5776aee657e24f2db9e3bbe23.
+
+25 nye adresser forsøkt åpnet; 24 åpnet og virkeområde vurdert, 1 avventer. Totalt 68/121 adresser, 497/580 referanseplasseringer (85,7 %) og 277/290 kapitler med minst én vurdert kilde. Økning: 61 plasseringer og 18 kapitler. 53 adresser gjenstår, inkludert tidligere GIA-arkivadresse.
+
+| Kilde | Plasseringer | Virkeområde |
+|---|---:|---|
+| [Kjemikalier](https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/) | 3 | Arbeidsgiverens kartlegging, risikovurdering, opplæring og eksponeringsreduserende tiltak; stoffspesifikke sikkerhetsdatablader må kontrolleres separat. |
+| [Casting Investment Materials and Applications](https://www.ganoksin.com/article/casting-investment-materials-applications/) | 3 | Innstøpingsmaterialer og variasjon i støpepraksis; ikke generell godkjenning av alle materialkombinasjoner. |
+| [Identification & Correction of Platinum Casting Defects](https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/) | 3 | Identifikasjon og korrigering av støpefeil i platina; ikke direkte generaliserbar til alle legeringer. |
+| [Metal Rolling and Drawing](https://www.ganoksin.com/article/metal-rolling-and-drawing/) | 3 | Prinsipper for plastisk deformasjon ved valsing og trekking; konkrete prosessgrenser krever legeringsdata. |
+| [The Enamel Material](https://www.ganoksin.com/article/the-enamel-material/) | 3 | Emaljens former, optiske egenskaper og kompatibilitet med metall ved termisk ekspansjon; produktspesifikke parametere må avstemmes separat. |
+| [How should I care for my pearls?](https://www.gia.edu/FAQ/gia-faq-about-gemstones-how-to-care-for-pearls) | 3 | Skånsom rengjøring, oppbevaring, kjemikalieeksponering og vedlikehold av perlekjeder. |
+| [Gemstone Durability: Design to Display](https://www.gia.edu/gems-gemology/summer-1987-gemstone-durability-martin) | 3 | Artikkelsammendrag om 31 edelstensarter og holdbarhet ved design, reparasjon, rengjøring og utstilling; fulltekst ikke kontrollert. |
+| [Colored Stone Darkness & Brightness](https://www.gia.edu/gia-news-research-colored-stone-darkness-and-brightness) | 3 | Optisk lyshet og mørke i fargede fasetterte steiner, avveininger ved slip; ikke diamantstandard. |
+| [How GIA Analyzes Colored Stones from Start to Finish](https://www.gia.edu/gia-news-research/guide-how-gia-analyzes-colored-stones) | 3 | Laboratorieanalyse av identitet, behandling og mulig geografisk opprinnelse; ikke garanti for at opprinnelse alltid kan bestemmes. |
+| [Pearl Quality Factors](https://www.gia.edu/pearl-quality-factor) | 3 | Sju kvalitetsfaktorer for naturlige og kultiverte perler; matching ved flere perler. |
+| [Accurate Determination of Finger and Ring Sizes](https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size?iframe=true) | 3 | Måleverktøy, ringbredde, ringform og målepraksis; illustrerte detaljer må kontrolleres ved påstandsrevisjon. |
+| [Necklace — Elsa Schiaparelli](https://www.metmuseum.org/art/collection/search/156165) | 3 | Katalogoppføring for et bestemt halskjede ca. 1937, med surrealistisk form og kragereferanse; ikke generell halskjedehistorie. |
+| [Involver elever og lærlinger i vurderingsarbeidet](https://www.udir.no/eksamen-og-prover/vurdering/underveisvurdering/involvering/) | 3 | Egenvurdering og konstruktiv faglig tilbakemelding; pedagogisk inspirasjon, ikke godkjenning av appens sertifikater. |
+| [More than the Mohs Scale](https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/) | 2 | Skiller ripehardhet, motstand mot brudd og stabilitet; ikke grunnlag for universelle rengjøringsmetoder. |
+| [draktsølv](https://snl.no/drakts%C3%B8lv) | 2 | Norsk draktsølvs historie, regionale variasjoner og håndverksteknikker. |
+| [Design Across Time](https://www.cooperhewitt.org/channel/design-across-time/) | 2 | Tematisk museumsutstilling med historiske og moderne designobjekter; enkeltobjekter må dokumenteres separat. |
+| [Cracks in Jewelry Manufacturing](https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/) | 2 | Sprekker under materialbearbeiding, produksjon og reparasjon, særlig gulllegeringer; legeringsspesifikke forhold må bevares. |
+| [How to Create a Basic Link Chain](https://www.ganoksin.com/article/create-basic-link-chain/) | 2 | Praktisk eksempel på enkel håndlaget lenkekjede; tråddimensjonen er eksempel, ikke universell norm. |
+| [Curb and Cable Chains Project](https://www.ganoksin.com/article/curb-cable-chains-project/) | 2 | Sammenføynings- og monteringsprinsipper for anker- og panserkjeder; ikke standardisert styrkeprøving. |
+| [The Different Kinds of Line-Folds](https://www.ganoksin.com/article/different-kinds-line-folds/) | 2 | Foldforming og linjefolders rolle i utvikling av tredimensjonale metallformer. |
+| [Identifying and Preventing Wax Defects](https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/) | 2 | Feil i voksmodellen som kan forveksles med støpefeil; prosessdiagnostikk. |
+| [Jewelers’ Repair Pricing Strategies](https://www.ganoksin.com/article/jewelers-repair-pricing-strategies/) | 2 | Erfaringsbaserte prisstrategier fra tre gullsmeder; ikke norske markedspriser. |
+| [The Sprue System Design](https://www.ganoksin.com/article/sprue-system-design/) | 2 | Støpekanalenes betydning for fylling og porøsitet; konkrete dimensjoner avhenger av prosess. |
+| [Tackling Chain and Finding Repair](https://www.ganoksin.com/article/tackling-chain-finding-repair/) | 2 | Praktisk reparasjon av lenker og smykkedeler, særlig risiko ved små lenker og varmefølsomme komponenter. |
+
+- V&A Wire Works (3 plasseringer) var ikke tilgjengelig med nettverktøyet; ikke bekreftet død lenke.
+- GIA Gemstone Durability (1987) vurdert på grunnlag av artikkelsammendrag; fulltekst og artsvise anbefalinger ikke kontrollert.
+- Registerintegritet kontrollert: 121 distinkte URL-strenger, 580 referanseplasseringer, 290 kapittel-ID-er. Ingen endring av fagtekst, spørsmål eller fasiter. Kapittelvis påstandsrevisjon fortsatt 0. CI ikke kjørt i denne økten.
