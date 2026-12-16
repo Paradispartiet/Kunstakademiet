@@ -7,9 +7,9 @@
     "chapters": 290,
     "uniqueUrls": 121,
     "referencePlacements": 580,
-    "openedAndScopeReviewed": 68,
-    "referencePlacementsCovered": 497,
-    "chaptersWithAtLeastOneReviewedSource": 277,
+    "openedAndScopeReviewed": 116,
+    "referencePlacementsCovered": 560,
+    "chaptersWithAtLeastOneReviewedSource": 290,
     "claimLevelReviewComplete": 0
   },
   "sources": [
@@ -1646,7 +1646,11 @@
         "foundation-gemology-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Disclosing Treated or Laboratory-Grown Gem Material to GIA",
+        "scope": "Krav ved innsending til GIA om å opplyse om kjent eller mistenkt behandling eller syntese; ikke selvstendig norsk lovgrunnlag.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1660,7 +1664,11 @@
         "foundation-beads-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How GIA Identifies and Classifies Pearls",
+        "scope": "Laboratoriets identifikasjon, sporbarhet og sju kvalitetsfaktorer.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1675,7 +1683,11 @@
         "foundation-gemology-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "An Introduction to Gem Treatments",
+        "scope": "Behandlinger som endrer farge, klarhet eller holdbarhet; konkrete arts- og behandlingspåstander krever egen avstemming.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1689,7 +1701,11 @@
         "foundation-gemology-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Pleochroism in Faceted Gems: An Introduction",
+        "scope": "Retningsavhengig farge i dobbeltbrytende edelsteiner og betydning for orientering av fasetter.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1703,7 +1719,11 @@
         "foundation-gemology-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "GIA's Gubelin Gem Project: Corundum",
+        "scope": "Rubin og safir som korundvarianter, optiske fenomener og dokumenterte eksemplarer.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1718,7 +1738,11 @@
         "foundation-lapidary-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Factors in Colored Stones that Interact to Affect Value",
+        "scope": "Samvirkende faktorer ved sliping og verdi; ingen universell prisformel.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1732,7 +1756,11 @@
         "foundation-beads-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Tips on Caring for Jewelry",
+        "scope": "Materialavhengig vedlikehold, lys, varme og kjemikalier; ikke én rengjøringsmetode for alle steiner.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1746,7 +1774,10 @@
         "foundation-lapidary-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "pending",
+        "attemptDate": "2026-12-16",
+        "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1760,7 +1791,11 @@
         "foundation-bench-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Jewelry Detectives: Students Search for Clues to Quality Workmanship, Longevity",
+        "scope": "Eksempler på håndverksfeil ved porøsitet, innfatning og sammenføyning; illustrert opplæring, ikke generell toleransestandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1774,7 +1809,11 @@
         "foundation-beads-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Pearl",
+        "scope": "Naturlige og kultiverte perlers dannelse og grunnleggende egenskaper.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1788,7 +1827,11 @@
         "construction-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Setting a Round Center Stone in a Ring with Platinum Prongs",
+        "scope": "GIA-kriterier for rund senterstein med platinaklør; bilder og video ikke detaljkontrollert.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1802,7 +1845,11 @@
         "foundation-filigree-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Gold and glass bracelet with central medallion",
+        "scope": "Gresk armbånd fra 100-tallet f.Kr., filigran og granulering; objektspecifikk dokumentasjon.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1817,7 +1864,11 @@
         "foundation-necklace-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Necklace — René-Jules Lalique",
+        "scope": "Halskjede ca. 1897–99 og Laliques materialbruk og organiske formspråk.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1831,7 +1882,11 @@
         "foundation-engraving-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Printed Image in the West: Engraving",
+        "scope": "Historisk gravering for trykk; ikke direkte teknisk standard for gravering av smykker.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1845,7 +1900,11 @@
         "foundation-enamel-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How was it made? Champlevé enamelling",
+        "scope": "Historisk emaljering i fordypninger i metall; video ikke gjennomgått, ingen universelle brenntemperaturer.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1859,7 +1918,11 @@
         "foundation-engraving-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "What is print?",
+        "scope": "Trykkgrafikkens prinsipper og overføring fra trykkflate; indirekte relevans for smykkegravering.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1872,7 +1935,11 @@
         "foundation-gemology-2"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Infrared Spectroscopy and Its Use in Gemology",
+        "scope": "FTIR, instrumentering, spektraltolkning og gemmologiske anvendelser.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1885,7 +1952,10 @@
         "foundation-necklace-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "pending",
+        "attemptDate": "2026-12-16",
+        "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1898,7 +1968,10 @@
         "foundation-gemology-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "pending",
+        "attemptDate": "2026-12-16",
+        "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1911,7 +1984,11 @@
         "foundation-bench-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Annealing",
+        "scope": "Tilgjengelig kapittelsammendrag om gjenvinning, rekrystallisasjon og kornvekst; fulltekst ikke gjennomgått, ingen legeringsspesifikk temperatur.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1924,7 +2001,11 @@
         "foundation-bench-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Introduction To Deformation Processes",
+        "scope": "Valser, smiing, ekstrudering og trekking; utskriftsversjonen utelater enkelte interaktive elementer.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1937,7 +2018,11 @@
         "foundation-chains-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Box Clasp Fabrication",
+        "scope": "Praktisk eksempel på konstruksjon av en bokslås; ikke generell norm for dimensjonering.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1950,7 +2035,11 @@
         "foundation-enamel-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Enameling Applications and Preparation",
+        "scope": "Emaljering og forberedelse av metallarbeid; produktspesifikke parametere må kontrolleres.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1963,7 +2052,11 @@
         "foundation-forming-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "The Kinds of Hammers",
+        "scope": "Hammertyper og tilpasninger for gull- og sølvsmedarbeid.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1976,7 +2069,11 @@
         "calculation-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Maximizing Refining Returns",
+        "scope": "Innsamling og gjenvinning av platinaholdig materiale; ikke generell lønnsomhetsberegning.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -1989,7 +2086,11 @@
         "foundation-chains-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Special Repair Work",
+        "scope": "Slitasje i bevegelige deler og vurdering av reparasjon kontra utskifting.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2002,7 +2103,11 @@
         "foundation-engraving-3"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Steps for Graver Preparation",
+        "scope": "Stikkelens forberedelse, sliping og vedlikehold, samt betydning for sikkerhet og kvalitet.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2015,7 +2120,11 @@
         "foundation-gemology-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "G&G in a Flash: Guide to Phenomenal Gems",
+        "scope": "Oversikt over optiske fenomener i edelsteiner; ikke individuell diagnostikk.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2028,7 +2137,11 @@
         "foundation-lapidary-1"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Optimizing Face-Up Appearance in Colored Gemstone Faceting",
+        "scope": "Lyshet, kontrast og utseende sett ovenfra ved fasettering av fargede steiner.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2041,7 +2154,11 @@
         "foundation-gemology-1"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How to Protect Your Diamond from Chipping",
+        "scope": "Skiller hardhet, bruddmotstand og stabilitet; forebygging av avskalling hos diamant.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2054,7 +2171,11 @@
         "foundation-lapidary-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Optical Effects of Phenomenal Cabochons",
+        "scope": "Optiske fenomener som skyldes steinens struktur og inneslutninger.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2067,7 +2188,11 @@
         "foundation-foundationExams-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Prefinishing Platinum",
+        "scope": "GIA-kriterier for forbehandling av platina; materialspesifikk veiledning.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2080,7 +2205,11 @@
         "construction-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Setting a Princess-cut Center Stone in a Platinum Mounting with V-Prongs",
+        "scope": "Kvalitetsvurdering av to ulike platinainnfatninger med V-klør; ingen universell norm.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2093,7 +2222,11 @@
         "foundation-filigree-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Gold Ring in Filigree Technique",
+        "scope": "Fatimidisk gullring fra 1000-tallet med filigran og arabeskdekor.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2106,7 +2239,11 @@
         "foundation-enamel-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Paternoster Pendant",
+        "scope": "Basse-taille-emalje på sølv på baksiden av et historisk andaktsanheng; sammensatt datering.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2119,7 +2256,11 @@
         "foundation-chains-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Chain, Loop-in-Loop, Trumpet Ends",
+        "scope": "Gullkjede fra sentrale Java, 700–1100-tallet (8.–12. århundre); objektbelegg for lenkekonstruksjon.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2132,7 +2273,11 @@
         "foundation-enamel-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Brooch — Marcus and Co.",
+        "scope": "Plique-à-jour-brosje ca. 1900, historisk eksempel på teknikken.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2145,7 +2290,12 @@
         "foundation-necklace-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Hand-Colored Etching with Designs for Jewelry",
+        "scope": "Chazal Jeunes designtrykk ca. 1820–50, ikke et bevart halskjede. Kildemerkingen må korrigeres eller erstattes etter kapittelavstemming.",
+        "reviewDate": "2026-12-16",
+        "phase": 197,
+        "labelIssue": "Kildemerking viser historisk halskjede, men faktisk objekt er designtrykk."
       },
       "claimLevelReview": "pending"
     },
@@ -2158,7 +2308,12 @@
         "foundation-beads-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Necklace — Wiener Werkstätte",
+        "scope": "Halskjede ca. 1920 med perlebroderi/perlearbeid; ikke i seg selv belegg for naturlige eller kultiverte perler.",
+        "reviewDate": "2026-12-16",
+        "phase": 197,
+        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet."
       },
       "claimLevelReview": "pending"
     },
@@ -2171,7 +2326,12 @@
         "foundation-chains-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Sautoir from the Shield of Achilles Collection",
+        "scope": "Ilias Lalaounis, 1978; moderne smykke inspirert av antikken, ikke et antikt kjede.",
+        "reviewDate": "2026-12-16",
+        "phase": 197,
+        "labelIssue": "Moderne historiserende smykke fra 1978; unngå antikk datering."
       },
       "claimLevelReview": "pending"
     },
@@ -2184,7 +2344,12 @@
         "foundation-beads-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Necklace — Joyce J. Scott",
+        "scope": "Halskjede ca. 1990, samtidskunst og perlearbeid; ikke i seg selv belegg for gemmologiske perler.",
+        "reviewDate": "2026-12-16",
+        "phase": 197,
+        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet."
       },
       "claimLevelReview": "pending"
     },
@@ -2197,7 +2362,11 @@
         "foundation-necklace-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Five-piece parure in original case",
+        "scope": "Smykkesett fra tredje kvartal av 1700-tallet, halskjede og andre matchende deler; ikke bare halskjede.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2210,7 +2379,11 @@
         "foundation-filigree-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Fatimid Jewelry",
+        "scope": "Fatimidisk smykkekultur og eksempler på filigran, granulering og emalje.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2223,7 +2396,11 @@
         "foundation-styles-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Hellenistic Jewelry",
+        "scope": "Hellenistiske smykketyper og historiske eksempler.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2236,7 +2413,11 @@
         "foundation-enamel-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Images of Antiquity in Limoges Enamels in the French Renaissance",
+        "scope": "Skifte fra religiøse til antikke motiver i Limoges-emaljer på 1500-tallet.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2249,7 +2430,11 @@
         "foundation-brand-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Slik sjekker du like eller lignende varemerker",
+        "scope": "Norsk registerundersøkelse og vurdering av likhet mellom merker og varer; ingen garanti for registrering.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2262,7 +2447,11 @@
         "foundation-styles-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "An introduction to Art Deco",
+        "scope": "Stilhistoriske impulser og variasjon i Art Deco.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2275,7 +2464,11 @@
         "foundation-styles-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How the Arts and Crafts movement influenced fashion",
+        "scope": "Naturmotiver, håndverksidealer og mote; ikke alene en kilde til smykkespesifikke teknikker.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2288,7 +2481,11 @@
         "foundation-enamel-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Huguenot enamellers",
+        "scope": "Hugenottiske håndverksnettverk, emaljerte urkasser og portrettminiatyrer.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2301,7 +2498,11 @@
         "foundation-styles-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Objects of beauty: Art Nouveau glass and jewellery",
+        "scope": "Art Nouveau-glass og smykker, materialeksperimenter og designhistorie.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     },
@@ -2314,7 +2515,11 @@
         "foundation-enamel-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Traditional Indian jewellery making",
+        "scope": "Kundan-innfatning og emaljering i indisk smykketradisjon; videoer ikke gjennomgått.",
+        "reviewDate": "2026-12-16",
+        "phase": 197
       },
       "claimLevelReview": "pending"
     }
