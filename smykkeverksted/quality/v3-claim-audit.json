@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 27,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 50,
-    "quizItemsFullyReviewed": 150,
+    "chaptersFullyClaimReviewed": 60,
+    "quizItemsFullyReviewed": 180,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 50,
-    "paragraphsReviewed": 200
+    "chaptersWithParagraphReview": 60,
+    "paragraphsReviewed": 240
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -3873,73 +3873,499 @@
     },
     {
       "id": "foundation-sets-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Getty formal design principles and GIA curriculum support repeated visual elements, texture, proportion and relationships; collection coherence is a design goal, not a universal law.",
+          "Constant/variable properties and leaf motif are a proposed design method, consistent with rule-based shape design.",
+          "GIA addresses scale, comfort and manufacturing constraints; different jewelry functions must be evaluated individually.",
+          "Rules as hypotheses and separate physical checks are course methods, not tested product performance."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Et gjennomgående formprinsipp",
+            "rationale": "A recurring formal principle can unify products.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Konstante og variable egenskaper",
+            "rationale": "Distinguish fixed and variable properties.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, funksjon og kroppskontakt må vurderes separat",
+            "rationale": "Scaling does not establish fit or function.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://mitpress.mit.edu/9780262693677/shape/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "GIA program describes digital and physical portfolios and final exhibition; course requires clearly identified representation status.",
+          "Dimensions, material and status are proposed product-card fields; digital models are not physical objects.",
+          "V&A drawings show design development; Design Council encourages iteration and testing; rejected alternatives may document the process.",
+          "Portfolio is evidence of learning in this internal course, not a public vocational credential."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "At den er en modell og ikke nødvendigvis fysisk produsert",
+            "rationale": "Identify digital model as such.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "De synliggjør vurderinger og begrunnede valg",
+            "rationale": "Explain choices by showing alternatives.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumentert designarbeid og faglig refleksjon",
+            "rationale": "Documented work and reflection.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.cooperhewitt.org/channel/design-across-time/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.nasa.gov/reference/6-5-configuration-management/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "NASA configuration management describes identified product configurations and evaluated, documented changes; applied here as a general method, not a mandatory jewelry standard.",
+          "4×3=12 distinct combinations if all pairs are allowed.",
+          "Status and actual availability are independent of concept depiction; recommended reporting method.",
+          "Consistent comparison and version traceability are course presentation criteria; GIA includes rendering, prototypes and portfolios."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Endring, begrunnelse og identitet",
+            "rationale": "Record change, reason and identity.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "12",
+            "rationale": "12.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, utviklingsstatus må fremgå tydelig",
+            "rationale": "A realistic rendering does not prove manufacture.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-5-configuration-management/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "GIA concept-to-design program and V&A design drawings support linking ideas to observable design decisions; course uses this as assessment criterion.",
+          "Abstraction of organic form is an illustrative design exercise; shape rules can produce variation.",
+          "Distinguish interpretation from documented history; V&A collections give historical context, not authentication of every contemporary design.",
+          "Criteria-based evaluation is pedagogical; narrative does not demonstrate ergonomic or structural quality."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Knytt ideen til konkrete form- og materialvalg",
+            "rationale": "Connect concept to visible material and formal decisions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, prinsipper kan abstraheres",
+            "rationale": "Abstracted principles need not depict nature literally.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, konstruksjon og bruk må undersøkes separat",
+            "rationale": "Construction and use require independent evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://mitpress.mit.edu/9780262693677/shape/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Stiny's Shape (MIT Press publisher description) supports rule-based shape computation; rotation, reflection, scaling and repetition are explicit course examples, not an exhaustive formal grammar.",
+          "360/6=60 degrees for equally spaced rotational copies.",
+          "Constraints on permitted variation and identity are design rules proposed for the exercise, not empirically universal criteria.",
+          "Geometric consistency is independent of manufacture, joint quality and use; GIA lists engineering/manufacturing constraints."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Regler for å kombinere og transformere former",
+            "rationale": "Rules for combining and transforming shapes.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "60 grader",
+            "rationale": "60 degrees.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, konstruksjon og bruk må vurderes særskilt",
+            "rationale": "Physical suitability is separate.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://mitpress.mit.edu/9780262693677/shape/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Material palette is defined for this course; GIA design curriculum includes color and texture; material identity is distinct from visual description.",
+          "70+20+10=100%; Getty supports emphasis and visual weight, not a fixed area ratio.",
+          "GIA photography and Society of Photographers describe polished-metal reflections, lighting and background effects; physical reference samples support comparison.",
+          "Compatibility, maintenance and skin contact are separate evaluation criteria; no material-specific compatibility guarantee."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Dokumentert materialidentitet og overflate",
+            "rationale": "Record identified material and finish.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "10 prosent",
+            "rationale": "10 percent.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, lys og overflate påvirker resultatet",
+            "rationale": "Lighting and surface finish affect appearance.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.vam.ac.uk/collections/jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+          "https://www.gia.edu/gem-photography",
+          "https://thesocieties.net/blog/2023/10/03/how-to-photograph-shiny-and-reflective-objects/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Product-family architecture and variation are supported in Cambridge review; assortment roles are course-defined design categories, not guaranteed commercial outcomes.",
+          "5×2=10 combinations; selected seven excludes three.",
+          "Intended product role does not establish sales; this is a distinction between plan and observed data.",
+          "Document selection and status; each product remains subject to its specific engineering constraints."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Produktets planlagte funksjon i sortimentet",
+            "rationale": "Intended assortment function.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "10",
+            "rationale": "10.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, designrolle og faktiske salgstall er forskjellige",
+            "rationale": "Actual sales require sales data.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        ],
+        "supplementalSources": [
+          "https://www.cambridge.org/core/journals/ai-edam/article/product-platform-design-and-customization-status-and-promise/0C46A53C0CAFA0D6771D7CD19E9105F0"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Cambridge product-platform review defines physical component architecture and interactions; reuse can reduce distinct parts but interfaces need specification.",
+          "3×2=6 candidate combinations; removing one leaves five candidates, not five automatically physically approved combinations.",
+          "Interface specification includes interaction; fit, movement and retention are separate course checks.",
+          "Versioned components and change impact are consistent with configuration management; unresolved stays unresolved."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Hvordan komponenter møtes og forbindes",
+            "rationale": "How components meet and connect.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Fem",
+            "rationale": "Five remaining candidates.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, kompatibilitet må dokumenteres",
+            "rationale": "Compatibility requires evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.cooperhewitt.org/prototype/"
+        ],
+        "supplementalSources": [
+          "https://www.cambridge.org/core/journals/ai-edam/article/product-platform-design-and-customization-status-and-promise/0C46A53C0CAFA0D6771D7CD19E9105F0",
+          "https://www.nasa.gov/reference/6-5-configuration-management/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "Design Council Double Diamond specifies Discover, Define, Develop, Deliver and iterative testing.",
+          "Cooper Hewitt prototype teaching supports learning from models; matrix criteria are course-specific.",
+          "0.40×4+0.35×3+0.25×2=3.15, weights sum to one.",
+          "Critical-stop criteria are course policy; weighted aesthetic score does not override physical requirements."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "At løsninger kan revideres etter nye observasjoner",
+            "rationale": "Revise in response to observations.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "3,15",
+            "rationale": "3.15.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, kritiske kontrollkrav vurderes separat",
+            "rationale": "Critical checks stay separate.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.cooperhewitt.org/prototype/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": true,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase206": {
+        "date": "2026-12-16",
+        "productionBlob": "ee6d53a979ec04892837428fb7b949a98a5efefc",
+        "paragraphReview": [
+          "NASA configuration management supports product identifiers, baseline documentation and change history; course dossier is an adapted method.",
+          "Changed geometry calls for impact assessment and relevant re-verification; old status cannot automatically transfer.",
+          "Nominal specification, measured result and verification are distinct; one tolerance does not establish compliance with all requirements.",
+          "Document changes and affected checks; physical verification is separate from traceability."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Å knytte dokumentasjon og kontroll til riktig design",
+            "rationale": "Link evidence to the right version.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Relevante kontroller må vurderes på nytt",
+            "rationale": "Reassess affected checks.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, dokumentasjonen må omfatte relevante utførte kontroller",
+            "rationale": "Relevant completed checks are needed.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-5-configuration-management/"
+        ],
+        "limitations": "Internal text-level audit. Supplementary engineering sources used as general methods, not jewelry standards. Shape grammar source is publisher description, not full book. No physical tests or actual sales data.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-styles-1",
