@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 210,
-    "quizItemsFullyReviewed": 630,
+    "chaptersFullyClaimReviewed": 220,
+    "quizItemsFullyReviewed": 660,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 210,
-    "paragraphsReviewed": 840
+    "chaptersWithParagraphReview": 220,
+    "paragraphsReviewed": 880
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -4585,73 +4585,519 @@
     },
     {
       "id": "foundation-casting-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met and Getty describe model, mold cavity and casting in lost-wax traditions; cavity defines intended geometry, not exact as-cast dimensions.",
+          "Wax-defect and investment literature show that geometric details and process compatibility affect reproduction; no universal minimum wall thickness asserted.",
+          "1 cm³=1000 mm³, so 500 mm³=.5 cm³. Mass estimate requires appropriate density and additional system volumes are excluded unless counted.",
+          "Version and dimensions are course traceability fields. HSE identifies foundry exposure risks; a geometry exercise is not a practical casting procedure."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den tilsiktede støpte geometrien",
+            "rationale": "Cavity defines intended cast geometry.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "0,5 cm³",
+            "rationale": "500/1000=.5 cm³.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, tillegg må vurderes separat",
+            "rationale": "System volume must be accounted for separately.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+          "https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+          "https://www.getty.edu/publications/bronze-guidelines/intro/",
+          "https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/",
+          "https://www.hse.gov.uk/coshh/essentials/direct-advice/foundry.htm"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Version, materials, process data, measurements and exception fields are course traceability requirements; GIA supplies task-specific workmanship criteria.",
+          "Passed, rejected and unresolved statuses must remain distinct; assign follow-up for unresolved issues as course policy.",
+          "18/20=90% passed at reporting cutoff; one rejected and one unresolved are not passes. Not a prediction of later yield.",
+          "Portfolio documents theoretical review and evidence traceability. Actual craft competence, workplace safety and product acceptance require separate assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Som uavklart",
+            "rationale": "Unresolved status for unfinished inspection.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "90 %",
+            "rationale": "18/20=90%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Å kunne etterprøve krav, observasjoner og beslutninger",
+            "rationale": "Portfolio supports review of requirements, observations and decisions.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.hse.gov.uk/coshh/essentials/direct-advice/foundry.htm"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin describes varied casting defects; appearance, position and extent are direct observation fields before causal attribution.",
+          "The platinum case study includes different defect mechanisms and defects inherited from wax. A visible hole alone is not a unique diagnosis.",
+          "Finishing changes surface condition; GIA distinguishes task-specific quality criteria. Hidden defects or mechanical performance are separate evidence questions.",
+          "Report observation, competing hypotheses, unknowns and follow-up. No actual casting has been examined."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Utseende, plassering og omfang",
+            "rationale": "Describe appearance, location and extent.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "At et hull er observert",
+            "rationale": "Only an observed surface opening is established by the stated observation.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, fysisk kvalitet må vurderes separat",
+            "rationale": "Better appearance is not proof of corrected material defect.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/quality-assurance-benchmark/prefinish-polish-buff-platinum"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met distinguishes wax original/intermodel; digital geometry is a representation that may support physical model creation. Wax-defect literature supports model inspection.",
+          "17.8−18.0=−0.2 mm, using measured minus nominal convention.",
+          "Wax defects can propagate to casting; record detected deviation before further use. Later stages may introduce other changes.",
+          "Approved original is a distinct review object, not proof of final product quality."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Versjon, referansemål og observerte avvik",
+            "rationale": "Record revision, nominal dimensions and observations.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "−0,2 mm",
+            "rationale": "17.8−18.0=−.2 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, senere prosesser må også vurderes",
+            "rationale": "Later processes must also be evaluated.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/",
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+          "https://www.ganoksin.com/article/identifying-and-preventing-wax-defects/",
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Met and Getty define direct/indirect lost wax according to whether original model is sacrificed; wax model is lost in both described variants.",
+          "Direct wax original may be modeled individually; indirect method uses an intermediary mold to generate wax intermodels while separate original may survive. Repeatability does not imply identity.",
+          "Museum documentation may support method identification; resemblance is not sufficient to identify a shared physical original. No particular bronze authenticated here.",
+          "Diagram is a conceptual historical relationship, not a modern process parameter specification."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Den forsvinner som del av prosessen",
+            "rationale": "Wax is sacrificed during process.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Grunnlag for flere voksmodeller",
+            "rationale": "A separate original can provide basis for multiple wax models.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, produksjonshistorien krever dokumentasjon",
+            "rationale": "Visual similarity alone does not establish a common original.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+          "https://www.vam.ac.uk/articles/metalworking-techniques"
+        ],
+        "supplementalSources": [
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance",
+          "https://www.getty.edu/publications/bronze-guidelines/intro/",
+          "https://www.getty.edu/publications/bronze-guidelines/vocabulary/lost-wax-casting/"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Investment material forms the mold around the pattern; Ganoksin discusses differing investment types and applications. Geometry alone cannot determine suitability.",
+          "Obtain relevant supplier data for actual materials and conditions; thermal/material properties can differ. No universal compatibility claim.",
+          "Drawing documents spatial relationships; it does not measure compatibility or actual material response.",
+          "HSE identifies foundry fume and silica risks, and Arbeidstilsynet addresses chemical risk and safety data sheets. Specific hazards depend on material and task; competent risk assessment required."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Å danne form rundt modellen",
+            "rationale": "Investment forms mold around model.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Leverandørens tekniske dokumentasjon",
+            "rationale": "Supplier technical documentation is relevant.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, materialdata og prosessforhold må undersøkes",
+            "rationale": "Material/process compatibility requires separate evaluation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+          "https://www.metmuseum.org/essays/direct-versus-indirect-casting-of-small-bronzes-in-the-italian-renaissance"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+          "https://www.hse.gov.uk/coshh/essentials/direct-advice/foundry.htm",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/stoffkartotek/sikkerhetsdatablad/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/kvarts/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin describes the feeding system and its connection to filling and solidification; schematic alone is not process validation.",
+          "4×.8+1.2=4.4 cm³, assuming disjoint included volumes and the stated additional system volume.",
+          "A volume total does not establish flow, fill or shrinkage performance; process factors are separate.",
+          "Record scope and assumptions, not a practical hot-metal procedure. Actual handling requires relevant risk assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Å synliggjøre ulike deler av materialregnskapet",
+            "rationale": "Separate volume categories for material accounting.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "4,4 cm³",
+            "rationale": "4×.8+1.2=4.4 cm³.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, prosess- og materialforhold må vurderes",
+            "rationale": "Correct volume sum does not guarantee casting quality.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/sprue-system-design/",
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/sprue-system-design/",
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.hse.gov.uk/coshh/essentials/direct-advice/foundry.htm"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Wax, mold and metal stages may change dimensions; Getty distinguishes model generations and measurements, while Ganoksin discusses investment and solidification effects.",
+          "20.0−19.6=.4 mm reduction; .4/20×100=2%. Signed deviation is −.4 mm or −2%.",
+          "Multiple stages may contribute. A single before/after measurement cannot isolate metal solidification shrinkage.",
+          "Record reference, final measurement and uncertainty; observed percentage is not a general compensation factor."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Modellmål og sluttmål",
+            "rationale": "Distinguish model and final dimensions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "2 %",
+            "rationale": "(20−19.6)/20=2% reduction.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, flere prosessledd kan bidra",
+            "rationale": "Total change cannot isolate one process contribution.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+          "https://www.ganoksin.com/article/sprue-system-design/"
+        ],
+        "supplementalSources": [
+          "https://www.getty.edu/publications/bronze-guidelines/intro/",
+          "https://www.ganoksin.com/article/casting-investment-materials-applications/",
+          "https://www.ganoksin.com/article/sprue-system-design/",
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Ganoksin identifies porosity, filling-related defects and cracks with varied origins; describe visible features before attributing a mechanism.",
+          "Surface photograph cannot establish total internal pore geometry. Actual inspection method must match the relevant defect and object.",
+          "Repeated location is evidence of a pattern, not definitive causation; compare against relevant process observations.",
+          "Aesthetic and functional criteria are separate; unresolved critical defects block physical approval under course policy."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En observert åpning i overflaten",
+            "rationale": "Surface opening only, not internal extent or cause.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Undersøk mønsteret og sammenhold det med prosessdata",
+            "rationale": "Investigate recurrence using relevant process data.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, fysisk kvalitet vurderes uavhengig",
+            "rationale": "Gloss cannot resolve a critical material defect.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/"
+        ],
+        "supplementalSources": [
+          "https://www.ganoksin.com/article/characterization-correction-platinum-casting-defects/",
+          "https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-casting-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase222": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GIA describes finishing as workmanship activity; material-removing finishing can alter geometry. Compare before and after; appearance is not joint integrity.",
+          "2.4−2.1=.3 mm decrease, not a recommended machining allowance.",
+          "2.0±.1 gives limits 1.9 to 2.1 mm; 2.1 is nominal upper limit, not automatic conformity in the presence of measurement uncertainty. Eurachem requires appropriate decision rule.",
+          "Dimension, surface and interfaces are distinct checks. An accepted dimension does not exclude hidden defects."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "For å dokumentere dimensjonsendring",
+            "rationale": "Before/after measurements document dimensional change.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "0,3 mm",
+            "rationale": "2.4−2.1=.3 mm.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, andre kvalitetskriterier må undersøkes",
+            "rationale": "Dimensional conformity alone does not establish absence of internal defects.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark/prefinish-polish-buff-platinum",
+          "https://www.ganoksin.com/article/cracks-in-jewelry-manufacturing/",
+          "https://www.eurachem.org/index.php/publications/guides/uncertcompliance",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review against public indexed web excerpts retrieved 2026-12-16 and explicit arithmetic. Historical bronze sources describe historical process relationships; platinum defect studies are alloy-specific examples, not universal process settings. No actual cast, measured alloy or defect analysis, workplace risk assessment, equipment validation, physical approval or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-chains-1",
