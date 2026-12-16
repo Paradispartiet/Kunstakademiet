@@ -2,6 +2,25 @@
 
 Selvstendig akademi for kunst, design og håndverk. Fast GitHub-eier: Paradispartiet. Akademiene beholdes under Paradispartiet, med selvstendige repositorier. Ingen eierskapsoverføring til AHA-EchoNet er planlagt.
 
+## Smykkeverksted V3 – publisert og teknisk verifisert 16. desember 2026
+
+**[Åpne Smykkeverkstedet](https://paradispartiet.github.io/Kunstakademiet/smykkeverksted/)**
+
+29 fagbøker, 290 V3-fordypninger, 290 V3-caseoppgaver og 2 208 flervalgsoppgaver (1 338 ordinære + 870 V3). Fordypningsprøver og ordinære prøver har separate lagringsspor.
+
+- [Samlet fagregister- og Chromium-kontroll, CI 836](https://github.com/Paradispartiet/Kunstakademiet/actions/runs/49646393312): alle 290 V3-paneler og 870 V3-spørsmål kontrollert ved 390 × 844, 834 × 1194 og 1280 × 800.
+- [Integrering, PR #1](https://github.com/Paradispartiet/Kunstakademiet/pull/1): merget, uten filforskjeller mot godkjent arbeidsgren.
+- [Produksjonskontroll 1](https://github.com/Paradispartiet/Kunstakademiet/actions/runs/49760404754): offentlig GitHub Pages fra main, rotmappe. Alle 23 applikasjonsfiler returnerte HTTP 200 og identisk SHA-256 med commit `27df02a9f7ede92525547573a34dab13a52469fa`. Pages rapporterte bygging under kontrollen, men de kontrollerte filene var allerede tilgjengelige og samsvarte.
+- Ny produksjonskontroll kjøres ved relevante app-endringer på main eller manuelt via Actions.
+
+Progresjon og design lagres lokalt i nettleseren; ingen skysynkronisering er bekreftet. Bruk full sikkerhetskopi før bytte av nettadresse eller enhet. Utdanningen er et digitalt undervisningsmiljø, ikke offentlig mesterbrev, produksjonsgodkjent CAD eller dokumentert praktisk håndverkskompetanse. Full ekstern faglig kildevalidering og manuell visuell inspeksjon gjenstår.
+
+---
+
+## Historisk produksjonslogg
+
+Avsnittene nedenfor beskriver tidligere utviklingsfaser. Eldre opplysninger om manglende publisering, testgren og gjenstående nettlesertester er historiske og erstattet av statusen ovenfor.
+
 ## Smykkeverksted
 
 Åpne `smykkeverksted/index.html` i en nettleser. Piloten har roterbar polygonbasert 3D-konseptmodell med 2D-visning, 18 flervalgsleksjoner, fire praktiske designoppdrag, en virtuell gullsmedbenk med fem fremstillingsprosjekter (46 arbeidssteg og 14 verktøy/kontrollpunkter), frivillige refleksjoner, gradvis progresjon og lokal kolleksjon. 3D-geometrien er pedagogisk og forenklet, ikke målfast produksjons-CAD. Ikke publisert app.
