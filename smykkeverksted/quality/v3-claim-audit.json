@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 140,
-    "quizItemsFullyReviewed": 420,
+    "chaptersFullyClaimReviewed": 150,
+    "quizItemsFullyReviewed": 450,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 140,
-    "paragraphsReviewed": 560
+    "chaptersWithParagraphReview": 150,
+    "paragraphsReviewed": 600
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -8043,73 +8043,511 @@
     },
     {
       "id": "production-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "NASA requirements management distinguishes traceable requirements, design documentation and verification; GIA benchmarks assess actual workmanship. Nominal dimensions are specification values and not necessarily measured values.",
+          "Mapping requirements to components and evidence follows general traceability methodology; dependency fields are course-specific.",
+          "Independent work may be planned while a dependent setting remains blocked, provided there is no shared resource or unresolved prerequisite; course example.",
+          "Sequencing and approval can reduce rework risk, not guarantee it; actual manufacture requires independent competent judgment and safety procedures."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Krav, komponent og dokumentasjon",
+            "rationale": "A requirements matrix links requirements, components and evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Uavhengige oppgaver med tydelig avgrensning",
+            "rationale": "Independent tasks can be planned without approving unresolved dependent tasks.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Avklar kravet og registrer beslutningen",
+            "rationale": "Resolve and record critical prerequisites before irreversible dependent work.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.ganoksin.com/article/project-management-jewelers/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Microsoft describes production stages, material/resource estimates and scheduling; the dossier and coherent scope are course-specific requirements.",
+          "Absolute deviation=36−30=6 h; relative to positive planned baseline=6/30×100=20%. Compare like scope and time categories.",
+          "Time variance does not itself establish technical nonconformity; assess underlying causes such as waiting or rework separately.",
+          "Document unresolved issues, responsibilities and learning; GIA workmanship benchmarks concern actual products, not completed paperwork alone."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Modell, mengder, prosess og kontrollbeslutninger",
+            "rationale": "Dossier aligns model, quantities, route and quality decisions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "20 prosent",
+            "rationale": "(36−30)/30=20%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Behold uavklart status og planlegg relevant oppfølging",
+            "rationale": "Keep unresolved physical checks open and plan follow-up.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/project-management-jewelers/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ISO 14051 indexed extracts describe reconciling physical material inputs and outputs; distinguish a planning list from measured flow accounting.",
+          "20−14−5=1 g unaccounted for, using the stated batch boundary and quantities.",
+          "The 1 g is an unresolved balance, not automatically irrecoverable loss; ISO excerpt identifies measurement error as one possible cause, and work-in-progress or unrecorded residues alter the accounting.",
+          "Operation-level material entries and measurement-status distinction are course documentation rules consistent with material flow accounting."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Forholdet mellom tilført materiale og registrerte utgående mengder",
+            "rationale": "Reconcile inputs and recorded outputs.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1 g",
+            "rationale": "20−14−5=1 g.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, målegrunnlag og andre mulige forklaringer må undersøkes",
+            "rationale": "Investigate measurement basis and unrecorded flows before classifying loss.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.ganoksin.com/article/project-management-jewelers/"
+        ],
+        "supplementalSources": [
+          "https://www.standards.iteh.ai/catalog/standards/iso/9dc0b2f1-4ecb-4981-800d-65c3dd8da333/iso-14051-2011",
+          "https://www.iteh.eu/catalog/standards/sist/1a39a1e0-87c8-4ab9-b145-ec5af77cbaf1/sist-en-iso-14051-2012"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Separate review and release are course-defined gates; Microsoft documents distinct production-order states and NASA distinguishes baselines and controlled changes.",
+          "Configuration management maintains consistency and traceability of controlled versions; a common revision/effective date is the exercise convention, not a universal numbering requirement.",
+          "Assess impact of replacing A with B on dependent requirements, procurement and work orders before reuse, consistent with requirements-change management.",
+          "Authorization and evidence criteria are course rules. Unresolved critical requirements block the affected release, rather than all independent work."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "At relevante dokumenter beskriver samme versjon",
+            "rationale": "Relevant controlled documents must be consistent with approved configuration.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Berørte innkjøp, arbeidsordre og kontrollkrav",
+            "rationale": "Review affected purchases, work orders and requirements.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, portene kan ha forskjellige krav",
+            "rationale": "Review approval does not automatically authorize physical manufacture.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_7123_001B_&page_name=AppendixC",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Microsoft documents hierarchical BOM explosion and quantities by component. In a fixed-quantity tree, multiply quantities along each branch and sum matching components across branches.",
+          "8×2×3=48 stones; plus four reserves gives gross planned requirement 52, before inventory offsets.",
+          "Separate reserve quantity, approved stock and purchases; identity and units must be compatible, and stock offsets depend on actual availability.",
+          "Recalculate dependent requirements when quantity changes; BOM alone describes needs, not actual available inventory."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Komponentenes tilhørighet og antall på hvert nivå",
+            "rationale": "A multilevel BOM specifies hierarchy and quantities.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "48",
+            "rationale": "8×2×3=48.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "De registreres separat og gir samlet behov på 52",
+            "rationale": "Record four reserves separately; 48+4=52 before stock offsets.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.ganoksin.com/article/production-jewelers-how-they-survive/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-plan-explosion-bom-version",
+          "https://learn.microsoft.com/en-us/training/modules/production-bill-materials/"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "EU PM² identifies critical path as longest necessary duration path; assumes fixed durations, precedence and no binding additional resource constraints in this exercise.",
+          "Paths A-B-D=2+5+1=8 h and A-C-D=2+3+1=6 h; both prerequisites must finish, hence earliest finish 8 h.",
+          "C can finish two hours later without delaying D, i.e. two hours slack under the given model. Resource contention and variability may invalidate the ideal schedule.",
+          "Record hold points and inspection dependencies before access is lost; course planning requirement, not fabrication instruction."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Den lengste avhengighetsveien målt i tid",
+            "rationale": "Longest duration path through the stated precedence network.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "8 timer",
+            "rationale": "2+max(5,3)+1=8 h.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Delt ressurskapasitet, venting og variasjon",
+            "rationale": "Shared resources, waiting and variation can affect real schedules.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/project-management-jewelers/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://ec.europa.eu/assets/pm2/pm2-tools_and_techniques.html",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Specify identity, dimensions, quantity and evidence as applicable; GIA benchmarks relate criteria to specific workmanship and substitution must be assessed against intended requirements.",
+          "40 ordered; 38 received; 35 accepted and 3 held; 40−38=2 outstanding. Accepted quantity is 35 assuming no separate commitments or stock movements.",
+          "Microsoft describes incoming inspection before consumption and quarantine for quality control; exclude unresolved stock from released quantity by course policy.",
+          "Record supplier, lot and control status; Justervesenet's precious-metal guidance is specific to marking/fineness, not a general supplier traceability statute."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Varer som er godkjent for det aktuelle formålet",
+            "rationale": "Released quantity is accepted for the intended use.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "35",
+            "rationale": "35 accepted, not 38 received or 40 ordered.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Hold det utenfor frigitt lager og vurder egnethet",
+            "rationale": "Hold unclear substitutes pending documented assessment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.justervesenet.no/tilsyn/edelmetall/"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quarantine-orders",
+          "https://www.justervesenet.no/tilsyn/edelmetall/"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "ASQ defines first pass yield as conforming units without rework, rerun, retest or related diversion; pilot review is preliminary.",
+          "15/20=75%; if three initially nonpassing distinct units subsequently pass, (15+3)/20=90% final accepted in this round.",
+          "75% first-pass yield and 90% final acceptance answer different questions and must not be interchanged.",
+          "Document defect, correction and reinspection; a small sample does not establish future yield, especially with changing process conditions."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Enheter som består uten omarbeiding",
+            "rationale": "Conforming without rework on first pass.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "75 prosent",
+            "rationale": "15/20=75%.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "90 prosent godkjent i den undersøkte runden",
+            "rationale": "18/20=90% final acceptance, not first-pass yield.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://asq.org/quality-resources/quality-glossary/",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Capacity is output per time under defined conditions; resource with lowest effective capacity may constrain the route. SAP notes processing time alone is not always sufficient to identify bottleneck.",
+          "12×60/45=16 whole units for one station, constant unit time, no further interruptions and no competing work.",
+          "20−16=4-unit capacity gap under assumptions; reschedule demand or adjust validated capacity, rather than promise ideal output.",
+          "Microsoft scheduling uses resource availability and operation times; record effective capacity and risks separately from ideal arithmetic."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En kapasitetsbegrensende ressurs",
+            "rationale": "A limiting-capacity resource can constrain flow.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "16",
+            "rationale": "720/45=16.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Reell tilgjengelighet, venting og variasjon",
+            "rationale": "Real availability, waiting and variation matter for commitments.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.ganoksin.com/article/project-management-jewelers/",
+          "https://www.ganoksin.com/article/production-jewelers-how-they-survive/"
+        ],
+        "supplementalSources": [
+          "https://community.sap.com/t5/sap-learning-blog-posts/operations-management-basics-capacity-bottleneck-process-capacity-flow-rate/ba-p/13092604",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "production-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase215": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "GS1 traceability framework supports recording data through physical goods flows; the lot-to-product relation is many-to-many in the course model.",
+          "A, B and D are the known linked units; C is excludable only with adequate evidence that the suspect lot was not used.",
+          "Maintain links through replacements and rework. Missing links make the set of potentially affected units uncertain, requiring risk-based expansion of investigation.",
+          "Separate potentially affected scope from confirmed defects; inspection status is unit-specific unless a justified sampling rule applies."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Koblinger mellom materialpartier og produserte enheter",
+            "rationale": "Lot genealogy links material lots to produced units.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "A, B og D",
+            "rationale": "Investigate A, B and D first, conditional on stated links.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Usikker avgrensning som kan kreve bredere kontroll",
+            "rationale": "Incomplete traceability may require wider review.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.justervesenet.no/tilsyn/edelmetall/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://support.gs1.org/support/solutions/articles/43000734475-how-does-traceability-work-",
+          "https://learn.microsoft.com/nb-no/dynamics365/guidance/business-processes/plan-to-produce-control-production-quality-overview",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/quality-orders"
+        ],
+        "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
+        "openIssue": null
+      }
     }
   ],
   "openSourceIssue": "V&A Wire Works could not be opened; original reference replaced in five occurrences, including all three V3 placements (phase 205). Historical source audit retained.",
