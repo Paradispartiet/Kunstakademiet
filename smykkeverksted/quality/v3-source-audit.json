@@ -359,7 +359,15 @@
         "attemptDate": "2026-12-16",
         "accessIssue": "Ny åpning i fase 195 ga intern feil i nettverktøyet; ikke dokumentert død lenke.",
         "replacementCandidate": "https://www.gia.edu/gem-education/program-jewelry-design-technology",
-        "lastAttemptDate": "2026-12-16"
+        "lastAttemptDate": "2026-12-16",
+        "followUp198": {
+          "status": "replacement-fulltext-reviewed",
+          "url": "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+          "scope": "Design principles, CAD/CAM, proportions, prototyping and manufacturing constraints. Program overview, not a detailed technical standard.",
+          "date": "2026-12-16",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -1433,7 +1441,15 @@
         "status": "pending",
         "attemptDate": "2026-12-16",
         "accessIssue": "V&A Wire Works kunne ikke åpnes med nettverktøyet; ikke bekreftet død lenke.",
-        "phase": 196
+        "phase": 196,
+        "followUp198": {
+          "status": "original-indexed-only",
+          "url": "https://www.vam.ac.uk/blog/museum-life/wire-works",
+          "scope": "V&A search index identifies Dorothy Hogg's three-day WireWork project. Direct opening failed; no technical claims approved.",
+          "date": "2026-12-16",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -1777,7 +1793,15 @@
         "status": "pending",
         "attemptDate": "2026-12-16",
         "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
-        "phase": 197
+        "phase": 197,
+        "followUp198": {
+          "status": "replacement-fulltext-reviewed",
+          "url": "https://www.gia.edu/gia-news-research/value-factors-design-cut-quality-colored-gemstone-value-factors",
+          "scope": "Seven major value factors for colored stones; not a universal pricing formula. Corrected URL path.",
+          "date": "2026-12-16",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -1955,7 +1979,15 @@
         "status": "pending",
         "attemptDate": "2026-12-16",
         "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
-        "phase": 197
+        "phase": 197,
+        "followUp198": {
+          "status": "replacement-fulltext-reviewed",
+          "url": "https://gemkids.gia.edu/jewelry/necklaces",
+          "scope": "Introductory necklace styles, materials and historical examples; not a technical dimensional standard.",
+          "date": "2026-12-16",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -1971,7 +2003,15 @@
         "status": "pending",
         "attemptDate": "2026-12-16",
         "accessIssue": "Kunne ikke åpnes i nettverktøyet; ikke bekreftet død lenke.",
-        "phase": 197
+        "phase": 197,
+        "followUp198": {
+          "status": "original-indexed-and-alternative-reviewed",
+          "url": "https://www.usgs.gov/centers/national-minerals-information-center/gemstones-statistics-and-information",
+          "scope": "Original mineral-group page indexed but cannot open directly. Alternative covers gemstones broadly and major groups, not the original list of 16 groups.",
+          "date": "2026-12-16",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -2295,7 +2335,14 @@
         "scope": "Chazal Jeunes designtrykk ca. 1820–50, ikke et bevart halskjede. Kildemerkingen må korrigeres eller erstattes etter kapittelavstemming.",
         "reviewDate": "2026-12-16",
         "phase": 197,
-        "labelIssue": "Kildemerking viser historisk halskjede, men faktisk objekt er designtrykk."
+        "labelIssue": "Kildemerking viser historisk halskjede, men faktisk objekt er designtrykk.",
+        "followUp198": {
+          "status": "catalogue-identity-rechecked",
+          "date": "2026-12-16",
+          "note": "Museum title and ca. 1820–50 confirm a design etching, not a surviving necklace.",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -2313,7 +2360,14 @@
         "scope": "Halskjede ca. 1920 med perlebroderi/perlearbeid; ikke i seg selv belegg for naturlige eller kultiverte perler.",
         "reviewDate": "2026-12-16",
         "phase": 197,
-        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet."
+        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet.",
+        "followUp198": {
+          "status": "catalogue-identity-rechecked",
+          "date": "2026-12-16",
+          "note": "Museum confirms necklace by Wiener Werkstätte, ca. 1920; material-specific claims still require chapter check.",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -2331,7 +2385,14 @@
         "scope": "Ilias Lalaounis, 1978; moderne smykke inspirert av antikken, ikke et antikt kjede.",
         "reviewDate": "2026-12-16",
         "phase": 197,
-        "labelIssue": "Moderne historiserende smykke fra 1978; unngå antikk datering."
+        "labelIssue": "Moderne historiserende smykke fra 1978; unngå antikk datering.",
+        "followUp198": {
+          "status": "catalogue-identity-rechecked",
+          "date": "2026-12-16",
+          "note": "Museum confirms Ilias Lalaounis sautoir dated 1978.",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
@@ -2349,7 +2410,14 @@
         "scope": "Halskjede ca. 1990, samtidskunst og perlearbeid; ikke i seg selv belegg for gemmologiske perler.",
         "reviewDate": "2026-12-16",
         "phase": 197,
-        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet."
+        "labelIssue": "Avklar perlearbeid (beads) mot gemmologiske perler i kapittelet.",
+        "followUp198": {
+          "status": "catalogue-identity-rechecked",
+          "date": "2026-12-16",
+          "note": "Museum confirms Joyce J. Scott necklace ca. 1990; material-specific claims still require chapter check.",
+          "chapterClaimMatch": "pending",
+          "referenceChanged": false
+        }
       },
       "claimLevelReview": "pending"
     },
