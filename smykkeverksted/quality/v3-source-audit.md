@@ -204,3 +204,14 @@ Cambridge-kapitlet om gløding er vurdert på sammendragsnivå. Videoer og illus
 - https://pubs.usgs.gov/gip/gemstones/mineral.html — 1 plasseringer; foundation-gemology-3
 
 Utilgjengelighet i nettverktøyet er ikke bevis på at en lenke er død. Alternativer må verifiseres før utskifting. Registerintegritet kontrollert: 121 distinkte URL-strenger, 580 referanseplasseringer, 290 kapittel-ID-er. Ingen fagtekst, spørsmål eller fasit endret. Kapittelvis påstandsrevisjon fortsatt 0. CI ikke kjørt i denne økten.
+
+## Fase 198 – oppfølging av fem kildeadresser og fire museumsoppføringer
+
+Dato: 16. desember 2026. Registercommit: 7f95d48efd25a5bd52aa84e59550424ff19aacd0.
+
+- Tre erstatningskandidater åpnet og lest: [GIA JDT](https://www.gia.edu/gem-education/program-jewelry-design-technology) (13 plasseringer), [GIA Colored Gemstone Value Factors](https://www.gia.edu/gia-news-research/value-factors-design-cut-quality-colored-gemstone-value-factors) (2), [GemKids Necklaces](https://gemkids.gia.edu/jewelry/necklaces) (1). Kapittelvis påstandsdekning må vurderes før endring i fagregister.
+- [V&A Wire Works](https://www.vam.ac.uk/blog/museum-life/wire-works): indeksert treff om Dorothy Hoggs WireWork-prosjekt, direkte åpning mislyktes. 3 plasseringer.
+- [USGS Mineral Gemstones](https://pubs.usgs.gov/gip/gemstones/mineral.html): indeksert original, direkte åpning mislyktes. [USGS Gemstones Statistics and Information](https://www.usgs.gov/centers/national-minerals-information-center/gemstones-statistics-and-information) åpnet; bredere omfang, ikke erstatning for detaljert gruppering uten kapittelavstemming. 1 plassering.
+- Fire Met-katalogidentiteter åpnet på nytt: 742542 designtrykk ca. 1820–50; 754486 Wiener Werkstätte halskjede ca. 1920; 778169 Lalaounis sautoir fra 1978; 789446 Joyce J. Scott halskjede ca. 1990. Materialspesifikke utsagn avventer fagtekstkontroll.
+
+Totalsummer beholdt: 116/121 direkte gjennomgåtte originaladresser ifølge tidligere registerstatus (ikke uavhengig revidert samlet her), 560/580 plasseringer og 290/290 kapitler med minst én gjennomgått kilde. Tre erstatningskandidater registrert separat, ikke regnet som direkte kontroll av originaladressen. Ingen produksjonsreferanser, spørsmål eller fagtekster endret. Påstandskontroll og CI ikke gjennomført i denne fasen.
