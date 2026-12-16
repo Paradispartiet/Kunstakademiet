@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 170,
-    "quizItemsFullyReviewed": 510,
+    "chaptersFullyClaimReviewed": 180,
+    "quizItemsFullyReviewed": 540,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 170,
-    "paragraphsReviewed": 680
+    "chaptersWithParagraphReview": 180,
+    "paragraphsReviewed": 720
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -534,73 +534,515 @@
     },
     {
       "id": "business-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Dated offer identity and preservation of versions are course traceability requirements. Offer and acceptance have distinct legal significance; SNL describes the Norwegian contract formation model.",
+          "3900−3600=300 NOK. An internal recalculation does not itself alter an agreed price; actual rights depend on terms and applicable law.",
+          "Microsoft finite-capacity scheduling considers required resources and materials. Planned completion differs from evidence of actual completion.",
+          "Keep offer, acceptance and changes distinct; these are pedagogical records, not a claim that a particular written form is always legally required."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Tidligere tilbudsversjon og dens vilkår",
+            "rationale": "Retain prior offer and terms.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "300 kr",
+            "rationale": "3900−3600=300 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Ingen automatisk endring av avtalte vilkår",
+            "rationale": "No automatic modification of agreed terms.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://snl.no/avtaleinng%C3%A5else",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Dossier content is a course-defined traceability model; link order, scope, changes, evidence and transaction records consistently.",
+          "6000−3500=2500 NOK planned contribution; 6000−3800=2200 actual-cost contribution at unchanged price; decrease=300 NOK.",
+          "Cost, delivery and quality variances answer different questions; positive contribution does not imply cash receipt or technical compliance.",
+          "Use fictional data and record unresolved items and learning separately. No actual enterprise operations or audit are demonstrated."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ordre, versjoner, leveranse og økonomisk dokumentasjon",
+            "rationale": "Align order, versions, delivery and economic records.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "2 200 kr",
+            "rationale": "6000−3800=2200 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "At alle kvalitetskrav er oppfylt og betaling mottatt",
+            "rationale": "Contribution alone proves neither product conformity nor receipt of payment.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn distinguishes contribution costing and liquidity budgets. Order value, variable costs and received cash are different quantities.",
+          "5000−3200=1800 NOK contribution, assuming comparable tax basis and all specified costs variable. Not net period profit.",
+          "Scope change can affect materials and labor; assess impact and record acceptance when applicable, rather than infer a price change.",
+          "Align order with feasible schedule and actual delivery; projected receipts are not received cash."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Ordreverdi beskriver leveransen, innbetaling beskriver mottatte penger",
+            "rationale": "Order value and cash receipt are distinct.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "1 800 kr",
+            "rationale": "5000−3200=1800 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Omfang, kostnadsvirkning og eventuell aksept",
+            "rationale": "Clarify scope, cost consequences and any customer acceptance.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://snl.no/avtaleinng%C3%A5else",
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "NASA requirements management supports linking requirements, design documentation and verification. The classification and versioning scheme is course-specific.",
+          "A visual rendering approval evidences only the scope accepted, not actual fit, retention or mechanical strength. GIA workmanship benchmarks require relevant physical evidence.",
+          "Changes to geometry may affect both appearance and functional requirements; reassess affected approvals and checks.",
+          "Record scope, unresolved issues and next decision. Separate customer preference from technical quality evidence."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Versjon og godkjent omfang",
+            "rationale": "Identify version and approved scope.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Aksept av det avklarte visuelle uttrykket",
+            "rationale": "Rendering establishes visual acceptance within the stated scope.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Vurder berørte krav og behov for ny godkjenning",
+            "rationale": "Reassess affected requirements and approvals after a change.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "supplementalSources": [
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Separating base scope, options and assumptions is a course offer-design method; SNL discusses assent to the specific contract terms.",
+          "4200+600=4800 NOK for a purely additive agreed option in the example.",
+          "If replacement removes a previously included item, subtract its included amount under the specified calculation and add replacement cost once; this is not a universal legal entitlement to a particular price adjustment.",
+          "Version the change and distinguish internal costing from contract consequences, which depend on applicable terms and law."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Grunnleveranse, tillegg og forutsetninger",
+            "rationale": "Base scope, additions and assumptions should be distinguishable.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "4 800 kr",
+            "rationale": "4200+600=4800 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "At gammel og ny kostnad ikke dobbeltelles",
+            "rationale": "Avoid double-counting old and replacement costs.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://snl.no/avtaleinng%C3%A5else",
+          "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/",
+          "https://www.nasa.gov/reference/6-2-requirements-management/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Milestone evidence and event-based status are course record rules; planning and actual execution are distinct.",
+          "Design approval, material receipt, payment and manufacture are separate state dimensions and do not imply one another.",
+          "Material shortages can constrain scheduled work and propagate through dependencies; revised delivery estimate should account for resource constraints.",
+          "Preserve event time, version and rationale; elapsed planned date alone does not establish completion."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Relevant dokumentert hendelse",
+            "rationale": "Completion requires relevant evidence.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Avhengige aktiviteter og leveringstid",
+            "rationale": "Delay can affect dependent tasks and delivery.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, betalingsstatus og produksjonsstatus er separate",
+            "rationale": "Receipt of money does not prove physical production.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.gia.edu/quality-assurance-benchmark"
+        ],
+        "supplementalSources": [
+          "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/operations-scheduling",
+          "https://www.nasa.gov/reference/6-2-requirements-management/",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Stortinget's adopted wording of Marketing Control Act §3 requires substantiation of factual marketing claims. Product identity, claim source and status are appropriate course fields.",
+          "GIA gemstone report identifies stone and detectable treatments using laboratory analyses. A supplier statement is not automatically an independent report.",
+          "Unknown treatment is not proof of untreated status. GIA describes detectable treatments, which is not an absolute guarantee of absence. A rendering is not evidence of inventory.",
+          "Update affected claims as evidence changes and preserve history. Claim documentation should exist when marketing occurs; no product authentication is performed."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Produktpåstand, kilde og status",
+            "rationale": "Link claim, evidence source and status.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Som uavklart",
+            "rationale": "Unknown treatment remains unresolved.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, dokumentasjonstypene må skilles",
+            "rationale": "Supplier statement is not necessarily independent laboratory evidence.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.stortinget.no/no/Saker-og-publikasjoner/Vedtak/Beslutninger/Lovvedtak/2022-2023/vedtak-202223-080/?m=0",
+          "https://www.gia.edu/gem-lab-service/colored-stone-analysis-report-service",
+          "https://www.gia.edu/gem-treatment",
+          "https://www.gia.edu/gem-lab-how-gia-identifies-colored-stone"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Altinn describes invoice documentation. The order, invoice and cash receipts are distinct records; payment allocation is a bookkeeping exercise here.",
+          "1500+2000=3500 NOK; 4800−3500=1300 NOK, assuming no credits, fees or other adjustments.",
+          "Avoid duplicate posting; identify unexplained receipts before final allocation. Temporary unresolved status is preferable to invented matching.",
+          "Actual invoicing and accounting require applicable rules and routines; no statutory invoice template or compliance certification is asserted."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Koble mottatte beløp til relevante transaksjoner",
+            "rationale": "Match received payments to appropriate transactions.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "1 300 kr",
+            "rationale": "4800−1500−2000=1300 NOK.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Avklar transaksjonen før endelig kobling",
+            "rationale": "Resolve unidentified payment before final allocation.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/krav-til-bilag"
+        ],
+        "supplementalSources": [
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon",
+          "https://info.altinn.no/starte-og-drive/drive-bedrift/okonomi-og-gebyrer/budsjett/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Datatilsynet defines data minimization as limiting personal information to what is necessary for the purpose; real customer identities are not needed in this synthetic case.",
+          "Datatilsynet specifies service-related need for access. The production role's suggested fields are contextual, not a universal access policy; shipping may need address data.",
+          "A role/field matrix and separation of public material from private order data support least-necessary access; actual security needs risk assessment.",
+          "Correction, retention and access procedures require relevant legal basis, purpose and applicable duties. A course matrix is not a complete GDPR assessment."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Dokumentert formål og behov",
+            "rationale": "Purpose and necessity govern collection.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Relevante modellmål og ordre-ID",
+            "rationale": "Relevant dimensions and order ID suffice in the stipulated production scenario.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Fiktive identiteter",
+            "rationale": "Use fictitious identities rather than real customer data.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/"
+        ],
+        "supplementalSources": [
+          "https://www.datatilsynet.no/rettigheter-og-plikter/personvernprinsippene/grunnleggende-personvernprinsipper/dataminimering/",
+          "https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/informasjonssikkerhet-internkontroll/tilgangsstyring-og-loggkontroll/",
+          "https://www.datatilsynet.no/rettigheter-og-plikter/personvernprinsippene/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "business-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase218": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Separating reported symptoms, observed facts and technical assessment is a course documentation method; GIA benchmarks support systematic evaluation of jewelry workmanship.",
+          "A loose clasp has multiple possible causes; no diagnosis follows from symptom alone. Inspect the actual item before selecting repair.",
+          "Assess relevant adjacent parts and functions; document the actual scope of subsequent inspection rather than claim universal safety.",
+          "Technical observations are distinct from contractual/legal liability. Forbrukerrådet illustrates separate consumer remedies in its crafts guidance; specific jewelry repair rights depend on actual circumstances and applicable law."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Egne dokumenterte observasjoner",
+            "rationale": "Distinguish own documented observations from customer report.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Hvilke relevante krav og deler som er undersøkt",
+            "rationale": "Record which relevant parts and criteria were checked.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, betalingsansvar må avklares separat",
+            "rationale": "Technical findings do not by themselves establish payment liability.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.gia.edu/quality-assurance-benchmark",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "supplementalSources": [
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.gia.edu/gia-news-research/jewelry-detectives-students-search-clues-quality-workmanship-longevity",
+          "https://www.forbrukerradet.no/forside/bolig/bruk-av-handverker/misfornoyd-med-handverkeren/"
+        ],
+        "limitations": "Theoretical review of recorded production snapshot using retrieved public indexed source excerpts and arithmetic. Norwegian contract, marketing and privacy principles checked at general level; no comprehensive legal, tax, accounting or GDPR audit, actual customer records, technical product inspection or CI. No specific VAT rate is claimed.",
+        "openIssue": null
+      }
     },
     {
       "id": "calculation-1",
