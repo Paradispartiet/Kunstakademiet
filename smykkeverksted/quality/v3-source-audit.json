@@ -7,9 +7,9 @@
     "chapters": 290,
     "uniqueUrls": 121,
     "referencePlacements": 580,
-    "openedAndScopeReviewed": 20,
-    "referencePlacementsCovered": 325,
-    "chaptersWithAtLeastOneReviewedSource": 210,
+    "openedAndScopeReviewed": 44,
+    "referencePlacementsCovered": 436,
+    "chaptersWithAtLeastOneReviewedSource": 259,
     "claimLevelReviewComplete": 0
   },
   "sources": [
@@ -357,8 +357,9 @@
       "review": {
         "status": "pending",
         "attemptDate": "2026-12-16",
-        "accessIssue": "Arkiv-URL kunne ikke åpnes med nettverktøyet; ikke bekreftet som død lenke.",
-        "replacementCandidate": "https://www.gia.edu/gem-education/program-jewelry-design-technology"
+        "accessIssue": "Ny åpning i fase 195 ga intern feil i nettverktøyet; ikke dokumentert død lenke.",
+        "replacementCandidate": "https://www.gia.edu/gem-education/program-jewelry-design-technology",
+        "lastAttemptDate": "2026-12-16"
       },
       "claimLevelReview": "pending"
     },
@@ -674,7 +675,11 @@
         "foundation-photo-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Tips & tricks for e-commerce product photography",
+        "scope": "Produktpresentasjon med detaljgjengivelse og karakter; ikke objektiv farge- eller kvalitetsgradering.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -692,7 +697,11 @@
         "foundation-filigree-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "filigran",
+        "scope": "Definisjon, trådforming, sammenføyning og historisk utvikling. Ikke kvantitative styrke- eller loddeparametere.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -710,7 +719,11 @@
         "foundation-economy-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Pricing Formula for Jewelry Pieces",
+        "scope": "MJSA-eksempel på prissetting av et konkret smykke; ikke universell prismodell eller norsk avgiftsregel.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -729,7 +742,11 @@
         "foundation-forming-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Shaping Non Ferrous Metals",
+        "scope": "Verkstedbasert utvikling av volumforming i ikke-jernholdige metaller, særlig kobberlegeringer og rør. Ikke allmenn legeringsstandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -750,7 +767,11 @@
         "foundation-lapidary-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Colored Stone Cut Quality: What to Look For",
+        "scope": "Vurdering av håndverkskvalitet og slip hos fargede fasetterte steiner, med avveininger; ikke diamantgraderingsstandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -768,7 +789,11 @@
         "foundation-beads-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Pearl — Buyer's Guide",
+        "scope": "Størrelse, form, farge, glans, overflate, perlemorkvalitet og matching. Ikke alene belegg for opprinnelsesdiagnostikk.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -785,7 +810,11 @@
         "foundation-chains-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Binding Variety",
+        "scope": "Lenketyper og konstruksjonsvariasjoner; ikke standardiserte lastgrenser.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -802,7 +831,11 @@
         "foundation-chains-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Chain Strength and Quality Evaluation",
+        "scope": "Metoder for styrke- og kvalitetsprøving av lenker og smykker; konkrete testvilkår må bevares, ikke universelle bruddkrav.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -820,7 +853,11 @@
         "calculation-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Production Jewelers: How They Survive",
+        "scope": "Erfaringsbasert drøfting av produktlinjer, markedsføring og produksjonsvirksomhet; ikke oppdaterte norske kostnadstall.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -837,7 +874,11 @@
         "production-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Project Management for Jewelers",
+        "scope": "Praktisk prioriterings- og produksjonssystem for spesialbestillinger, tilpassbart til reparasjoner og lagerproduksjon; ikke formell prosjektstandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -854,7 +895,11 @@
         "calculation-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Edelmetall",
+        "scope": "Norsk offentlig tilsyn med finhet og ansvarsmerking av gull, sølv og platina; detaljer og unntak må avstemmes mot regelverket.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -871,7 +916,11 @@
         "foundation-foundationExams-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Underveisvurdering",
+        "scope": "Læringsfremmende vurdering og kompetanseinformasjon i skole og opplæring; pedagogisk inspirasjon, ikke akkreditering av appen.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -887,7 +936,11 @@
         "foundation-brand-6"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Do’s & Dont’s Guide",
+        "scope": "Bransjeveiledning om åpenhet ved salg av edelstener, perler, koraller og kunstige produkter; ikke norsk lov eller fullstendig Blue Book.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -903,7 +956,11 @@
         "foundation-design-9"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Prototype",
+        "scope": "Grunnleggende designpedagogikk: enkel modell for utprøving og læring; aktivitetene er for skoleelever, ikke avansert smykketeknisk validering.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -919,7 +976,11 @@
         "foundation-forming-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Anticlastic Forming Techniques",
+        "scope": "Antiklastisk metallforming og konstruktive muligheter; konkrete styrke- og tykkelsespåstander krever materiale- og prosessdata.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -936,7 +997,11 @@
         "calculation-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Top 5 Indirect Manufacturing Costs",
+        "scope": "Skille mellom direkte og indirekte produksjonskostnader; ikke norsk regnskapsstandard.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -954,7 +1019,11 @@
         "foundation-lapidary-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Gem Cutting Styles - Definitions",
+        "scope": "Fagterminologi for fasetteringsstiler samt cabochoner og perler; ikke en universell kvalitetsrangering.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -970,7 +1039,11 @@
         "foundation-casting-5"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Direct versus Indirect Casting of Small Bronzes in the Italian Renaissance",
+        "scope": "Historiske direkte og indirekte støpemetoder og bevaring av originalmodell; ikke moderne gullsmedprosess eller sikkerhetsinstruks.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -986,7 +1059,11 @@
         "foundation-brand-10"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Hva er forskjellen mellom domenenavn, firmanavn og varemerke?",
+        "scope": "Ulike funksjoner og beskyttelsesformer for norske kjennetegn; detaljert rettslig anvendelse krever lovgrunnlag.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -1002,7 +1079,11 @@
         "foundation-enamel-4"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Arts and Crafts enamels",
+        "scope": "Emaljeringens historiske teknikk og britisk Arts and Crafts-kontekst; ikke temperaturstandard for bestemte emaljer.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -1019,7 +1100,11 @@
         "foundation-engraving-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "How was it made? Guilloché enamelling",
+        "scope": "Mekanisk gravering kombinert med transparent emalje, spesialmaskiner og historisk kontekst; ikke generell graveringsteknikk.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -1034,7 +1119,11 @@
         "final-7"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Lag nødvendige oppstartsbudsjetter",
+        "scope": "Realistiske oppstartsbudsjetter, finansieringsbehov og likviditet; ikke verifisering av konkrete regneeksempler.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
@@ -1049,7 +1138,12 @@
         "foundation-economy-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "Kalkulasjon",
+        "scope": "Faste og variable kostnader og bidragsmetode; adressen er på Altinns tt02-miljø og bør erstattes med ordinær produksjonsadresse etter innholdssammenligning.",
+        "reviewDate": "2026-12-16",
+        "phase": 195,
+        "replacementCandidate": "https://info.altinn.no/starte-og-drive/starte/for-oppstart/kalkulasjon/"
       },
       "claimLevelReview": "pending"
     },
@@ -1064,7 +1158,11 @@
         "foundation-filigree-8"
       ],
       "review": {
-        "status": "pending"
+        "status": "opened-and-scope-reviewed",
+        "title": "filigransøljer",
+        "scope": "Typer filigransøljer i norsk folkedraktsølv; ikke generaliserbar dokumentasjon av alle søljetyper eller produksjonsteknikker.",
+        "reviewDate": "2026-12-16",
+        "phase": 195
       },
       "claimLevelReview": "pending"
     },
