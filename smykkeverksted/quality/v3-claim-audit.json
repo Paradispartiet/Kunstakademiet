@@ -9,11 +9,11 @@
     "quizItems": 870,
     "chaptersWithSourceOrTextCorrection": 32,
     "chaptersWithSelectedChecks": 4,
-    "chaptersFullyClaimReviewed": 280,
-    "quizItemsFullyReviewed": 840,
+    "chaptersFullyClaimReviewed": 290,
+    "quizItemsFullyReviewed": 870,
     "chaptersPartiallyClaimReviewed": 0,
-    "chaptersWithParagraphReview": 280,
-    "paragraphsReviewed": 1120
+    "chaptersWithParagraphReview": 290,
+    "paragraphsReviewed": 1160
   },
   "policy": "Historisk kildeoversikt beholdes som baseline. Fullført kapittel krever påstandsvis kildedekning eller dokumentert regnemodell samt kontroll av alle tre spørsmål, alternativer og fasiter.",
   "chapters": [
@@ -11736,73 +11736,522 @@
     },
     {
       "id": "foundation-school-1",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A documents jewelry as decoration, religious symbolism, status and contemporary art; these functions can coexist and vary by context.",
+          "Material properties and geometry affect mass and finish. Light-colored appearance is not an independent composition assay; GIA identification requires appropriate tests.",
+          "Use situation informs design and workmanship criteria; an exhibition object and everyday wearable can have different requirements. The specific requirements are project-defined.",
+          "Design journal fields are course conventions; intention and actual functional suitability are separate."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Ja, dekorative, symbolske og praktiske funksjoner kan overlappe",
+            "rationale": "Smykker kan ha flere betydninger i samme sammenheng. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "En observert visuell egenskap",
+            "rationale": "Utseendet identifiserer ikke nødvendigvis legeringen. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Den gir grunnlag for relevante funksjonskrav",
+            "rationale": "Krav bør knyttes til smykkets planlagte bruk. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.gia.edu/gems-gemology/winter-2024-gemstone-analysis",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-10",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Integrated foundation project and defined goals are internal curriculum choices consistent with formative assessment principles.",
+          "Concept, geometry, material provenance and unresolved checks are separate course criteria; critical unknowns are not offset by an aesthetic score.",
+          "Portfolio stages and prototype status are internal documentation requirements; renders are not photographs or inspection records of fabricated items.",
+          "Udir documents the formal fag-/svenneprøve process. Course theory and digital portfolio are bounded learning evidence, not public trade certification or actual product approval."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Definerte mål og dokumenterte designbeslutninger",
+            "rationale": "Dokumentasjon gjør arbeidsprosessen vurderbar. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "Som et digitalt eller konseptuelt arbeid",
+            "rationale": "Utviklingsstatus må beskrives korrekt. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, den dokumenterer læringsarbeid innenfor kurset",
+            "rationale": "Offentlig yrkeskvalifikasjon krever egne ordninger. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro",
+          "https://www.udir.no/utdanningslopet/videregaende-opplaring/lage-vurdere-fag-svenneprover/",
+          "https://www.udir.no/eksamen-og-prover/vurdering/om-vurdering/underveisvurdering/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-2",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A collection documents jewelry design drawings as design records. Sketches explore composition; dimensioned drawings supply specified geometry, not manufacturing validation.",
+          "Scale 1:2 means drawing/model length divided by physical reference length is 1/2; 30/2=15 mm. Perspective projection is not necessarily a uniform scale drawing.",
+          "Version tracking and reassessment of affected characteristics are internal course rules; altered suspension geometry can alter orientation and handling.",
+          "A drawing records intended geometry rather than physical production or verified workmanship."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Form, rytme og plassering av komponenter",
+            "rationale": "Skissen utforsker designets visuelle og geometriske idé. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "15 mm",
+            "rationale": "Tegningen er halvparten av den fysiske størrelsen. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Berørte egenskaper vurderes på nytt",
+            "rationale": "En designendring kan påvirke funksjonen. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-3",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Jewelry collections document rings, bracelets, necklaces, brooches and earrings with different bodily or clothing interfaces. Type alone does not determine fit.",
+          "For an ideal inner circle C=π×18=56.548667... mm, rounded 56.55 mm. GIA distinguishes sizing for different widths; actual contact depends on profile and anatomy.",
+          "A brooch attachment interacts with fabric and an earring with suspension and load distribution; these are design considerations, not universal safety limits.",
+          "Body measurements are individual references; sketches do not certify physical comfort, actual fit or safety."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Bredde, profil og fingergeometri",
+            "rationale": "Passformen avhenger av kontaktgeometri og bruker. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "56,55 mm",
+            "rationale": "Omkretsen er pi ganger diameteren. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, kroppskontakt og funksjon varierer",
+            "rationale": "Feste må tilpasses den konkrete brukssituasjonen. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-4",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A documents jewelry made of metals, glass, horn, enamel, plastics, paper and textiles; material families do not establish exact properties of an individual item.",
+          "GIA separates hardness, toughness and stability. In scratch-hardness context hardness means resistance to scratching; toughness concerns resistance to breaking/chipping, not identical to hardness.",
+          "ρ=m/V=16/2=8 g/cm³ for stipulated sample volume. If voids or multiple materials are included this can be bulk/apparent density; GIA uses multiple gemological methods.",
+          "Keep stated identity, measured properties and treatment separate. Identification requires relevant independent evidence; no sample examined."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, de beskriver forskjellige former for motstand",
+            "rationale": "Ripehardhet og motstand mot brudd må skilles. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "8 g/cm³",
+            "rationale": "Masse delt på volum gir tetthet. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Nei, flere materialer kan ha lignende tetthet",
+            "rationale": "Identifikasjon kan kreve flere uavhengige undersøkelser. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/"
+        ],
+        "supplementalSources": [
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://cibjo.org/the-blue-books/",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://4cs.gia.edu/en-us/blog/more-than-mohs-scale-gem-durability/",
+          "https://www.gia.edu/gems-gemology/winter-2024-gemstone-analysis"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-5",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Getty formal analysis distinguishes line and positive/negative space; the role of openings in jewelry is an application of composition principles.",
+          "400−120=280 mm² and 120/400=0.30=30%, assuming nonoverlapping projected opening area entirely within the silhouette.",
+          "Equal opening fractions do not establish identical arrangement; contrast and body context are design considerations, not measured perceptual outcomes.",
+          "Changing one design variable is a course comparative exercise. Projected area cannot establish material volume or strength without further data."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "Mellomrom og åpninger rundt eller mellom formelementer",
+            "rationale": "Negative rom er en aktiv del av komposisjonen. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "30 %",
+            "rationale": "120 delt på 400 er 0,30. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, plassering og form påvirker komposisjonen",
+            "rationale": "Arealandel beskriver ikke organiseringen av åpningene. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-6",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Component and joint decomposition is a course analytical model; V&A technique examples and GIA workmanship benchmarks supply jewelry context.",
+          "Relative movement and detachability are independent joint properties; expected degrees of freedom and actual function depend on the component design.",
+          "Four vertices and three recorded edges describe a graph; connectivity or physical integrity is not guaranteed merely by the counts. Stable IDs are course data conventions.",
+          "Include known hidden and unresolved contacts in the plan, clearly distinguished from verified joints. A graph cannot prove breaking load or service life."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "At komponentene kan ha relativ bevegelse",
+            "rationale": "Bevegelse og avtakbarhet er forskjellige egenskaper. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Den registrerte organiseringen av delene",
+            "rationale": "Kartet beskriver strukturen, ikke alle fysiske egenskaper. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Som uavklart med angitt kontrollbehov",
+            "rationale": "Usikkerheten må fremgå. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://gemkids.gia.edu/resources/glossary"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://gemkids.gia.edu/resources/glossary",
+          "https://www.gia.edu/quality-assurance-benchmark-intro"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-7",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "Nominal reference and measured result are distinct. Tolerance is permitted variation under a requirement; NIST decision-rule guidance distinguishes it from measurement uncertainty.",
+          "12.0±0.2 mm gives [11.8,12.2] mm. 12.1 mm is numerically inside; conformity requires the stipulated decision rule and relevant uncertainty.",
+          "Units, reference surfaces and views are course drawing requirements; display zoom does not change a declared nominal dimension.",
+          "Record method, location and version. One dimension passing does not establish all other material or functional requirements."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 1,
+            "correctAnswer": "En definert referanseverdi",
+            "rationale": "Nominelt og målt mål må skilles. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 2,
+            "correctAnswer": "11,8–12,2 mm",
+            "rationale": "Toleransen trekkes fra og legges til nominell verdi. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 0,
+            "correctAnswer": "Nei, øvrige relevante krav må også vurderes",
+            "rationale": "Dimensjonssamsvar dokumenterer bare det aktuelle kravet. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://www.nist.gov/publications/assessment-conformity-decision-rules-and-risk-analysis",
+          "https://www.gia.edu/quality-assurance-benchmark/accurate-determination-finger-ring-size"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-8",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A documents diverse metalworking processes. Arbeidstilsynet documents hazards from equipment and chemicals, and the need for appropriate training; reading a description is not authorization.",
+          "Arbeidstilsynet risk guidance evaluates likelihood and consequence in context; sources of harm, exposure and equipment must be considered.",
+          "Risk controls should prioritize elimination/substitution and technical/organizational measures before relying on PPE. Unclear chemical identity or safety information must be resolved before use.",
+          "Training and chemical guidance support relevant instructions, safety data sheets for hazardous products and reporting/follow-up. Passing digital theory is not equipment-specific training."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 2,
+            "correctAnswer": "Risiko tar også hensyn til sannsynlighet og konsekvens",
+            "rationale": "Risiko knyttes til en konkret situasjon. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 0,
+            "correctAnswer": "Avklar produktopplysninger og sikkerhetsgrunnlag før bruk",
+            "rationale": "Ukjent identitet gir mangelfullt risikogrunnlag. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, relevant opplæring og verkstedkontroll kreves",
+            "rationale": "Teoretisk og praktisk kompetanse er ulike. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/metalworking-techniques/",
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.arbeidstilsynet.no/hms/risikovurdering/",
+          "https://www.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/",
+          "https://prod.arbeidstilsynet.no/risikofylt-arbeid/kjemikalier/stoffkartotek/sikkerhetsdatablad/",
+          "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/opplaring/"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-school-9",
-      "status": "pending",
+      "status": "reviewed",
       "sourceCorrectionApplied": false,
       "selectedChecks": null,
-      "quizReview": "pending"
+      "quizReview": "reviewed",
+      "phase229": {
+        "date": "2026-12-16",
+        "productionBlob": "cebef427b8e15499de08cd1ae0cb9ac63c5f3f87",
+        "paragraphReview": [
+          "V&A history documents religious symbolism, status and stylistic/creative change; meaning cannot be inferred from material alone.",
+          "Separate observed object features, catalogue metadata and interpretation. This is a course evidence schema; catalogue statements retain their source attribution.",
+          "V&A dates the Art Nouveau peak around 1900; later stylistic revival or inspiration does not establish an individual object's date or provenance.",
+          "Document historic references and own transformations. No specific object authenticated or museum comparison carried out in this review."
+        ],
+        "quizReview": [
+          {
+            "index": 1,
+            "correctIndex": 0,
+            "correctAnswer": "Observerte trekk, dokumenterte fakta og fortolkninger",
+            "rationale": "Skillet gjør analysen etterprøvbar. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 2,
+            "correctIndex": 1,
+            "correctAnswer": "Nei, stilen kan være videreført eller gjenopptatt",
+            "rationale": "Stil alene fastslår ikke datering. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          },
+          {
+            "index": 3,
+            "correctIndex": 2,
+            "correctAnswer": "Dokumenter kilden og egne bearbeidinger",
+            "rationale": "Egen design må skilles fra historiske fakta. Other alternatives contradict the stipulated model, confuse evidence categories or overstate the learning result.",
+            "status": "reviewed"
+          }
+        ],
+        "sources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/jewellery-designs"
+        ],
+        "supplementalSources": [
+          "https://www.vam.ac.uk/articles/a-history-of-jewellery",
+          "https://www.vam.ac.uk/articles/jewellery-designs",
+          "https://www.vam.ac.uk/articles/objects-of-beauty-art-nouveau-glass-and-jewellery"
+        ],
+        "limitations": "Theoretical review of existing V3 paragraphs and all quiz alternatives against retrieved public indexed V&A, GIA, Getty, NIST, Arbeidstilsynet and Udir excerpts on 2026-12-16 and independently checked arithmetic. Course design and documentation rules are not external standards. No actual fit or workshop risk assessment, physical fabrication, testing, formal trade certification, runtime testing or CI.",
+        "openIssue": null
+      }
     },
     {
       "id": "foundation-sets-1",
