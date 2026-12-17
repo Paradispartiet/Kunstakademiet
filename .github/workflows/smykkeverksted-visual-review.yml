@@ -114,10 +114,32 @@ jobs:
               assert.deepEqual(errors,[]);
               assert.ok(await quality.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
               report.at(-1).qualityRestored=true;
+              await quality.locator('.quality-link').click();
+              const portfolio=page.locator('#qualityPortfolio');
+              assert.equal(await portfolio.locator('[data-passed=true]').count(),1);
+              assert.ok(await portfolio.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+              await portfolio.screenshot({path:join(output,viewport.width+'-portfolio.png'),animations:'disabled'});
+              await portfolio.getByRole('button',{name:'Åpne QC-04'}).click();
+              const fixture=quality.locator('.quality-setting');
+              for(const [id,key] of [['bezel-opening','End'],['bezel-stone','Home']]){
+                const part=fixture.locator('[data-setting-part="'+id+'"]');
+                await part.locator('summary').click();
+                await part.getByRole('slider').press(key);
+              }
+              assert.equal(await fixture.locator('.instrument-log').textContent(),'Sarg 6,10 mm · Stein 6,25 mm');
+              await fixture.screenshot({path:join(output,viewport.width+'-setting.png'),animations:'disabled'});
+              await page.locator('#benchProject').selectOption('earring-pair');
+              const scale=quality.locator('.quality-scale');
+              await scale.locator('summary').click();
+              for(const name of ['Nullstill','Vei venstre','Vei høyre'])await scale.getByRole('button',{name}).click();
+              assert.equal(await scale.locator('.instrument-log').textContent(),'Venstre 3,2 g · Høyre 3,5 g');
+              await scale.screenshot({path:join(output,viewport.width+'-scale.png'),animations:'disabled'});
+              assert.deepEqual(errors,[]);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'39 screenshots of the packaged app with restored inspection progress and calipers, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'48 screenshots of the packaged app with measurement tools and the practice portfolio, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

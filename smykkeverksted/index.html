@@ -101,6 +101,21 @@ button:not(:disabled):hover{border-color:var(--sw-accent)}
 .quality-save{font-size:13px;color:var(--sw-muted);margin:8px 0}
 .quality-save[data-unsaved=true]{color:var(--sw-review);font-weight:600}
 @media(max-width:420px){.quality-overview li{grid-template-columns:1fr}}
+.scale-screen{background:#19342f;border-radius:10px;text-align:center;color:#eee3c8;padding:8px 10px 14px}
+.scale-screen strong{display:block;background:#dce9d6;border:4px solid #46594e;border-radius:8px;max-width:190px;margin:0 auto 6px;padding:4px 14px;font:bold 30px/1.2 monospace;color:#162d26;text-align:right;font-variant-numeric:tabular-nums}
+.instrument-log{font-size:15px;font-weight:600;background:#e7eee7;color:#284738;padding:10px 12px;border-radius:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.quality-caliper .instrument-log{margin:12px 0 0}
+.quality-setting{margin:16px 0}
+.quality-setting>.quality-caliper{margin:8px 0}
+.quality-portfolio{background:var(--sw-paper);padding:14px;border:1px solid var(--sw-border);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.quality-portfolio h4,.quality-portfolio p{margin:0 0 8px}
+.quality-portfolio [data-quality-order]{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--sw-border)}
+.quality-portfolio [data-quality-order]>div{flex:1 1 230px;min-width:0}
+.quality-portfolio span{display:block;color:var(--sw-muted);font-size:14px;font-variant-numeric:tabular-nums}
+.quality-portfolio [data-passed=true]{color:var(--sw-pass)}
+.quality-portfolio button,.quality-link{min-height:44px;font-size:14px}
+.quality-link{margin-top:15px}
+@media(max-width:520px){.quality-portfolio button{width:100%}.quality-portfolio{padding:10px}}
 .quality-note{border-top:1px solid var(--sw-border);padding-top:12px;color:var(--sw-muted);font-size:13px}
 @media(max-width:700px){.quality-header{padding:16px}.quality-body{padding:12px}.quality-metrics{gap:6px}.quality-metric{padding:9px 7px}.quality-metric strong{font-size:19px}.quality-metric span{font-size:11px}.quality-question{padding:9px}.quality-option{padding:9px}.quality-submit button{width:100%}}
 </style></head><body><header><p>Kunstakademiet / verksted</p><h1>Smykkeverksted</h1><p>Fra materiale og form til ditt eget smykke.</p></header><main>
@@ -402,31 +417,80 @@ function currentQuality(){
  }
  return qualityRecords;
 }
-function caliperPractice(m,id,el){
+function scalePractice(m,el){
+ const box=el('details',undefined,'quality-caliper quality-scale');
+ const grid=el('div',undefined,'caliper-grid'),screen=el('div',undefined,'scale-screen');
+ const picture=el('div'),display=el('strong'),tray=el('span');
+ screen.append(picture,display,tray);
+ const controls=el('div'),actions=el('div',undefined,'caliper-actions'),notice=el('p');
+ notice.setAttribute('role','status');
+ const log=el('p',undefined,'instrument-log');
+ const buttons={};
+ let state;
+ const grams=value=>value===null?'–':(value/10).toFixed(1).replace('.',',')+' g';
+ function act(action){
+  state=m.weigh(state,action);
+  const empty=state.side==='empty';
+  picture.innerHTML=m.scaleDrawing(state.side);
+  display.textContent=grams(state.mass);
+  tray.textContent=empty?'Tom skål':state.side==='left'?'Venstre øredobb':'Høyre øredobb';
+  buttons.tare.disabled=!empty||state.zeroed;
+  for(const id of ['empty','left','right'])buttons[id].setAttribute('aria-pressed',String(state.side===id));
+  log.textContent='Venstre '+grams(state.left)+' · Høyre '+grams(state.right);
+  notice.textContent=!state.zeroed?(empty?'Vekten viser skålens masse. Nullstill før veiing.':'Skålen er med i vekten. Tøm og nullstill først.'):
+   empty?'Vekten er nullstilt. Velg en øredobb.':tray.textContent+' veier '+grams(state.mass)+'. '+(state.left!==null&&state.right!==null?'Sammenlign målingene med kravet i ordren.':'Vei den andre øredobben også.');
+ }
+ for(const [action,text] of [['tare','Nullstill'],['empty','Tøm skålen'],['left','Vei venstre'],['right','Vei høyre'],['reset','Start på nytt']]){
+  const button=el('button',text);button.type='button';
+  button.onclick=()=>act(action);buttons[action]=button;actions.append(button);
+ }
+ controls.append(el('p','Nullstill vekten med tom skål. Vei én øredobb om gangen. Den neste erstatter den forrige.'),actions,log,notice);
+ grid.append(screen,controls);
+ box.append(el('summary','Prøv presisjonsvekten'),grid);
+ act('reset');
+ return box;
+}
+function settingPractice(m,el){
+ const box=el('div',undefined,'quality-setting');
+ const log=el('p',undefined,'instrument-log'),values={};
+ function record(id,mm){
+  if(mm)values[id]=mm;else delete values[id];
+  log.textContent='Sarg '+(values['bezel-opening']||'–')+' · Stein '+(values['bezel-stone']||'–');
+ }
+ record('bezel-opening',null);
+ box.append(el('p','Mål åpningen og steinen hver for seg. Ved kontakt føres målet inn i måleloggen.'),
+  caliperPractice(m,'bezel-opening',el,record),caliperPractice(m,'bezel-stone',el,record),log);
+ return box;
+}
+function caliperPractice(m,id,el,record){
  const spec=m.caliperSpec?.(id);
  if(!spec)return null;
  const box=el('details',undefined,'quality-caliper');
- const summary=el('summary','Prøv skyvelæret · '+(spec.inside?'innvendig mål':'utvendig mål'));
+ const title=spec.fine?(spec.inside?'Mål sargens åpning':'Mål steinens bredde'):'Prøv skyvelæret · '+(spec.inside?'innvendig mål':'utvendig mål');
+ const summary=el('summary',title);
+ if(spec.fine)box.dataset.settingPart=id;
  const grid=el('div',undefined,'caliper-grid'),picture=el('div'),controls=el('div');
  picture.innerHTML=m.caliperDiagram(id);
  const jaw=picture.querySelector('[data-moving-jaw]');
  const hint=el('p',(spec.inside?'Åpne':'Lukk')+' de gylne målekjeftene til begge berører '+spec.part+'. Les av målet og sammenlign med ordren.');
  const label=el('label','Åpning'),value=el('strong'),slider=el('input');
- label.htmlFor='qcOpening';slider.id=label.htmlFor;slider.type='range';slider.step='1';
+ label.htmlFor='qcOpening-'+id;slider.id=label.htmlFor;slider.type='range';slider.step='1';
  slider.min=String(Math.min(spec.start,spec.stop));slider.max=String(Math.max(spec.start,spec.stop));
  const status=el('p');status.setAttribute('role','status');
- function move(tenths){
-  const reading=m.caliperReading(id,tenths);
+ function move(steps){
+  const reading=m.caliperReading(id,steps);
   slider.value=String(reading.opening);slider.setAttribute('aria-valuetext',reading.mm);
   value.textContent=reading.mm;
-  jaw.setAttribute('transform','translate('+(reading.opening*.7)+' 0)');
+  jaw.setAttribute('transform','translate('+m.jawOffset(id,reading.opening)+' 0)');
+  if(record&&reading.contact)record(id,reading.mm);
   const message=reading.contact?'Kontakt på begge sider. Målt verdi er '+reading.mm+'.':'Ingen avlesning ennå. '+(spec.inside?'Åpne mer.':'Lukk mer.');
   if(status.textContent!==message)status.textContent=message;
  }
  const actions=el('div',undefined,'caliper-actions');
- for(const [caption,step] of [['− 0,1 mm',-1],['+ 0,1 mm',1],['Start på nytt',0]]){
+ const unit=spec.fine?'0,01 mm':'0,1 mm';
+ for(const [caption,step] of [['− '+unit,-1],['+ '+unit,1],['Start på nytt',0]]){
   const button=el('button',caption);button.type='button';
-  button.onclick=()=>move(step?slider.valueAsNumber+step:spec.start);
+  button.onclick=()=>{if(!step&&record)record(id,null);move(step?slider.valueAsNumber+step:spec.start)};
   actions.append(button);
  }
  slider.oninput=()=>move(slider.valueAsNumber);
@@ -484,7 +548,8 @@ function renderBenchQuality(){
   });
  };
  refresh();body.append(metrics,bar,progress,overview,storageNote);
- const instrument=caliperPractice(m,exercise.id,el);
+ const instrument=exercise.id==='earring-pair'?scalePractice(m,el):
+  exercise.id==='bezel-pendant'?settingPractice(m,el):caliperPractice(m,exercise.id,el);
  if(instrument)body.append(instrument);
  const form=el('form');form.dataset.qualityCase=exercise.id;const fields=[];
  exercise.questions.forEach((q,i)=>{const field=el('fieldset',undefined,'quality-question');const legend=el('legend',(i+1)+'. '+q.q);field.append(legend);
@@ -497,7 +562,13 @@ function renderBenchQuality(){
   qualityUnsaved=!write(qualityKey,qualityRecords);
   refresh();
   result.results.forEach((r,i)=>{const feedback=fields[i].querySelector('[data-quality-feedback]');feedback.textContent=(r.correct?'Riktig. ':'Ikke riktig. ')+r.why;feedback.dataset.outcome=r.correct?'correct':'review';feedback.hidden=false});status.dataset.outcome=result.status;status.textContent=result.score+'/3 riktige. '+(result.status==='passed'?'Kvalitetscasen er bestått.':'Les begrunnelsene og prøv igjen.')+(qualityUnsaved?' Kun lagret i denne økten.':'');};
- body.append(form,el('p','Målene gjelder denne øvelsen. Resultatene følger med i full sikkerhetskopi og gir ingen kompetansemerker eller fysisk produktgodkjenning.','quality-note'));
+ const portfolio=el('button','Se resultatene i kompetansemappen','quality-link');
+ portfolio.type='button';portfolio.onclick=()=>{
+  tab('academy');
+  const target=$('qualityPortfolio');
+  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+ };
+ body.append(form,portfolio,el('p','Målene gjelder denne øvelsen. Resultatene følger med i full sikkerhetskopi og gir ingen kompetansemerker eller fysisk produktgodkjenning.','quality-note'));
 }
 function renderBench(message=''){
  if(!benchState)return;
@@ -1554,6 +1625,33 @@ function renderMasterJournal(){
 let masterStudyMonthOffset=0;
 
 
+function qualityPortfolio(el,quality){
+ const section=el('section');section.className='quality-portfolio';
+ section.id='qualityPortfolio';
+ section.append(el('h4','Kvalitetskontroll på gullsmedbenken'),el('p',quality.passed+' av '+quality.total+' arbeidsordrer bestått. Øvelsene gir ingen kompetansemerker.'));
+ for(const item of quality.orders){
+  const row=el('div'),info=el('div'),open=el('button','Åpne '+item.code);
+  row.dataset.qualityOrder=item.id;
+  const label=item.passed?'Bestått':item.attempts?'Prøv igjen':'Ikke startet';
+  const result=el('span',label+(item.attempts?' · Best '+item.best+'/'+item.total+' · Sist '+item.last+'/'+item.total+' · '+item.attempts+' forsøk':''));
+  result.dataset.passed=String(item.passed);
+  info.append(el('strong',item.title),result);
+  open.type='button';
+  open.onclick=()=>{
+   tab('bench');
+   const select=$('benchProject');
+   if(select.value!==item.id){
+    select.value=item.id;
+    select.dispatchEvent(new Event('change'));
+   }
+   const area=$('benchQuality');
+   area.tabIndex=-1;area.focus({preventScroll:true});area.scrollIntoView({block:'start'});
+  };
+  row.append(info,open);section.append(row);
+ }
+ if(qualityUnsaved)section.append(el('p','Siste forsøk er bare tilgjengelig i denne økten.'));
+ return section;
+}
 function renderMasterStudyProgram(state,now){
  const area=$('masterStudyProgram'),model=globalThis.JewelryStudy,cm=globalThis.JewelryCurriculum,m=globalThis.JewelryLexicon.master,raw=read('master.studyProgram',null),config=model.normalize(raw,read('master.semester',null),now),today=masterStudyDayDate(now),metrics=curriculumMetrics(),base=cm.overview(metrics),paths=cm.status(metrics,curriculumPassed),master=m.overview(masterContext(),masterPassed);
  const foundation=metrics.school>=6,legacy=paths.some(r=>r.id==='final'&&r.certified),evidence={foundation,curriculum:legacy,...Object.fromEntries(master.rows.map(r=>[r.id,r.certified]))},plan=model.plan(config,evidence,state,today);
@@ -1584,6 +1682,10 @@ function renderMasterStudyProgram(state,now){
  const map=el('div');map.className='master-dashboard';map.append(el('h4','Min digitale kompetansemappe'),el('p','Tidligere utdanning: '+dossier.curriculum.current+'/'+dossier.curriculum.total+' læringspunkter · '+dossier.curriculum.badges+'/5 fordypningsprøver.'),el('p','Videregående utdanning: '+dossier.master.current+'/'+dossier.master.total+' læringspunkter · '+dossier.master.badges+'/5 kompetansemerker.'),el('p','Læringspoengene holdes adskilt. Registrert aktivitet gir ikke kompetansemerker.'));
  for(const exam of dossier.master.exams){const line=el('p',exam.title+' · '+(exam.attempted?exam.correct+'/'+exam.attempted+' riktige i siste lagrede prøve':'Ikke vurdert')+' · '+(exam.certified?'Merke oppnådd':exam.ready?'Klar til prøve':'Forutsetninger gjenstår'));line.dataset.studyProgramExam=exam.id;map.append(line)}
  map.append(el('p',dossier.portfolio.designs+' lagrede design · '+dossier.portfolio.projects+' produksjonsmapper · '+dossier.portfolio.collections+' registrerte kolleksjonsnavn · '+dossier.portfolio.deliveredOrders+' leverte simulerte ordrer.'));
+ if(globalThis.BenchModel?.qualityDossier){
+  dossier.qualityPractice=BenchModel.qualityDossier(currentQuality());
+  map.append(qualityPortfolio(el,dossier.qualityPractice));
+ }
  const gallery=el('button','Åpne min kolleksjon');gallery.type='button';gallery.onclick=()=>jump('gallery');const journal=el('button','Åpne læringsjournal');journal.type='button';journal.onclick=()=>jump('academy','masterJournal');const exp=el('button','Eksporter kompetanseoversikt (JSON)');exp.type='button';exp.onclick=()=>downloadFile(JSON.stringify({schema:'kunstakademiet.smykkeverksted.study-dossier',version:1,plan:config,...dossier},null,2),'smykke-kompetanseoversikt.json','application/json');map.append(gallery,journal,exp,el('p','Eksporten er en statusoversikt, ikke offentlig læringsbevis eller fysisk faglig godkjenning. Designfiler og notater finnes i den fulle sikkerhetskopien.'));area.append(map);
 }
 
