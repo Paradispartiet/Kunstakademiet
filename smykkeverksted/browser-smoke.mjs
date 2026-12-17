@@ -2017,7 +2017,12 @@ try{
   for(const entry of cases){
    await page.locator('#benchProject').selectOption(entry.id);
    assert.equal(await quality.locator('[data-quality-case]').getAttribute('data-quality-case'),entry.id);
+   assert.match(await quality.locator('.quality-kicker').textContent(),/Digital arbeidsordre · QC-/);
+   assert.equal(await quality.locator('.quality-metric').count(),3);
    const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
+   assert.equal(await quality.locator('.quality-option').count(),9);
+   assert.ok(await quality.locator('.quality-option').evaluateAll(options=>options.every(o=>o.getBoundingClientRect().height>=44)));
+   assert.ok(await quality.locator('.quality-metric').evaluateAll(items=>items.every(o=>o.scrollWidth<=o.clientWidth+2)));
    await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
    assert.match(await quality.locator('[data-quality-result]').textContent(),/Svar på alle tre/);
    for(let i=0;i<3;i++)await fields[i].locator('input').nth((entry.answers[i]+1)%3).check();
@@ -2027,6 +2032,8 @@ try{
    await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
    assert.match(await quality.locator('[data-quality-result]').textContent(),/3\/3 riktige/);
    assert.equal(await quality.locator('[data-quality-feedback]:visible').count(),3);
+   assert.equal(await quality.locator('[data-quality-feedback][data-outcome="correct"]:visible').count(),3);
+   assert.equal(await quality.locator('[data-quality-result]').getAttribute('data-outcome'),'passed');
    assert.ok(await quality.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
   }
   assert.match(await quality.locator('[data-quality-progress]').textContent(),/5 \/ 5 kvalitetscaser bestått/);
