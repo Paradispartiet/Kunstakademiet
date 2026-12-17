@@ -14,6 +14,11 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port;
+async function openSection(page,id){
+ await page.locator('#menuOpen').click();
+ await page.locator('[data-tab="'+id+'"]').click();
+ assert.ok(await page.locator('#studioMenu').isHidden());
+}
 let browser;
 try{
  browser=await chromium.launch({headless:true});
@@ -33,7 +38,7 @@ try{
     return route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="#999"/></svg>'});
    });
    await studyPage.goto(url);
-   await studyPage.locator('[data-tab="lexicon"]').click();
+   await openSection(studyPage,'lexicon');
    const lessons=await studyPage.evaluate(()=>globalThis.JewelryLexicon.entries.map(e=>({id:e.id,title:e.title,answer:e.answer})));
    assert.equal(lessons.length,38);
    for(const e of lessons){
@@ -74,11 +79,11 @@ try{
    }
    assert.match(await studyPage.locator('#lexProgress').textContent(),/38 \/ 38/);
    assert.equal(seenImages.size,14);
-   await studyPage.locator('[data-tab="practice"]').click();
+   await openSection(studyPage,'practice');
    assert.equal(await studyPage.locator('#challenges figure[data-individual-illustration]').count(),4);
-   await studyPage.locator('[data-tab="lexicon"]').click();
+   await openSection(studyPage,'lexicon');
    assert.match(await studyPage.locator('#lexProgress').textContent(),/38 \/ 38/);
-   await studyPage.locator('[data-tab="school"]').click();
+   await openSection(studyPage,'school');
    const schoolAnswers=await studyPage.evaluate(()=>lessons.map(l=>l.correct));
    assert.equal(schoolAnswers.length,18);
    for(const [index,correct] of schoolAnswers.entries()){
@@ -94,7 +99,7 @@ try{
     if(index<17)await area.getByRole('button',{name:'Neste leksjon',exact:true}).click();
    }
    assert.match(await studyPage.locator('#progressText').textContent(),/18 \/ 18/);
-   await studyPage.locator('[data-tab="gemology"]').click();
+   await openSection(studyPage,'gemology');
    const gemModules=await studyPage.evaluate(()=>globalThis.JewelryGemology.modules.map(m=>({id:m.id,title:m.title,answer:m.answer})));
    assert.equal(gemModules.length,18);
    for(const module of gemModules){
@@ -124,7 +129,7 @@ try{
     assert.match(await article.locator('#gemFeedback').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#gemProgress').textContent(),/27 \/ 27/);
-   await studyPage.locator('[data-tab="lapidary"]').click();
+   await openSection(studyPage,'lapidary');
    const lapLessons=await studyPage.evaluate(()=>globalThis.JewelryLapidary.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    for(const l of lapLessons){
     await studyPage.locator('#lapNav').getByRole('button',{name:l.title,exact:true}).click();
@@ -136,7 +141,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#lapProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="enamel"]').click();
+   await openSection(studyPage,'enamel');
    const enamelLessons=await studyPage.evaluate(()=>globalThis.JewelryEnamel.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(enamelLessons.length,8);
    for(const l of enamelLessons){
@@ -154,7 +159,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#enProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="engraving"]').click();
+   await openSection(studyPage,'engraving');
    const engravingLessons=await studyPage.evaluate(()=>globalThis.JewelryEngraving.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(engravingLessons.length,8);
    for(const l of engravingLessons){
@@ -172,7 +177,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#grProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="filigree"]').click();
+   await openSection(studyPage,'filigree');
    const filigreeLessons=await studyPage.evaluate(()=>globalThis.JewelryFiligree.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(filigreeLessons.length,8);
    for(const l of filigreeLessons){
@@ -190,7 +195,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#fiProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="forming"]').click();
+   await openSection(studyPage,'forming');
    const formingLessons=await studyPage.evaluate(()=>globalThis.JewelryForming.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(formingLessons.length,8);
    for(const l of formingLessons){
@@ -208,7 +213,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#mfProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="casting"]').click();
+   await openSection(studyPage,'casting');
    const castingLessons=await studyPage.evaluate(()=>globalThis.JewelryCasting.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(castingLessons.length,8);
    for(const l of castingLessons){
@@ -226,7 +231,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#cwProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="chains"]').click();
+   await openSection(studyPage,'chains');
    const chainsLessons=await studyPage.evaluate(()=>globalThis.JewelryChains.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(chainsLessons.length,8);
    for(const l of chainsLessons){
@@ -244,7 +249,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#chProgress').textContent(),/8 \/ 11/);
-   await studyPage.locator('[data-tab="beads"]').click();
+   await openSection(studyPage,'beads');
    const beadLessons=await studyPage.evaluate(()=>globalThis.JewelryBeads.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(beadLessons.length,6);
    for(const l of beadLessons){
@@ -262,7 +267,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#beadProgress').textContent(),/6 \/ 6/);
-   await studyPage.locator('[data-tab="necklace"]').click();
+   await openSection(studyPage,'necklace');
    const necklaceLessons=await studyPage.evaluate(()=>globalThis.JewelryNecklace.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(necklaceLessons.length,6);
    for(const l of necklaceLessons){
@@ -280,7 +285,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#nkProgress').textContent(),/6 \/ 9/);
-   await studyPage.locator('[data-tab="collection-set"]').click();
+   await openSection(studyPage,'collection-set');
    const collectionLessons=await studyPage.evaluate(()=>globalThis.JewelrySet.lessons.map(l=>({id:l.id,title:l.title,answer:l.answer})));
    assert.equal(collectionLessons.length,6);
    for(const l of collectionLessons){
@@ -298,7 +303,7 @@ try{
     assert.match(await article.locator(':scope > [role="status"]').textContent(),/Riktig!/);
    }
    assert.match(await studyPage.locator('#setProgress').textContent(),/6 \/ 9/);
-   await studyPage.locator('[data-tab="design"]').click();
+   await openSection(studyPage,'design');
    const ornamentPanel=studyPage.locator('#ornamentAcademy');
    await ornamentPanel.evaluate(el=>{el.open=true});
    const ornamentLessons=await studyPage.evaluate(()=>globalThis.JewelryLexicon.ornaments.lessons.map(l=>({id:l.id,q:l.q,answer:l.answer})));
@@ -444,18 +449,33 @@ try{
   await page.goto(url);
   await page.locator('#home').waitFor();
 
-  // Phase 239: preserve all navigation destinations and improve responsive readability.
+  // Check the grouped menu, focus return, shortcuts and collapsible badges.
   const nav=page.locator('#mainNavigation');
   const navIds=await nav.locator('[data-tab]').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab));
   assert.equal(navIds.length,23);assert.equal(new Set(navIds).size,23);
   assert.deepEqual(navIds.slice(0,2),['home','academy']);
-  const geometry=await nav.evaluate(n=>({height:n.getBoundingClientRect().height,width:n.clientWidth,scrollWidth:n.scrollWidth,rows:new Set([...n.children].map(b=>Math.round(b.getBoundingClientRect().top))).size,wrap:getComputedStyle(n).flexWrap}));
-  if(viewport.width<=900){assert.equal(geometry.rows,1);assert.equal(geometry.wrap,'nowrap');assert.ok(geometry.height<=78);assert.ok(geometry.scrollWidth>geometry.width);assert.ok(await page.locator('#mainNavigationHint').isVisible());}
-  else {assert.equal(geometry.wrap,'wrap');assert.ok(!(await page.locator('#mainNavigationHint').isVisible()));}
+  const geometry=await page.locator('.mast-row').evaluate(n=>({height:n.clientHeight,width:n.clientWidth,scrollWidth:n.scrollWidth}));
+  assert.ok(geometry.height<=90 && geometry.scrollWidth<=geometry.width+1);
+  assert.ok(await page.locator('.home-hero img').evaluate(img=>img.complete && img.naturalWidth>900));
+  assert.ok(await page.locator('#homeResume').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight));
+  await page.locator('#menuOpen').press('Enter');
+  assert.ok(await nav.isVisible());
+  assert.ok(await nav.evaluate(n=>n.scrollWidth<=n.clientWidth+1 && [...n.querySelectorAll('button')].every(b=>b.offsetHeight>=44)));
+  await page.keyboard.press('Escape');
+  assert.ok(await nav.isHidden());
+  assert.ok(await page.locator('#menuOpen').evaluate(b=>document.activeElement===b));
+  await page.locator('#browseAll').click();
+  assert.ok(await page.locator('#homeSearch').evaluate(b=>document.activeElement===b));
+  await page.locator('.featured [data-shortcut="bench"]').click();
+  assert.ok(await page.locator('#bench').isVisible());
+  await page.locator('.mast [data-shortcut="home"]').click();
+  assert.ok(await page.locator('#homeBadges').isHidden());
+  await page.locator('#showBadges').click();
+  assert.ok(await page.locator('#homeBadges').isVisible());
   assert.ok(await page.locator('#homeBadges .home-badge').evaluateAll(cards=>cards.every(card=>{const box=card.getBoundingClientRect();return [...card.children].every(child=>{const b=child.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1})})));
   if(viewport.width<=700)assert.equal(await page.locator('#homeBadges').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  console.log('Phase 239 navigation and badge layout passed:',viewport.width,geometry);
+  console.log('Phase 252 navigation and badge layout passed:',viewport.width,geometry);
   assert.equal(await page.locator('#homeGroups [data-home-route]').count(),22);
   assert.equal(await page.locator('#homeBadges .home-badge').count(),14);
   for(const title of ["Smykkemesterutdanningen","Smykkekunstens akademiske bibliotek","Edelsteinoptikk","Edelsteinkomposisjon","Innfatningsforståelse"])assert.ok(await page.locator('#homeBadges').getByText(title,{exact:true}).count()>0);
@@ -467,11 +487,11 @@ try{
   assert.equal(await page.locator('#homeGroups [data-home-route]').count(),1);
   await page.locator('[data-home-route="enamel"]').click();
   assert.ok(await page.locator('#enamel-workshop').isVisible());
-  await page.locator('[data-tab="home"]').click();
+  await openSection(page,'home');
   assert.ok((await page.locator('#homeResume').textContent()).includes('Emaljeverksted'));
   await page.locator('#homeResume').click();
   assert.ok(await page.locator('#enamel-workshop').isVisible());
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'design');
   await page.locator('#preview svg').waitFor();
   assert.ok(await page.locator('#preview polygon').count()>0);
   await page.locator('#view2d').click();
@@ -486,7 +506,7 @@ try{
   await page.locator('#save').click();
   const svgDownload=page.waitForEvent('download');await page.locator('#exportSketch').click();assert.equal((await svgDownload).suggestedFilename(),'smykke-skisse.svg');
   for(const name of ['school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','chains','necklace','collection-set','gallery']){
-   await page.locator('[data-tab="'+name+'"]').click();
+   await openSection(page,name);
    assert.equal(await page.locator('section#'+(name==='enamel'?'enamel-workshop':name)).isVisible(),true);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
   }
@@ -495,30 +515,30 @@ try{
   const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.portfolio')));
   await page.locator('#collectionFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'kunstakademiet.smykkeverksted.collection',version:1,designs:[raw[0],{...raw[0],metal:'gold'}]}))});
   await page.waitForFunction(()=>document.querySelectorAll('#portfolio article').length===2);
-  await page.reload();await page.locator('[data-tab="gallery"]').click();
+  await page.reload();await openSection(page,'gallery');
   assert.equal(await page.locator('#portfolio article').count(),2);
   await page.locator('#portfolio article').first().getByRole('button',{name:'Åpne i studio'}).click();
   assert.equal(await page.locator('#componentList fieldset select').first().inputValue(),'ruby');
   assert.equal(await page.locator('#partList fieldset select').first().inputValue(),'pearl');
-  await page.locator('[data-tab="brand"]').click();
+  await openSection(page,'brand');
   await page.locator('#brandName').fill('Nordlys');
   await page.locator('#brandName').blur();
   await page.locator('#brandAdd').click();
   assert.equal(await page.locator('#brandProducts article').count(),1);
   const catalog=page.waitForEvent('download');await page.locator('#brandExportCatalog').click();assert.equal((await catalog).suggestedFilename(),'smykkemerke-katalog.html');
-  await page.reload();await page.locator('[data-tab="brand"]').click();
+  await page.reload();await openSection(page,'brand');
   assert.equal(await page.locator('#brandName').inputValue(),'Nordlys');
   assert.equal(await page.locator('#brandProducts article').count(),1);
-  await page.locator('[data-tab="photo"]').click();
+  await openSection(page,'photo');
   await page.locator('#photoSource').selectOption('saved:0');
   await page.locator('#photoBackground').selectOption('charcoal');
   await page.locator('#photoLight').selectOption('dramatic');
   await page.locator('#photoFormat').selectOption('portrait');
   assert.equal(await page.locator('#photoPreview svg').getAttribute('height'),'750');
   const photoDownload=page.waitForEvent('download');await page.locator('#photoExport').click();assert.equal((await photoDownload).suggestedFilename(),'smykke-konseptillustrasjon.svg');
-  await page.reload();await page.locator('[data-tab="photo"]').click();
+  await page.reload();await openSection(page,'photo');
   assert.equal(await page.locator('#photoBackground').inputValue(),'charcoal');
-  await page.locator('[data-tab="beads"]').click();
+  await openSection(page,'beads');
   await page.locator('#beadType').selectOption('bracelet');
   await page.locator('#beadPattern').selectOption('mirror');
   await page.locator('#beadAdd').click();
@@ -527,19 +547,19 @@ try{
   await page.locator('#beadSave').click();
   assert.equal(await page.locator('#beadGallery article').count(),1);
   const beadDownload=page.waitForEvent('download');await page.locator('#beadExport').click();assert.equal((await beadDownload).suggestedFilename(),'perledesign.svg');
-  await page.reload();await page.locator('[data-tab="beads"]').click();
+  await page.reload();await openSection(page,'beads');
   assert.equal(await page.locator('#beadPattern').inputValue(),'mirror');
   assert.equal(await page.locator('#beadGallery article').count(),1);
-  await page.locator('[data-tab="gemology"]').click();
+  await openSection(page,'gemology');
   assert.equal(await page.locator('#gemStones article').count(),12);
   await page.locator('#gemSearch').fill('korund');
   assert.equal(await page.locator('#gemStones article').count(),2);
   assert.equal(await page.locator('#gemNav').getByRole('button',{name:'Korundfamilien',exact:true}).isDisabled(),true);
   await page.locator('#gemArticle .choices button').first().click();
   assert.ok((await page.locator('#gemProgress').textContent()).startsWith('1 / 27'));
-  await page.reload();await page.locator('[data-tab="gemology"]').click();
+  await page.reload();await openSection(page,'gemology');
   assert.ok((await page.locator('#gemProgress').textContent()).startsWith('1 / 27'));
-  await page.locator('[data-tab="lapidary"]').click();
+  await openSection(page,'lapidary');
   await page.locator('#lapStyle').selectOption('cabochon');
   await page.locator('#lapMaterial').selectOption('quartz');
   assert.ok(await page.locator('#lapPreview svg').isVisible());
@@ -547,7 +567,7 @@ try{
   await page.locator('#lapTasks button').last().click();
   assert.ok((await page.locator('#lapProgress').textContent()).startsWith('1 / 11'));
   const lapDownload=page.waitForEvent('download');await page.locator('#lapExport').click();assert.equal((await lapDownload).suggestedFilename(),'edelstenslip-profil.svg');
-  await page.reload();await page.locator('[data-tab="lapidary"]').click();
+  await page.reload();await openSection(page,'lapidary');
   assert.equal(await page.locator('#lapStyle').inputValue(),'cabochon');
   assert.ok((await page.locator('#lapProgress').textContent()).startsWith('1 / 11'));
   await page.locator('#lapTransfer').click();
@@ -557,12 +577,12 @@ try{
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-slip="cabochon"]').count()>0);
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#slipSummary').textContent()).includes('Cabochon'));
   await page.locator('#slipRemove').click();
   assert.equal(await page.locator('#cut').isDisabled(),false);
-  await page.locator('[data-tab="enamel"]').click();
+  await openSection(page,'enamel');
   await page.locator('#enTechnique').selectOption('champleve');
   await page.locator('#enMotif').selectOption('mosaic');
   await page.locator('#enColor').selectOption('red');
@@ -577,7 +597,7 @@ try{
   await page.locator('#enSave').click();
   assert.equal(await page.locator('#enGallery article').count(),1);
   const enDownload=page.waitForEvent('download');await page.locator('#enExport').click();assert.equal((await enDownload).suggestedFilename(),'emaljemotiv.svg');
-  await page.reload();await page.locator('[data-tab="enamel"]').click();
+  await page.reload();await openSection(page,'enamel');
   assert.equal(await page.locator('#enMotif').inputValue(),'mosaic');
   assert.equal(await page.locator('#enGallery article').count(),1);
   assert.ok((await page.locator('#enProgress').textContent()).startsWith('1 / 11'));
@@ -587,16 +607,16 @@ try{
   await page.locator('#view2d').click();
   assert.equal(await page.locator('#preview [data-panel-cell="0"]').getAttribute('fill'),'#a22e43');
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#panelSummary').textContent()).includes('Champlevé'));
   await page.locator('#panelOpen').click();
   assert.equal(await page.locator('#enMotif').inputValue(),'mosaic');
   assert.equal(await page.locator('#enPreview [data-enamel-cell="0"]').getAttribute('fill'),'#a22e43');
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'design');
   await page.locator('#panelRemove').click();
   assert.equal(await page.locator('#panelControls').isVisible(),false);
-  await page.locator('[data-tab="engraving"]').click();
+  await openSection(page,'engraving');
   await page.locator('#grTechnique').selectOption('relief');
   await page.locator('#grMotif').selectOption('rosette');
   await page.locator('#grDepth').fill('3');
@@ -605,18 +625,18 @@ try{
   await page.locator('#grSave').click();
   assert.equal(await page.locator('#grGallery article').count(),1);
   const grDownload=page.waitForEvent('download');await page.locator('#grExport').click();assert.equal((await grDownload).suggestedFilename(),'graveringsmotiv.svg');
-  await page.reload();await page.locator('[data-tab="engraving"]').click();
+  await page.reload();await openSection(page,'engraving');
   assert.equal(await page.locator('#grTechnique').inputValue(),'relief');
   await page.locator('#grTransfer').click();
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-engraving-panel="relief"]').count()>0);
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#engravingSummary').textContent()).includes('Rosett'));
   await page.locator('#engravingOpen').click();
   assert.equal(await page.locator('#grDepth').inputValue(),'3');
-  await page.locator('[data-tab="filigree"]').click();
+  await openSection(page,'filigree');
   await page.locator('#fiMotif').selectOption('rosette');
   await page.locator('#fiGrain').fill('3');
   await page.locator('#fiTasks button').nth(2).click();
@@ -624,18 +644,18 @@ try{
   await page.locator('#fiSave').click();
   assert.equal(await page.locator('#fiGallery article').count(),1);
   const fiDownload=page.waitForEvent('download');await page.locator('#fiExport').click();assert.equal((await fiDownload).suggestedFilename(),'filigranmotiv.svg');
-  await page.reload();await page.locator('[data-tab="filigree"]').click();
+  await page.reload();await openSection(page,'filigree');
   assert.equal(await page.locator('#fiMotif').inputValue(),'rosette');
   await page.locator('#fiTransfer').click();
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-filigree-panel="rosette"]').count()>0);
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#filSummary').textContent()).includes('Granulert rosett'));
   await page.locator('#filOpen').click();
   assert.equal(await page.locator('#fiGrain').inputValue(),'3');
-  await page.locator('[data-tab="forming"]').click();
+  await openSection(page,'forming');
   await page.locator('#mfMotif').selectOption('repousse');
   await page.locator('#mfAmplitude').fill('4');
   await page.locator('#mfTasks button').nth(1).click();
@@ -643,18 +663,18 @@ try{
   await page.locator('#mfSave').click();
   assert.equal(await page.locator('#mfGallery article').count(),1);
   const mfDownload=page.waitForEvent('download');await page.locator('#mfExport').click();assert.equal((await mfDownload).suggestedFilename(),'metallflate.svg');
-  await page.reload();await page.locator('[data-tab="forming"]').click();
+  await page.reload();await openSection(page,'forming');
   assert.equal(await page.locator('#mfMotif').inputValue(),'repousse');
   await page.locator('#mfTransfer').click();
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-forming-panel="repousse"]').count()>0);
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#formSummary').textContent()).includes('Repoussé'));
   await page.locator('#formOpen').click();
   assert.equal(await page.locator('#mfAmplitude').inputValue(),'4');
-  await page.locator('[data-tab="casting"]').click();
+  await openSection(page,'casting');
   await page.locator('#cwMotif').selectOption('shell');
   await page.locator('#cwMetal').selectOption('silver');
   await page.locator('#cwStage').selectOption('3');
@@ -664,18 +684,18 @@ try{
   await page.locator('#cwSave').click();
   assert.equal(await page.locator('#cwGallery article').count(),1);
   const cwDownload=page.waitForEvent('download');await page.locator('#cwExport').click();assert.equal((await cwDownload).suggestedFilename(),'stopemodell.svg');
-  await page.reload();await page.locator('[data-tab="casting"]').click();
+  await page.reload();await openSection(page,'casting');
   assert.equal(await page.locator('#cwMotif').inputValue(),'shell');
   await page.locator('#cwTransfer').click();
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-casting-panel="shell"]').count()>0);
   await page.locator('#save').click();
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.ok((await page.locator('#castSummary').textContent()).includes('Skjellform'));
   await page.locator('#castOpen').click();
   assert.equal(await page.locator('#cwMetal').inputValue(),'silver');
-  await page.locator('[data-tab="chains"]').click();
+  await openSection(page,'chains');
   await page.locator('#chType').selectOption('figaro');
   await page.locator('#chMetal').selectOption('silver');
   await page.locator('#chLayout').selectOption('bracelet');
@@ -686,12 +706,12 @@ try{
   await page.locator('#chSave').click();
   assert.equal(await page.locator('#chGallery article').count(),1);
   const chDownload=page.waitForEvent('download');await page.locator('#chExport').click();assert.equal((await chDownload).suggestedFilename(),'kjedestudie.svg');
-  await page.reload();await page.locator('[data-tab="chains"]').click();
+  await page.reload();await openSection(page,'chains');
   assert.equal(await page.locator('#chType').inputValue(),'figaro');
   assert.equal(await page.locator('#chMetal').inputValue(),'silver');
   assert.equal(await page.locator('#chCount').inputValue(),'48');
   assert.equal(await page.locator('#chGallery article').count(),1);
-  await page.locator('[data-tab="necklace"]').click();
+  await openSection(page,'necklace');
   await page.locator('#nkImportChain').click();
   assert.equal(await page.locator('#nkChain').inputValue(),'figaro');
   assert.equal(await page.locator('#nkPreview [data-neck-link]').count(),48);
@@ -704,10 +724,10 @@ try{
   await page.locator('#nkSave').click();
   assert.equal(await page.locator('#nkGallery article').count(),1);
   const nkDownload=page.waitForEvent('download');await page.locator('#nkExport').click();assert.equal((await nkDownload).suggestedFilename(),'halskjede.svg');
-  await page.reload();await page.locator('[data-tab="necklace"]').click();
+  await page.reload();await openSection(page,'necklace');
   assert.equal(await page.locator('#nkPreview [data-neck-pendant]').count(),1);
   assert.equal(await page.locator('#nkGallery article').count(),1);
-  await page.locator('[data-tab="collection-set"]').click();
+  await openSection(page,'collection-set');
   await page.locator('#setName').fill('Nordlys');
   await page.locator('#setMetal').selectOption('silver');
   await page.locator('#setStone').selectOption('ruby');
@@ -719,25 +739,25 @@ try{
   await page.locator('#setSave').click();
   assert.equal(await page.locator('#setGallery article').count(),1);
   const setDownload=page.waitForEvent('download');await page.locator('#setExport').click();assert.equal((await setDownload).suggestedFilename(),'kolleksjonsark.svg');
-  await page.reload();await page.locator('[data-tab="collection-set"]').click();
+  await page.reload();await openSection(page,'collection-set');
   assert.equal(await page.locator('#setName').inputValue(),'Nordlys');
   assert.equal(await page.locator('#setGallery article').count(),1);
   assert.ok((await page.locator('#setInfo').textContent()).startsWith('4/4 smykketyper'));
-  await page.locator('[data-tab="academy"]').click();
+  await openSection(page,'academy');
   assert.equal(await page.locator('#curriculumBar').getAttribute('max'),'293');
   assert.equal(await page.locator('#curriculumModules > div').count(),20);
   assert.equal(await page.locator('#curriculumPaths > article').count(),5);
   assert.ok(await page.locator('#curriculumPaths > article').last().getByRole('button',{name:'Ta prøve (6 spørsmål)'}).isDisabled());
   const before=await page.locator('#curriculumBar').getAttribute('value');
-  await page.reload();await page.locator('[data-tab="academy"]').click();
+  await page.reload();await openSection(page,'academy');
   assert.equal(await page.locator('#curriculumBar').getAttribute('value'),before);
-  await page.locator('[data-tab="home"]').click();
+  await openSection(page,'home');
   assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
   await page.reload();await page.locator('#home').waitFor();
   assert.equal(await page.locator('#homeBar').getAttribute('value'),before);
   assert.ok((await page.locator('#homeResume').textContent()).includes('Min utdanning'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'home horizontal overflow');
-  await page.locator('[data-tab="lexicon"]').click();
+  await openSection(page,'lexicon');
   await page.locator('#lexCategory').selectOption('');
   await page.locator('#lexSearch').fill('sprekkfylling');
   await page.locator('#lexResults button').filter({hasText:'Smaragd'}).click();
@@ -769,9 +789,9 @@ try{
   assert.equal(await page.locator('#lexProgress').textContent(),materialBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'atlas horizontal overflow');
 
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="lapidary"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'lapidary');
   const opticalBefore=await page.locator('#lapProgress').textContent();
   const slipBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.lapidary.draft'));
   await page.locator('#opticalLab summary').click();
@@ -788,9 +808,9 @@ try{
   assert.equal(await page.locator('#lapProgress').textContent(),opticalBefore);
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.lapidary.draft')),slipBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'optical lab horizontal overflow');
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="lexicon"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'lexicon');
   await page.locator('#harmonyLab summary').click();
   const harmonyProgress=await page.locator('#lexProgress').textContent();
   await page.locator('#harmonyPreset').selectOption('granate');
@@ -801,16 +821,16 @@ try{
   await page.locator('#harmonyApplyDesign').click();
   assert.equal(await page.locator('#metal').inputValue(),'rose');
   assert.equal(await page.locator('#stone').inputValue(),'ruby');
-  await page.locator('[data-tab="lexicon"]').click();
+  await openSection(page,'lexicon');
   await page.locator('#harmonyApplyEnamel').click();
   const harmonyEnamel=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.enamel.draft')));
   assert.ok(harmonyEnamel.colors.every(c=>['red','purple'].includes(c)));
-  await page.locator('[data-tab="lexicon"]').click();
+  await openSection(page,'lexicon');
   assert.equal(await page.locator('#lexProgress').textContent(),harmonyProgress);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'harmony horizontal overflow');
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'design');
   const beforeOrnament=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#ornamentAcademy summary').click();
   await page.locator('#ornMotif').selectOption('custom');
@@ -845,7 +865,7 @@ try{
   await page.locator('#save').click();
   await page.locator('#customOrnRemove').click();
   assert.equal(await page.locator('#preview [data-custom-ornament]').count(),0);
-  await page.locator('[data-tab="gallery"]').click();
+  await openSection(page,'gallery');
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.equal(await page.locator('#preview [data-custom-ornament="custom"]').count(),1);
   await page.locator('#view3d').click();
@@ -868,7 +888,7 @@ try{
   await page.locator('#save').click();
   const multiDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   assert.equal(multiDraft.extraOrnaments.length,2);
-  await page.reload();await page.locator('[data-tab="design"]').click();
+  await page.reload();await openSection(page,'design');
   assert.equal(await page.locator('#customOrnSelect option').count(),3);
   await page.locator('#customOrnOpen').click();
   assert.equal(await page.locator('#ornLibrary article').count(),1);
@@ -876,9 +896,9 @@ try{
 
 
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'ornament horizontal overflow');
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'design');
   const compBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   await page.locator('#compositionAcademy summary').click();
   assert.equal(await page.locator('#compPreview [data-composition-guide]').count(),3);
@@ -899,9 +919,9 @@ try{
   assert.deepEqual(compAfter.extraOrnaments,compBefore.extraOrnaments);
   assert.deepEqual(compAfter.customOrnament,compBefore.customOrnament);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'composition horizontal overflow');
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'design');
   const conBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   await page.locator('#constructionLab summary').click();
   assert.ok(await page.locator('#conPreview [data-construction-zone]').count()>0);
@@ -921,9 +941,9 @@ try{
   await page.locator('#conApply').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),conBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'construction horizontal overflow');
-  await page.locator('[data-tab="academy"]').click();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'academy');
+  await openSection(page,'home');
+  await openSection(page,'design');
   const prodBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#productionLab summary').click();
   assert.ok(await page.locator('#prodMaterials li').count()>0);
@@ -943,8 +963,8 @@ try{
   assert.equal(await page.locator('#prodProgress').evaluate(e=>e.value),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),prodBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'production horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   const calcBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#calculationLab summary').click();
   assert.ok((await page.locator('#calcResults').textContent()).includes('Uavklart'));
@@ -964,8 +984,8 @@ try{
   assert.equal(await page.locator('#calc-density').inputValue(),'');
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),calcBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'calculation horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   const atelierDesignBefore=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
   await page.locator('#calcMode').selectOption('volume');
   for(const [key,value] of Object.entries({volume:'100',density:'10',allowance:'10',metalPrice:'20',extras:'0',hours:'1',rate:'100',overhead:'0',margin:'20',tax:'0'}))await page.locator('#calc-'+key).fill(value);
@@ -999,8 +1019,8 @@ try{
   await page.locator('#atelierLessons article').first().locator('button').first().click();
   assert.ok((await page.locator('#atelierLessons article').first().locator('[role="status"]').textContent()).startsWith('Riktig!'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'atelier horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   await page.locator('#businessLab summary').click();
   await page.locator('#businessSource').selectOption({index:1});
   await page.locator('#businessAdd').click();
@@ -1023,8 +1043,8 @@ try{
   assert.deepEqual(bsData.state,bsState);assert.equal(bsData.simulated,true);assert.equal(bsData.summary.delivered,1);
   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft')),atelierDesignBefore);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'business horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   await page.locator('#operationsLab summary').click();
   await page.locator('#opsMonth').fill('2027-01');
   await page.locator('#opsOpening').fill('1000');
@@ -1055,8 +1075,8 @@ try{
   assert.equal(opsData.summary.stock[0].balance,7);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.atelier.state'))),atelierState);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'operations horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="academy"]').click();
+  await openSection(page,'home');
+  await openSection(page,'academy');
   assert.ok((await page.locator('#masterProgress').textContent()).includes('0 / 62'));
   assert.equal(await page.locator('#masterStages article').count(),5);
   assert.equal(await page.locator('#masterProfile [data-master-profile-area]').count(),9);
@@ -1074,7 +1094,7 @@ try{
     localStorage.setItem('smykkeverksted.v1.portfolio',JSON.stringify([design]));
     localStorage.setItem('smykkeverksted.v1.passed',JSON.stringify([0,1,2,3,4,5]));
    },multiDraft);
-   await mp.reload();await mp.locator('[data-tab="academy"]').click();
+   await mp.reload();await openSection(mp,'academy');
    await mp.locator('#masterStages article').first().getByRole('button',{name:'Ta prøve (20 spørsmål)'}).click();
    const key=await mp.evaluate(()=>globalThis.JewelryLexicon.master.stages[0].questions.map(q=>q.answer));
    assert.equal(await mp.locator('#masterExam [data-master-study]').count(),0);
@@ -1128,7 +1148,7 @@ try{
    await wrongReview.locator('[data-master-review-target]').click();
    assert.ok(await mp.locator('#design').isVisible());
    assert.ok(await mp.locator('#ornamentAcademy').evaluate(el=>el.open));
-   await mp.locator('[data-tab="academy"]').click();
+   await openSection(mp,'academy');
    assert.equal(await mp.locator('#masterExam [data-master-review]:visible').count(),1);
    await mp.locator('#masterExam').getByRole('button',{name:'Alle svar (20)'}).click();
    assert.equal(await mp.locator('#masterExam [data-master-review]:visible').count(),20);
@@ -1197,7 +1217,7 @@ try{
    assert.deepEqual(variantFigures,{count:58,unique:58,reused:35,issues:[],collisions:[]});
    console.log('Variant illustration renderer coverage:',viewport.width,variantFigures.count);
 
-   await mp.reload();await mp.locator('[data-tab="academy"]').click();
+   await mp.reload();await openSection(mp,'academy');
    assert.ok((await mp.locator('#masterProgress').textContent()).includes('21 / 62'));
    assert.ok(await mp.locator('#masterExport').isDisabled());
    assert.ok((await mp.locator('[data-master-profile-summary]').textContent()).includes('20 / 20 riktige'));
@@ -1210,8 +1230,8 @@ try{
    assert.ok((await mp.locator('[data-master-journal-summary]').textContent()).includes('2 prøveinnleveringer · 2 øvingssvar · 1 riktige øvingssvar'));
    assert.ok(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'master horizontal overflow');
   }finally{await masterContextTest.close()}
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="styles"]').click();
+  await openSection(page,'home');
+  await openSection(page,'styles');
   assert.equal(await page.locator('#artLibraryNav button').count(),8);
   assert.ok(await page.locator('#artLibraryExport').isDisabled());
   await page.locator('#artLibraryGroup').selectOption('Kunstnere');
@@ -1283,8 +1303,8 @@ try{
   await page.locator('#artLibraryVolume').selectOption('I');
   assert.ok((await page.locator('#artLibraryProgress').textContent()).includes('2 / 16'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'art library horizontal overflow');
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   const beforeGemAtlas=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   assert.equal(await page.locator('#stone option').count(),17);
   assert.equal(await page.locator('#accent option').count(),17);
@@ -1301,13 +1321,13 @@ try{
   await page.locator('#componentList fieldset select').first().selectOption('cat-eye');
   assert.ok(await page.locator('#preview [data-gem-effect="eye"]').count()>0);
   await page.reload();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'design');
   assert.equal(await page.locator('#stone').inputValue(),'star-sapphire');
   assert.equal(await page.locator('#componentList fieldset select').first().inputValue(),'cat-eye');
   await page.evaluate(d=>localStorage.setItem('smykkeverksted.v1.studio.draft',JSON.stringify(d)),beforeGemAtlas);
   await page.reload();
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   await page.locator('#gemLightLab summary').click();
   assert.equal(await page.locator('#gemLightStone option').count(),12);
   await page.locator('#gemLightStone').selectOption('alexandrite');
@@ -1334,13 +1354,13 @@ try{
   const lightFile=await lightCert;assert.equal(lightFile.suggestedFilename(),'edelstein-optikk-laeringsbevis.json');
   const lightRecord=JSON.parse((await readFile(await lightFile.path())).toString('utf8'));assert.equal(lightRecord.points,8);assert.equal(lightRecord.publicQualification,false);
   const lightState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.gemLight.state')));
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#gemLightLab summary').click();
+  await page.reload();await openSection(page,'design');await page.locator('#gemLightLab summary').click();
   assert.equal(await page.locator('#gemLightStone').inputValue(),'cat-eye');
   assert.equal(await page.locator('#gemLightAngle').inputValue(),'45');
   assert.ok((await page.locator('#gemLightProgress').textContent()).includes('8 / 8'));
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),beforeGemAtlas);
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   await page.locator('#gemClusterLab > summary').click();
   assert.equal(await page.locator('#gemClusterLayout option').count(),6);
   await page.locator('#gemClusterLayout').selectOption('halo');
@@ -1377,13 +1397,13 @@ try{
   await page.locator('#gemClusterQuiz').getByRole('button',{name:'Lever komposisjonsprøve'}).click();
   assert.ok((await page.locator('#gemClusterProgress').textContent()).includes('6 / 6'));
   const clusterState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.gemCluster.state')));
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#gemClusterLab > summary').click();
+  await page.reload();await openSection(page,'design');await page.locator('#gemClusterLab > summary').click();
   assert.equal(await page.locator('#gemClusterPreview [data-cluster-stone]').count(),7);
   assert.ok((await page.locator('#gemClusterProgress').textContent()).includes('6 / 6'));
   await page.locator('#gemClusterRemove').click();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft'))),clusterBeforeTransfer);
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   await page.locator('#settingAcademy > summary').click();
   assert.equal(await page.locator('#settingStudyType option').count(),7);
   const beforeSettingStudy=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
@@ -1406,11 +1426,11 @@ try{
   await page.locator('#settingStudyQuiz').getByRole('button',{name:'Lever innfatningsprøve'}).click();
   assert.ok(await page.locator('#settingStudyCert').isEnabled());
   const settingState=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.settingAcademy.state')));
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#settingAcademy > summary').click();
+  await page.reload();await openSection(page,'design');await page.locator('#settingAcademy > summary').click();
   assert.equal(await page.locator('#settingStudyType').inputValue(),'halo');
   assert.ok(await page.locator('#settingStudyCert').isEnabled());
-  await page.locator('[data-tab="home"]').click();
-  await page.locator('[data-tab="design"]').click();
+  await openSection(page,'home');
+  await openSection(page,'design');
   const mountBefore=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   await page.locator('#stone').selectOption('ruby');
   await page.locator('#setting').selectOption('prong');
@@ -1422,18 +1442,18 @@ try{
   assert.ok(await page.locator('#preview [data-custom-mount="prong"] [data-mount-prong]').count()>=6);
   const mountDraft=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')));
   assert.equal(mountDraft.mount.count,6);
-  await page.reload();await page.locator('[data-tab="design"]').click();await page.locator('#mountLab summary').click();
+  await page.reload();await openSection(page,'design');await page.locator('#mountLab summary').click();
   assert.equal(await page.locator('#mountCount').inputValue(),'6');
   await page.locator('#mountRemove').click();
   assert.equal(await page.evaluate(()=>Object.hasOwn(JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')),'mount')),false);
   await page.evaluate(d=>localStorage.setItem('smykkeverksted.v1.studio.draft',JSON.stringify(d)),mountBefore);
-  await page.reload();await page.locator('[data-tab="home"]').click();
+  await page.reload();await openSection(page,'home');
   await page.route('https://collectionapi.metmuseum.org/**',route=>route.abort());
   await page.route('https://art.thewalters.org/images/art/**',route=>route.abort());
   await page.route('https://upload.wikimedia.org/**',route=>route.abort());
   await page.route('https://thumb.wikimedia.org/**',route=>route.abort());
   await page.route('https://www.clevelandart.org/_next/image**',route=>route.abort());
-  await page.locator('[data-tab="styles"]').click();
+  await openSection(page,'styles');
   await page.locator('#artLibraryVolume').selectOption('all');
   await page.locator('#artLibraryGroup').selectOption('all');
   await page.locator('#artLibrarySearch').fill('Etruskisk granulasjon');
@@ -1477,10 +1497,10 @@ try{
   await asanteGallery.waitFor();
   assert.ok((await asanteGallery.textContent()).includes('1935.310'));
   assert.ok((await asanteGallery.textContent()).includes('CC0 1.0'));
-  await page.locator('[data-tab="home"]').click();
+  await openSection(page,'home');
   // Pulje 117: monthly progress, personal goal, persisted activity and backup.
   const studyDate=await page.evaluate(()=>{const date=globalThis.JewelryStudyProgress.dateKey(new Date());localStorage.setItem('smykkeverksted.v1.master.studyWeek',JSON.stringify({goal:150,days:{[date]:{free:10,'workshop:design':20}}}));return date});
-  await page.locator('[data-tab="academy"]').click();
+  await openSection(page,'academy');
   const study=page.locator('#masterStudyProgress');
   await study.waitFor();assert.ok((await study.locator('[data-study-month-date="'+studyDate+'"]').textContent()).includes('30 min'));
   await study.getByRole('button',{name:'Forrige måned'}).click();assert.equal(await study.locator('[data-study-month-date="'+studyDate+'"]').count(),0);
@@ -1903,10 +1923,10 @@ try{
   await study.getByRole('button',{name:'Lagre personlig mål'}).click();
   await study.getByLabel('Veiledende minutter per måned',{exact:true}).selectOption('900');
   assert.equal(await study.getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
-  await page.reload();await page.locator('[data-tab="academy"]').click();
+  await page.reload();await openSection(page,'academy');
   assert.equal(await study.getByLabel('Veiledende minutter per måned',{exact:true}).inputValue(),'900');
   assert.equal(await study.getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
-  await page.locator('[data-tab="home"]').click();
+  await openSection(page,'home');
   // Verify actual exported bytes and restore into a fresh browser context.
   await page.evaluate(()=>{localStorage.setItem('smykkeverksted.v1.notes.0',JSON.stringify('Bevar meg'));localStorage.setItem('unrelated.test','behold')});
   const fullDownload=page.waitForEvent('download');await page.locator('#backupExport').click();
@@ -1994,22 +2014,22 @@ try{
    assert.equal(await restored.locator('#homeBar').getAttribute('value'),before);
    const restoredData=await restored.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('smykkeverksted.v1.')).map(([k,v])=>[k.slice('smykkeverksted.v1.'.length),JSON.parse(v)])));
    assert.deepEqual(restoredData,fullData.data);
-   await restored.locator('[data-tab="academy"]').click();assert.equal(await restored.locator('#masterStudyProgress').getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
+   await openSection(restored,'academy');assert.equal(await restored.locator('#masterStudyProgress').getByLabel('Mitt personlige fagmål').inputValue(),'Mestre innfatning');
    assert.ok((await restored.locator('[data-study-month-date="'+studyDate+'"]').textContent()).includes('30 min'));
    assert.equal(await restored.locator('#masterSemester').getByLabel('Semesterlengde').inputValue(),'12');assert.equal(await restored.locator('#masterSemester').getByLabel('Faglig fordypning').inputValue(),'production');
    assert.equal(await restored.locator('#masterStudyProgram').getByLabel('Antall studieår').inputValue(),'3');assert.equal(await restored.locator('#masterStudyProgram').getByLabel('Studieretning').inputValue(),'gem');
    assert.equal(await restored.evaluate(()=>localStorage.getItem('unrelated.test')),'behold');
-   await restored.locator('[data-tab="gallery"]').click();assert.equal(await restored.locator('#portfolio article').count(),fullData.data.portfolio.length);
-   await restored.locator('[data-tab="necklace"]').click();assert.equal(await restored.locator('#nkGallery article').count(),1);
-   await restored.locator('[data-tab="collection-set"]').click();assert.equal(await restored.locator('#setGallery article').count(),1);
-   await restored.locator('[data-tab="design"]').click();assert.equal(await restored.locator('#metal').inputValue(),fullData.data['studio.draft'].metal);
+   await openSection(restored,'gallery');assert.equal(await restored.locator('#portfolio article').count(),fullData.data.portfolio.length);
+   await openSection(restored,'necklace');assert.equal(await restored.locator('#nkGallery article').count(),1);
+   await openSection(restored,'collection-set');assert.equal(await restored.locator('#setGallery article').count(),1);
+   await openSection(restored,'design');assert.equal(await restored.locator('#metal').inputValue(),fullData.data['studio.draft'].metal);
    assert.equal(await restored.locator('#customOrnSelect option').count(),3);
    await restored.locator('#customOrnOpen').click();assert.equal(await restored.locator('#ornLibrary article').count(),1);
    assert.deepEqual(restoreErrors,[]);
   }finally{await restoredContext.close()}
 
   // Quality cases are supplemental, stored separately from certification and workshop steps.
-  await page.locator('[data-tab="bench"]').click();
+  await openSection(page,'bench');
   const quality=page.locator('#benchQuality');
   const benchBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.includes('bench.progress')||k.includes('master.books')||k.includes('academy.passed')).sort()));
   const cases=await page.evaluate(()=>BenchModel.qualityCases.map(c=>({id:c.id,answers:c.questions.map(q=>q.answer)})));
@@ -2126,7 +2146,7 @@ try{
   const expectedScores=Object.fromEntries(cases.map(c=>[c.id,{best:3,last:3,attempts:2}]));
   assert.deepEqual(await storedScores(),expectedScores);
   await page.reload();
-  await page.locator('[data-tab="bench"]').click();
+  await openSection(page,'bench');
   const historyPanel=quality.locator('.quality-overview');
   await historyPanel.locator('summary').click();
   assert.equal(await historyPanel.locator('[data-passed="true"]').count(),5);
@@ -2143,7 +2163,7 @@ try{
   assert.deepEqual(await storedScores(),expectedScores);
   assert.equal(await historyPanel.locator('[data-passed="true"]').count(),5);
   assert.match(await quality.locator('[data-quality-progress]').textContent(),/Beste resultat: 3\/3 · 3 forsøk · Sist: 0\/3/);
-  await page.locator('[data-tab="home"]').click();
+  await openSection(page,'home');
   const qualityDownload=page.waitForEvent('download');
   await page.locator('#backupExport').click();
   const qualityBytes=await readFile(await (await qualityDownload).path());
@@ -2158,10 +2178,10 @@ try{
    await target.locator('#backupPreview').waitFor();
    await target.locator('#backupConsent').check();
    await Promise.all([target.waitForEvent('load'),target.locator('#backupRestore').click()]);
-   await target.locator('[data-tab="bench"]').click();
+   await openSection(target,'bench');
    assert.match(await target.locator('[data-quality-progress]').textContent(),/5 \/ 5 kvalitetscaser bestått/);
    assert.deepEqual(await target.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey),expectedScores);
-   await target.locator('[data-tab="home"]').click();
+   await openSection(target,'home');
    delete qualityBackup.data['bench.quality.v1'];
    await target.locator('#backupFile').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(qualityBackup))});
    await target.locator('#backupPreview').waitFor();
@@ -2169,7 +2189,7 @@ try{
    await target.locator('#backupCancel').click();
    assert.deepEqual(await target.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey),expectedScores);
   }finally{await restoredQualityContext.close()}
-  await page.locator('[data-tab="bench"]').click();
+  await openSection(page,'bench');
   await quality.locator('.quality-link').click();
   const qualityMap=program.locator('#qualityPortfolio');
   assert.equal(await qualityMap.locator('[data-quality-order]').count(),5);
@@ -2194,7 +2214,7 @@ try{
   await page.locator('#benchProject').selectOption(cases[0].id);
   console.log('Phase 251 precision scale, setting and dossier passed:',viewport.width);
   // A failed write must not replace the saved score or pretend that it persisted.
-  await page.locator('[data-tab="bench"]').click();
+  await openSection(page,'bench');
   await page.evaluate(key=>{
    const save=Storage.prototype.setItem;
    Storage.prototype.setItem=function(k,v){
@@ -2206,7 +2226,7 @@ try{
   assert.match(await quality.locator('.quality-save').textContent(),/Kun i denne økten/);
   assert.match(await quality.locator('[data-quality-progress]').textContent(),/4 forsøk/);
   assert.deepEqual(await storedScores(),expectedScores);
-  await page.reload();await page.locator('[data-tab="bench"]').click();
+  await page.reload();await openSection(page,'bench');
   assert.match(await quality.locator('[data-quality-progress]').textContent(),/3 forsøk/);
   console.log('Phase 250 quality persistence, restore and quota passed:',viewport.width);
 
