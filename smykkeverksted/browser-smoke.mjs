@@ -2008,7 +2008,7 @@ try{
    assert.deepEqual(restoreErrors,[]);
   }finally{await restoredContext.close()}
 
-  // Quality cases are supplemental, session-only exercises; no certification or backup changes.
+  // Quality cases are supplemental, stored separately from certification and workshop steps.
   await page.locator('[data-tab="bench"]').click();
   const quality=page.locator('#benchQuality');
   const benchBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.includes('bench.progress')||k.includes('master.books')||k.includes('academy.passed')).sort()));
@@ -2081,6 +2081,72 @@ try{
   assert.match(await quality.locator('[data-quality-progress]').textContent(),/Beste resultat: 3\/3 · 2 forsøk/);
   assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.includes('bench.progress')||k.includes('master.books')||k.includes('academy.passed')).sort())),benchBefore);
   console.log('Phase 246 quality cases passed:',viewport.width,cases.length);
+  // Verify the real persisted values after reload and in an isolated restore.
+  const qualityKey='smykkeverksted.v1.bench.quality.v1';
+  const storedScores=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey);
+  const expectedScores=Object.fromEntries(cases.map(c=>[c.id,{best:3,last:3,attempts:2}]));
+  assert.deepEqual(await storedScores(),expectedScores);
+  await page.reload();
+  await page.locator('[data-tab="bench"]').click();
+  const historyPanel=quality.locator('.quality-overview');
+  await historyPanel.locator('summary').click();
+  assert.equal(await historyPanel.locator('[data-passed="true"]').count(),5);
+  assert.ok(await historyPanel.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+  assert.equal(await quality.locator('input:checked').count(),0);
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/Sist: 3\/3/);
+  const tryAgain=async()=>{
+   const qs=await quality.locator('fieldset').all();
+   for(let i=0;i<3;i++)await qs[i].locator('input').nth((cases[0].answers[i]+1)%3).check();
+   await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
+  };
+  await tryAgain();
+  expectedScores[cases[0].id]={attempts:3,best:3,last:0};
+  assert.deepEqual(await storedScores(),expectedScores);
+  assert.equal(await historyPanel.locator('[data-passed="true"]').count(),5);
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/Beste resultat: 3\/3 · 3 forsøk · Sist: 0\/3/);
+  await page.locator('[data-tab="home"]').click();
+  const qualityDownload=page.waitForEvent('download');
+  await page.locator('#backupExport').click();
+  const qualityBytes=await readFile(await (await qualityDownload).path());
+  const qualityBackup=JSON.parse(qualityBytes.toString('utf8'));
+  assert.deepEqual(qualityBackup.data['bench.quality.v1'],expectedScores);
+  const restoredQualityContext=await browser.newContext({viewport});
+  try{
+   const target=await restoredQualityContext.newPage();
+   target.on('pageerror',e=>errors.push(String(e)));
+   await target.goto(url);
+   await target.locator('#backupFile').setInputFiles({name:'qc.json',mimeType:'application/json',buffer:qualityBytes});
+   await target.locator('#backupPreview').waitFor();
+   await target.locator('#backupConsent').check();
+   await Promise.all([target.waitForEvent('load'),target.locator('#backupRestore').click()]);
+   await target.locator('[data-tab="bench"]').click();
+   assert.match(await target.locator('[data-quality-progress]').textContent(),/5 \/ 5 kvalitetscaser bestått/);
+   assert.deepEqual(await target.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey),expectedScores);
+   await target.locator('[data-tab="home"]').click();
+   delete qualityBackup.data['bench.quality.v1'];
+   await target.locator('#backupFile').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(qualityBackup))});
+   await target.locator('#backupPreview').waitFor();
+   assert.match(await target.locator('#backupSummary').textContent(),/mangler kvalitetsøvelser/);
+   await target.locator('#backupCancel').click();
+   assert.deepEqual(await target.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey),expectedScores);
+  }finally{await restoredQualityContext.close()}
+  // A failed write must not replace the saved score or pretend that it persisted.
+  await page.locator('[data-tab="bench"]').click();
+  await page.evaluate(key=>{
+   const save=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(k,v){
+    if(k===key)throw new DOMException('Test quota','QuotaExceededError');
+    return save.call(this,k,v);
+   };
+  },qualityKey);
+  await tryAgain();
+  assert.match(await quality.locator('.quality-save').textContent(),/Kun i denne økten/);
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/4 forsøk/);
+  assert.deepEqual(await storedScores(),expectedScores);
+  await page.reload();await page.locator('[data-tab="bench"]').click();
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/3 forsøk/);
+  console.log('Phase 250 quality persistence, restore and quota passed:',viewport.width);
+
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);

@@ -104,10 +104,20 @@ jobs:
               const qualityOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
               assert.equal(qualityOverflow,false);assert.deepEqual(errors,[]);
               report.at(-1).qualityFields=fields.length;report.at(-1).qualityOverflow=qualityOverflow;
+              await page.reload();await page.locator('[data-tab="bench"]').click();
+              await page.locator('#benchProject').selectOption('bezel-pendant');
+              await quality.locator('.quality-overview summary').click();
+              assert.match(await quality.locator('[data-quality-progress]').textContent(),/1 \/ 5 kvalitetscaser bestått/);
+              assert.equal(await quality.locator('[data-passed="true"]').count(),1);
+              await quality.locator('.quality-header').evaluate(el=>el.scrollIntoView({block:'start'}));
+              await page.screenshot({path:join(output,viewport.width+'-quality-resume.png'),animations:'disabled'});
+              assert.deepEqual(errors,[]);
+              assert.ok(await quality.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+              report.at(-1).qualityRestored=true;
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'36 screenshots of the packaged app with calipers, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'39 screenshots of the packaged app with restored inspection progress and calipers, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

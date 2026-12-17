@@ -303,6 +303,32 @@ function caliperDiagram(id){
   </g>
  </svg>`;
 }
+// Only completed submissions contribute to the device-local record. Never
+// persist answer selections or treat a practice score as a qualification.
+function normalizeQuality(raw){
+ const clean={};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return clean;
+ for(const {id,questions} of qualityCases){
+  if(!Object.hasOwn(raw,id))continue;
+  const item=raw[id];
+  if(!item||typeof item!=='object'||Array.isArray(item))continue;
+  const {attempts,best,last}=item;
+  if(!Number.isSafeInteger(attempts)||attempts<1)continue;
+  if(!Number.isInteger(best)||best<0||best>questions.length)continue;
+  if(!Number.isInteger(last)||last<0||last>best||(attempts===1&&last!==best))continue;
+  clean[id]={attempts,best,last};
+ }
+ return clean;
+}
+function recordQuality(raw,id,result){
+ const next=normalizeQuality(raw),exercise=qualityCases.find(c=>c.id===id);
+ if(!exercise||!['passed','retry'].includes(result?.status))return next;
+ const last=result.score,total=exercise.questions.length;
+ if(result.total!==total||!Number.isInteger(last)||last<0||last>total||(result.status==='passed')!==(last===total))return next;
+ const prior=next[id];
+ next[id]={attempts:Math.min(Number.MAX_SAFE_INTEGER,(prior?.attempts??0)+1),best:Math.max(prior?.best??0,last),last};
+ return next;
+}
 function gradeQuality(id,answers){
  const exercise=qualityCases.find(c=>c.id===id);
  if(!exercise)return {status:'unknown'};
@@ -311,5 +337,5 @@ function gradeQuality(id,answers){
  const score=results.filter(r=>r.correct).length;
  return {status:score===results.length?'passed':'retry',score,total:results.length,results};
 }
-const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,qualityDrawing,gradeQuality,caliperSpec,caliperReading,caliperDiagram};root.BenchModel=api;
+const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,qualityDrawing,gradeQuality,normalizeQuality,recordQuality,caliperSpec,caliperReading,caliperDiagram};root.BenchModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

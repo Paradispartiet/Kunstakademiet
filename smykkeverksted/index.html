@@ -90,6 +90,17 @@ button:not(:disabled):hover{border-color:var(--sw-accent)}
 .quality-caliper input[type=range]{display:block;accent-color:#34483b;min-height:44px;margin:9px 0}
 .quality-caliper [role=status]{margin:10px 0 0;color:var(--sw-ink)}
 @media(max-width:800px){.caliper-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+.quality-overview{border:1px solid var(--sw-border);border-radius:10px;background:#fff}
+.quality-overview summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--sw-ink)}
+.quality-overview summary:focus-visible{outline:3px solid #a96c25;outline-offset:2px}
+.quality-overview ol{padding:0 14px;margin:0;list-style:none}
+.quality-overview li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:10px 0;border-top:1px solid var(--sw-border);font-size:14px;overflow-wrap:anywhere}
+.quality-overview li span:last-of-type{font-weight:600;color:var(--sw-muted)}
+.quality-overview li[data-passed=true] span:last-of-type{color:var(--sw-pass)}
+.quality-overview small{grid-column:1/-1;color:var(--sw-muted);font-size:13px}
+.quality-save{font-size:13px;color:var(--sw-muted);margin:8px 0}
+.quality-save[data-unsaved=true]{color:var(--sw-review);font-weight:600}
+@media(max-width:420px){.quality-overview li{grid-template-columns:1fr}}
 .quality-note{border-top:1px solid var(--sw-border);padding-top:12px;color:var(--sw-muted);font-size:13px}
 @media(max-width:700px){.quality-header{padding:16px}.quality-body{padding:12px}.quality-metrics{gap:6px}.quality-metric{padding:9px 7px}.quality-metric strong{font-size:19px}.quality-metric span{font-size:11px}.quality-question{padding:9px}.quality-option{padding:9px}.quality-submit button{width:100%}}
 </style></head><body><header><p>Kunstakademiet / verksted</p><h1>Smykkeverksted</h1><p>Fra materiale og form til ditt eget smykke.</p></header><main>
@@ -383,7 +394,14 @@ function initBench(){
  renderBench('');
  renderBenchQuality();
 }
-const benchQualitySession={};
+const qualityKey='bench.quality.v1';
+let qualityRecords={},qualityUnsaved=false;
+function currentQuality(){
+ if(!qualityUnsaved&&globalThis.BenchModel?.normalizeQuality){
+  qualityRecords=BenchModel.normalizeQuality(read(qualityKey,{}));
+ }
+ return qualityRecords;
+}
 function caliperPractice(m,id,el){
  const spec=m.caliperSpec?.(id);
  if(!spec)return null;
@@ -422,6 +440,7 @@ function renderBenchQuality(){
  const area=$('benchQuality'),m=globalThis.BenchModel,exercise=m?.qualityCases.find(c=>c.id===benchId);
  area.replaceChildren();if(!exercise)return;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+ currentQuality();
  const header=el('div',undefined,'quality-header');
  const order=String(m.qualityCases.indexOf(exercise)+1).padStart(2,'0');
  const brief=el('div');
@@ -439,7 +458,32 @@ function renderBenchQuality(){
  const completed=metric('Caser bestått'),best=metric('Beste resultat'),attempts=metric('Forsøk');
  const progress=el('p',undefined,'quality-progress');progress.dataset.qualityProgress='';
  const bar=el('progress');bar.max=m.qualityCases.length;bar.setAttribute('aria-label','Kvalitetscaser bestått');
- const refresh=()=>{const done=Object.values(benchQualitySession).filter(r=>r.best===3).length;const own=benchQualitySession[exercise.id];completed.textContent=done+'/'+m.qualityCases.length;best.textContent=own?own.best+'/3':'–';attempts.textContent=own?String(own.attempts):'0';bar.value=done;progress.textContent=done+' / '+m.qualityCases.length+' kvalitetscaser bestått i økten'+(own?' · Beste resultat: '+own.best+'/3 · '+own.attempts+' forsøk':'')};refresh();body.append(metrics,bar,progress);
+ const storageNote=el('p',undefined,'quality-save');
+ storageNote.setAttribute('role','status');
+ const overview=el('details',undefined,'quality-overview'),summary=el('summary','Mine arbeidsordrer');
+ const list=el('ol');overview.append(summary,list);
+ const refresh=()=>{
+  const done=m.qualityCases.filter(c=>qualityRecords[c.id]?.best===c.questions.length).length;
+  const own=qualityRecords[exercise.id];
+  completed.textContent=done+'/'+m.qualityCases.length;
+  best.textContent=own?own.best+'/3':'–';
+  attempts.textContent=String(own?.attempts??0);
+  bar.value=done;
+  progress.textContent=done+' / '+m.qualityCases.length+' kvalitetscaser bestått'+(own?' · Beste resultat: '+own.best+'/3 · '+own.attempts+' forsøk · Sist: '+own.last+'/3':'');
+  storageNote.dataset.unsaved=String(qualityUnsaved);
+  storageNote.textContent=qualityUnsaved?'Kun i denne økten. Nettleseren kunne ikke lagre resultatene.':Object.keys(qualityRecords).length?'Resultatene er lagret i denne nettleseren.':'Fullførte forsøk lagres i denne nettleseren.';
+  list.replaceChildren();
+  m.qualityCases.forEach((c,i)=>{
+   const record=qualityRecords[c.id],passed=record?.best===c.questions.length;
+   const row=el('li'),title=el('span','QC-'+String(i+1).padStart(2,'0')+' · '+c.title.replace(/^Kontroll av /,''));
+   const state=el('span',passed?'Bestått':record?'Prøv igjen':'Ikke startet');
+   row.dataset.passed=String(passed);
+   row.append(title,state);
+   if(record)row.append(el('small','Best '+record.best+'/3 · Sist '+record.last+'/3 · '+record.attempts+' forsøk'));
+   list.append(row);
+  });
+ };
+ refresh();body.append(metrics,bar,progress,overview,storageNote);
  const instrument=caliperPractice(m,exercise.id,el);
  if(instrument)body.append(instrument);
  const form=el('form');form.dataset.qualityCase=exercise.id;const fields=[];
@@ -448,8 +492,12 @@ function renderBenchQuality(){
  const feedback=el('p',undefined,'quality-feedback');feedback.dataset.qualityFeedback=String(i);feedback.hidden=true;field.append(feedback);fields.push(field);form.append(field)});
  const footer=el('div',undefined,'quality-submit'),submit=el('button','Lever kvalitetsprøve','primary');submit.type='submit';const status=el('p');status.setAttribute('role','status');status.dataset.qualityResult='';footer.append(submit,status);form.append(footer);
  form.addEventListener('change',()=>{status.textContent='';delete status.dataset.outcome;for(const field of fields)field.querySelector('[data-quality-feedback]').hidden=true;});
- form.onsubmit=event=>{event.preventDefault();const answers=fields.map(field=>{const selected=field.querySelector('input:checked');return selected?Number(selected.value):-1});const result=m.gradeQuality(exercise.id,answers);if(result.status==='incomplete'){status.textContent='Svar på alle tre spørsmål før du leverer.';status.dataset.outcome='retry';return}const prev=benchQualitySession[exercise.id]??{best:0,attempts:0};benchQualitySession[exercise.id]={best:Math.max(prev.best,result.score),attempts:prev.attempts+1};refresh();result.results.forEach((r,i)=>{const feedback=fields[i].querySelector('[data-quality-feedback]');feedback.textContent=(r.correct?'Riktig. ':'Ikke riktig. ')+r.why;feedback.dataset.outcome=r.correct?'correct':'review';feedback.hidden=false});status.dataset.outcome=result.status;status.textContent=result.score+'/3 riktige. '+(result.status==='passed'?'Kvalitetscasen er bestått i denne økten.':'Les begrunnelsene og prøv igjen.');};
- body.append(form,el('p','Simulert arbeidsordre: tallene er pedagogiske øvingskrav, ikke generelle produksjonstoleranser. Resultatet gjelder denne økten og er ikke et kompetansemerke eller en fysisk produktgodkjenning.','quality-note'));
+ form.onsubmit=event=>{event.preventDefault();const answers=fields.map(field=>{const selected=field.querySelector('input:checked');return selected?Number(selected.value):-1});const result=m.gradeQuality(exercise.id,answers);if(result.status==='incomplete'){status.textContent='Svar på alle tre spørsmål før du leverer.';status.dataset.outcome='retry';return}
+  qualityRecords=m.recordQuality(currentQuality(),exercise.id,result);
+  qualityUnsaved=!write(qualityKey,qualityRecords);
+  refresh();
+  result.results.forEach((r,i)=>{const feedback=fields[i].querySelector('[data-quality-feedback]');feedback.textContent=(r.correct?'Riktig. ':'Ikke riktig. ')+r.why;feedback.dataset.outcome=r.correct?'correct':'review';feedback.hidden=false});status.dataset.outcome=result.status;status.textContent=result.score+'/3 riktige. '+(result.status==='passed'?'Kvalitetscasen er bestått.':'Les begrunnelsene og prøv igjen.')+(qualityUnsaved?' Kun lagret i denne økten.':'');};
+ body.append(form,el('p','Målene gjelder denne øvelsen. Resultatene følger med i full sikkerhetskopi og gir ingen kompetansemerker eller fysisk produktgodkjenning.','quality-note'));
 }
 function renderBench(message=''){
  if(!benchState)return;
@@ -991,7 +1039,7 @@ function renderHomeGroups(){const m=globalThis.JewelryHome;if(!m)return;const o=
 
 let backupPending=null,backupStudioReady=false;
 function backupRegistry(){return globalThis.JewelryBackup.registry({defaults,options,normalize,lessonCount:lessons.length,challengeCount:challenges.length})}
-function backupSnapshot(r){const data={'studio.draft':design(),portfolio:saved,passed:[...passed],challenges:[...completed],'bench.progress':benchState,'lex.passed':lexState,'styles.passed':styleState,'economy.inputs':econState,'economy.passed':econPassed,'academy.passed':academyPassed,'brand.profile':brandState,'brand.passed':brandPassed,'photo.settings':photoState,'photo.passed':photoPassed,'beads.draft':beadState,'beads.saved':beadSaved,'beads.passed':beadPassed,'gemology.passed':gemPassed,'lapidary.draft':lapState,'lapidary.passed':lapPassed,'enamel.draft':enState,'enamel.saved':enSaved,'enamel.passed':enPassed,'engraving.draft':grState,'engraving.saved':grSaved,'engraving.passed':grPassed,'filigree.draft':fiState,'filigree.saved':fiSaved,'filigree.passed':fiPassed,'forming.draft':mfState,'forming.saved':mfSaved,'forming.passed':mfPassed,'casting.draft':cwState,'casting.saved':cwSaved,'casting.passed':cwPassed,'chains.draft':chState,'chains.saved':chSaved,'chains.passed':chPassed,'necklace.draft':nkState,'necklace.saved':nkSaved,'necklace.passed':nkPassed,'sets.draft':setState,'sets.saved':setSaved,'sets.passed':setPassed,'curriculum.passed':curriculumPassed,'home.last':read('home.last',''),'ornament.library':ornLibrary,'atelier.state':atelierState,'business.state':businessState,'operations.state':operationsState,'master.passed':masterPassed,'master.profile':masterProfile,'master.practice':masterPracticeHistory,'master.journal':masterJournal,'master.freeTraining':masterTrainingHistory,'artLibrary.passed':artLibraryPassed,'gemLight.state':gemLightState,'gemLight.passed':gemLightPassed,'gemCluster.state':gemClusterState,'gemCluster.passed':gemClusterPassed,'settingAcademy.state':settingStudyState,'settingAcademy.passed':settingStudyPassed};
+function backupSnapshot(r){const data={'studio.draft':design(),portfolio:saved,passed:[...passed],challenges:[...completed],'bench.progress':benchState,'bench.quality.v1':currentQuality(),'lex.passed':lexState,'styles.passed':styleState,'economy.inputs':econState,'economy.passed':econPassed,'academy.passed':academyPassed,'brand.profile':brandState,'brand.passed':brandPassed,'photo.settings':photoState,'photo.passed':photoPassed,'beads.draft':beadState,'beads.saved':beadSaved,'beads.passed':beadPassed,'gemology.passed':gemPassed,'lapidary.draft':lapState,'lapidary.passed':lapPassed,'enamel.draft':enState,'enamel.saved':enSaved,'enamel.passed':enPassed,'engraving.draft':grState,'engraving.saved':grSaved,'engraving.passed':grPassed,'filigree.draft':fiState,'filigree.saved':fiSaved,'filigree.passed':fiPassed,'forming.draft':mfState,'forming.saved':mfSaved,'forming.passed':mfPassed,'casting.draft':cwState,'casting.saved':cwSaved,'casting.passed':cwPassed,'chains.draft':chState,'chains.saved':chSaved,'chains.passed':chPassed,'necklace.draft':nkState,'necklace.saved':nkSaved,'necklace.passed':nkPassed,'sets.draft':setState,'sets.saved':setSaved,'sets.passed':setPassed,'curriculum.passed':curriculumPassed,'home.last':read('home.last',''),'ornament.library':ornLibrary,'atelier.state':atelierState,'business.state':businessState,'operations.state':operationsState,'master.passed':masterPassed,'master.profile':masterProfile,'master.practice':masterPracticeHistory,'master.journal':masterJournal,'master.freeTraining':masterTrainingHistory,'artLibrary.passed':artLibraryPassed,'gemLight.state':gemLightState,'gemLight.passed':gemLightPassed,'gemCluster.state':gemClusterState,'gemCluster.passed':gemClusterPassed,'settingAcademy.state':settingStudyState,'settingAcademy.passed':settingStudyPassed};
  const studyRaw=read('master.studyWeek',null),legacy=read('master.studyDay',null),studyGoals=read('master.studyGoals',null),studyModel=globalThis.JewelryStudyProgress;
  if(studyRaw!==null||legacy!==null){const legacyDate=studyModel.validLegacy(legacy)?legacy.date:masterStudyDayDate(new Date());data['master.studyWeek']=masterStudyWeekNormalize(studyRaw,legacy,legacyDate)}
  if(studyGoals!==null)data['master.studyGoals']=studyModel.normalize(studyGoals);
@@ -1004,7 +1052,7 @@ function backupSnapshot(r){const data={'studio.draft':design(),portfolio:saved,p
 function backupClear(){backupPending=null;$('backupPreview').hidden=true;$('backupConsent').checked=false;$('backupRestore').disabled=true}
 function initBackup(){const m=globalThis.JewelryBackup;if(!m){$('backupStatus').textContent='Sikkerhetskopimodulen kunne ikke lastes.';return}const restored=read('studio.draft',null);if(restored)loadDesign(restored);backupStudioReady=true;
  $('backupExport').onclick=()=>{try{const r=backupRegistry(),v=m.serialize(backupSnapshot(r),r);if(!v.ok){$('backupStatus').textContent=v.error;return}downloadFile(v.text,'smykkeverksted-full-sikkerhetskopi.json','application/json');$('backupStatus').textContent='Full sikkerhetskopi klargjort for nedlasting.'}catch{$('backupStatus').textContent='Kunne ikke lese alle akademidata. Ingen ufullstendig kopi er eksportert.'}};
- $('backupImport').onclick=()=>{$('backupFile').click()};$('backupFile').onchange=async()=>{const file=$('backupFile').files?.[0];$('backupFile').value='';backupClear();if(!file)return;if(file.size>m.maxBytes){$('backupStatus').textContent='Filen overstiger 8 MiB.';return}try{const result=m.parse(await file.text(),backupRegistry());if(!result.ok){$('backupStatus').textContent=result.error;return}backupPending=result.data;const s=m.summarize(result.data);$('backupSummary').textContent=s.keys+' datafelt · '+s.designs+' smykkedesign · '+s.necklaces+' halskjeder · '+s.sets+' kolleksjoner · '+s.notes+' notater. Alle registrerte læringsresultater følger med.';$('backupPreview').hidden=false;$('backupStatus').textContent='Filen er validert. Ingen data endret ennå.'}catch{$('backupStatus').textContent='Filen kunne ikke leses. Ingen data endret.'}};
+ $('backupImport').onclick=()=>{$('backupFile').click()};$('backupFile').onchange=async()=>{const file=$('backupFile').files?.[0];$('backupFile').value='';backupClear();if(!file)return;if(file.size>m.maxBytes){$('backupStatus').textContent='Filen overstiger 8 MiB.';return}try{const result=m.parse(await file.text(),backupRegistry());if(!result.ok){$('backupStatus').textContent=result.error;return}backupPending=result.data;const s=m.summarize(result.data);$('backupSummary').textContent=s.keys+' datafelt · '+s.designs+' smykkedesign · '+s.necklaces+' halskjeder · '+s.sets+' kolleksjoner · '+s.notes+' notater. '+(Object.hasOwn(result.data,qualityKey)?'Kvalitetsøvelser med registrerte forsøk: '+Object.keys(result.data[qualityKey]).length+'.':'Denne kopien mangler kvalitetsøvelser. Eventuelle lokale resultater i disse øvelsene slettes ved gjenoppretting.');$('backupPreview').hidden=false;$('backupStatus').textContent='Filen er validert. Ingen data endret ennå.'}catch{$('backupStatus').textContent='Filen kunne ikke leses. Ingen data endret.'}};
  $('backupConsent').onchange=()=>{$('backupRestore').disabled=!backupPending||!$('backupConsent').checked};$('backupCancel').onclick=()=>{backupClear();$('backupStatus').textContent='Gjenoppretting avbrutt. Ingen data endret.'};
  $('backupRestore').onclick=()=>{if(!backupPending||!$('backupConsent').checked)return;const result=m.restore(localStorage,backupPending,backupRegistry());if(!result.ok){$('backupStatus').textContent=result.error;return}backupClear();$('backupStatus').textContent='Gjenopprettet. Åpner akademiet på nytt.';location.reload()}
 }
