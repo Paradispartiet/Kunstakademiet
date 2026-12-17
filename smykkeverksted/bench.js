@@ -194,13 +194,79 @@ const qualityCases=[
     ]
   }
 ];
+// Front views for the five simulated inspection orders. Only local drawing
+// constants enter SVG markup. Measurements describe the scenario, not SVG units.
+function qualityDrawing(id){
+ const silver='url(#qc-metal)',gold='#efd094',ink='#19342f';
+ const path=(d,stroke=gold,width=1,fill='none')=>`<path d="${d}" stroke="${stroke}" stroke-width="${width}" fill="${fill}"/>`;
+ const circle=(x,y,r,fill,stroke='none',width=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+ const label=(x,y,value)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#ffe2a6" font-family="system-ui,sans-serif" font-size="17" font-weight="600">${value}</text>`;
+ const span=(x1,x2,y)=>path(`M${x1} ${y}H${x2}`,gold,1.3)+path(`M${x1} ${y}l8 -3v6z M${x2} ${y}l-8 -3v6z`,gold,1,gold);
+ const axis=(x,y,r)=>`<g stroke-dasharray="9 4 2 4" opacity=".48">${path(`M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}`,'#bddbd2')}</g>`;
+ const rim=(x,y,r,w)=>circle(x,y,r,silver,'#f7edd5')+circle(x,y,r-3,'none','#657c78',.8)+circle(x,y,r-w,ink,'#fffbea',1.4);
+ let alt,art;
+ switch(id){
+  case 'silver-band':
+   alt='Sølvring sett ovenfra. Innvendig diameter er målt til 18,3 mm. Kravet er 18,0–18,2 mm.';
+   art=rim(180,92,75,16)+axis(180,92,87)+span(121,239,92)+label(180,81,'18,3 mm')+
+    path('M127 39l12 12M129 37l12 12',ink,1.4);
+   break;
+  case 'silver-pendant':
+   alt='Anheng sett forfra. Bredden er målt til 23,7 mm på det bredeste punktet. Kravet er 24 ± 0,2 mm.';
+   art=rim(180,26,16,5)+path('M180 35C165 35 112 63 112 88Q112 113 180 130Q248 113 248 88C248 63 195 35 180 35Z','#fffbea',1.3,silver)+
+    path('M180 49Q130 76 130 88Q130 100 180 116Q230 100 230 88Q230 76 180 49Z','#516c64',1,ink)+
+    path('M180 41V122M125 89Q168 92 180 53Q192 92 235 89',silver,4)+
+    path('M112 88V149M248 88V149')+span(112,248,143)+label(180,166,'23,7 mm');
+   break;
+  case 'beaded-bracelet': {
+   alt='Utstrakt armbånd med 20 perler på 8 mm hver og en lås på 15 mm. Modellen ser bort fra mellomrom.';
+   const beads=Array.from({length:20},(_,i)=>circle(33+14*i,92,7,'url(#qc-pearl)','#fff1ca',.6)).join('');
+   art=path('M18 92H338',gold,2)+beads+path('M307 84H322Q337 92 322 100H307Z','#fff4cc',1,silver)+
+    path('M312 87V97M316 87V97',ink,1.2)+path('M26 80V56M306 80V56')+span(26,306,62)+label(166,48,'20 × 8 mm')+
+    path('M319 102V131H262')+circle(319,104,2.5,gold)+label(212,137,'Lås 15 mm');
+   break;
+  }
+  case 'bezel-pendant': {
+   alt='Sarg til venstre med minste åpning 6,10 mm. Stein til høyre med største bredde 6,25 mm.';
+   const facets=Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 260 81)">`+
+    path('M260 30L285.5 36.83L267 54L253 54Z','#a2e0ce',.65,i%2?'#17877d':'#105955')+
+    path('M260 30L253 54L240.3 61.3Z','#b1dbc9',.6,i%3?'#69b6a0':'#cef0d7')+'</g>').join('');
+   art=rim(100,81,61,11.2)+axis(100,81,73)+circle(260,81,51,'#20675e','#f5dfae',1.5)+facets+
+    path('M253 54H267L279.7 61.3L287 74V88L279.7 100.7L267 108H253L240.3 100.7L233 88V74L240.3 61.3Z','#c8eedb',1,'url(#qc-stone)')+
+    span(50.2,149.8,81)+label(100,71,'6,10 mm')+path('M209 81V148M311 81V148')+span(209,311,143)+
+    label(100,169,'Sarg')+label(260,169,'Stein · 6,25 mm');
+   break;
+  }
+  case 'earring-pair': {
+   alt='To øredobber med lik form. Den venstre veier 3,2 g og den høyre 3,5 g. Tillatt forskjell er høyst 0,2 g.';
+   const drop=(x,mass)=>`<g transform="translate(${x} 0)">`+
+    path('M-18 48C-26 3 16 3 12 31Q11 39 0 48',silver,3)+circle(0,48,6,'none',gold,2)+
+    path('M0 54C-12 70 -32 84 -32 103A32 32 0 0 0 32 103C32 84 12 70 0 54Z','#fff6d8',1.4,silver)+
+    path('M0 67C-9 82 -23 88 -23 103A23 23 0 0 0 23 103C23 88 9 82 0 67Z',ink,1,'url(#qc-stone)')+
+    path('M0 67L-13 104L0 126L13 104ZM-23 103H23','#93cab9',1)+label(0,162,mass)+'</g>';
+   art=drop(106,'3,2 g')+drop(254,'3,5 g');
+   break;
+  }
+  default:return null;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 184" role="img" aria-label="${alt}" data-quality-drawing="${id}">
+ <defs>
+ <pattern id="qc-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H18" stroke="#a9d8c8" opacity=".15" fill="none"/></pattern>
+ <linearGradient id="qc-metal" x2="1" y2=".65"><stop stop-color="#fff9e9"/><stop offset=".26" stop-color="#93aaa7"/><stop offset=".48" stop-color="#fffff6"/><stop offset=".75" stop-color="#819593"/><stop offset=".97" stop-color="#f1ead4"/></linearGradient>
+ <linearGradient id="qc-stone" x2=".72" y2="1"><stop stop-color="#58bfa8"/><stop offset=".45" stop-color="#167265"/><stop offset="1" stop-color="#063938"/></linearGradient>
+ <radialGradient id="qc-pearl" cx=".33" cy=".3" r=".74"><stop stop-color="white"/><stop offset=".44" stop-color="#f4e3c5"/><stop offset="1" stop-color="#997960"/></radialGradient>
+ </defs>
+ <rect width="360" height="184" fill="${ink}"/><rect width="360" height="184" fill="url(#qc-grid)"/>
+ ${path('M10 25V10H25M335 10H350V25M10 159V174H25M335 174H350V159','#a48e61')}
+ ${art}</svg>`;
+}
 function gradeQuality(id,answers){
  const exercise=qualityCases.find(c=>c.id===id);
  if(!exercise)return {status:'unknown'};
- if(!Array.isArray(answers)||answers.length!==exercise.questions.length||answers.some((a,i)=>!Number.isInteger(a)||a<0||a>=exercise.questions[i].choices.length))return {status:'incomplete'};
+ if(!Array.isArray(answers)||answers.length!==exercise.questions.length||Array.from(answers).some((a,i)=>!Number.isInteger(a)||a<0||a>=exercise.questions[i].choices.length))return {status:'incomplete'};
  const results=exercise.questions.map((q,i)=>({correct:answers[i]===q.answer,why:q.why}));
  const score=results.filter(r=>r.correct).length;
  return {status:score===results.length?'passed':'retry',score,total:results.length,results};
 }
-const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,gradeQuality};root.BenchModel=api;
+const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,qualityDrawing,gradeQuality};root.BenchModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

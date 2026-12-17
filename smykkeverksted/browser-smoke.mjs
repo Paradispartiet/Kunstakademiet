@@ -2019,6 +2019,17 @@ try{
    assert.equal(await quality.locator('[data-quality-case]').getAttribute('data-quality-case'),entry.id);
    assert.match(await quality.locator('.quality-kicker').textContent(),/Digital arbeidsordre · QC-/);
    assert.equal(await quality.locator('.quality-metric').count(),3);
+   const plate=quality.locator('svg[data-quality-drawing]');
+   assert.equal(await plate.count(),1);
+   assert.equal(await plate.getAttribute('data-quality-drawing'),entry.id);
+   assert.ok(await plate.isVisible());
+   assert.ok(await plate.evaluate(svg=>{
+    const {width,height}=svg.viewBox.baseVal;
+    return svg.getBoundingClientRect().width>220 && [...svg.querySelectorAll('text')].every(t=>{
+     const box=t.getBBox();
+     return box.x>=0 && box.y>=0 && box.x+box.width<=width && box.y+box.height<=height;
+    });
+   }));
    const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
    assert.equal(await quality.locator('.quality-option').count(),9);
    assert.ok(await quality.locator('.quality-option').evaluateAll(options=>options.every(o=>o.getBoundingClientRect().height>=44)));
