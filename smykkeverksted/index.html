@@ -12,7 +12,7 @@ button{min-height:44px}button:focus-visible,select:focus-visible,input:focus-vis
 .master-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0;text-align:center;font-size:12px}.master-month-day{border:1px solid #ddd4c4;border-radius:6px;padding:5px 2px;min-width:0;display:flex;flex-direction:column;gap:3px}.master-month-day.active{background:#e1ebdc;border-color:#8ca585}.master-month-day[aria-current=date]{outline:2px solid #98764b;outline-offset:-2px}.master-month-day small{font-size:10px;overflow-wrap:anywhere}#masterStudyProgress textarea{width:100%;min-height:65px}#masterStudyProgress input[type=date]{max-width:100%}
 /* Phase 239: compact responsive navigation and reading layout; no learning-data changes. */
 .main-nav-hint{display:none}
-#homeBadges{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#homeBadges{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 #homeBadges .home-badge{min-width:0;align-items:flex-start}
 #homeBadges .home-badge>div{flex:1;min-width:0;overflow-wrap:break-word}
 #homeBadges .home-badge strong{display:block;line-height:1.35;word-break:normal;overflow-wrap:break-word;hyphens:auto}
@@ -48,7 +48,12 @@ button:not(:disabled):hover{border-color:var(--sw-accent)}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 #mainNavigation button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #d7b879}
 #benchQuality{padding:0;overflow:hidden;border:1px solid var(--sw-border)}
-.quality-header{padding:20px;background:#283c33;color:#fffaf0}
+.quality-header{padding:20px;background:#283c33;color:#fffaf0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,42%);gap:18px;align-items:center}
+.quality-plate{margin:0;width:100%;max-width:420px;justify-self:center}
+.quality-plate svg{width:100%;display:block;border-radius:10px;border:1px solid #61756b}
+.quality-plate figcaption{margin-top:5px;font-size:13px;text-align:center;color:#e2d7c1}
+@media(max-width:760px){.quality-header{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:370px){#homeBadges .home-badge{flex-wrap:wrap}#homeBadges .home-badge>div{flex-basis:100%}}
 .quality-header h3{color:inherit;font-size:clamp(21px,3vw,30px);line-height:1.25}
 .quality-kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#ead4aa;font-weight:600}
 .quality-header p{margin:8px 0 0;color:#efe7d9}
@@ -371,7 +376,16 @@ function renderBenchQuality(){
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
  const header=el('div',undefined,'quality-header');
  const order=String(m.qualityCases.indexOf(exercise)+1).padStart(2,'0');
- header.append(el('div','Digital arbeidsordre · QC-'+order,'quality-kicker'),el('h3',exercise.title),el('p','Vurder målinger, avvik og kontrollbeslutninger. Alle tre svar må være riktige for å bestå.'));
+ const brief=el('div');
+ brief.append(el('div','Digital arbeidsordre · QC-'+order,'quality-kicker'),el('h3',exercise.title),el('p','Vurder målene og avgjør hva som må kontrolleres. Du trenger tre riktige svar for å bestå.'));
+ header.append(brief);
+ const drawing=m.qualityDrawing?.(exercise.id);
+ if(drawing){
+  const plate=el('figure',undefined,'quality-plate');
+  plate.innerHTML=drawing;
+  plate.append(el('figcaption','Kontrollskisse · ikke i målestokk'));
+  header.append(plate);
+ }
  const body=el('div',undefined,'quality-body');area.append(header,body);
  const metrics=el('div',undefined,'quality-metrics'),metric=(label)=>{const tile=el('div',undefined,'quality-metric'),value=el('strong','–');tile.append(el('span',label),value);metrics.append(tile);return value};
  const completed=metric('Caser bestått'),best=metric('Beste resultat'),attempts=metric('Forsøk');

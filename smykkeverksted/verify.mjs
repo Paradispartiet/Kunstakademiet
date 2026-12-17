@@ -51,6 +51,21 @@ assert.ok(html.includes('<script src="./bench.js"></script>'));
 assert.ok(html.includes('initBench();'));
 console.log({benchChecks,projects:bench.projects.length});
 assert.deepEqual(bench.qualityCases.map(c=>c.id),bench.projects.map(p=>p.id));
+assert.equal(bench.qualityDrawing('unknown'),null);
+const drawingValues={
+ 'silver-band':['18,3 mm'], 'silver-pendant':['23,7 mm'], 'beaded-bracelet':['20 × 8 mm','Lås 15 mm'],
+ 'bezel-pendant':['6,10 mm','6,25 mm'], 'earring-pair':['3,2 g','3,5 g']
+};
+for(const c of bench.qualityCases){
+ const drawing=bench.qualityDrawing(c.id);
+ assert.ok(drawing.includes('data-quality-drawing="'+c.id+'"'));
+ assert.match(drawing,/role="img" aria-label="[^"]+"/);
+ assert.doesNotMatch(drawing,/NaN|undefined|Infinity|<script|<image|href=/);
+ for(const value of drawingValues[c.id]){
+  assert.ok(drawing.includes(value+'</text>'),value);
+  for(const n of value.match(/\d+(?:,\d+)?/g))assert.ok(c.questions[0].q.includes(n));
+ }
+}
 let qualityCombinations=0;
 for(const c of bench.qualityCases){
  assert.equal(c.questions.length,3);
@@ -61,7 +76,7 @@ for(const c of bench.qualityCases){
   assert.equal(result.score,expected);assert.equal(result.total,3);assert.equal(result.status,expected===3?'passed':'retry');
   assert.deepEqual(result.results.map(r=>r.correct),c.questions.map((q,i)=>q.answer===answers[i]));qualityCombinations++;
  }
- for(const bad of [null,[],[0,1],[-1,0,0],[0,3,0],[0,0,'1']])assert.equal(bench.gradeQuality(c.id,bad).status,'incomplete');
+ for(const bad of [null,[],new Array(3),[0,,2],[0,1],[-1,0,0],[0,3,0],[0,0,'1']])assert.equal(bench.gradeQuality(c.id,bad).status,'incomplete');
 }
 assert.equal(bench.gradeQuality('unknown',[0,1,2]).status,'unknown');assert.equal(qualityCombinations,135);
 assert.ok(html.includes('id="benchQuality"'));

@@ -5,6 +5,7 @@ on:
       - '.github/workflows/smykkeverksted-visual-review.yml'
       - 'smykkeverksted/index.html'
       - 'smykkeverksted/backup.js'
+      - 'smykkeverksted/bench.js'
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,6 +47,7 @@ jobs:
               await page.goto(url,{waitUntil:'domcontentloaded'});
               await page.locator('#home').waitFor();
               await page.screenshot({path:join(output,viewport.width+'-home.png'),animations:'disabled'});
+              await page.locator('#homeBadges').screenshot({path:join(output,viewport.width+'-badges.png'),animations:'disabled'});
               await page.locator('[data-tab="academy"]').click();
               const books=page.locator('#masterBooks');
               await books.getByLabel('Velg fagbok').selectOption('foundation-school');
@@ -63,7 +65,23 @@ jobs:
               assert.deepEqual(errors,[]);
               report.push({viewport,overflow,quizFields:3,pageErrors:errors});
               await page.locator('[data-tab="bench"]').click();
+              const bounds=async()=>page.locator('svg[data-quality-drawing]').evaluate(svg=>({
+                id:svg.dataset.qualityDrawing,width:svg.getBoundingClientRect().width,height:svg.getBoundingClientRect().height,
+                labels:[...svg.querySelectorAll('text')].map(t=>{
+                  const b=t.getBoundingClientRect(),frame=svg.getBoundingClientRect();
+                  return {text:t.textContent,left:b.left-frame.left,top:b.top-frame.top,right:b.right-frame.left,bottom:b.bottom-frame.top};
+                })
+              }));
+              report.at(-1).drawings=[];
+              for(const id of ['silver-band','silver-pendant','beaded-bracelet','earring-pair']){
+                await page.locator('#benchProject').selectOption(id);
+                const header=page.locator('#benchQuality .quality-header');
+                assert.equal(await header.locator('svg').getAttribute('data-quality-drawing'),id);
+                report.at(-1).drawings.push(await bounds());
+                await header.screenshot({path:join(output,viewport.width+'-'+id+'.png'),animations:'disabled'});
+              }
               await page.locator('#benchProject').selectOption('bezel-pendant');
+              report.at(-1).drawings.push(await bounds());
               const quality=page.locator('#benchQuality');
               await quality.locator('.quality-header').evaluate(el=>el.scrollIntoView({block:'start'}));
               await page.screenshot({path:join(output,viewport.width+'-quality-order.png'),animations:'disabled'});
@@ -80,7 +98,7 @@ jobs:
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Fifteen screenshots of the packaged app including quality-order and feedback states; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Thirty screenshots of the packaged app including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
