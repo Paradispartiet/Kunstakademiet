@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Test publication retry policy
+        run: node --test smykkeverksted/production-retry.test.mjs
       - name: Build and verify local manifest
         run: node smykkeverksted/package-test.mjs
       - name: Check Pages configuration and public file hashes
@@ -26,6 +28,8 @@ jobs:
           node --input-type=module <<'NODE'
           import {readFile} from 'node:fs/promises';
           import {createHash} from 'node:crypto';
+          import {setTimeout as sleep} from 'node:timers/promises';
+          import {verifyPublishedManifest} from './smykkeverksted/production-retry.mjs';
           const manifest=JSON.parse(await readFile('smykkeverksted-testpakke/manifest.json','utf8'));
           const [owner,repo]=process.env.GITHUB_REPOSITORY.split('/');
           let base=new URL('https://'+owner.toLowerCase()+'.github.io/'+repo+'/');
@@ -41,8 +45,8 @@ jobs:
               if(p.html_url){const candidate=new URL(p.html_url);if(candidate.protocol==='https:'){if(!candidate.pathname.endsWith('/'))candidate.pathname+='/';base=candidate;}}
             }
           }catch(e){console.log('Pages configuration unavailable:',e.message);}
-          const results=await Promise.all(manifest.files.map(async f=>{
-            const url=new URL(f.path,base);url.searchParams.set('release',manifest.commit);
+          const outcome=await verifyPublishedManifest({files:manifest.files,sleep,checkFile:async(f,attempt)=>{
+            const url=new URL(f.path,base);url.searchParams.set('release',manifest.commit);url.searchParams.set('attempt',String(attempt));
             try {
               const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(25000)});
               if(!r.ok)return {path:f.path,http:r.status,match:false};
@@ -50,9 +54,10 @@ jobs:
               const sha256=createHash('sha256').update(body).digest('hex');
               return {path:f.path,http:r.status,bytes:body.length,match:sha256===f.sha256};
             }catch(e){return {path:f.path,match:false,error:e.message};}
-          }));
-          for(const result of results)console.log(JSON.stringify(result));
-          const matched=results.filter(r=>r.match).length;
-          console.log(JSON.stringify({base:base.href,commit:manifest.commit,publicFiles:results.length,matchingFiles:matched}));
-          if(matched!==results.length)process.exitCode=1;
+          },report:round=>{
+            for(const result of round.results)console.log(JSON.stringify({attempt:round.attempt,...result}));
+            console.log(JSON.stringify({base:base.href,commit:manifest.commit,attempt:round.attempt,publicFiles:round.publicFiles,matchingFiles:round.matchingFiles}));
+            if(!round.ok)console.log('Publication not fully verified in this round.');
+          }});
+          if(!outcome.ok)process.exitCode=1;
           NODE
