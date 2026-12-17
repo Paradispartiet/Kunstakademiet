@@ -2023,13 +2023,17 @@ try{
    assert.equal(await plate.count(),1);
    assert.equal(await plate.getAttribute('data-quality-drawing'),entry.id);
    assert.ok(await plate.isVisible());
-   assert.ok(await plate.evaluate(svg=>{
+   const bounds=await plate.evaluate(svg=>{
     const {width,height}=svg.viewBox.baseVal;
-    return svg.getBoundingClientRect().width>220 && [...svg.querySelectorAll('text')].every(t=>{
+    const labels=[...svg.querySelectorAll('text')].map(t=>{
      const box=t.getBBox();
-     return box.x>=0 && box.y>=0 && box.x+box.width<=width && box.y+box.height<=height;
+     return {text:t.textContent,left:box.x,top:box.y,right:box.x+box.width,bottom:box.y+box.height};
     });
-   }));
+    return {width,height,rendered:svg.getBoundingClientRect().width,labels};
+   });
+   assert.ok(bounds.rendered>220,JSON.stringify({viewport,id:entry.id,bounds}));
+   assert.ok(bounds.labels.length>0);
+   for(const b of bounds.labels)assert.ok(b.left>=0 && b.top>=0 && b.right<=bounds.width && b.bottom<=bounds.height,JSON.stringify({viewport,id:entry.id,bounds}));
    const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
    assert.equal(await quality.locator('.quality-option').count(),9);
    assert.ok(await quality.locator('.quality-option').evaluateAll(options=>options.every(o=>o.getBoundingClientRect().height>=44)));

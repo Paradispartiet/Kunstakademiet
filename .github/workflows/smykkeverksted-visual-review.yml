@@ -65,13 +65,23 @@ jobs:
               assert.deepEqual(errors,[]);
               report.push({viewport,overflow,quizFields:3,pageErrors:errors});
               await page.locator('[data-tab="bench"]').click();
+              const bounds=async()=>page.locator('svg[data-quality-drawing]').evaluate(svg=>({
+                id:svg.dataset.qualityDrawing,width:svg.getBoundingClientRect().width,
+                labels:[...svg.querySelectorAll('text')].map(t=>{
+                  const b=t.getBBox();
+                  return {text:t.textContent,left:b.x,top:b.y,right:b.x+b.width,bottom:b.y+b.height};
+                })
+              }));
+              report.at(-1).drawings=[];
               for(const id of ['silver-band','silver-pendant','beaded-bracelet','earring-pair']){
                 await page.locator('#benchProject').selectOption(id);
                 const header=page.locator('#benchQuality .quality-header');
                 assert.equal(await header.locator('svg').getAttribute('data-quality-drawing'),id);
+                report.at(-1).drawings.push(await bounds());
                 await header.screenshot({path:join(output,viewport.width+'-'+id+'.png'),animations:'disabled'});
               }
               await page.locator('#benchProject').selectOption('bezel-pendant');
+              report.at(-1).drawings.push(await bounds());
               const quality=page.locator('#benchQuality');
               await quality.locator('.quality-header').evaluate(el=>el.scrollIntoView({block:'start'}));
               await page.screenshot({path:join(output,viewport.width+'-quality-order.png'),animations:'disabled'});
