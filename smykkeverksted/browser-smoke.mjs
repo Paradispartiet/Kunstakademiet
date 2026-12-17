@@ -14,6 +14,19 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url='http://127.0.0.1:'+server.address().port;
+async function previewSignature(page){
+ const stats=await page.locator('#preview canvas').evaluate(c=>{
+  const rgba=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+  let count=0,hash=0;
+  for(let i=0;i<rgba.length;i+=4)if(rgba[i+3]){
+   count++;
+   hash=(Math.imul(hash,31)+rgba[i]*65536+rgba[i+1]*256+rgba[i+2])>>>0;
+  }
+  return {count,hash};
+ });
+ assert.ok(stats.count>1000);
+ return stats.hash;
+}
 async function openSection(page,id){
  await page.locator('#menuOpen').click();
  await page.locator('[data-tab="'+id+'"]').click();
@@ -492,8 +505,24 @@ try{
   await page.locator('#homeResume').click();
   assert.ok(await page.locator('#enamel-workshop').isVisible());
   await openSection(page,'design');
-  await page.locator('#preview svg').waitFor();
-  assert.ok(await page.locator('#preview polygon').count()>0);
+  const gold=await previewSignature(page);
+  await page.locator('[data-sample="silver"]').click();
+  const silver=await previewSignature(page);
+  assert.notEqual(silver,gold);
+  assert.equal(await page.locator('#metal').inputValue(),'silver');
+  await page.locator('[data-sample="ruby"]').click();
+  assert.notEqual(await previewSignature(page),silver);
+  assert.equal(await page.locator('#stone').inputValue(),'ruby');
+  await page.locator('#stone').selectOption('emerald');
+  assert.equal(await page.locator('[data-sample="emerald"]').getAttribute('aria-pressed'),'true');
+  await page.locator('#cameraControls summary').click();
+  await page.locator('#azimuth').press('Home');
+  assert.notEqual(await previewSignature(page),silver);
+  await page.locator('#resetView').click();
+  assert.equal(await previewSignature(page),silver);
+  await page.locator('#cameraControls summary').click();
+  await page.locator('[data-sample="gold"]').click();
+  assert.equal(await previewSignature(page),gold);
   await page.locator('#view2d').click();
   await page.locator('#metal').selectOption('silver');
   await page.locator('#ornament').selectOption('floral');
@@ -869,7 +898,7 @@ try{
   await page.locator('#portfolio article').last().getByRole('button',{name:'Åpne i studio'}).click();
   assert.equal(await page.locator('#preview [data-custom-ornament="custom"]').count(),1);
   await page.locator('#view3d').click();
-  assert.ok(await page.locator('#preview polygon').count()>0);
+  await previewSignature(page);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.studio.draft')).customOrnament),customDraft.customOrnament);
   await page.locator('#customOrnOpen').click();
   await page.locator('#ornSaveLibrary').click();
@@ -1312,7 +1341,7 @@ try{
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-gem-effect="play"]').count()>0);
   await page.locator('#view3d').click();
-  assert.ok(await page.locator('#preview polygon').count()>0);
+  await previewSignature(page);
   await page.locator('#stone').selectOption('star-sapphire');
   await page.locator('#view2d').click();
   assert.ok(await page.locator('#preview [data-gem-effect="star"]').count()>0);
@@ -1385,7 +1414,7 @@ try{
   assert.equal(clusterDesign.gemCluster.stones.length,7);
   assert.deepEqual({...clusterDesign,gemCluster:undefined},{...clusterBeforeTransfer,gemCluster:undefined});
   await page.locator('#view3d').click();
-  assert.ok(await page.locator('#preview polygon').count()>0);
+  await previewSignature(page);
   assert.ok(await page.locator('#gemClusterCert').isDisabled());
   const clusterAnswers=await page.evaluate(()=>globalThis.JewelryLexicon.gemCluster.questions.map(q=>q.answer));
   for(const [i,j] of clusterAnswers.entries())await page.locator('#gemClusterQuiz fieldset').nth(i).locator('input').nth(i===0?(j+1)%3:j).check();

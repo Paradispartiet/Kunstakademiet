@@ -53,6 +53,12 @@ jobs:
               assert.ok(await compact.locator('#studioMenu').evaluate(n=>n.scrollWidth<=n.clientWidth+1),'menu '+width);
               await compact.keyboard.press('Escape');
             }
+            await compact.locator('.featured [data-shortcut="design"]').click();
+            for(const width of [320,360,390,540,700,760,761,834,871,1024,1440]){
+              await compact.setViewportSize({width,height:860});
+              assert.ok(await compact.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'studio '+width);
+              assert.ok(await compact.locator('.sample-line').evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)),'materials '+width);
+            }
             await compact.close();
             for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
               const page=await browser.newPage({viewport,deviceScaleFactor:1});
@@ -80,6 +86,26 @@ jobs:
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('.featured [data-shortcut="design"]').click();
               await capture('design');
+              const stage=page.locator('.display-case');
+              for(const [type,metal,stone] of [['earrings','silver','ruby'],['bracelet','rose','diamond'],['pendant','gold','sapphire']]){
+                await page.locator('#type').selectOption(type);
+                await page.locator('[data-sample="'+metal+'"]').click();
+                await page.locator('[data-sample="'+stone+'"]').click();
+                await stage.screenshot({path:join(output,viewport.width+'-studio-'+type+'.png'),animations:'disabled'});
+              }
+              await page.locator('#view2d').click();
+              await page.evaluate(()=>window.scrollTo(0,0));
+              await capture('studio-sketch');
+              await page.locator('#view3d').click();
+              await page.locator('#cameraControls summary').click();
+              const bounds3d=await page.locator('#preview').boundingBox();
+              const cx=bounds3d.x+bounds3d.width/2,cy=bounds3d.y+bounds3d.height/2;
+              await page.mouse.move(cx,cy);await page.mouse.down();await page.mouse.move(cx+52,cy+30,{steps:4});await page.mouse.up();
+              assert.notEqual(await page.locator('#azimuth').inputValue(),'25');
+              await page.evaluate(()=>window.scrollTo(0,0));
+              await capture('studio-camera');
+              await page.locator('.studio-extras').evaluate(el=>el.scrollIntoView({block:'start'}));
+              await capture('studio-details');
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('#showBadges').click();
               await page.locator('#homeBadges').screenshot({path:join(output,viewport.width+'-badges.png'),animations:'disabled'});
