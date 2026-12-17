@@ -443,6 +443,19 @@ try{
   page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(url);
   await page.locator('#home').waitFor();
+
+  // Phase 239: preserve all navigation destinations and improve responsive readability.
+  const nav=page.locator('#mainNavigation');
+  const navIds=await nav.locator('[data-tab]').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab));
+  assert.equal(navIds.length,23);assert.equal(new Set(navIds).size,23);
+  assert.deepEqual(navIds.slice(0,2),['home','academy']);
+  const geometry=await nav.evaluate(n=>({height:n.getBoundingClientRect().height,width:n.clientWidth,scrollWidth:n.scrollWidth,rows:new Set([...n.children].map(b=>Math.round(b.getBoundingClientRect().top))).size,wrap:getComputedStyle(n).flexWrap}));
+  if(viewport.width<=900){assert.equal(geometry.rows,1);assert.equal(geometry.wrap,'nowrap');assert.ok(geometry.height<=78);assert.ok(geometry.scrollWidth>geometry.width);assert.ok(await page.locator('#mainNavigationHint').isVisible());}
+  else {assert.equal(geometry.wrap,'wrap');assert.ok(!(await page.locator('#mainNavigationHint').isVisible()));}
+  assert.ok(await page.locator('#homeBadges .home-badge').evaluateAll(cards=>cards.every(card=>{const box=card.getBoundingClientRect();return [...card.children].every(child=>{const b=child.getBoundingClientRect();return b.left>=box.left-1&&b.right<=box.right+1})})));
+  if(viewport.width<=700)assert.equal(await page.locator('#homeBadges').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  console.log('Phase 239 navigation and badge layout passed:',viewport.width,geometry);
   assert.equal(await page.locator('#homeGroups [data-home-route]').count(),22);
   assert.equal(await page.locator('#homeBadges .home-badge').count(),14);
   for(const title of ["Smykkemesterutdanningen","Smykkekunstens akademiske bibliotek","Edelsteinoptikk","Edelsteinkomposisjon","Innfatningsforståelse"])assert.ok(await page.locator('#homeBadges').getByText(title,{exact:true}).count()>0);
@@ -1868,6 +1881,13 @@ try{
   await books.getByLabel('Velg fagbok').selectOption('final');
   const lastV3Chapter=books.locator('[data-book-chapter="final-10"]');await lastV3Chapter.locator('summary').first().click();
   const lastV3=lastV3Chapter.locator('[data-book-deep-study]');await lastV3.locator('summary').click();
+
+  const layout239=await lastV3.evaluate(panel=>{const chapter=panel.closest('[data-book-chapter]'),outer=panel.closest('#masterBooks');return {outer:outer.clientWidth,chapter:chapter.clientWidth,deep:panel.clientWidth,padding:getComputedStyle(panel).paddingLeft,fields:[...panel.querySelectorAll('fieldset')].map(f=>({w:f.getBoundingClientRect().width,scroll:f.scrollWidth,client:f.clientWidth})),overflow:document.documentElement.scrollWidth>innerWidth+1}});
+  assert.equal(layout239.overflow,false);
+  assert.equal(layout239.fields.length,3);
+  assert.ok(layout239.fields.every(f=>f.w<=layout239.deep&&f.scroll<=f.client+2));
+  if(viewport.width<=700){assert.equal(layout239.padding,'8px');assert.ok(layout239.outer-layout239.deep<=48);}
+  console.log('Phase 239 V3 reading layout passed:',viewport.width,layout239);
   const lastAnswers=await page.evaluate(()=>globalThis.JewelryBooks.deepStudy('final-10').questions.map(q=>q.q.answer));
   const lastFields=await lastV3.locator('fieldset').all();assert.equal(lastFields.length,3);
   for(let i=0;i<lastFields.length;i++)await lastFields[i].locator('input').nth(lastAnswers[i]).check();
