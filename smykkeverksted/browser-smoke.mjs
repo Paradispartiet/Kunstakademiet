@@ -2019,7 +2019,7 @@ try{
    assert.equal(await quality.locator('[data-quality-case]').getAttribute('data-quality-case'),entry.id);
    assert.match(await quality.locator('.quality-kicker').textContent(),/Digital arbeidsordre · QC-/);
    assert.equal(await quality.locator('.quality-metric').count(),3);
-   const meter=quality.locator('.quality-caliper');
+   const meter=quality.locator('.quality-body > .quality-caliper:not(.quality-scale)');
    const inside=entry.id==='silver-band',measurable=inside||entry.id==='silver-pendant';
    assert.equal(await meter.count(),measurable?1:0);
    if(measurable){
@@ -2041,6 +2041,45 @@ try{
     assert.equal(await quality.locator('input:checked').count(),0);
     await meter.locator('summary').click();
    }
+   const beforeMeter=await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.bench.quality.v1'));
+   if(entry.id==='earring-pair'){
+    const scale=quality.locator('.quality-scale');
+    await scale.locator('summary').click();
+    const press=name=>scale.getByRole('button',{name,exact:true}).click();
+    const display=scale.locator('.scale-screen strong');
+    assert.equal(await display.textContent(),'1,2 g');
+    await press('Vei høyre');
+    assert.equal(await display.textContent(),'4,7 g');
+    assert.ok(await scale.getByRole('button',{name:'Nullstill'}).isDisabled());
+    assert.equal(await scale.locator('.instrument-log').textContent(),'Venstre – · Høyre –');
+    await press('Tøm skålen');await press('Nullstill');
+    assert.equal(await display.textContent(),'0,0 g');
+    await press('Vei venstre');assert.equal(await display.textContent(),'3,2 g');
+    await press('Vei høyre');assert.equal(await display.textContent(),'3,5 g');
+    assert.equal(await scale.locator('.instrument-log').textContent(),'Venstre 3,2 g · Høyre 3,5 g');
+    assert.ok(await scale.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await press('Start på nytt');assert.equal(await display.textContent(),'1,2 g');
+    await scale.locator('summary').click();
+   }
+   if(entry.id==='bezel-pendant'){
+    const fixture=quality.locator('.quality-setting');
+    for(const [id,first,stop,key] of [['bezel-opening','5,11 mm','6,10 mm','End'],['bezel-stone','7,24 mm','6,25 mm','Home']]){
+     const detail=fixture.locator('[data-setting-part="'+id+'"]');
+     await detail.locator('summary').click();
+     const slider=detail.getByRole('slider',{name:'Åpning'});
+     await slider.press(key==='End'?'ArrowRight':'ArrowLeft');
+     assert.equal(await slider.getAttribute('aria-valuetext'),first);
+     await slider.press(key);
+     assert.equal(await slider.getAttribute('aria-valuetext'),stop);
+     assert.match(await detail.getByRole('status').textContent(),/Kontakt på begge sider/);
+    }
+    assert.equal(await fixture.locator('.instrument-log').textContent(),'Sarg 6,10 mm · Stein 6,25 mm');
+    assert.ok(await fixture.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await fixture.getByRole('button',{name:'Start på nytt'}).first().click();
+    assert.equal(await fixture.locator('.instrument-log').textContent(),'Sarg – · Stein 6,25 mm');
+   }
+   assert.equal(await quality.locator('input:checked').count(),0);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('smykkeverksted.v1.bench.quality.v1')),beforeMeter);
    const plate=quality.locator('svg[data-quality-drawing]');
    assert.equal(await plate.count(),1);
    assert.equal(await plate.getAttribute('data-quality-drawing'),entry.id);
@@ -2130,6 +2169,30 @@ try{
    await target.locator('#backupCancel').click();
    assert.deepEqual(await target.evaluate(k=>JSON.parse(localStorage.getItem(k)),qualityKey),expectedScores);
   }finally{await restoredQualityContext.close()}
+  await page.locator('[data-tab="bench"]').click();
+  await quality.locator('.quality-link').click();
+  const qualityMap=program.locator('#qualityPortfolio');
+  assert.equal(await qualityMap.locator('[data-quality-order]').count(),5);
+  assert.equal(await qualityMap.locator('[data-passed=true]').count(),5);
+  assert.ok(await qualityMap.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  const qcExport=page.waitForEvent('download');
+  await program.getByRole('button',{name:'Eksporter kompetanseoversikt (JSON)'}).click();
+  const exported=JSON.parse((await readFile(await (await qcExport).path())).toString('utf8'));
+  assert.equal(exported.qualityPractice.passed,5);
+  assert.equal(exported.qualityPractice.practiceOnly,true);
+  assert.equal(exported.publicQualification,false);assert.equal(exported.physicallyApproved,false);
+  assert.deepEqual(exported.master,dossier.master);
+  assert.deepEqual(exported.curriculum,dossier.curriculum);
+  for(const order of exported.qualityPractice.orders){
+   const {best,last,attempts}=order;
+   assert.deepEqual({best,last,attempts},expectedScores[order.id]);
+   assert.equal(Object.hasOwn(order,'answers'),false);
+  }
+  await qualityMap.getByRole('button',{name:'Åpne QC-04'}).click();
+  assert.equal(await page.locator('#benchProject').inputValue(),'bezel-pendant');
+  assert.ok(await quality.locator('.quality-setting').isVisible());
+  await page.locator('#benchProject').selectOption(cases[0].id);
+  console.log('Phase 251 precision scale, setting and dossier passed:',viewport.width);
   // A failed write must not replace the saved score or pretend that it persisted.
   await page.locator('[data-tab="bench"]').click();
   await page.evaluate(key=>{

@@ -88,6 +88,50 @@ assert.equal(bench.caliperReading('unknown',120),null);
 assert.equal(bench.caliperSpec('earring-pair'),null);
 assert.equal(caliperReadings,168);
 console.log({caliperReadings});
+// Fine measurements stop at the specimen in 0.01 mm increments.
+let finePositions=0;
+for(const [id,start,stop,expected] of [['bezel-opening',510,610,'6,10 mm'],['bezel-stone',725,625,'6,25 mm']]){
+ const spec=bench.caliperSpec(id),direction=Math.sign(stop-start);
+ assert.equal(spec.start,start);assert.equal(spec.stop,stop);
+ for(let v=start;v!==stop+direction;v+=direction){
+  const r=bench.caliperReading(id,v);
+  assert.equal(r.contact,v===stop);assert.equal(r.opening,v);
+  assert.equal(r.mm,(v/100).toFixed(2).replace('.',',')+' mm');
+  assert.equal(bench.jawOffset(id,v),v/5);finePositions++;
+ }
+ assert.equal(bench.caliperReading(id,stop+direction).mm,expected);
+ assert.equal(bench.caliperReading(id,start-direction).opening,start);
+ assert.equal(bench.caliperReading(id,stop+.1),null);
+ assert.ok(bench.qualityCases.find(c=>c.id==='bezel-pendant').questions[0].q.includes(expected));
+ assert.doesNotMatch(bench.caliperDiagram(id),/NaN|undefined|Infinity/);
+}
+assert.equal(finePositions,202);
+const emptyScale=bench.weigh(null,'reset');
+assert.deepEqual(emptyScale,{side:'empty',zeroed:false,left:null,right:null,mass:12});
+for(const side of ['left','right']){
+ const other=side==='left'?'right':'left';
+ const gross=bench.weigh(emptyScale,side);
+ assert.equal(gross.mass,side==='left'?44:47);
+ assert.equal(gross[side],null);
+ assert.deepEqual(bench.weigh(gross,'tare'),gross);
+ const tare=bench.weigh(bench.weigh(gross,'empty'),'tare');
+ assert.equal(tare.mass,0);
+ const one=bench.weigh(tare,side),two=bench.weigh(one,other);
+ assert.equal(one[other],null);assert.equal(two.left,32);assert.equal(two.right,35);
+ assert.equal(two.mass,two[other]);assert.equal(bench.weigh(two,'empty').mass,0);
+ assert.deepEqual(bench.weigh(two,'reset'),emptyScale);
+ assert.ok(bench.qualityCases.find(c=>c.id==='earring-pair').questions[0].q.includes((two.mass/10).toFixed(1).replace('.',',')+' g'));
+ assert.doesNotMatch(bench.scaleDrawing(side),/NaN|undefined|Infinity/);
+}
+const untouched=bench.qualityDossier({});
+assert.equal(untouched.passed,0);assert.equal(untouched.total,5);
+assert.ok(untouched.orders.every(o=>!o.passed&&o.attempts===0&&o.best===null&&o.last===null));
+const practice=bench.qualityDossier({'bezel-pendant':{attempts:2,best:3,last:1},'earring-pair':{attempts:1,best:0,last:0},'bad-id':{attempts:1,best:3,last:3}});
+assert.equal(practice.passed,1);assert.equal(practice.total,5);assert.equal(practice.practiceOnly,true);
+assert.equal(practice.orders[3].code,'QC-04');assert.equal(practice.orders[3].last,1);assert.equal(practice.orders[3].passed,true);
+assert.equal(practice.orders[4].best,0);assert.equal(practice.orders[4].passed,false);
+assert.deepEqual(practice.orders.map(o=>o.id),bench.qualityCases.map(c=>c.id));
+console.log({finePositions,scaleOrders:2,qualityDossierEntries:practice.total});
 let savedQuality={},recordChecks=0;
 for(const item of bench.qualityCases){
  const answers=item.questions.map(q=>q.answer);
