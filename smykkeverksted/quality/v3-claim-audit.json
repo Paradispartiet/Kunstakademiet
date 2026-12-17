@@ -2495,12 +2495,27 @@
           "https://www.vam.ac.uk/articles/jewellery-designs"
         ],
         "supplementalSources": [
-          "https://ompl.kavrakilab.org/core/stateValidation.html",
+          "https://ompl.kavrakilab.org/stateValidation.html",
           "https://ompl.kavrakilab.org/classompl_1_1app_1_1FCLContinuousMotionValidator.html"
         ],
         "limitations": "Theoretical review against retrieved source text or indexed excerpts and explicit derivations. No physical measurement, joint strength test, continuous collision simulation, product certification or CI. Course quality rules are not external certification standards.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 234,
+          "date": "2026-12-16",
+          "originalUrl": "https://ompl.kavrakilab.org/core/stateValidation.html",
+          "replacementUrl": "https://ompl.kavrakilab.org/stateValidation.html",
+          "reason": "CI HTTP 404; current official OMPL documentation opened and checked against state/motion validation claim. Original source provenance preserved here.",
+          "additionalObservation": {
+            "url": "https://ompl.kavrakilab.org/classompl_1_1app_1_1FCLContinuousMotionValidator.html",
+            "ciStatus": 404,
+            "webAccess": "Opened successfully via web retrieval; legacy OMPL.app class documentation explicitly describes continuous collision checking. Retained pending direct recheck.",
+            "alternateSource": "https://github.com/ompl/omplapp/blob/main/demos/SE3RigidBodyPlanning/CollisionCheckers.cpp"
+          }
+        }
+      ]
     },
     {
       "id": "construction-9",
@@ -3111,11 +3126,22 @@
         ],
         "supplementalSources": [
           "https://www.gia.edu/pearl-care-cleaning",
-          "https://orders.beadalon.com/products/learning_center_FAQs.asp"
+          "https://www.beadalon.com/products/learning_center_FAQs.asp"
         ],
         "limitations": "Construction arithmetic and pedagogical criteria are not physical product tests; supplier guidance is not a universal standard.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 236,
+          "date": "2026-12-16",
+          "originalUrls": [
+            "https://orders.beadalon.com/products/learning_center_FAQs.asp"
+          ],
+          "replacementUrl": "https://www.beadalon.com/products/learning_center_FAQs.asp",
+          "reason": "Same manufacturer FAQ retrieved with content; old hostname had network error."
+        }
+      ]
     },
     {
       "id": "foundation-beads-10",
@@ -11473,12 +11499,23 @@
         ],
         "supplementalSources": [
           "https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-10-photography-and-camera-101.html",
-          "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm",
+          "https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm",
           "https://www.cambridgeincolour.com/tutorials/macro-photography-intro.htm"
         ],
         "limitations": "Internal text review using readable sources and indexed excerpts. No physical photography session, camera calibration, actual color accuracy verification, provenance authentication or product testing.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 236,
+          "date": "2026-12-16",
+          "originalUrls": [
+            "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm"
+          ],
+          "replacementUrl": "https://cdn.cambridgeincolour.com/tutorials/depth-of-field.htm",
+          "reason": "Same publisher article opened via CDN; depth of field and aperture/focusing-distance discussion checked."
+        }
+      ]
     },
     {
       "id": "foundation-photo-5",
@@ -13901,11 +13938,22 @@
         "supplementalSources": [
           "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-three/primary-characteristics-of-islamic-geometric-decoration",
           "https://www.gia.edu/gem-education/program-jewelry-design-technology",
-          "https://www.sciencedirect.com/science/article/pii/S0195669822001354"
+          "https://www.sciencedirect.com/science/article/abs/pii/S0195669822001354"
         ],
         "limitations": "Theoretical review using accessible indexed external source excerpts and explicit mathematical derivations. Symmetry examples assume equally spaced modules and compatible orientation; no physical strength, manufacturability or historical authenticity certification. No CI.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 236,
+          "date": "2026-12-16",
+          "originalUrls": [
+            "https://www.sciencedirect.com/science/article/pii/S0195669822001354"
+          ],
+          "replacementUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0195669822001354",
+          "reason": "Same article DOI 10.1016/j.ejc.2022.103639; abstract and introduction opened, define rigidity. Full article not reviewed."
+        }
+      ]
     },
     {
       "id": "ornaments-3",
@@ -14405,12 +14453,23 @@
           "https://www.ganoksin.com/article/project-management-jewelers/"
         ],
         "supplementalSources": [
-          "https://www.standards.iteh.ai/catalog/standards/iso/9dc0b2f1-4ecb-4981-800d-65c3dd8da333/iso-14051-2011",
-          "https://www.iteh.eu/catalog/standards/sist/1a39a1e0-87c8-4ab9-b145-ec5af77cbaf1/sist-en-iso-14051-2012"
+          "https://www.iso.org/standard/50986.html"
         ],
         "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 236,
+          "date": "2026-12-16",
+          "originalUrls": [
+            "https://www.standards.iteh.ai/catalog/standards/iso/9dc0b2f1-4ecb-4981-800d-65c3dd8da333/iso-14051-2011",
+            "https://www.iteh.eu/catalog/standards/sist/1a39a1e0-87c8-4ab9-b145-ec5af77cbaf1/sist-en-iso-14051-2012"
+          ],
+          "replacementUrl": "https://www.iso.org/standard/50986.html",
+          "reason": "Official ISO abstract opened; ISO 14051:2011 confirmed current in 2025. Supports physical material-flow accounting; full paid standard not reviewed."
+        }
+      ]
     },
     {
       "id": "production-3",
@@ -14455,13 +14514,24 @@
           "https://www.gia.edu/quality-assurance-benchmark-intro"
         ],
         "supplementalSources": [
-          "https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_7123_001B_&page_name=AppendixC",
+          "https://www.nasa.gov/reference/6-5-configuration-management/",
           "https://www.nasa.gov/reference/6-2-requirements-management/",
           "https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview"
         ],
         "limitations": "Theoretical review using publicly retrieved indexed source excerpts and independently checked arithmetic. General engineering and ERP methods support course models; they are not binding jewelry standards. No workshop trials, measured capacity, actual stock or material audit, full standards compliance review or CI.",
         "openIssue": null
-      }
+      },
+      "sourceMaintenance": [
+        {
+          "phase": 236,
+          "date": "2026-12-16",
+          "originalUrls": [
+            "https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_7123_001B_&page_name=AppendixC"
+          ],
+          "replacementUrl": "https://www.nasa.gov/reference/6-5-configuration-management/",
+          "reason": "Old NPR explicitly marked obsolete; current NPR 7123.1D Appendix C directs readers to handbook. Official handbook section 6.5 opened, confirms baseline and change control."
+        }
+      ]
     },
     {
       "id": "production-4",

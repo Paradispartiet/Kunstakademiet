@@ -1,0 +1,85 @@
+name: Smykkeverksted source availability
+on:
+  pull_request:
+    paths:
+      - 'smykkeverksted/quality/v3-claim-audit.json'
+      - '.github/workflows/smykkeverksted-source-availability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-availability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check registered source URLs
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFile,writeFile,mkdir} from 'node:fs/promises';
+          const audit=JSON.parse(await readFile('smykkeverksted/quality/v3-claim-audit.json','utf8'));
+          const refs=new Map();
+          for(const c of audit.chapters){
+            const p=Object.keys(c).filter(k=>/^phase\d+$/.test(k)&&Array.isArray(c[k].quizReview)).map(k=>c[k]).at(-1);
+            if(!p)throw Error('Missing review: '+c.id);
+            for(const u of new Set([...p.sources,...(p.supplementalSources??[])])){
+              if(!refs.has(u))refs.set(u,[]);
+              refs.get(u).push(c.id);
+            }
+          }
+          const groups=new Map(), results=[];
+          const checkedAt=new Date().toISOString();
+          for(const [url,chapters] of refs){
+            const u=new URL(url);
+            if(u.protocol!=='https:'||u.username||u.password||u.port)throw Error('Unexpected source URL '+url);
+            if(!groups.has(u.hostname))groups.set(u.hostname,[]);
+            groups.get(u.hostname).push({url,chapters});
+          }
+          async function check(entry){
+            let url=entry.url, redirects=[];
+            try{
+              for(let hop=0;hop<=6;hop++){
+                const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Smykkeverksted-source-audit/1.0','Accept':'text/html,application/pdf,*/*;q=0.5'}});
+                const location=r.headers.get('location');
+                await r.body?.cancel();
+                if([301,302,303,307,308].includes(r.status)&&location){
+                  const target=new URL(location,url);
+                  if(!['https:','http:'].includes(target.protocol)||target.username||target.password||target.port||!target.hostname.includes('.')||/^(?:\d|localhost|127\.|10\.|192\.168\.|169\.254\.)/i.test(target.hostname)){
+                    return {...entry,category:'redirect_review',status:r.status,finalUrl:url,redirects};
+                  }
+                  redirects.push({status:r.status,from:url,to:target.href});url=target.href;continue;
+                }
+                const category=r.ok?(redirects.length?'redirect_ok':'direct_ok'):[401,403,407,429,451].includes(r.status)?'access_limited':[404,410].includes(r.status)?'not_found':r.status>=500?'server_error':'other_http';
+                return {...entry,category,status:r.status,finalUrl:url,redirects};
+              }
+              return {...entry,category:'redirect_review',finalUrl:url,redirects};
+            }catch(e){return {...entry,category:'network_error',finalUrl:url,redirects,error:String(e.cause?.code??e.name??'unknown')};}
+          }
+          const queue=[...groups.values()].sort((a,b)=>b.length-a.length);
+          // At most six hosts concurrently; at most one request at a time per source host.
+          await Promise.all(Array.from({length:6},async()=>{
+            for(;;){
+              const group=queue.shift();if(!group)return;
+              for(const entry of group){
+                const r=await check(entry);results.push(r);
+                console.log(JSON.stringify({url:r.url,category:r.category,status:r.status}));
+              }
+            }
+          }));
+          results.sort((a,b)=>a.url.localeCompare(b.url));
+          const counts={};for(const r of results)counts[r.category]=(counts[r.category]??0)+1;
+          if(results.length!==refs.size||new Set(results.map(r=>r.url)).size!==refs.size)throw Error('Incomplete inventory');
+          const report={checkedAt,commit:process.env.GITHUB_SHA,urls:refs.size,hosts:groups.size,counts,results,limitations:'HTTP reachability only; a successful response may be a login, soft 404, or changed content. Access restrictions and temporary errors require manual follow-up. No source is changed automatically.'};
+          await mkdir('source-audit-output',{recursive:true});
+          await writeFile('source-audit-output/report.json',JSON.stringify(report,null,2)+'\n');
+          console.log(JSON.stringify({urls:refs.size,hosts:groups.size,counts}));
+          NODE
+      - name: Upload source availability report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smykkeverksted-source-availability
+          path: source-audit-output/report.json
+          if-no-files-found: error
+          retention-days: 14

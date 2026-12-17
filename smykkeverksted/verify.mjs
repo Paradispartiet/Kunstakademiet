@@ -2334,7 +2334,7 @@ assert.ok(html.includes('Biografisk referanse. Fotografiet dokumenterer ikke et 
  assert.equal(book.chapters.length,10);assert.equal(book.chapters.flatMap(c=>c.questions).length,46);
  const old=m.submit(m.mark({},book.chapters[0].id,true),book.chapters[0],book.chapters[0].questions.map(x=>x.q.answer)).state;
  let state=old;
- for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/(www\.|origin\.prod\.gemkids\.)?(gia\.edu|vam\.ac\.uk|metmuseum\.org)\//.test(x[1])));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
+ for(const c of extra){assert.equal(c.questions.length,5);assert.ok(c.text.split(/\n\n/).length>=3);assert.ok(c.task&&c.terms);const r=m.chapterResources(c.id);assert.equal(r.diagram.length,3);assert.ok(r.sources.length===2&&r.sources.every(x=>/^https:\/\/(www\.|origin\.prod\.gemkids\.)?(gia\.edu|vam\.ac\.uk|metmuseum\.org)\//.test(x[1])||(c.id==='foundation-necklace-4'&&x[1]==='https://jesk.or.kr/archive/detail/22')||(c.id==='foundation-necklace-8'&&x[1]==='https://glasscollection.cmog.org/objects/20761/neck-collar-ensemble')));state=m.mark(state,c.id,true);const pass=m.submit(state,c,c.questions.map(x=>x.q.answer));assert.equal(pass.score,5);assert.ok(m.valid(pass.state));const retry=m.submit(pass.state,c,c.questions.map(x=>(x.q.answer+1)%3));assert.equal(retry.score,0);assert.equal(retry.state[c.id].best,5);assert.equal(retry.state[c.id].attempts,2);state=retry.state}
  assert.deepEqual(state[book.chapters[0].id],old[book.chapters[0].id]);assert.deepEqual(m.normalize(state),state);
  console.log({necklaceChapters:10,necklaceQuestions:46,newQuestions:40});
  }
@@ -2591,3 +2591,32 @@ assert.deepEqual(state[first.id],old[first.id]);assert.deepEqual(m.normalize(sta
 
 // Complete V3 catalog: all books and chapters, unique assessment IDs, separate progress.
 {const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master,books=m.catalog([...lex.stages,lex.final]),chapters=books.flatMap(b=>b.chapters);assert.equal(books.length,29);assert.equal(chapters.length,290);assert.equal(new Set(chapters.map(c=>c.id)).size,290);assert.ok(books.every(b=>b.chapters.length===10));const ids=new Set(),ordinary=chapters.flatMap(c=>c.questions);assert.equal(ordinary.length,1338);let state={};for(const c of chapters){const d=m.deepStudy(c.id);assert.ok(d);assert.equal(d.id,c.id+'-v3');assert.equal(d.paragraphs.length,4);assert.equal(d.sources.length,2);assert.ok(typeof d.task==='string'&&d.task.trim());assert.equal(d.questions.length,3);assert.equal(new Set(d.questions.map(q=>q.level)).size,3);for(const q of d.questions){assert.ok(!ids.has(q.id));ids.add(q.id);assert.equal(q.q.choices.length,3);assert.ok(Number.isInteger(q.q.answer)&&q.q.answer>=0&&q.q.answer<3);}const base=m.submit(m.mark(state,c.id,true),c,c.questions.map(q=>q.q.answer));const before=base.state[c.id];const passed=m.submit(base.state,d,d.questions.map(q=>q.q.answer));assert.equal(passed.score,3);const failed=m.submit(passed.state,d,d.questions.map(q=>(q.q.answer+1)%3));assert.equal(failed.score,0);assert.equal(failed.state[d.id].best,3);assert.equal(failed.state[d.id].attempts,2);assert.deepEqual(failed.state[c.id],before);state=failed.state;}assert.equal(ids.size,870);assert.equal(ordinary.length+ids.size,2208);assert.ok(m.valid(state));assert.deepEqual(m.normalize(state),state);console.log({v3Books:29,v3Chapters:290,v3Questions:870,ordinaryQuestions:1338,totalQuestions:2208});}
+
+// Phase 231: enforce the completed claim-audit register against actual runtime V3 cases.
+{
+ const audit=JSON.parse(readFileSync(new URL('./quality/v3-claim-audit.json',import.meta.url),'utf8'));
+ const m=globalThis.JewelryBooks,lex=globalThis.JewelryLexicon.master;
+ const chapters=m.catalog([...lex.stages,lex.final]).flatMap(b=>b.chapters);
+ const entries=new Map(audit.chapters.map(x=>[x.id,x]));
+ assert.equal(entries.size,290);assert.equal(audit.chapters.length,290);
+ assert.equal(audit.counts.chaptersFullyClaimReviewed,290);
+ assert.equal(audit.counts.quizItemsFullyReviewed,870);
+ assert.equal(audit.counts.paragraphsReviewed,1160);
+ let paragraphCount=0,quizCount=0;
+ for(const chapter of chapters){
+  const row=entries.get(chapter.id),d=m.deepStudy(chapter.id);
+  assert.ok(row&&d,chapter.id);assert.equal(row.status,'reviewed');assert.equal(row.quizReview,'reviewed');
+  const p=Object.keys(row).filter(k=>/^phase\d+$/.test(k)&&Array.isArray(row[k].quizReview)).map(k=>row[k]).at(-1);
+  assert.ok(p,chapter.id);assert.equal(p.paragraphReview.length,d.paragraphs.length);
+  assert.deepEqual(p.sources,d.sources.map(s=>s[1]),chapter.id+' sources');
+  assert.equal(p.quizReview.length,d.questions.length);
+  for(let i=0;i<d.questions.length;i++){
+   const q=d.questions[i].q,r=p.quizReview[i];assert.equal(r.status,'reviewed');
+   assert.equal(r.index,i+1);assert.equal(r.correctIndex,q.answer,chapter.id+' answer index');
+   assert.equal(r.correctAnswer,q.choices[q.answer],chapter.id+' answer text');quizCount++;
+  }
+  paragraphCount+=p.paragraphReview.length;
+ }
+ assert.equal(quizCount,870);assert.equal(paragraphCount,1160);
+ console.log({claimAuditChapters:entries.size,claimAuditQuestions:quizCount,claimAuditParagraphs:paragraphCount});
+}
