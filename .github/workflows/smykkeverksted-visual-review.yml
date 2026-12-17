@@ -41,6 +41,19 @@ jobs:
           const report=[];let browser;
           try{
             browser=await chromium.launch({headless:true});
+            const compact=await browser.newPage();
+            await compact.goto(url,{waitUntil:'domcontentloaded'});
+            for(const width of [320,360,540,700,701,900,901,1061,1440]){
+              await compact.setViewportSize({width,height:860});
+              for(const selector of ['.mast-row','.home-hero','.featured','#directory']){
+                assert.ok(await compact.locator(selector).evaluate(n=>n.scrollWidth<=n.clientWidth+1),selector+' overflow '+width);
+              }
+              assert.ok(await compact.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home '+width);
+              await compact.locator('#menuOpen').click();
+              assert.ok(await compact.locator('#studioMenu').evaluate(n=>n.scrollWidth<=n.clientWidth+1),'menu '+width);
+              await compact.keyboard.press('Escape');
+            }
+            await compact.close();
             for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
               const page=await browser.newPage({viewport,deviceScaleFactor:1});
               const errors=[];page.on('pageerror',e=>errors.push(String(e)));
@@ -58,6 +71,7 @@ jobs:
               await page.locator('#browseAll').click();
               await capture('directory');
               await page.locator('#homeResume').click();
+              await page.locator('#lesson img').first().evaluate(img=>Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,4000))]));
               await capture('school');
               await page.locator('#lessonIndex').click();
               assert.equal(await page.locator('#lessonNav button').count(),18);
@@ -88,6 +102,12 @@ jobs:
               report.push({viewport,overflow,quizFields:3,pageErrors:errors});
               await page.locator('#menuOpen').click();await page.locator('[data-tab="bench"]').click();
               await capture('bench');
+              for(const id of ['silver-band','silver-pendant','beaded-bracelet','earring-pair','bezel-pendant']){
+                await page.locator('#benchProject').selectOption(id);
+                const sketch=page.locator('#benchImage');
+                assert.equal(await sketch.locator('svg').getAttribute('data-work-sketch'),id);
+                await sketch.screenshot({path:join(output,viewport.width+'-sketch-'+id+'.png'),animations:'disabled'});
+              }
               const bounds=async()=>page.locator('svg[data-quality-drawing]').evaluate(svg=>({
                 id:svg.dataset.qualityDrawing,width:svg.getBoundingClientRect().width,height:svg.getBoundingClientRect().height,
                 labels:[...svg.querySelectorAll('text')].map(t=>{
@@ -162,7 +182,7 @@ jobs:
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'48 screenshots of the packaged app with measurement tools and the practice portfolio, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Packaged app, menu, study and design views, five workshop projects, instruments and portfolio. Human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

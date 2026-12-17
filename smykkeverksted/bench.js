@@ -5,12 +5,63 @@ const projects=[{"id":"silver-band","title":"En enkel sølvring","type":"ring","
 function normalize(raw){const out={};for(const p of projects){const n=raw&&Object.prototype.hasOwnProperty.call(raw,p.id)?raw[p.id]:0;out[p.id]=Number.isInteger(n)?Math.min(p.steps.length,Math.max(0,n)):0}return out}
 function optionsFor(id,index){const p=projects.find(p=>p.id===id);if(!p||!Number.isInteger(index)||index<0||index>=p.steps.length)return[];const correct=p.steps[index];const alternatives=Object.keys(tools).filter(k=>k!==correct);const a=alternatives[(index*3+projects.indexOf(p))%alternatives.length];const b=alternatives.filter(k=>k!==a)[(index*5+2)% (alternatives.length-1)];const opts=[a,b];opts.splice((index+projects.indexOf(p))%3,0,correct);return opts}
 function advance(raw,id,choice){const progress=normalize(raw),p=projects.find(p=>p.id===id);if(!p)return {progress,status:'unknown'};const index=progress[id];if(index===p.steps.length)return{progress,status:'complete'};if(choice!==p.steps[index])return{progress,status:'retry'};progress[id]++;return{progress,status:progress[id]===p.steps.length?'finished':'correct'}}
-function illustration(p,index){const ratio=index/p.steps.length;const done=index===p.steps.length;const metal='#d1d5da',edge='#777e85';let shape='<rect x="85" y="70" width="150" height="92" rx="4" fill="'+metal+'" stroke="'+edge+'" stroke-width="2"/>';
-if(ratio>.26&&p.type==='ring')shape=ratio>.55?'<ellipse cx="160" cy="115" rx="59" ry="49" fill="none" stroke="'+edge+'" stroke-width="22"/><ellipse cx="160" cy="112" rx="59" ry="49" fill="none" stroke="'+metal+'" stroke-width="18"/>':'<rect x="57" y="102" width="206" height="25" rx="2" fill="'+metal+'" stroke="'+edge+'" stroke-width="2"/>';
-if(ratio>.26&&(p.type==='pendant'||p.type==='gem'))shape='<path d="M160 58 Q217 113 196 151 Q160 182 124 151 Q103 113 160 58Z" fill="'+metal+'" stroke="'+edge+'" stroke-width="2"/>'+(ratio>.65?'<circle cx="160" cy="51" r="10" fill="none" stroke="'+edge+'" stroke-width="4"/>':'')+(p.type==='gem'&&ratio>.85?'<ellipse cx="160" cy="120" rx="22" ry="28" fill="#23815c" stroke="#e7c980" stroke-width="6"/>':'');
-if(p.type==='bead')shape=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return '<circle cx="'+(160+64*Math.cos(a))+'" cy="'+(115+48*Math.sin(a))+'" r="10" fill="'+(ratio>.4?'#e7c7ac':'#ddd7ce')+'" stroke="#8c7468"/>'}).join('');
-if(ratio>.26&&p.type==='earrings')shape=[120,200].map(x=>'<ellipse cx="'+x+'" cy="125" rx="23" ry="35" fill="none" stroke="'+metal+'" stroke-width="9"/>'+(ratio>.6?'<path d="M'+x+' 90 q-15 -30 0 -28 q15 0 7 16" fill="none" stroke="'+edge+'" stroke-width="4"/>':'')).join('');
-return '<svg viewBox="0 0 320 220" role="img" aria-label="Skjematisk fremstillingsillustrasjon"><rect x="5" y="5" width="310" height="210" rx="12" fill="#eee5d5"/><path d="M15 181H305" stroke="#c9b99e"/>'+shape+(ratio>.2&&ratio<.5?'<path d="M92 85H228 M92 145H228" stroke="#795e3b" stroke-dasharray="5 5" fill="none"/>':'')+(done?'<circle cx="280" cy="34" r="17" fill="#34483b"/><path d="m272 34 6 6 10 -12" stroke="white" stroke-width="3" fill="none"/>':'')+'</svg>'}
+// Each stage reflects completed operations. Keep the intended form visible as a reference.
+function illustration(p,index){
+ const completed=p.steps.slice(0,index);
+ const has=key=>completed.includes(key),done=index===p.steps.length;
+ const metal='url(#work-metal)',gold='#efce91';
+ function form(target){
+  const solid=target?'none':metal,stroke=target?gold:'#e2edeb';
+  const at=key=>target||has(key);
+  const oval=(x,y,rx,ry,fill='none',width=1.4,line=stroke)=>
+   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" stroke="${line}" stroke-width="${width}" fill="${fill}"/>`;
+  const path=(d,fill='none',width=1.4)=>`<path d="${d}" stroke="${stroke}" fill="${fill}" stroke-width="${width}"/>`;
+  if(p.type==='bead'){
+   const strung=at('beads');
+   let art=strung?oval(0,0,47,41):'';
+   for(let n=0;n<16;n++){
+    if(n===12&&at('clasp'))continue;
+    const a=n*Math.PI/8;
+    const x=strung?47*Math.cos(a):25*(n%4)-38;
+    const y=strung?41*Math.sin(a):22*Math.floor(n/4)-33;
+    art+=oval(x,y,7.6,7.6,target?'none':'url(#work-pearl)',.9);
+   }
+   return art+(at('clasp')?path('M-10 -41h4m12 0h4')+oval(0,-41,6,4,solid):'');
+  }
+  if(!at('saw')){
+   return path('M-55 -19 22 -42 55 14 -22 37Z',metal)+
+    path('M-55 -19v6l33 56 77-23v-6L-22 37Z','#738e91',1)+
+    (at('mark')?'<g stroke-dasharray="3 2">'+path('M-46 -11 24 -32M-40 -2 30 -23')+'</g>':'');
+  }
+  if(p.type==='ring'){
+   if(!at('mandrel'))return path('M-57 10 50 -23 57 -10 -50 23Z',metal)+path('M-50 23v4L57 -6v-4Z','#839892',1);
+   return '<g transform="rotate(-25)">'+path('M-50 -9v18a50 34 0 0 0 100 0V-9a50 34 0 0 1-100 0Z',solid)+
+    path('M-44 0a44 30 0 0 1 88 0v10a44 27 0 0 0-88 0Z',solid)+oval(0,-9,50,34)+oval(0,-9,44,29)+
+    (at('join')?'':path('M-2 25v18M2 25v18'))+'</g>';
+  }
+  if(p.type==='earrings'){
+   return [-30,30].map(x=>`<g transform="translate(${x} 8)">`+
+    (at('join')?path('M0 -25c-18 -30 20 -38 8 -12', 'none',2)+oval(0,-25,4,4,solid):'')+
+    path('M0 -21Q-39 27 0 33Q39 27 0 -21Z',solid)+path('M0 -10Q-24 23 0 26Q24 23 0 -10Z')+'</g>').join('');
+  }
+  return (at('join')?oval(0,-41,8,10,solid)+oval(0,-41,5,7):'')+
+    path('M0 -34C-95 68 95 68 0 -34Z',solid)+
+    (p.type==='gem'&&at('pliers')?oval(0,13,19,22,'none',3,gold):'')+
+    (p.type==='gem'&&at('setting')?oval(0,13,16,19,target?'none':'#116858')+path('M0 -6 15 13 0 32 -15 13ZM-15 13h30', 'none',.9):'');
+ }
+ const stage=done?'Fullført':has('saw')||has('beads')?'Under arbeid':'Materiale';
+ return `<svg viewBox="0 0 340 208" role="img" aria-label="${p.title}. ${stage} til venstre og planlagt form til høyre." data-work-sketch="${p.id}">
+ <defs>
+ <linearGradient id="work-metal" x2="1" y2=".4"><stop stop-color="#819593"/><stop offset=".34" stop-color="#fffff8"/><stop offset=".64" stop-color="#99b0b4"/><stop offset=".89" stop-color="#f6f6ea"/><stop offset="1" stop-color="#b5b7ae"/></linearGradient>
+ <radialGradient id="work-pearl" cx=".3" cy=".3" r=".74"><stop stop-color="white"/><stop offset=".5" stop-color="#f3e4c8"/><stop offset="1" stop-color="#997960"/></radialGradient>
+ <pattern id="work-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#9dd4c5" opacity=".14"/></pattern>
+ </defs>
+ <rect width="340" height="208" fill="url(#work-grid)"/>
+ <path d="M12 26V12H26M314 12H328V26M12 182V196H26M314 196H328V182M158 91h24l-6-6m6 6-6 6" stroke="#c7a873" fill="none"/>
+ <g transform="translate(84 91)">${form(false)}</g>
+ <g transform="translate(256 91)">${form(true)}</g>
+ <g text-anchor="middle" font-size="13" font-family="system-ui,sans-serif"><text x="84" y="172" fill="#f7faf6">${stage}</text><text x="256" y="172" fill="#efce91">Planlagt form</text></g></svg>`;
+}
 // Fictional educational specifications; not physical acceptance criteria.
 const qualityCases=[
   {
