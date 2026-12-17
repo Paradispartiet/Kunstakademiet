@@ -2007,6 +2007,33 @@ try{
    await restored.locator('#customOrnOpen').click();assert.equal(await restored.locator('#ornLibrary article').count(),1);
    assert.deepEqual(restoreErrors,[]);
   }finally{await restoredContext.close()}
+
+  // Quality cases are supplemental, session-only exercises; no certification or backup changes.
+  await page.locator('[data-tab="bench"]').click();
+  const quality=page.locator('#benchQuality');
+  const benchBefore=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.includes('bench.progress')||k.includes('master.books')||k.includes('academy.passed')).sort()));
+  const cases=await page.evaluate(()=>BenchModel.qualityCases.map(c=>({id:c.id,answers:c.questions.map(q=>q.answer)})));
+  assert.equal(cases.length,5);
+  for(const entry of cases){
+   await page.locator('#benchProject').selectOption(entry.id);
+   assert.equal(await quality.locator('[data-quality-case]').getAttribute('data-quality-case'),entry.id);
+   const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
+   await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
+   assert.match(await quality.locator('[data-quality-result]').textContent(),/Svar på alle tre/);
+   for(let i=0;i<3;i++)await fields[i].locator('input').nth((entry.answers[i]+1)%3).check();
+   await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
+   assert.match(await quality.locator('[data-quality-result]').textContent(),/0\/3 riktige/);
+   for(let i=0;i<3;i++)await fields[i].locator('input').nth(entry.answers[i]).check();
+   await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
+   assert.match(await quality.locator('[data-quality-result]').textContent(),/3\/3 riktige/);
+   assert.equal(await quality.locator('[data-quality-feedback]:visible').count(),3);
+   assert.ok(await quality.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
+  }
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/5 \/ 5 kvalitetscaser bestått/);
+  await page.locator('#benchProject').selectOption(cases[0].id);
+  assert.match(await quality.locator('[data-quality-progress]').textContent(),/Beste resultat: 3\/3 · 2 forsøk/);
+  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>k.includes('bench.progress')||k.includes('master.books')||k.includes('academy.passed')).sort())),benchBefore);
+  console.log('Phase 246 quality cases passed:',viewport.width,cases.length);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Browser smoke passed:',viewport.width,viewport.height);
