@@ -50,6 +50,23 @@ assert.equal(bench.projects.length,5);
 assert.ok(html.includes('<script src="./bench.js"></script>'));
 assert.ok(html.includes('initBench();'));
 console.log({benchChecks,projects:bench.projects.length});
+assert.deepEqual(bench.qualityCases.map(c=>c.id),bench.projects.map(p=>p.id));
+let qualityCombinations=0;
+for(const c of bench.qualityCases){
+ assert.equal(c.questions.length,3);
+ for(const q of c.questions){assert.equal(q.choices.length,3);assert.equal(new Set(q.choices).size,3);assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<3);assert.ok(q.why.length>0);}
+ for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let d=0;d<3;d++){
+  const answers=[a,b,d],expected=c.questions.filter((q,i)=>q.answer===answers[i]).length;
+  const result=bench.gradeQuality(c.id,answers);
+  assert.equal(result.score,expected);assert.equal(result.total,3);assert.equal(result.status,expected===3?'passed':'retry');
+  assert.deepEqual(result.results.map(r=>r.correct),c.questions.map((q,i)=>q.answer===answers[i]));qualityCombinations++;
+ }
+ for(const bad of [null,[],[0,1],[-1,0,0],[0,3,0],[0,0,'1']])assert.equal(bench.gradeQuality(c.id,bad).status,'incomplete');
+}
+assert.equal(bench.gradeQuality('unknown',[0,1,2]).status,'unknown');assert.equal(qualityCombinations,135);
+assert.ok(html.includes('id="benchQuality"'));
+console.log({qualityCases:bench.qualityCases.length,qualityQuestions:bench.qualityCases.reduce((n,c)=>n+c.questions.length,0),qualityCombinations});
+
 
 
 assert.equal(lex.entries.length,38);
