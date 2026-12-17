@@ -249,7 +249,7 @@
 (function(root){
 const schema='kunstakademiet.smykkeverksted.backup',version=1,prefix='smykkeverksted.v1.',maxBytes=8*1024*1024;
 const isNote=k=>k.startsWith('notes.')||k.includes('.notes.');
-const isOptional=k=>isNote(k)||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='master.studyProgram'||k==='master.subjectGoals'||k==='master.books'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
+const isOptional=k=>isNote(k)||k==='bench.quality.v1'||k==='ornament.library'||k==='atelier.state'||k==='business.state'||k==='operations.state'||k==='master.passed'||k==='master.profile'||k==='master.practice'||k==='master.journal'||k==='master.freeTraining'||k==='master.studyWeek'||k==='master.studyDay'||k==='master.studyGoals'||k==='master.semester'||k==='master.studyProgram'||k==='master.subjectGoals'||k==='master.books'||k==='artLibrary.passed'||k==='gemLight.state'||k==='gemLight.passed'||k==='gemCluster.state'||k==='gemCluster.passed'||k==='settingAcademy.state'||k==='settingAcademy.passed';
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const canon=x=>Array.isArray(x)?x.map(canon):plain(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
 const equal=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
@@ -271,6 +271,7 @@ function registry(ctx){
  const integers=n=>v=>Array.isArray(v)&&v.length<=n&&new Set(v).size===v.length&&v.every(i=>Number.isInteger(i)&&i>=0&&i<n);
  check('studio.draft',design);check('portfolio',array(design,500));check('passed',integers(ctx.lessonCount));check('challenges',integers(ctx.challengeCount));
  check('bench.progress',normalized(root.BenchModel.normalize));
+ check('bench.quality.v1',normalized(root.BenchModel.normalizeQuality));
  check('lex.passed',ids(root.JewelryLexicon.normalize));check('styles.passed',ids(root.JewelryStyles.normalize));
  check('economy.inputs',normalized(root.JewelryEconomy.normalize));check('economy.passed',ids(root.JewelryEconomy.normalizePassed));
  check('academy.passed',ids(root.JewelryAcademy.normalize));

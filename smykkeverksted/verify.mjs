@@ -88,6 +88,24 @@ assert.equal(bench.caliperReading('unknown',120),null);
 assert.equal(bench.caliperSpec('earring-pair'),null);
 assert.equal(caliperReadings,168);
 console.log({caliperReadings});
+let savedQuality={},recordChecks=0;
+for(const item of bench.qualityCases){
+ const answers=item.questions.map(q=>q.answer);
+ const submit=choices=>bench.recordQuality(savedQuality,item.id,bench.gradeQuality(item.id,choices));
+ assert.deepEqual(submit([]),savedQuality);
+ const prior=savedQuality;
+ savedQuality=submit(answers);
+ assert.ok(!Object.hasOwn(prior,item.id));
+ assert.deepEqual(savedQuality[item.id],{attempts:1,best:3,last:3});
+ savedQuality=submit(answers.map(a=>(a+1)%3));
+ assert.deepEqual(savedQuality[item.id],{attempts:2,best:3,last:0});
+ assert.deepEqual(bench.normalizeQuality(JSON.parse(JSON.stringify(savedQuality))),savedQuality);
+ recordChecks+=5;
+}
+assert.equal(Object.keys(savedQuality).length,5);
+assert.deepEqual(bench.recordQuality(savedQuality,'x',{status:'passed',score:3,total:3}),savedQuality);
+assert.deepEqual(bench.normalizeQuality({bad:{best:3,last:3,attempts:1},'silver-pendant':null,'silver-band':savedQuality['silver-band']}),{'silver-band':savedQuality['silver-band']});
+console.log({qualityRecordChecks:recordChecks+3});
 let qualityCombinations=0;
 for(const c of bench.qualityCases){
  assert.equal(c.questions.length,3);
@@ -840,6 +858,30 @@ assert.equal(backupModel.validate({...data,portfolio:[{...d,metal:'bad'}]},r).ok
 assert.equal(backupModel.validate({...data,'necklace.saved':[{...nc,pendants:[{...nc.pendants[0],design:{...d,metal:'bad'}}]}]},r).ok,false);checks++;
 function memory(seed,failAt=0){const map=new Map(Object.entries(seed));let writes=0;return {map,getItem:k=>map.get(k)??null,setItem(k,v){if(++writes===failAt)throw Error('quota');map.set(k,v)},removeItem(k){if(++writes===failAt)throw Error('quota');map.delete(k)}}}
 const seed={'unrelated.key':'keep',[backupModel.prefix+'notes.1']:JSON.stringify('old'),[backupModel.prefix+'passed']:'[0]'};
+const qualityField='bench.quality.v1',qualityStore=backupModel.prefix+qualityField;
+const qualitySample={'silver-band':{attempts:2,best:3,last:1},'bezel-pendant':{attempts:1,best:0,last:0}};
+const withQuality={...data,[qualityField]:qualitySample};
+const qualityCopy=backupModel.serialize(withQuality,r);
+assert.equal(qualityCopy.ok,true);
+const qualityRoundTrip=backupModel.parse(qualityCopy.text,r);
+assert.deepEqual(qualityRoundTrip.data,withQuality);
+const target=memory(seed);
+assert.ok(backupModel.restore(target,qualityRoundTrip.data,r).ok);
+assert.deepEqual(JSON.parse(target.getItem(qualityStore)),qualitySample);
+assert.ok(backupModel.restore(target,data,r).ok);
+assert.equal(target.getItem(qualityStore),null);
+const failed=memory({[qualityStore]:'{}'},8);
+assert.equal(backupModel.restore(failed,withQuality,r).rollback,true);
+assert.equal(failed.getItem(qualityStore),'{}');
+checks+=8;
+for(const bad of [null,[],{unknown:qualitySample['silver-band']},...[
+ {attempts:0,best:0,last:0},{attempts:1,best:3,last:0},{attempts:1,best:4,last:4},
+ {attempts:2,best:1,last:2},{attempts:2,best:2,last:-1},{attempts:2.5,best:0,last:0},
+ {attempts:1,best:1,last:1,answers:[0,1,2]},{attempts:2,best:1.5,last:1}
+].map(item=>({'silver-band':item}))]){
+ assert.equal(backupModel.validate({...data,[qualityField]:bad},r).ok,false);
+ checks++;
+}
 const store=memory(seed),result=backupModel.restore(store,data,r);assert.ok(result.ok);assert.equal(store.getItem('unrelated.key'),'keep');assert.equal(store.getItem(backupModel.prefix+'notes.1'),null);for(const [k,v] of Object.entries(data))assert.deepEqual(JSON.parse(store.getItem(backupModel.prefix+k)),v);checks++;
 for(const failAt of [1,3,10,25]){const failure=memory(seed,failAt),rollback=backupModel.restore(failure,data,r);assert.equal(rollback.ok,false);assert.equal(rollback.rollback,true);assert.deepEqual(Object.fromEntries(failure.map),seed);checks++}
 const invalid=memory(seed);assert.equal(backupModel.restore(invalid,{...data,passed:[999]},r).ok,false);assert.deepEqual(Object.fromEntries(invalid.map),seed);checks++;
