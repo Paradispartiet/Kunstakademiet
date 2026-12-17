@@ -62,10 +62,25 @@ jobs:
               assert.equal(await deep.locator('fieldset').count(),3);
               assert.deepEqual(errors,[]);
               report.push({viewport,overflow,quizFields:3,pageErrors:errors});
+              await page.locator('[data-tab="bench"]').click();
+              await page.locator('#benchProject').selectOption('bezel-pendant');
+              const quality=page.locator('#benchQuality');
+              await quality.locator('.quality-header').evaluate(el=>el.scrollIntoView({block:'start'}));
+              await page.screenshot({path:join(output,viewport.width+'-quality-order.png'),animations:'disabled'});
+              const answers=await page.evaluate(()=>BenchModel.qualityCases.find(c=>c.id==='bezel-pendant').questions.map(q=>q.answer));
+              const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
+              for(let i=0;i<3;i++)await fields[i].locator('input').nth(answers[i]).check();
+              await quality.getByRole('button',{name:'Lever kvalitetsprøve'}).click();
+              assert.match(await quality.locator('[data-quality-result]').textContent(),/3\/3 riktige/);
+              await quality.locator('fieldset').first().evaluate(el=>el.scrollIntoView({block:'start'}));
+              await page.screenshot({path:join(output,viewport.width+'-quality-feedback.png'),animations:'disabled'});
+              const qualityOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+              assert.equal(qualityOverflow,false);assert.deepEqual(errors,[]);
+              report.at(-1).qualityFields=fields.length;report.at(-1).qualityOverflow=qualityOverflow;
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Nine screenshots of the packaged app with synthetic learner state; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Fifteen screenshots of the packaged app including quality-order and feedback states; human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
