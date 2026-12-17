@@ -66,10 +66,10 @@ jobs:
               report.push({viewport,overflow,quizFields:3,pageErrors:errors});
               await page.locator('[data-tab="bench"]').click();
               const bounds=async()=>page.locator('svg[data-quality-drawing]').evaluate(svg=>({
-                id:svg.dataset.qualityDrawing,width:svg.getBoundingClientRect().width,
+                id:svg.dataset.qualityDrawing,width:svg.getBoundingClientRect().width,height:svg.getBoundingClientRect().height,
                 labels:[...svg.querySelectorAll('text')].map(t=>{
-                  const b=t.getBBox();
-                  return {text:t.textContent,left:b.x,top:b.y,right:b.x+b.width,bottom:b.y+b.height};
+                  const b=t.getBoundingClientRect(),frame=svg.getBoundingClientRect();
+                  return {text:t.textContent,left:b.left-frame.left,top:b.top-frame.top,right:b.right-frame.left,bottom:b.bottom-frame.top};
                 })
               }));
               report.at(-1).drawings=[];

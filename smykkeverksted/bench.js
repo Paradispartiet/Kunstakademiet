@@ -223,7 +223,7 @@ function qualityDrawing(id){
    const beads=Array.from({length:20},(_,i)=>circle(33+14*i,92,7,'url(#qc-pearl)','#fff1ca',.6)).join('');
    art=path('M18 92H338',gold,2)+beads+path('M307 84H322Q337 92 322 100H307Z','#fff4cc',1,silver)+
     path('M312 87V97M316 87V97',ink,1.2)+path('M26 80V56M306 80V56')+span(26,306,62)+label(166,48,'20 × 8 mm')+
-    path('M319 102V131H262')+circle(319,104,2.5,gold)+label(212,137,'Lås 15 mm');
+    path('M319 102V131H274')+circle(319,104,2.5,gold)+label(212,137,'Lås 15 mm');
    break;
   }
   case 'bezel-pendant': {

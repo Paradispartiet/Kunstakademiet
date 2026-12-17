@@ -2024,16 +2024,19 @@ try{
    assert.equal(await plate.getAttribute('data-quality-drawing'),entry.id);
    assert.ok(await plate.isVisible());
    const bounds=await plate.evaluate(svg=>{
-    const {width,height}=svg.viewBox.baseVal;
+    // Compare in viewport pixels so translated groups (the two earrings)
+    // use the same origin as the SVG, including responsive scaling.
+    const frame=svg.getBoundingClientRect();
+    const {width,height}=frame;
     const labels=[...svg.querySelectorAll('text')].map(t=>{
-     const box=t.getBBox();
-     return {text:t.textContent,left:box.x,top:box.y,right:box.x+box.width,bottom:box.y+box.height};
+     const box=t.getBoundingClientRect();
+     return {text:t.textContent,left:box.left-frame.left,top:box.top-frame.top,right:box.right-frame.left,bottom:box.bottom-frame.top};
     });
-    return {width,height,rendered:svg.getBoundingClientRect().width,labels};
+    return {width,height,labels};
    });
-   assert.ok(bounds.rendered>220,JSON.stringify({viewport,id:entry.id,bounds}));
+   assert.ok(bounds.width>220,JSON.stringify({viewport,id:entry.id,bounds}));
    assert.ok(bounds.labels.length>0);
-   for(const b of bounds.labels)assert.ok(b.left>=0 && b.top>=0 && b.right<=bounds.width && b.bottom<=bounds.height,JSON.stringify({viewport,id:entry.id,bounds}));
+   for(const b of bounds.labels)assert.ok(b.right>b.left && b.bottom>b.top && b.left>=0 && b.top>=0 && b.right<=bounds.width && b.bottom<=bounds.height,JSON.stringify({viewport,id:entry.id,bounds}));
    const fields=await quality.locator('fieldset').all();assert.equal(fields.length,3);
    assert.equal(await quality.locator('.quality-option').count(),9);
    assert.ok(await quality.locator('.quality-option').evaluateAll(options=>options.every(o=>o.getBoundingClientRect().height>=44)));
