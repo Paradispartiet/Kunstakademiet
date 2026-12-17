@@ -46,6 +46,19 @@ for(const p of bench.projects){
  assert.equal(bench.normalize(JSON.parse(JSON.stringify(state)))[p.id],p.steps.length);benchChecks++;
 }
 assert.equal(benchChecks,194);
+let workSketches=0;
+for(const project of bench.projects){
+ for(let step=0;step<=project.steps.length;step++){
+  const sketch=bench.illustration(project,step);
+  assert.ok(sketch.includes('data-work-sketch="'+project.id+'"'));
+  assert.doesNotMatch(sketch,/undefined|Infinity|NaN|<script|href=/);
+  assert.equal(sketch.includes('Fullført'),step===project.steps.length);
+  assert.ok(sketch.includes('Planlagt form'));
+  workSketches++;
+ }
+}
+assert.equal(workSketches,51);
+console.log({workSketches});
 assert.equal(bench.projects.length,5);
 assert.ok(html.includes('<script src="./bench.js"></script>'));
 assert.ok(html.includes('initBench();'));
