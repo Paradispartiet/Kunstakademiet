@@ -66,6 +66,28 @@ for(const c of bench.qualityCases){
   for(const n of value.match(/\d+(?:,\d+)?/g))assert.ok(c.questions[0].q.includes(n));
  }
 }
+let caliperReadings=0;
+for(const [id,start,stop] of [['silver-band',100,183],['silver-pendant',320,237]]){
+ const spec=bench.caliperSpec(id);
+ assert.equal(spec.stop,stop);assert.equal(spec.start,start);
+ assert.equal(bench.caliperReading(id,NaN),null);
+ assert.equal(bench.caliperReading(id,25.5),null);
+ const direction=Math.sign(stop-start);
+ for(let v=start;v!==stop+direction;v+=direction){
+  const reading=bench.caliperReading(id,v);
+  assert.equal(reading.opening,v);
+  assert.equal(reading.contact,v===stop);
+  assert.equal(reading.mm,(v/10).toFixed(1).replace('.',',')+' mm');
+  caliperReadings++;
+ }
+ assert.equal(bench.caliperReading(id,stop+direction).opening,stop);
+ assert.equal(bench.caliperReading(id,start-direction).opening,start);
+ assert.ok(bench.qualityCases.find(c=>c.id===id).questions[0].q.includes(bench.caliperReading(id,stop).mm));
+}
+assert.equal(bench.caliperReading('unknown',120),null);
+assert.equal(bench.caliperSpec('earring-pair'),null);
+assert.equal(caliperReadings,168);
+console.log({caliperReadings});
 let qualityCombinations=0;
 for(const c of bench.qualityCases){
  assert.equal(c.questions.length,3);

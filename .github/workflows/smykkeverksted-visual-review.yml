@@ -79,6 +79,15 @@ jobs:
                 assert.equal(await header.locator('svg').getAttribute('data-quality-drawing'),id);
                 report.at(-1).drawings.push(await bounds());
                 await header.screenshot({path:join(output,viewport.width+'-'+id+'.png'),animations:'disabled'});
+                if(id==='silver-band'||id==='silver-pendant'){
+                  const meter=page.locator('#benchQuality .quality-caliper');
+                  await meter.locator('summary').click();
+                  const slider=meter.getByRole('slider',{name:'Åpning'});
+                  await slider.press(id==='silver-band'?'End':'Home');
+                  assert.match(await meter.getByRole('status').textContent(),/Kontakt på begge sider/);
+                  assert.ok(await meter.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+                  await meter.screenshot({path:join(output,viewport.width+'-caliper-'+id+'.png'),animations:'disabled'});
+                }
               }
               await page.locator('#benchProject').selectOption('bezel-pendant');
               report.at(-1).drawings.push(await bounds());
@@ -98,7 +107,7 @@ jobs:
               await page.close();
             }
           }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
-          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'Thirty screenshots of the packaged app including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
+          await writeFile(join(output,'report.json'),JSON.stringify({commit:process.env.GITHUB_SHA,report,scope:'36 screenshots of the packaged app with calipers, including badges, all five inspection drawings and feedback; human review is separate.'},null,2)+'\n');
           console.log(JSON.stringify(report));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

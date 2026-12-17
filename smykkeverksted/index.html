@@ -76,6 +76,20 @@ button:not(:disabled):hover{border-color:var(--sw-accent)}
 .quality-submit [data-quality-result]{flex:1 1 180px;margin:0;font-weight:600}
 .quality-submit [data-outcome=passed]{color:var(--sw-pass)}
 .quality-submit [data-outcome=retry]{color:var(--sw-review)}
+.quality-caliper{margin-top:14px;border:1px solid var(--sw-border);border-radius:10px;background:#f7f4ed}
+.quality-caliper summary{cursor:pointer;padding:13px;font-weight:600;color:var(--sw-ink)}
+.quality-caliper summary:focus-visible{outline:3px solid #a96c25;outline-offset:2px}
+.caliper-grid{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:16px;align-items:center;padding:0 14px 14px}
+.caliper-grid svg{display:block;width:100%;max-width:370px;margin:auto}
+.caliper-grid p{margin:0 0 8px}
+.caliper-line,.caliper-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.caliper-line{justify-content:space-between}
+.caliper-line label{margin:0}
+.caliper-line strong{font:600 22px system-ui;font-variant-numeric:tabular-nums;color:var(--sw-ink)}
+.caliper-actions button{min-height:44px;padding:8px 10px;font-size:14px}
+.quality-caliper input[type=range]{accent-color:#34483b;min-height:44px;margin:0}
+.quality-caliper [role=status]{margin:10px 0 0;color:var(--sw-ink)}
+@media(max-width:800px){.caliper-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 .quality-note{border-top:1px solid var(--sw-border);padding-top:12px;color:var(--sw-muted);font-size:13px}
 @media(max-width:700px){.quality-header{padding:16px}.quality-body{padding:12px}.quality-metrics{gap:6px}.quality-metric{padding:9px 7px}.quality-metric strong{font-size:19px}.quality-metric span{font-size:11px}.quality-question{padding:9px}.quality-option{padding:9px}.quality-submit button{width:100%}}
 </style></head><body><header><p>Kunstakademiet / verksted</p><h1>Smykkeverksted</h1><p>Fra materiale og form til ditt eget smykke.</p></header><main>
@@ -370,6 +384,40 @@ function initBench(){
  renderBenchQuality();
 }
 const benchQualitySession={};
+function caliperPractice(m,id,el){
+ const spec=m.caliperSpec?.(id);
+ if(!spec)return null;
+ const box=el('details',undefined,'quality-caliper');
+ const summary=el('summary','Prøv skyvelæret · '+(spec.inside?'innvendig mål':'utvendig mål'));
+ const grid=el('div',undefined,'caliper-grid'),picture=el('div'),controls=el('div');
+ picture.innerHTML=m.caliperDiagram(id);
+ const jaw=picture.querySelector('[data-moving-jaw]');
+ const hint=el('p',(spec.inside?'Åpne':'Lukk')+' de gylne målekjeftene til begge berører '+spec.part+'. Les av målet og sammenlign med ordren.');
+ const label=el('label','Åpning'),value=el('strong'),slider=el('input');
+ label.htmlFor='qcOpening';slider.id=label.htmlFor;slider.type='range';slider.step='1';
+ slider.min=String(Math.min(spec.start,spec.stop));slider.max=String(Math.max(spec.start,spec.stop));
+ const status=el('p');status.setAttribute('role','status');
+ function move(tenths){
+  const reading=m.caliperReading(id,tenths);
+  slider.value=String(reading.opening);slider.setAttribute('aria-valuetext',reading.mm);
+  value.textContent=reading.mm;
+  jaw.setAttribute('transform','translate('+(reading.opening*.7)+' 0)');
+  const message=reading.contact?'Kontakt på begge sider. Målt verdi er '+reading.mm+'.':'Ingen avlesning ennå. '+(spec.inside?'Åpne mer.':'Lukk mer.');
+  if(status.textContent!==message)status.textContent=message;
+ }
+ const actions=el('div',undefined,'caliper-actions');
+ for(const [caption,step] of [['− 0,1 mm',-1],['+ 0,1 mm',1],['Start på nytt',0]]){
+  const button=el('button',caption);button.type='button';
+  button.onclick=()=>move(step?slider.valueAsNumber+step:spec.start);
+  actions.append(button);
+ }
+ slider.oninput=()=>move(slider.valueAsNumber);
+ move(spec.start);
+ const line=el('div',undefined,'caliper-line');line.append(label,value);
+ controls.append(hint,line,slider,actions,status);
+ grid.append(picture,controls);box.append(summary,grid);
+ return box;
+}
 function renderBenchQuality(){
  const area=$('benchQuality'),m=globalThis.BenchModel,exercise=m?.qualityCases.find(c=>c.id===benchId);
  area.replaceChildren();if(!exercise)return;
@@ -392,6 +440,8 @@ function renderBenchQuality(){
  const progress=el('p',undefined,'quality-progress');progress.dataset.qualityProgress='';
  const bar=el('progress');bar.max=m.qualityCases.length;bar.setAttribute('aria-label','Kvalitetscaser bestått');
  const refresh=()=>{const done=Object.values(benchQualitySession).filter(r=>r.best===3).length;const own=benchQualitySession[exercise.id];completed.textContent=done+'/'+m.qualityCases.length;best.textContent=own?own.best+'/3':'–';attempts.textContent=own?String(own.attempts):'0';bar.value=done;progress.textContent=done+' / '+m.qualityCases.length+' kvalitetscaser bestått i økten'+(own?' · Beste resultat: '+own.best+'/3 · '+own.attempts+' forsøk':'')};refresh();body.append(metrics,bar,progress);
+ const instrument=caliperPractice(m,exercise.id,el);
+ if(instrument)body.append(instrument);
  const form=el('form');form.dataset.qualityCase=exercise.id;const fields=[];
  exercise.questions.forEach((q,i)=>{const field=el('fieldset',undefined,'quality-question');const legend=el('legend',(i+1)+'. '+q.q);field.append(legend);
  q.choices.forEach((choice,k)=>{const label=el('label',undefined,'quality-option'),input=el('input');input.type='radio';input.name='quality-'+exercise.id+'-'+i;input.value=String(k);label.append(input,el('span',choice));field.append(label)});

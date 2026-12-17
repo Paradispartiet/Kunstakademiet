@@ -260,6 +260,49 @@ function qualityDrawing(id){
  ${path('M10 25V10H25M335 10H350V25M10 159V174H25M335 174H350V159','#a48e61')}
  ${art}</svg>`;
 }
+// The stop is the measured specimen, never the nominal size. Use tenths of a
+// millimetre so both physical contact and the last keyboard step are exact.
+function caliperSpec(id){
+ if(id==='silver-band')return {inside:true,start:100,stop:183,part:'ringens innside'};
+ if(id==='silver-pendant')return {inside:false,start:320,stop:237,part:'anhengets ytterkanter'};
+ return null;
+}
+function caliperReading(id,tenths){
+ const spec=caliperSpec(id);
+ if(!spec||!Number.isInteger(tenths))return null;
+ const low=Math.min(spec.start,spec.stop),high=Math.max(spec.start,spec.stop);
+ const opening=Math.min(high,Math.max(low,tenths));
+ return {opening,contact:opening===spec.stop,mm:(opening/10).toFixed(1).replace('.',',')+' mm'};
+}
+function caliperDiagram(id){
+ const spec=caliperSpec(id);
+ if(!spec)return '';
+ const {inside,start,stop}=spec;
+ // Workpiece and jaw travel share a scale of 7 drawing units per mm.
+ const x=inside?98:48, r=stop*.35, cx=x+r;
+ const sample=inside?
+  `<circle cx="${cx}" cy="85" r="${r+7}" fill="none" stroke="#e0e2d9" stroke-width="14"/>
+   <circle cx="${cx}" cy="85" r="${r+12}" fill="none" stroke="#92a59f"/>`:
+  `<g transform="translate(${cx} 145) scale(${r/68})">
+   <circle cy="-62" r="10" fill="none" stroke="#ebeee5" stroke-width="5"/>
+   <path d="M0 -54C-15 -54 -68 -25 -68 0Q-68 25 0 42Q68 25 68 0C68 -25 15 -54 0 -54Z M0 -39Q-50 -12 -50 0Q-50 12 0 28Q50 12 50 0Q50 -12 0 -39Z" fill-rule="evenodd" fill="#d7e1db"/>
+   <path d="M0 -45V30M-55 0Q-12 4 0 -35Q12 4 55 0" stroke="#d7e1db" stroke-width="4" fill="none"/></g>`;
+ const jaw=inside?'M0 0H10L16 40V95H0Z':'M0 0H-8L-16 -35V-126H0Z';
+ const y=inside?85:145,rail=inside?176:26;
+ const jawAt=(offset,sign)=>`<path d="${jaw}" transform="translate(${offset} ${y}) scale(${sign} 1)" fill="#dcae62" stroke="#735734" stroke-width="1.2"/><path d="M${offset} ${y}v${inside?15:-15}" stroke="#fff6ce" stroke-width="3"/>`;
+ return `<svg viewBox="0 0 340 214" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect width="340" height="214" rx="10" fill="#19342f"/>
+  <path d="M15 ${y}H325" stroke="#8eb2a8" stroke-dasharray="6 5"/>
+  ${sample}
+  <rect x="16" y="${rail-9}" width="308" height="18" fill="#c8d3cd" rx="3"/>
+  ${jawAt(x,1)}
+  <g data-moving-jaw="" transform="translate(${start*.7} 0)">
+   ${jawAt(x,-1)}
+   <rect x="${x-23}" y="${rail-16}" width="46" height="32" rx="5" fill="#e3bb79" stroke="#725a34"/>
+   <path d="M${x-9} ${rail-8}v16m6 -16v16m6 -16v16m6 -16v16" stroke="#8d703c" stroke-width="2"/>
+  </g>
+ </svg>`;
+}
 function gradeQuality(id,answers){
  const exercise=qualityCases.find(c=>c.id===id);
  if(!exercise)return {status:'unknown'};
@@ -268,5 +311,5 @@ function gradeQuality(id,answers){
  const score=results.filter(r=>r.correct).length;
  return {status:score===results.length?'passed':'retry',score,total:results.length,results};
 }
-const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,qualityDrawing,gradeQuality};root.BenchModel=api;
+const api={tools,projects,normalize,optionsFor,advance,illustration,qualityCases,qualityDrawing,gradeQuality,caliperSpec,caliperReading,caliperDiagram};root.BenchModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
