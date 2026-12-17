@@ -2019,6 +2019,28 @@ try{
    assert.equal(await quality.locator('[data-quality-case]').getAttribute('data-quality-case'),entry.id);
    assert.match(await quality.locator('.quality-kicker').textContent(),/Digital arbeidsordre · QC-/);
    assert.equal(await quality.locator('.quality-metric').count(),3);
+   const meter=quality.locator('.quality-caliper');
+   const inside=entry.id==='silver-band',measurable=inside||entry.id==='silver-pendant';
+   assert.equal(await meter.count(),measurable?1:0);
+   if(measurable){
+    await meter.locator('summary').click();
+    const slider=meter.getByRole('slider',{name:'Åpning'}),jaw=meter.locator('[data-moving-jaw]');
+    const initial=await jaw.getAttribute('transform');
+    assert.equal(await slider.getAttribute('aria-valuetext'),inside?'10,0 mm':'32,0 mm');
+    await slider.press(inside?'ArrowRight':'ArrowLeft');
+    assert.notEqual(await jaw.getAttribute('transform'),initial);
+    assert.equal(await slider.getAttribute('aria-valuetext'),inside?'10,1 mm':'31,9 mm');
+    await slider.press(inside?'End':'Home');
+    assert.match(await meter.getByRole('status').textContent(),/Kontakt på begge sider/);
+    assert.equal(await slider.getAttribute('aria-valuetext'),inside?'18,3 mm':'23,7 mm');
+    await meter.getByRole('button',{name:inside?'− 0,1 mm':'+ 0,1 mm'}).click();
+    assert.match(await meter.getByRole('status').textContent(),/Ingen avlesning/);
+    await meter.getByRole('button',{name:'Start på nytt'}).click();
+    assert.equal(await jaw.getAttribute('transform'),initial);
+    assert.ok(await meter.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+    assert.equal(await quality.locator('input:checked').count(),0);
+    await meter.locator('summary').click();
+   }
    const plate=quality.locator('svg[data-quality-drawing]');
    assert.equal(await plate.count(),1);
    assert.equal(await plate.getAttribute('data-quality-drawing'),entry.id);
