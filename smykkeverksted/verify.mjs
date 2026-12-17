@@ -16,6 +16,24 @@ for(const type of Object.keys(options.type))for(const metal of Object.keys(optio
  }
  designs++;
 }
+let studioFrames=0;
+for(const type of Object.keys(options.type))for(const stone of Object.keys(options.stone)){
+ const looks=new Set();
+ for(const metal of Object.keys(options.metal))for(const finish of Object.keys(options.finish)){
+  const model=meshFor({...defaults,type,stone,metal,finish});
+  const pixels=studioFrame(model,25,20,1,144,96);
+  assert.equal(pixels.length,144*96*4);
+  let coverage=0,signature=0;
+  for(let i=0;i<pixels.length;i+=4){
+   if(pixels[i+3])coverage++;
+   signature=(Math.imul(signature,31)+pixels[i]*65536+pixels[i+1]*256+pixels[i+2])>>>0;
+  }
+  assert.ok(coverage>60&&coverage<144*96/2);
+  assert.ok(!looks.has(signature),'Metal and finish should affect the visible model');
+  looks.add(signature);studioFrames++;
+ }
+}
+assert.equal(studioFrames,612);
 assert.equal(designs,1632);assert.equal(projections,4896);
 assert.equal(lessons.length,18);
 assert.deepEqual([0,1,2].map(i=>lessons.filter(l=>l.correct===i).length),[6,6,6]);
@@ -23,7 +41,7 @@ assert.ok(lessons.every(l=>l.choices.length===3&&l.why&&l.choices[l.correct]));
 assert.deepEqual([...passed],[0,1,2,3,4,5]);
 assert.equal(saved[0].metal,'silver');assert.equal(read('notes.0',''),'Bevar meg');
 for(const c of challenges){assert.ok(matches({...defaults,...c.match},c));for(const k of Object.keys(c.match)){const wrong=Object.keys(options[k]).find(x=>x!==c.match[k]);assert.equal(matches({...defaults,...c.match,[k]:wrong},c),false)}}
-return {designs,projections,lessons:lessons.length,challenges:challenges.length};
+return {designs,projections,studioFrames,lessons:lessons.length,challenges:challenges.length};
 `);
 const storage=new Map([['smykkeverksted.v1.passed','[0,1,2,3,4,5]'],['smykkeverksted.v1.portfolio','[{"type":"ring","metal":"silver","stone":"ruby","cut":"oval","setting":"bezel","width":13,"size":20}]'],['smykkeverksted.v1.notes.0','"Bevar meg"']]);
 console.log(verify({getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},assert));
