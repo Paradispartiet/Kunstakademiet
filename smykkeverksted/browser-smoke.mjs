@@ -64,6 +64,18 @@ try{
    await panel.locator('[data-material-id="silver"] .material-inspect').click();
    assert.ok(await mp.locator('#studioMaterialDialog').isVisible());
    assert.equal(await mp.locator('#studioMaterialTitle').textContent(),'Sterling sølv');
+   const reference=mp.locator('#studioMaterialReference');
+   assert.ok(await reference.isVisible());
+   assert.equal(await reference.locator('img').getAttribute('src'),null);
+   assert.ok((await reference.locator('a').first().getAttribute('href')).startsWith('https://creativecommons.org/'));
+   assert.ok((await reference.locator('a').last().getAttribute('href')).startsWith('https://commons.wikimedia.org/'));
+   assert.ok((await reference.locator('figcaption').textContent()).length>20);
+   await mp.route('https://upload.wikimedia.org/**',route=>route.abort());
+   await reference.locator('summary').click();
+   await reference.locator('img[src]').waitFor({state:'attached'});
+   await reference.locator('p').first().waitFor({state:'visible'});
+   await mp.unroute('https://upload.wikimedia.org/**');
+
    await mp.keyboard.press('Escape');
    assert.ok(await mp.locator('#studioMaterialDialog').isHidden());
    await panel.locator('#studioMaterialCompare').selectOption('');
