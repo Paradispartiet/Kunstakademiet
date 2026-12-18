@@ -86,7 +86,7 @@ jobs:
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('.featured [data-shortcut="design"]').click();
               await capture('design');
-              const stage=page.locator('.display-case');
+              const stage=page.locator('#design .display-case');
               for(const [type,metal,stone] of [['earrings','silver','ruby'],['bracelet','rose','diamond'],['pendant','gold','sapphire']]){
                 await page.locator('#type').selectOption(type);
                 await page.locator('[data-sample="'+metal+'"]').click();
