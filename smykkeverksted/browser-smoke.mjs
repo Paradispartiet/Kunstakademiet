@@ -55,8 +55,18 @@ try{
    await panel.locator('[data-material-id="silver"] [data-material-apply]').click();
    assert.equal(await mp.locator('#metal').inputValue(),'silver');
    const beforeLight=await panel.locator('[data-material-id="silver"] .material-visual').innerHTML();
+   const neutralPreview=await previewSignature(mp);
    await panel.locator('#studioMaterialLight').selectOption('warm');
    assert.notEqual(await panel.locator('[data-material-id="silver"] .material-visual').innerHTML(),beforeLight);
+   const warmPreview=await previewSignature(mp);
+   assert.notEqual(warmPreview,neutralPreview);
+   await panel.locator('#studioMaterialLight').selectOption('cool');
+   const coolPreview=await previewSignature(mp);
+   assert.notEqual(coolPreview,warmPreview);
+   assert.notEqual(coolPreview,neutralPreview);
+   await panel.locator('#studioMaterialLight').selectOption('neutral');
+   assert.equal(await previewSignature(mp),neutralPreview);
+
    assert.equal(await mp.locator('#metal').inputValue(),'silver');
    await panel.locator('#studioMaterialCompare').selectOption('gold');
    assert.equal(await mp.locator('#studioMaterialComparison > div').count(),2);
@@ -64,6 +74,18 @@ try{
    await panel.locator('[data-material-id="silver"] .material-inspect').click();
    assert.ok(await mp.locator('#studioMaterialDialog').isVisible());
    assert.equal(await mp.locator('#studioMaterialTitle').textContent(),'Sterling sølv');
+   const reference=mp.locator('#studioMaterialReference');
+   assert.ok(await reference.isVisible());
+   assert.equal(await reference.locator('img').getAttribute('src'),null);
+   assert.ok((await reference.locator('a').first().getAttribute('href')).startsWith('https://creativecommons.org/'));
+   assert.ok((await reference.locator('a').last().getAttribute('href')).startsWith('https://commons.wikimedia.org/'));
+   assert.ok((await reference.locator('figcaption').textContent()).length>20);
+   await mp.route('https://upload.wikimedia.org/**',route=>route.abort());
+   await reference.locator('summary').click();
+   await reference.locator('img[src]').waitFor({state:'attached'});
+   await reference.locator('p').first().waitFor({state:'visible'});
+   await mp.unroute('https://upload.wikimedia.org/**');
+
    await mp.keyboard.press('Escape');
    assert.ok(await mp.locator('#studioMaterialDialog').isHidden());
    await panel.locator('#studioMaterialCompare').selectOption('');
