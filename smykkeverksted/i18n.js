@@ -132,7 +132,7 @@ const messages = {
     "group3": "Fagstudier",
     "group4": "Fra idé til presentasjon",
     "language": "Språk",
-    "partial": "Foreløpig er bare navigasjonen oversatt. Faginnholdet er på norsk.",
+    "partial": "Appen er delvis oversatt. Faginnholdet er på norsk.",
     "planned": "Planlagt",
     "homeLabel": "Smykkeverkstedet – forside",
     "mainMenu": "Hovedmeny"
@@ -169,7 +169,7 @@ const messages = {
     "group3": "Specialist studies",
     "group4": "From idea to presentation",
     "language": "Language",
-    "partial": "Only navigation is translated so far. Learning content is in Norwegian.",
+    "partial": "The app is partially translated. Learning content is in Norwegian.",
     "planned": "Planned",
     "homeLabel": "Jewellery Workshop – home",
     "mainMenu": "Main menu"
@@ -206,7 +206,7 @@ const messages = {
     "group3": "Études spécialisées",
     "group4": "De l’idée à la présentation",
     "language": "Langue",
-    "partial": "Seule la navigation est traduite pour le moment. Le contenu pédagogique est en norvégien.",
+    "partial": "L’application est partiellement traduite. Le contenu pédagogique est en norvégien.",
     "planned": "Prévu",
     "homeLabel": "Atelier de joaillerie – accueil",
     "mainMenu": "Menu principal"
@@ -243,7 +243,7 @@ const messages = {
     "group3": "Estudos especializados",
     "group4": "Da ideia à apresentação",
     "language": "Idioma",
-    "partial": "Por enquanto, apenas a navegação está traduzida. O conteúdo didático está em norueguês.",
+    "partial": "A aplicação está parcialmente traduzida. O conteúdo didático está em norueguês.",
     "planned": "Previsto",
     "homeLabel": "Oficina de joalharia – início",
     "mainMenu": "Menu principal"
@@ -280,7 +280,7 @@ const messages = {
     "group3": "Estudios especializados",
     "group4": "De la idea a la presentación",
     "language": "Idioma",
-    "partial": "Por ahora solo se ha traducido la navegación. El contenido didáctico está en noruego.",
+    "partial": "La aplicación está parcialmente traducida. El contenido didáctico está en noruego.",
     "planned": "Previsto",
     "homeLabel": "Taller de joyería – inicio",
     "mainMenu": "Menú principal"
@@ -317,7 +317,7 @@ const messages = {
     "group3": "Fachstudien",
     "group4": "Von der Idee zur Präsentation",
     "language": "Sprache",
-    "partial": "Bisher ist nur die Navigation übersetzt. Die Lerninhalte sind auf Norwegisch.",
+    "partial": "Die App ist teilweise übersetzt. Die Lerninhalte sind auf Norwegisch.",
     "planned": "Geplant",
     "homeLabel": "Schmuckwerkstatt – Startseite",
     "mainMenu": "Hauptmenü"
@@ -354,7 +354,7 @@ const messages = {
     "group3": "Fagstudium",
     "group4": "Frå idé til presentasjon",
     "language": "Språk",
-    "partial": "Førebels er berre navigasjonen omsett. Faginnhaldet er på norsk.",
+    "partial": "Appen er delvis omsett. Faginnhaldet er på norsk.",
     "planned": "Planlagt",
     "homeLabel": "Smykkeverkstaden – framside",
     "mainMenu": "Hovudmeny"
@@ -391,7 +391,7 @@ const messages = {
     "group3": "Fackstudier",
     "group4": "Från idé till presentation",
     "language": "Språk",
-    "partial": "Hittills är endast navigeringen översatt. Utbildningsinnehållet är på norska.",
+    "partial": "Appen är delvis översatt. Utbildningsinnehållet är på norska.",
     "planned": "Planerat",
     "homeLabel": "Smyckesverkstaden – startsida",
     "mainMenu": "Huvudmeny"
@@ -428,7 +428,7 @@ const messages = {
     "group3": "Fagstudier",
     "group4": "Fra idé til præsentation",
     "language": "Sprog",
-    "partial": "Indtil videre er kun navigationen oversat. Undervisningsindholdet er på norsk.",
+    "partial": "Appen er delvist oversat. Undervisningsindholdet er på norsk.",
     "planned": "Planlagt",
     "homeLabel": "Smykkeværkstedet – forside",
     "mainMenu": "Hovedmenu"
@@ -465,7 +465,7 @@ const messages = {
     "group3": "专业学习",
     "group4": "从创意到展示",
     "language": "语言",
-    "partial": "目前仅翻译了导航，学习内容仍为挪威语。",
+    "partial": "应用目前仅部分翻译，学习内容仍为挪威语。",
     "planned": "计划中",
     "homeLabel": "珠宝工坊 – 首页",
     "mainMenu": "主菜单"
@@ -502,7 +502,7 @@ const messages = {
     "group3": "専門学習",
     "group4": "アイデアから発表まで",
     "language": "言語",
-    "partial": "現在はナビゲーションのみ翻訳されています。学習内容はノルウェー語です。",
+    "partial": "アプリは一部翻訳されています。学習内容はノルウェー語です。",
     "planned": "予定",
     "homeLabel": "ジュエリー工房 – ホーム",
     "mainMenu": "メインメニュー"
@@ -539,7 +539,7 @@ const messages = {
     "group3": "Профессиональное обучение",
     "group4": "От идеи до презентации",
     "language": "Язык",
-    "partial": "Пока переведена только навигация. Учебные материалы на норвежском языке.",
+    "partial": "Приложение переведено частично. Учебные материалы на норвежском языке.",
     "planned": "Запланировано",
     "homeLabel": "Ювелирная мастерская – главная",
     "mainMenu": "Главное меню"
@@ -576,7 +576,7 @@ const messages = {
     "group3": "Ammattiopinnot",
     "group4": "Ideasta esittelyyn",
     "language": "Kieli",
-    "partial": "Toistaiseksi vain navigointi on käännetty. Oppimateriaali on norjaksi.",
+    "partial": "Sovellus on käännetty osittain. Oppimateriaali on norjaksi.",
     "planned": "Suunnitteilla",
     "homeLabel": "Korupaja – etusivu",
     "mainMenu": "Päävalikko"
@@ -613,7 +613,7 @@ const messages = {
     "group3": "Fagnám",
     "group4": "Frá hugmynd til kynningar",
     "language": "Tungumál",
-    "partial": "Enn sem komið er hefur aðeins leiðsögnin verið þýdd. Námsefnið er á norsku.",
+    "partial": "Forritið er þýtt að hluta. Námsefnið er á norsku.",
     "planned": "Fyrirhugað",
     "homeLabel": "Skartgripaverkstæðið – forsíða",
     "mainMenu": "Aðalvalmynd"
@@ -650,7 +650,7 @@ const messages = {
     "group3": "विशेषज्ञ अध्ययन",
     "group4": "विचार से प्रस्तुति तक",
     "language": "भाषा",
-    "partial": "अभी केवल नेविगेशन का अनुवाद किया गया है। शिक्षण सामग्री नॉर्वेजियन में है।",
+    "partial": "ऐप का आंशिक अनुवाद किया गया है। शिक्षण सामग्री नॉर्वेजियन में है।",
     "planned": "नियोजित",
     "homeLabel": "आभूषण कार्यशाला – मुखपृष्ठ",
     "mainMenu": "मुख्य मेनू"
@@ -687,7 +687,7 @@ const messages = {
     "group3": "الدراسات التخصصية",
     "group4": "من الفكرة إلى العرض",
     "language": "اللغة",
-    "partial": "تمت ترجمة عناصر التنقل فقط حتى الآن. المحتوى التعليمي باللغة النرويجية.",
+    "partial": "تمت ترجمة التطبيق جزئيًا. المحتوى التعليمي باللغة النرويجية.",
     "planned": "مخطط له",
     "homeLabel": "ورشة المجوهرات – الصفحة الرئيسية",
     "mainMenu": "القائمة الرئيسية"
@@ -724,7 +724,7 @@ const messages = {
     "group3": "বিশেষায়িত অধ্যয়ন",
     "group4": "ধারণা থেকে উপস্থাপনা",
     "language": "ভাষা",
-    "partial": "এখন পর্যন্ত শুধু নেভিগেশন অনুবাদ করা হয়েছে। শিক্ষার বিষয়বস্তু নরওয়েজীয় ভাষায় রয়েছে।",
+    "partial": "অ্যাপটি আংশিক অনূদিত। শিক্ষার বিষয়বস্তু নরওয়েজীয় ভাষায় রয়েছে।",
     "planned": "পরিকল্পিত",
     "homeLabel": "গয়নার কর্মশালা – প্রচ্ছদ",
     "mainMenu": "প্রধান মেনু"
@@ -761,7 +761,7 @@ const messages = {
     "group3": "تخصصی مطالعات",
     "group4": "خیال سے پیشکش تک",
     "language": "زبان",
-    "partial": "اب تک صرف نیویگیشن کا ترجمہ کیا گیا ہے۔ تعلیمی مواد نارویجین زبان میں ہے۔",
+    "partial": "ایپ کا جزوی ترجمہ کیا گیا ہے۔ تعلیمی مواد نارویجین زبان میں ہے۔",
     "planned": "منصوبے میں شامل",
     "homeLabel": "زیورات کی کارگاہ – صفحۂ اول",
     "mainMenu": "مرکزی مینو"
@@ -798,7 +798,7 @@ const messages = {
     "group3": "Studi keahlian",
     "group4": "Dari ide hingga presentasi",
     "language": "Bahasa",
-    "partial": "Untuk saat ini hanya navigasi yang telah diterjemahkan. Materi pembelajaran masih dalam bahasa Norwegia.",
+    "partial": "Aplikasi telah diterjemahkan sebagian. Materi pembelajaran masih dalam bahasa Norwegia.",
     "planned": "Direncanakan",
     "homeLabel": "Bengkel Perhiasan – beranda",
     "mainMenu": "Menu utama"
@@ -835,7 +835,7 @@ const messages = {
     "group3": "Nazarin ƙwarewa",
     "group4": "Daga tunani zuwa gabatarwa",
     "language": "Harshe",
-    "partial": "A yanzu an fassara hanyoyin kewaya manhajar kawai. Abubuwan karatu suna cikin harshen Norway.",
+    "partial": "An fassara wani ɓangare na manhajar. Abubuwan karatu suna cikin harshen Norway.",
     "planned": "An tsara",
     "homeLabel": "Bitar Kayan Ado – babban shafi",
     "mainMenu": "Babban menu"
@@ -872,7 +872,7 @@ const messages = {
     "group3": "ਵਿਸ਼ੇਸ਼ ਅਧਿਐਨ",
     "group4": "ਵਿਚਾਰ ਤੋਂ ਪੇਸ਼ਕਾਰੀ ਤੱਕ",
     "language": "ਭਾਸ਼ਾ",
-    "partial": "ਫਿਲਹਾਲ ਸਿਰਫ਼ ਨੈਵੀਗੇਸ਼ਨ ਦਾ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਸਿੱਖਣ ਦੀ ਸਮੱਗਰੀ ਨਾਰਵੇਜੀਅਨ ਭਾਸ਼ਾ ਵਿੱਚ ਹੈ।",
+    "partial": "ਐਪ ਦਾ ਅੰਸ਼ਕ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਸਿੱਖਣ ਦੀ ਸਮੱਗਰੀ ਨਾਰਵੇਜੀਅਨ ਭਾਸ਼ਾ ਵਿੱਚ ਹੈ।",
     "planned": "ਯੋਜਨਾਬੱਧ",
     "homeLabel": "ਗਹਿਣਿਆਂ ਦਾ ਕਾਰਖਾਨਾ – ਮੁੱਖ ਪੰਨਾ",
     "mainMenu": "ਮੁੱਖ ਮੀਨੂ"
@@ -909,7 +909,7 @@ const messages = {
     "group3": "Uzmanlık eğitimi",
     "group4": "Fikirden sunuma",
     "language": "Dil",
-    "partial": "Şimdilik yalnızca gezinme öğeleri çevrilmiştir. Eğitim içeriği Norveççedir.",
+    "partial": "Uygulama kısmen çevrilmiştir. Eğitim içeriği Norveççedir.",
     "planned": "Planlandı",
     "homeLabel": "Takı Atölyesi – ana sayfa",
     "mainMenu": "Ana menü"
@@ -946,7 +946,7 @@ const messages = {
     "group3": "Đào tạo chuyên ngành",
     "group4": "Từ ý tưởng đến trình bày",
     "language": "Ngôn ngữ",
-    "partial": "Hiện tại chỉ có phần điều hướng được dịch. Nội dung học tập vẫn bằng tiếng Na Uy.",
+    "partial": "Ứng dụng đã được dịch một phần. Nội dung học tập vẫn bằng tiếng Na Uy.",
     "planned": "Dự kiến",
     "homeLabel": "Xưởng Trang Sức – trang chủ",
     "mainMenu": "Menu chính"
@@ -983,10 +983,420 @@ const messages = {
     "group3": "전문 학습",
     "group4": "아이디어에서 발표까지",
     "language": "언어",
-    "partial": "현재는 탐색 메뉴만 번역되어 있습니다. 학습 콘텐츠는 노르웨이어로 제공됩니다.",
+    "partial": "앱이 부분적으로 번역되었습니다. 학습 콘텐츠는 노르웨이어로 제공됩니다.",
     "planned": "예정",
     "homeLabel": "주얼리 공방 – 홈",
     "mainMenu": "메인 메뉴"
+  }
+};
+const homeMessages = {
+  "nb": {
+    "eyebrow": "Digitalt smykkeakademi",
+    "titleStart": "Fra skisse til",
+    "titleEnd": "ferdig smykke",
+    "intro": "Lær å velge metall, forme en ring og fatte en stein i ditt eget digitale verksted.",
+    "choose": "Velg verksted",
+    "all": "Alle fagområder",
+    "explore": "Utforsk akademiet",
+    "find": "Finn verksted",
+    "searchPlaceholder": "Søk etter emne eller verksted",
+    "subject": "Fagområde",
+    "badgeTitle": "Kompetansemerker",
+    "badgeNote": "Merkene er digitale læringsbevis i akademiet. De gir ingen offentlig godkjenning.",
+    "featuredDesign": "Skisser et smykke og se det i 3D.",
+    "featuredBench": "Prøv verktøy og kontroller mål.",
+    "featuredGem": "Undersøk farge, lys og sliping."
+  },
+  "en": {
+    "eyebrow": "Digital jewellery academy",
+    "titleStart": "From sketch to",
+    "titleEnd": "finished jewellery",
+    "intro": "Learn to choose metal, shape a ring and set a stone in your own digital workshop.",
+    "choose": "Choose a workshop",
+    "all": "All subject areas",
+    "explore": "Explore the academy",
+    "find": "Find a workshop",
+    "searchPlaceholder": "Search for a topic or workshop",
+    "subject": "Subject area",
+    "badgeTitle": "Competency badges",
+    "badgeNote": "The badges are digital learning credentials within the academy. They do not confer official accreditation.",
+    "featuredDesign": "Sketch a piece of jewellery and view it in 3D.",
+    "featuredBench": "Try tools and check dimensions.",
+    "featuredGem": "Explore colour, light and cutting."
+  },
+  "fr": {
+    "eyebrow": "Académie numérique de joaillerie",
+    "titleStart": "De l’esquisse au",
+    "titleEnd": "bijou fini",
+    "intro": "Apprenez à choisir un métal, à former une bague et à sertir une pierre dans votre propre atelier numérique.",
+    "choose": "Choisir un atelier",
+    "all": "Tous les domaines",
+    "explore": "Explorer l’académie",
+    "find": "Trouver un atelier",
+    "searchPlaceholder": "Rechercher un sujet ou un atelier",
+    "subject": "Domaine",
+    "badgeTitle": "Badges de compétence",
+    "badgeNote": "Ces badges attestent numériquement les acquis au sein de l’académie. Ils ne confèrent aucune reconnaissance officielle.",
+    "featuredDesign": "Dessinez un bijou et visualisez-le en 3D.",
+    "featuredBench": "Essayez les outils et vérifiez les dimensions.",
+    "featuredGem": "Explorez la couleur, la lumière et la taille."
+  },
+  "pt": {
+    "eyebrow": "Academia digital de joalharia",
+    "titleStart": "Do esboço à",
+    "titleEnd": "joia acabada",
+    "intro": "Aprenda a escolher o metal, a dar forma a um anel e a cravar uma pedra na sua própria oficina digital.",
+    "choose": "Escolher oficina",
+    "all": "Todas as áreas",
+    "explore": "Explorar a academia",
+    "find": "Encontrar oficina",
+    "searchPlaceholder": "Pesquisar tema ou oficina",
+    "subject": "Área de estudo",
+    "badgeTitle": "Distintivos de competência",
+    "badgeNote": "Os distintivos são comprovativos digitais de aprendizagem na academia. Não conferem reconhecimento oficial.",
+    "featuredDesign": "Esboce uma joia e visualize-a em 3D.",
+    "featuredBench": "Experimente ferramentas e verifique as medidas.",
+    "featuredGem": "Explore a cor, a luz e a lapidação."
+  },
+  "es": {
+    "eyebrow": "Academia digital de joyería",
+    "titleStart": "Del boceto a la",
+    "titleEnd": "joya terminada",
+    "intro": "Aprende a elegir el metal, dar forma a un anillo y engastar una piedra en tu propio taller digital.",
+    "choose": "Elegir taller",
+    "all": "Todas las áreas",
+    "explore": "Explorar la academia",
+    "find": "Encontrar taller",
+    "searchPlaceholder": "Buscar tema o taller",
+    "subject": "Área de estudio",
+    "badgeTitle": "Insignias de competencia",
+    "badgeNote": "Las insignias son credenciales digitales de aprendizaje dentro de la academia. No otorgan acreditación oficial.",
+    "featuredDesign": "Esboza una joya y visualízala en 3D.",
+    "featuredBench": "Prueba herramientas y comprueba las medidas.",
+    "featuredGem": "Explora el color, la luz y la talla."
+  },
+  "de": {
+    "eyebrow": "Digitale Schmuckakademie",
+    "titleStart": "Von der Skizze zum",
+    "titleEnd": "fertigen Schmuckstück",
+    "intro": "Lerne, Metall auszuwählen, einen Ring zu formen und einen Stein in deiner eigenen digitalen Werkstatt zu fassen.",
+    "choose": "Werkstatt wählen",
+    "all": "Alle Fachbereiche",
+    "explore": "Akademie entdecken",
+    "find": "Werkstatt finden",
+    "searchPlaceholder": "Thema oder Werkstatt suchen",
+    "subject": "Fachbereich",
+    "badgeTitle": "Kompetenzabzeichen",
+    "badgeNote": "Die Abzeichen sind digitale Lernnachweise innerhalb der Akademie. Sie verleihen keine offizielle Anerkennung.",
+    "featuredDesign": "Skizziere ein Schmuckstück und betrachte es in 3D.",
+    "featuredBench": "Probiere Werkzeuge aus und prüfe Maße.",
+    "featuredGem": "Untersuche Farbe, Licht und Schliff."
+  },
+  "nn": {
+    "eyebrow": "Digitalt smykkeakademi",
+    "titleStart": "Frå skisse til",
+    "titleEnd": "ferdig smykke",
+    "intro": "Lær å velje metall, forme ein ring og fatte ein stein i din eigen digitale verkstad.",
+    "choose": "Vel verkstad",
+    "all": "Alle fagområde",
+    "explore": "Utforsk akademiet",
+    "find": "Finn verkstad",
+    "searchPlaceholder": "Søk etter emne eller verkstad",
+    "subject": "Fagområde",
+    "badgeTitle": "Kompetansemerke",
+    "badgeNote": "Merka er digitale læringsbevis i akademiet. Dei gir inga offentleg godkjenning.",
+    "featuredDesign": "Skisser eit smykke og sjå det i 3D.",
+    "featuredBench": "Prøv verktøy og kontroller mål.",
+    "featuredGem": "Undersøk farge, lys og sliping."
+  },
+  "sv": {
+    "eyebrow": "Digital smyckesakademi",
+    "titleStart": "Från skiss till",
+    "titleEnd": "färdigt smycke",
+    "intro": "Lär dig att välja metall, forma en ring och fatta en sten i din egen digitala verkstad.",
+    "choose": "Välj verkstad",
+    "all": "Alla ämnesområden",
+    "explore": "Utforska akademin",
+    "find": "Hitta verkstad",
+    "searchPlaceholder": "Sök efter ämne eller verkstad",
+    "subject": "Ämnesområde",
+    "badgeTitle": "Kompetensmärken",
+    "badgeNote": "Märkena är digitala utbildningsbevis inom akademin. De ger inget officiellt godkännande.",
+    "featuredDesign": "Skissa ett smycke och se det i 3D.",
+    "featuredBench": "Prova verktyg och kontrollera mått.",
+    "featuredGem": "Undersök färg, ljus och slipning."
+  },
+  "da": {
+    "eyebrow": "Digitalt smykkeakademi",
+    "titleStart": "Fra skitse til",
+    "titleEnd": "færdigt smykke",
+    "intro": "Lær at vælge metal, forme en ring og fatte en sten i dit eget digitale værksted.",
+    "choose": "Vælg værksted",
+    "all": "Alle fagområder",
+    "explore": "Udforsk akademiet",
+    "find": "Find værksted",
+    "searchPlaceholder": "Søg efter emne eller værksted",
+    "subject": "Fagområde",
+    "badgeTitle": "Kompetencemærker",
+    "badgeNote": "Mærkerne er digitale læringsbeviser på akademiet. De giver ingen offentlig godkendelse.",
+    "featuredDesign": "Skitser et smykke, og se det i 3D.",
+    "featuredBench": "Prøv værktøj, og kontrollér mål.",
+    "featuredGem": "Undersøg farve, lys og slibning."
+  },
+  "zh": {
+    "eyebrow": "数字珠宝学院",
+    "titleStart": "从草图到",
+    "titleEnd": "成品首饰",
+    "intro": "在自己的数字工坊中学习选择金属、制作戒指和镶嵌宝石。",
+    "choose": "选择工坊",
+    "all": "所有专业领域",
+    "explore": "探索学院",
+    "find": "查找工坊",
+    "searchPlaceholder": "搜索主题或工坊",
+    "subject": "专业领域",
+    "badgeTitle": "能力徽章",
+    "badgeNote": "这些徽章是学院内部的数字学习凭证，不代表任何官方认证。",
+    "featuredDesign": "绘制首饰草图并以3D形式查看。",
+    "featuredBench": "试用工具并检查尺寸。",
+    "featuredGem": "探索颜色、光线和切磨工艺。"
+  },
+  "ja": {
+    "eyebrow": "デジタルジュエリーアカデミー",
+    "titleStart": "スケッチから",
+    "titleEnd": "完成したジュエリーまで",
+    "intro": "自分のデジタル工房で金属を選び、指輪を成形し、石を留める方法を学びましょう。",
+    "choose": "工房を選ぶ",
+    "all": "すべての分野",
+    "explore": "アカデミーを探索",
+    "find": "工房を探す",
+    "searchPlaceholder": "テーマや工房を検索",
+    "subject": "専門分野",
+    "badgeTitle": "技能バッジ",
+    "badgeNote": "バッジはアカデミー内のデジタル学習証明です。公的な資格や認定を与えるものではありません。",
+    "featuredDesign": "ジュエリーをスケッチし、3Dで確認しましょう。",
+    "featuredBench": "工具を試して寸法を確認しましょう。",
+    "featuredGem": "色、光、カットについて学びましょう。"
+  },
+  "ru": {
+    "eyebrow": "Цифровая ювелирная академия",
+    "titleStart": "От эскиза до",
+    "titleEnd": "готового украшения",
+    "intro": "Научитесь выбирать металл, формовать кольцо и закреплять камень в собственной цифровой мастерской.",
+    "choose": "Выбрать мастерскую",
+    "all": "Все направления",
+    "explore": "Изучить академию",
+    "find": "Найти мастерскую",
+    "searchPlaceholder": "Поиск темы или мастерской",
+    "subject": "Направление",
+    "badgeTitle": "Значки компетенций",
+    "badgeNote": "Значки подтверждают обучение внутри академии в цифровой форме. Они не дают официальной аккредитации.",
+    "featuredDesign": "Создайте эскиз украшения и посмотрите его в 3D.",
+    "featuredBench": "Испробуйте инструменты и проверьте размеры.",
+    "featuredGem": "Изучите цвет, свет и огранку."
+  },
+  "fi": {
+    "eyebrow": "Digitaalinen koruakatemia",
+    "titleStart": "Luonnoksesta",
+    "titleEnd": "valmiiksi koruksi",
+    "intro": "Opi valitsemaan metalli, muotoilemaan sormus ja istuttamaan kivi omassa digitaalisessa pajassasi.",
+    "choose": "Valitse paja",
+    "all": "Kaikki aihealueet",
+    "explore": "Tutustu akatemiaan",
+    "find": "Etsi paja",
+    "searchPlaceholder": "Etsi aihetta tai pajaa",
+    "subject": "Aihealue",
+    "badgeTitle": "Osaamismerkit",
+    "badgeNote": "Merkit ovat akatemian digitaalisia oppimistodistuksia. Ne eivät anna virallista pätevyyttä.",
+    "featuredDesign": "Luonnostele koru ja tarkastele sitä 3D:nä.",
+    "featuredBench": "Kokeile työkaluja ja tarkista mitat.",
+    "featuredGem": "Tutki väriä, valoa ja hiontaa."
+  },
+  "is": {
+    "eyebrow": "Stafræn skartgripaakademía",
+    "titleStart": "Frá skissu til",
+    "titleEnd": "fullbúins skartgrips",
+    "intro": "Lærðu að velja málm, móta hring og festa stein í eigin stafrænu verkstæði.",
+    "choose": "Veldu verkstæði",
+    "all": "Öll fagsvið",
+    "explore": "Kannaðu akademíuna",
+    "find": "Finndu verkstæði",
+    "searchPlaceholder": "Leitaðu að efni eða verkstæði",
+    "subject": "Fagsvið",
+    "badgeTitle": "Hæfnimerki",
+    "badgeNote": "Merkin eru stafræn námsvottorð innan akademíunnar. Þau veita enga opinbera viðurkenningu.",
+    "featuredDesign": "Teiknaðu skartgrip og skoðaðu hann í þrívídd.",
+    "featuredBench": "Prófaðu verkfæri og athugaðu mál.",
+    "featuredGem": "Kannaðu lit, ljós og slípun."
+  },
+  "hi": {
+    "eyebrow": "डिजिटल आभूषण अकादमी",
+    "titleStart": "रेखाचित्र से",
+    "titleEnd": "तैयार आभूषण तक",
+    "intro": "अपनी डिजिटल कार्यशाला में धातु चुनना, अंगूठी बनाना और रत्न जड़ना सीखें।",
+    "choose": "कार्यशाला चुनें",
+    "all": "सभी विषय क्षेत्र",
+    "explore": "अकादमी का अन्वेषण करें",
+    "find": "कार्यशाला खोजें",
+    "searchPlaceholder": "विषय या कार्यशाला खोजें",
+    "subject": "विषय क्षेत्र",
+    "badgeTitle": "कौशल बैज",
+    "badgeNote": "ये बैज अकादमी के डिजिटल शिक्षण प्रमाण हैं। ये कोई आधिकारिक मान्यता नहीं देते।",
+    "featuredDesign": "आभूषण का रेखाचित्र बनाएं और उसे 3D में देखें।",
+    "featuredBench": "उपकरण आज़माएं और माप जांचें।",
+    "featuredGem": "रंग, प्रकाश और रत्न कटाई का अध्ययन करें।"
+  },
+  "ar": {
+    "eyebrow": "أكاديمية المجوهرات الرقمية",
+    "titleStart": "من الرسم الأولي إلى",
+    "titleEnd": "قطعة المجوهرات المكتملة",
+    "intro": "تعلّم اختيار المعدن وتشكيل خاتم وتثبيت حجر في ورشتك الرقمية الخاصة.",
+    "choose": "اختر ورشة",
+    "all": "جميع المجالات",
+    "explore": "استكشف الأكاديمية",
+    "find": "ابحث عن ورشة",
+    "searchPlaceholder": "ابحث عن موضوع أو ورشة",
+    "subject": "المجال الدراسي",
+    "badgeTitle": "شارات الكفاءة",
+    "badgeNote": "الشارات إثباتات رقمية للتعلم داخل الأكاديمية، ولا تمنح اعتمادًا رسميًا.",
+    "featuredDesign": "ارسم قطعة مجوهرات وشاهدها ثلاثية الأبعاد.",
+    "featuredBench": "جرّب الأدوات وتحقق من الأبعاد.",
+    "featuredGem": "استكشف اللون والضوء وقطع الأحجار."
+  },
+  "bn": {
+    "eyebrow": "ডিজিটাল গয়না একাডেমি",
+    "titleStart": "খসড়া থেকে",
+    "titleEnd": "সম্পূর্ণ গয়না",
+    "intro": "নিজের ডিজিটাল কর্মশালায় ধাতু বাছাই, আংটি তৈরি ও পাথর বসানো শিখুন।",
+    "choose": "কর্মশালা বেছে নিন",
+    "all": "সব বিষয়ক্ষেত্র",
+    "explore": "একাডেমি ঘুরে দেখুন",
+    "find": "কর্মশালা খুঁজুন",
+    "searchPlaceholder": "বিষয় বা কর্মশালা খুঁজুন",
+    "subject": "বিষয়ক্ষেত্র",
+    "badgeTitle": "দক্ষতার ব্যাজ",
+    "badgeNote": "ব্যাজগুলো একাডেমির অভ্যন্তরীণ ডিজিটাল শিক্ষার প্রমাণ। এগুলো কোনো সরকারি স্বীকৃতি দেয় না।",
+    "featuredDesign": "গয়নার খসড়া আঁকুন এবং ত্রিমাত্রিকভাবে দেখুন।",
+    "featuredBench": "সরঞ্জাম ব্যবহার করে দেখুন ও মাপ যাচাই করুন।",
+    "featuredGem": "রং, আলো ও রত্ন কাটাই নিয়ে জানুন।"
+  },
+  "ur": {
+    "eyebrow": "ڈیجیٹل زیورات اکیڈمی",
+    "titleStart": "خاکے سے",
+    "titleEnd": "تیار زیور تک",
+    "intro": "اپنی ڈیجیٹل کارگاہ میں دھات کا انتخاب، انگوٹھی بنانا اور نگینہ جڑنا سیکھیں۔",
+    "choose": "کارگاہ منتخب کریں",
+    "all": "تمام شعبے",
+    "explore": "اکیڈمی دریافت کریں",
+    "find": "کارگاہ تلاش کریں",
+    "searchPlaceholder": "موضوع یا کارگاہ تلاش کریں",
+    "subject": "شعبۂ تعلیم",
+    "badgeTitle": "مہارت کے بیج",
+    "badgeNote": "یہ بیج اکیڈمی کے اندر سیکھنے کے ڈیجیٹل ثبوت ہیں۔ یہ کوئی سرکاری منظوری نہیں دیتے۔",
+    "featuredDesign": "زیور کا خاکہ بنائیں اور اسے تھری ڈی میں دیکھیں۔",
+    "featuredBench": "اوزار آزمائیں اور پیمائش جانچیں۔",
+    "featuredGem": "رنگ، روشنی اور تراش کا مطالعہ کریں۔"
+  },
+  "id": {
+    "eyebrow": "Akademi perhiasan digital",
+    "titleStart": "Dari sketsa hingga",
+    "titleEnd": "perhiasan jadi",
+    "intro": "Belajar memilih logam, membentuk cincin, dan memasang batu permata di bengkel digital Anda sendiri.",
+    "choose": "Pilih bengkel",
+    "all": "Semua bidang studi",
+    "explore": "Jelajahi akademi",
+    "find": "Cari bengkel",
+    "searchPlaceholder": "Cari topik atau bengkel",
+    "subject": "Bidang studi",
+    "badgeTitle": "Lencana kompetensi",
+    "badgeNote": "Lencana adalah bukti pembelajaran digital di dalam akademi. Lencana tidak memberikan akreditasi resmi.",
+    "featuredDesign": "Buat sketsa perhiasan dan lihat dalam 3D.",
+    "featuredBench": "Coba alat dan periksa ukuran.",
+    "featuredGem": "Jelajahi warna, cahaya, dan pemotongan batu."
+  },
+  "ha": {
+    "eyebrow": "Makarantar kayan ado ta dijital",
+    "titleStart": "Daga zane",
+    "titleEnd": "zuwa kammalallen kayan ado",
+    "intro": "Koyi zaɓen ƙarfe, ƙera zobe da kafa dutse mai daraja a bitarka ta dijital.",
+    "choose": "Zaɓi bita",
+    "all": "Dukkan fannoni",
+    "explore": "Bincika makarantar",
+    "find": "Nemo bita",
+    "searchPlaceholder": "Nemo batu ko bita",
+    "subject": "Fannin karatu",
+    "badgeTitle": "Alamomin ƙwarewa",
+    "badgeNote": "Alamomin shaida ne na koyo ta dijital a cikin makarantar. Ba sa ba da wata amincewa ta hukuma.",
+    "featuredDesign": "Zana kayan ado ka duba su a 3D.",
+    "featuredBench": "Gwada kayan aiki ka duba ma'aunai.",
+    "featuredGem": "Bincika launi, haske da yankan duwatsu."
+  },
+  "pa": {
+    "eyebrow": "ਡਿਜ਼ੀਟਲ ਗਹਿਣਾ ਅਕਾਦਮੀ",
+    "titleStart": "ਖਾਕੇ ਤੋਂ",
+    "titleEnd": "ਤਿਆਰ ਗਹਿਣੇ ਤੱਕ",
+    "intro": "ਆਪਣੇ ਡਿਜ਼ੀਟਲ ਕਾਰਖਾਨੇ ਵਿੱਚ ਧਾਤ ਚੁਣਨਾ, ਅੰਗੂਠੀ ਬਣਾਉਣਾ ਅਤੇ ਰਤਨ ਜੜਨਾ ਸਿੱਖੋ।",
+    "choose": "ਕਾਰਖਾਨਾ ਚੁਣੋ",
+    "all": "ਸਾਰੇ ਵਿਸ਼ਾ ਖੇਤਰ",
+    "explore": "ਅਕਾਦਮੀ ਦੀ ਪੜਚੋਲ ਕਰੋ",
+    "find": "ਕਾਰਖਾਨਾ ਲੱਭੋ",
+    "searchPlaceholder": "ਵਿਸ਼ਾ ਜਾਂ ਕਾਰਖਾਨਾ ਲੱਭੋ",
+    "subject": "ਵਿਸ਼ਾ ਖੇਤਰ",
+    "badgeTitle": "ਹੁਨਰ ਬੈਜ",
+    "badgeNote": "ਇਹ ਬੈਜ ਅਕਾਦਮੀ ਦੇ ਅੰਦਰ ਸਿੱਖਣ ਦੇ ਡਿਜ਼ੀਟਲ ਸਬੂਤ ਹਨ। ਇਹ ਕੋਈ ਸਰਕਾਰੀ ਮਾਨਤਾ ਨਹੀਂ ਦਿੰਦੇ।",
+    "featuredDesign": "ਗਹਿਣੇ ਦਾ ਖਾਕਾ ਬਣਾਓ ਅਤੇ ਉਸ ਨੂੰ 3D ਵਿੱਚ ਵੇਖੋ।",
+    "featuredBench": "ਔਜ਼ਾਰ ਅਜ਼ਮਾਓ ਅਤੇ ਮਾਪ ਜਾਂਚੋ।",
+    "featuredGem": "ਰੰਗ, ਰੌਸ਼ਨੀ ਅਤੇ ਰਤਨਾਂ ਦੀ ਕਟਾਈ ਬਾਰੇ ਜਾਣੋ।"
+  },
+  "tr": {
+    "eyebrow": "Dijital takı akademisi",
+    "titleStart": "Eskizden",
+    "titleEnd": "tamamlanmış takıya",
+    "intro": "Kendi dijital atölyenizde metal seçmeyi, yüzük şekillendirmeyi ve taş mıhlamayı öğrenin.",
+    "choose": "Atölye seçin",
+    "all": "Tüm alanlar",
+    "explore": "Akademiyi keşfedin",
+    "find": "Atölye bulun",
+    "searchPlaceholder": "Konu veya atölye arayın",
+    "subject": "Çalışma alanı",
+    "badgeTitle": "Yetkinlik rozetleri",
+    "badgeNote": "Rozetler akademi içindeki dijital öğrenme belgeleridir. Resmî bir akreditasyon sağlamazlar.",
+    "featuredDesign": "Bir takı çizin ve 3B olarak görüntüleyin.",
+    "featuredBench": "Araçları deneyin ve ölçüleri kontrol edin.",
+    "featuredGem": "Rengi, ışığı ve taş kesimini inceleyin."
+  },
+  "vi": {
+    "eyebrow": "Học viện trang sức số",
+    "titleStart": "Từ bản phác thảo đến",
+    "titleEnd": "trang sức hoàn chỉnh",
+    "intro": "Học cách chọn kim loại, tạo hình nhẫn và gắn đá trong xưởng kỹ thuật số của riêng bạn.",
+    "choose": "Chọn xưởng",
+    "all": "Tất cả lĩnh vực",
+    "explore": "Khám phá học viện",
+    "find": "Tìm xưởng",
+    "searchPlaceholder": "Tìm chủ đề hoặc xưởng",
+    "subject": "Lĩnh vực học tập",
+    "badgeTitle": "Huy hiệu năng lực",
+    "badgeNote": "Huy hiệu là minh chứng học tập kỹ thuật số trong học viện. Huy hiệu không cấp chứng nhận chính thức.",
+    "featuredDesign": "Phác thảo một món trang sức và xem ở dạng 3D.",
+    "featuredBench": "Thử dụng cụ và kiểm tra kích thước.",
+    "featuredGem": "Khám phá màu sắc, ánh sáng và kỹ thuật cắt mài."
+  },
+  "ko": {
+    "eyebrow": "디지털 주얼리 아카데미",
+    "titleStart": "스케치에서",
+    "titleEnd": "완성된 주얼리까지",
+    "intro": "나만의 디지털 공방에서 금속을 선택하고 반지를 성형하며 보석을 세팅하는 법을 배워 보세요.",
+    "choose": "공방 선택",
+    "all": "모든 분야",
+    "explore": "아카데미 둘러보기",
+    "find": "공방 찾기",
+    "searchPlaceholder": "주제 또는 공방 검색",
+    "subject": "학습 분야",
+    "badgeTitle": "역량 배지",
+    "badgeNote": "배지는 아카데미 내의 디지털 학습 증명입니다. 공식적인 자격이나 인증을 부여하지 않습니다.",
+    "featuredDesign": "주얼리를 스케치하고 3D로 확인하세요.",
+    "featuredBench": "도구를 사용해 보고 치수를 확인하세요.",
+    "featuredGem": "색, 빛, 보석 연마를 탐구하세요."
   }
 };
 const key = 'smykkeverksted.locale';
@@ -994,7 +1404,8 @@ const enabled = code => Object.hasOwn(messages,code);
 const normalize = code => { const primary = String(code ?? '').trim().toLowerCase().split('-')[0]; return primary === 'no' ? 'nb' : primary; };
 const resolve = code => enabled(normalize(code)) ? normalize(code) : 'nb';
 const translate = (code,id) => messages[resolve(code)][id] ?? messages.nb[id] ?? id;
-globalThis.JewelryI18n = Object.freeze({locales:Object.freeze(locales),enabled,resolve,translate});
+const translateHome = (code,id) => homeMessages[resolve(code)][id] ?? homeMessages.nb[id] ?? id;
+globalThis.JewelryI18n = Object.freeze({locales:Object.freeze(locales),enabled,resolve,translate,translateHome});
 if(typeof document === 'undefined') return;
 const mount = document.querySelector('.mast-row');
 const menu = document.getElementById('studioMenu');
@@ -1029,6 +1440,36 @@ const trailingText = (element,value) => {
  const node = [...element.childNodes].reverse().find(n=>n.nodeType===3 && n.nodeValue.trim());
  if(node) node.nodeValue = value; else element.append(document.createTextNode(value));
 };
+// Static landing-page copy: preserve controls, SVGs and dynamic study data.
+function applyHome(lang,dir){
+ const h = id => translateHome(lang,id), t = id => translate(lang,id);
+ const set = (selector,value,mode='text') => {
+  const element=document.querySelector(selector); if(!element)return;
+  if(mode==='trailing') trailingText(element,value);
+  else if(mode==='placeholder') element.setAttribute('placeholder',value);
+  else element.textContent=value;
+  element.lang=lang; element.dir=dir;
+ };
+ set('#home .cover-copy .eyebrow',h('eyebrow'));
+ const heading=document.querySelector('#home .cover-copy h2');
+ if(heading){trailingText(heading,h('titleStart'));const em=heading.querySelector('em');if(em)em.textContent=h('titleEnd');heading.lang=lang;heading.dir=dir;}
+ set('#home .cover-copy > p:not(.eyebrow)',h('intro'));
+ set('#home .section-line h2',h('choose'));
+ set('#browseAll',h('all'),'trailing');
+ set('#homeStudy',t('academy'),'trailing');
+ set('#directory > h2',h('explore'));
+ set('label[for="homeSearch"]',h('find'),'trailing');
+ set('#homeSearch',h('searchPlaceholder'),'placeholder');
+ set('label[for="homeFilter"]',h('subject'),'trailing');
+ set('#homeFilter option[value="all"]',h('all'));
+ set('#badgeShelf > h2',h('badgeTitle'));
+ set('#badgeShelf > p',h('badgeNote'));
+ for(const [route,id] of [['design','featuredDesign'],['bench','featuredBench'],['gemology','featuredGem']]){
+  const base='#home .featured button[data-shortcut="'+route+'"] > span';
+  set(base+' > strong',t(route));
+  set(base,h(id),'trailing');
+ }
+}
 function apply(code){
  const lang = resolve(code), t = id => translate(lang,id);
  select.value = lang;
@@ -1052,6 +1493,7 @@ function apply(code){
  mount.lang=lang; menu.lang=lang; note.lang=lang;
  const dir = ['ar','ur'].includes(lang) ? 'rtl' : 'ltr';
  mount.dir=dir; menu.dir=dir; note.dir=dir;
+ applyHome(lang,dir);
  note.hidden=lang==='nb'; note.textContent=t('partial');
  try { localStorage.setItem(key,lang); } catch {}
 }
