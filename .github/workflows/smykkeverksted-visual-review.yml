@@ -86,7 +86,7 @@ jobs:
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('.featured [data-shortcut="design"]').click();
               await capture('design');
-              const stage=page.locator('.display-case');
+              const stage=page.locator('#design .display-case');
               for(const [type,metal,stone] of [['earrings','silver','ruby'],['bracelet','rose','diamond'],['pendant','gold','sapphire']]){
                 await page.locator('#type').selectOption(type);
                 await page.locator('[data-sample="'+metal+'"]').click();
@@ -106,6 +106,99 @@ jobs:
               await capture('studio-camera');
               await page.locator('.studio-extras').evaluate(el=>el.scrollIntoView({block:'start'}));
               await capture('studio-details');
+              // Exercise the collection in a separate context to keep the student's tests independent.
+              const shelf=await browser.newPage({viewport,deviceScaleFactor:1});
+              shelf.on('pageerror',e=>errors.push(String(e)));
+              const seeShelf=async name=>{
+                await shelf.screenshot({path:join(output,viewport.width+'-collection-'+name+'.png'),animations:'disabled'});
+                assert.ok(await shelf.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'collection '+name+' '+viewport.width);
+              };
+              const openShelf=async()=>{
+                await shelf.locator('#menuOpen').click();
+                await shelf.locator('[data-tab="gallery"]').click();
+              };
+              await shelf.goto(url,{waitUntil:'domcontentloaded'});
+              await openShelf();
+              await seeShelf('empty');
+              await shelf.locator('#startPiece').click();
+              for(const [type,metal,stone] of [['ring','gold','emerald'],['pendant','rose','sapphire'],['earrings','silver','ruby'],['bracelet','gold','diamond'],['ring','silver','sapphire'],['pendant','gold','ruby']]){
+                await shelf.locator('#type').selectOption(type);
+                await shelf.locator('#metal').selectOption(metal);
+                await shelf.locator('#stone').selectOption(stone);
+                await shelf.locator('#save').click();
+              }
+              await shelf.locator('#viewSaved').click();
+              const items=shelf.locator('#portfolio article');
+              await shelf.locator('#portfolio canvas').last().waitFor();
+              assert.equal(await items.count(),6);
+              assert.match(await items.first().textContent(),/Anheng/);
+              await shelf.locator('#collectionSort').selectOption('original');
+              await shelf.locator('#portfolio canvas').last().waitFor();
+              await seeShelf('grid');
+              const draft=()=>shelf.evaluate(()=>localStorage.getItem('smykkeverksted.v1.studio.draft'));
+              const beforeDraft=await draft();
+              await shelf.locator('#collectionSearch').fill('solv');
+              assert.equal(await items.count(),2);
+              await shelf.locator('#collectionType').selectOption('ring');
+              assert.equal(await items.count(),1);
+              await shelf.locator('#clearSearch').click();
+              await items.first().locator('.piece-image').click();
+              const dialog=shelf.locator('#pieceDialog');
+              assert.ok(await dialog.isVisible());
+              assert.ok(await dialog.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+              assert.ok(await shelf.locator('#pieceScale').evaluate(el=>el.offsetHeight<=44 && el.scrollWidth<=el.clientWidth+1));
+              await seeShelf('detail');
+              await shelf.locator('#turnRight').click();
+              await shelf.locator('#pieceZoom').fill('118');
+              await shelf.locator('#pieceReset').click();
+              assert.equal(await shelf.locator('#pieceZoom').inputValue(),'100');
+              await shelf.keyboard.press('ArrowLeft');
+              assert.match(await shelf.locator('#pieceTitle').textContent(),/Anheng/);
+              await shelf.locator('#pieceMode').click();
+              await shelf.locator('#pieceStage svg').waitFor();
+              await seeShelf('sketch');
+              assert.equal(await shelf.locator('#pieceMode').textContent(),'Vis 3D-modell');
+              await shelf.locator('#pieceMode').click();
+              await shelf.locator('#pieceStage canvas').waitFor();
+              const downloading=shelf.waitForEvent('download');
+              await shelf.locator('#downloadPiece').click();
+              assert.equal((await downloading).suggestedFilename(),'smykke-6.svg');
+              await shelf.locator('#removePiece').click();
+              await shelf.locator('#cancelRemove').click();
+              await shelf.keyboard.press('Escape');
+              assert.equal(await items.count(),6);
+              assert.equal(await draft(),beforeDraft);
+              await items.nth(2).locator('.piece-image').click();
+              await shelf.locator('#removePiece').click();
+              await shelf.evaluate(()=>{
+                window.restoreCollectionWrite=Storage.prototype.setItem;
+                Storage.prototype.setItem=function(){throw new DOMException('Storage full','QuotaExceededError')};
+              });
+              await shelf.locator('#confirmRemove').click();
+              assert.match(await shelf.locator('#pieceStatus').textContent(),/beholdt/);
+              assert.equal(await items.count(),6);
+              await shelf.evaluate(()=>{Storage.prototype.setItem=window.restoreCollectionWrite});
+              await shelf.locator('#confirmRemove').click();
+              assert.equal(await items.count(),5);
+              await shelf.reload();await openShelf();
+              assert.equal(await items.count(),5);
+              assert.equal(await shelf.locator('#portfolio').getByText(/Øredobber/).count(),0);
+              await shelf.evaluate(()=>{
+                const key='smykkeverksted.v1.portfolio',d=JSON.parse(localStorage.getItem(key))[0];
+                localStorage.setItem(key,JSON.stringify(Array.from({length:500},(_,i)=>({...d,inscription:'Verk '+i}))));
+              });
+              await shelf.reload();await openShelf();
+              assert.equal(await items.count(),12);
+              await shelf.locator('#nextPage').click();
+              assert.match(await items.first().textContent(),/13/);
+              await shelf.locator('#collectionSearch').fill('Verk 499');
+              assert.equal(await items.count(),1);
+              await items.first().locator('.piece-image').click();
+              assert.match(await shelf.locator('#pieceText').textContent(),/Verk 499/);
+              await shelf.locator('#editPiece').click();
+              assert.equal(await shelf.locator('#inscription').inputValue(),'Verk 499');
+              await shelf.close();
+
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('#showBadges').click();
               await page.locator('#homeBadges').screenshot({path:join(output,viewport.width+'-badges.png'),animations:'disabled'});

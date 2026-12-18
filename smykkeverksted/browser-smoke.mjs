@@ -540,6 +540,15 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
   }
   assert.equal(await page.locator('#portfolio article').count(),1);
+  await page.locator('#portfolio canvas').first().waitFor();
+  await page.locator('#portfolio .piece-image').first().press('Enter');
+  assert.ok(await page.locator('#pieceDialog').isVisible());
+  assert.ok(await page.locator('#nextPiece').isDisabled());
+  await page.locator('#pieceMode').click();
+  assert.ok(await page.locator('#pieceStage svg').isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#pieceDialog').isHidden());
+  assert.ok(await page.locator('#portfolio .piece-image').evaluate(b=>document.activeElement===b));
   const backup=page.waitForEvent('download');await page.locator('#exportCollection').click();assert.equal((await backup).suggestedFilename(),'smykkeverksted-kolleksjon.json');
   const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.portfolio')));
   await page.locator('#collectionFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'kunstakademiet.smykkeverksted.collection',version:1,designs:[raw[0],{...raw[0],metal:'gold'}]}))});
