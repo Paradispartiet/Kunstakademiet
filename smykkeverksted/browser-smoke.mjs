@@ -50,6 +50,17 @@ try{
   for(const [code,title] of [['id','Menu'],['ha','Menu'],['pa','ਮੀਨੂ'],['tr','Menü'],['vi','Menu'],['ko','메뉴'],['fi','Valikko'],['is','Valmynd'],['hi','मेनू'],['ar','القائمة'],['bn','মেনু'],['ur','مینو'],['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
    await picker.selectOption(code);
    assert.equal(await page.locator('#menuTitle').textContent(),title);
+   const expectedHome=await page.evaluate(code=>Object.fromEntries(['eyebrow','titleEnd','intro','searchPlaceholder','featuredDesign'].map(k=>[k,globalThis.JewelryI18n.translateHome(code,k)])),code);
+   assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),expectedHome.eyebrow);
+   assert.equal(await page.locator('#home .cover-copy h2 em').textContent(),expectedHome.titleEnd);
+   assert.equal(await page.locator('#home .cover-copy > p:not(.eyebrow)').textContent(),expectedHome.intro);
+   assert.equal(await page.locator('#homeSearch').getAttribute('placeholder'),expectedHome.searchPlaceholder);
+   assert.ok((await page.locator('#home .featured button[data-shortcut="design"] > span').textContent()).includes(expectedHome.featuredDesign));
+   assert.equal(await page.locator('#home .cover-copy h2').getAttribute('dir'),['ar','ur'].includes(code)?'rtl':'ltr');
+   assert.equal(await page.locator('#home .cover-copy h2 br').count(),1);
+   assert.ok(await page.locator('#home .featured button[data-shortcut="design"] svg').count()>0);
+   assert.equal(await page.locator('#homeSearch').count(),1);
+   assert.equal(await page.locator('#homeFilter').count(),1);
    assert.equal(await page.locator('.mast-row').getAttribute('lang'),code);
    for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),['ar','ur'].includes(code)?'rtl':'ltr');
    assert.notEqual(await page.locator('html').getAttribute('dir'),'rtl');
@@ -62,6 +73,12 @@ try{
   await picker.selectOption('nb');
   assert.equal(await page.locator('#menuTitle').textContent(),'Meny');
   assert.ok(await page.locator('#studioLanguageStatus').isHidden());
+  assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),'Digitalt smykkeakademi');
+  assert.equal(await page.locator('#home .cover-copy h2 em').textContent(),'ferdig smykke');
+  await picker.selectOption('en');
+  assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),'Digital jewellery academy');
+  assert.equal(await page.locator('#homeSearch').getAttribute('placeholder'),'Search for a topic or workshop');
+  await picker.selectOption('nb');
   for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),'ltr');
   await picker.selectOption('ar');
   await page.reload();
