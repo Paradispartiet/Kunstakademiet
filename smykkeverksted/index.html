@@ -450,7 +450,18 @@ body:has(#pieceDialog[open]){overflow:hidden}
 #pieceStage.flat{background:#f0eee7;cursor:auto;touch-action:auto}
 #pieceStage svg{height:100%;width:100%}
 .piece-tools{justify-content:center;flex-wrap:wrap;margin-top:14px}
-#pieceScale{font-size:14px}
+#pieceScale{font-size:14px;white-space:nowrap}
+#pieceZoom{flex:1;min-width:0;width:auto;min-height:36px;margin:0}
+@media(max-width:550px){
+ .piece-body{gap:12px}
+ .piece-header{padding-block:8px}
+ .piece-tools{margin-top:10px}
+ #pieceScale{margin-top:4px}
+ #pieceSpecs{margin-block:10px}
+ #pieceSpecs>*{padding:7px 0}
+ #pieceText{margin:8px 0}
+ #removePiece{margin-top:6px}
+}
 #pieceSpecs{display:grid;grid-template-columns:1fr 1fr;font-size:14px}
 #pieceSpecs>*{border-top:1px solid var(--sw-border);padding:10px 0;margin:0}
 #pieceSpecs dt{color:var(--sw-muted)}
@@ -604,7 +615,7 @@ body:has(#pieceDialog[open]){overflow:hidden}
  <div class="piece-header"><button id="previousPiece" aria-label="Forrige smykke">←</button><span id="pieceNumber"></span><button id="nextPiece" aria-label="Neste smykke">→</button><button id="closePiece" autofocus>Lukk ×</button></div>
  <div class="piece-body"><div>
  <div id="pieceStage" class="display-case"></div>
- <div class="piece-tools"><button id="pieceMode" aria-pressed="false">2D-skisse</button><button id="turnLeft" aria-label="Roter mot venstre">↶</button><button id="turnRight" aria-label="Roter mot høyre">↷</button><button id="pieceReset">Nullstill</button></div>
+ <div class="piece-tools"><button id="pieceMode" data-flat="false">Vis 2D-skisse</button><button id="turnLeft" aria-label="Roter mot venstre">↶</button><button id="turnRight" aria-label="Roter mot høyre">↷</button><button id="pieceReset">Nullstill</button></div>
  <label id="pieceScale">Zoom <input type="range" id="pieceZoom" min="65" max="160" value="100"></label>
  </div>
  <div class="piece-info" aria-live="polite">
@@ -1056,7 +1067,8 @@ function gallery(){
 }
 let pieceIndex=0,pieceMesh=null,pieceAz=25,pieceEl=20,pieceDrag=null;
 function redrawPiece(){
- const stage=$('pieceStage'),d=saved[shelfMatches[pieceIndex]],flat=$('pieceMode').getAttribute('aria-pressed')==='true';
+ const stage=$('pieceStage'),d=saved[shelfMatches[pieceIndex]],flat=$('pieceMode').dataset.flat==='true';
+ $('pieceMode').textContent=flat?'Vis 3D-modell':'Vis 2D-skisse';
  stage.classList.toggle('flat',flat);
  for(const id of ['turnLeft','turnRight','pieceScale','pieceReset'])$(id).hidden=flat;
  if(flat)stage.innerHTML=render(d);
@@ -1093,7 +1105,7 @@ function showPiece(position){
   saved=next;dialog.close();gallery();$('collectionStatus').textContent='Design fjernet.';
   ($('portfolio').querySelector('button')||$('startPiece')).focus();
  };
- if(!dialog.open){$('pieceMode').setAttribute('aria-pressed','false');dialog.showModal()}
+ if(!dialog.open){$('pieceMode').dataset.flat='false';dialog.showModal()}
  resetPiece();dialog.scrollTop=0;
 }
 function bindCollection(){
@@ -1112,7 +1124,7 @@ function bindCollection(){
   if(e.target=== $('pieceZoom')||!$('confirmPiece').hidden)return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$(e.key==='ArrowLeft'?'previousPiece':'nextPiece').click()}
  };
- $('pieceMode').onclick=()=>{const b=$('pieceMode');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));redrawPiece()};
+ $('pieceMode').onclick=()=>{const b=$('pieceMode');b.dataset.flat=String(b.dataset.flat!=='true');redrawPiece()};
  $('turnLeft').onclick=()=>{pieceAz-=30;redrawPiece()};
  $('turnRight').onclick=()=>{pieceAz+=30;redrawPiece()};
  $('pieceZoom').oninput=redrawPiece;$('pieceReset').onclick=resetPiece;

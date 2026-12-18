@@ -146,6 +146,7 @@ jobs:
               const dialog=shelf.locator('#pieceDialog');
               assert.ok(await dialog.isVisible());
               assert.ok(await dialog.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+              assert.ok(await shelf.locator('#pieceScale').evaluate(el=>el.offsetHeight<=44 && el.scrollWidth<=el.clientWidth+1));
               await seeShelf('detail');
               await shelf.locator('#turnRight').click();
               await shelf.locator('#pieceZoom').fill('118');
@@ -156,6 +157,9 @@ jobs:
               await shelf.locator('#pieceMode').click();
               await shelf.locator('#pieceStage svg').waitFor();
               await seeShelf('sketch');
+              assert.equal(await shelf.locator('#pieceMode').textContent(),'Vis 3D-modell');
+              await shelf.locator('#pieceMode').click();
+              await shelf.locator('#pieceStage canvas').waitFor();
               const downloading=shelf.waitForEvent('download');
               await shelf.locator('#downloadPiece').click();
               assert.equal((await downloading).suggestedFilename(),'smykke-6.svg');
@@ -166,6 +170,14 @@ jobs:
               assert.equal(await draft(),beforeDraft);
               await items.nth(2).locator('.piece-image').click();
               await shelf.locator('#removePiece').click();
+              await shelf.evaluate(()=>{
+                window.restoreCollectionWrite=Storage.prototype.setItem;
+                Storage.prototype.setItem=function(){throw new DOMException('Storage full','QuotaExceededError')};
+              });
+              await shelf.locator('#confirmRemove').click();
+              assert.match(await shelf.locator('#pieceStatus').textContent(),/beholdt/);
+              assert.equal(await items.count(),6);
+              await shelf.evaluate(()=>{Storage.prototype.setItem=window.restoreCollectionWrite});
               await shelf.locator('#confirmRemove').click();
               assert.equal(await items.count(),5);
               await shelf.reload();await openShelf();
