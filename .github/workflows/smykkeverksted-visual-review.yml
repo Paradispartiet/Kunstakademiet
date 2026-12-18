@@ -86,6 +86,19 @@ jobs:
               await page.locator('.mast [data-shortcut="home"]').click();
               await page.locator('.featured [data-shortcut="design"]').click();
               await capture('design');
+              // Review all material library categories in the packaged app.
+              const materialPanel=page.locator('#studioMaterialLibrary');
+              await materialPanel.locator('summary').click();
+              for(const [kind,count] of [['metal',6],['stone',17],['finish',3],['cut',4]]){
+                await materialPanel.locator('#studioMaterialKind').selectOption(kind);
+                const cards=materialPanel.locator('.material-card');
+                assert.equal(await cards.count(),count);
+                assert.ok(await cards.evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1)),'material card '+kind+' '+viewport.width);
+                await materialPanel.locator('summary').evaluate(el=>el.scrollIntoView({block:'start'}));
+                await capture('materials-'+kind);
+              }
+              await materialPanel.locator('summary').click();
+              await page.evaluate(()=>window.scrollTo(0,0));
               const stage=page.locator('#design .display-case');
               for(const [type,metal,stone] of [['earrings','silver','ruby'],['bracelet','rose','diamond'],['pendant','gold','sapphire']]){
                 await page.locator('#type').selectOption(type);
