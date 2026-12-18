@@ -43,11 +43,11 @@ try{
   const picker=page.locator('#studioLanguage');
   assert.equal(await picker.locator('option').count(),24);
   assert.deepEqual((await picker.locator('option').evaluateAll(options=>options.map(o=>o.value))).sort(), ['nb','nn','sv','da','fi','is','en','fr','pt','es','de','zh','hi','ar','bn','ru','ur','id','ja','ha','pa','tr','vi','ko'].sort());
-  assert.equal(await picker.locator('option:not(:disabled)').count(),6);
+  assert.equal(await picker.locator('option:not(:disabled)').count(),12);
   assert.equal(await picker.inputValue(),'nb');
   await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
   const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale')));
-  for(const [code,title] of [['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
+  for(const [code,title] of [['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
    await picker.selectOption(code);
    assert.equal(await page.locator('#menuTitle').textContent(),title);
    assert.equal(await page.locator('.mast-row').getAttribute('lang'),code);
