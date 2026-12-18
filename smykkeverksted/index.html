@@ -611,7 +611,7 @@ body:has(#pieceDialog[open]){overflow:hidden}
 <p class="small">Utforsk materialprøver i simulert studiobelysning. Velg en prøve for å endre det aktive smykket. Lagrede smykker endres ikke. Prøvene er illustrasjoner, ikke fotografier eller fysisk verifisert optikk.</p>
 <div class="material-toolbar"><div><label for="studioMaterialKind">Kategori</label><select id="studioMaterialKind"><option value="metal">Metaller og legeringer</option><option value="stone">Edelsteiner</option><option value="finish">Overflater</option><option value="cut">Slipeformer</option></select></div><div><label for="studioMaterialSearch">Søk i materialer</label><input type="search" id="studioMaterialSearch" placeholder="Navn eller egenskap"></div></div>
 <div class="material-toolbar"><div><label for="studioMaterialLight">Prøvebelysning</label><select id="studioMaterialLight"><option value="neutral">Nøytral studio</option><option value="warm">Varmt lys</option><option value="cool">Kjølig lys</option></select></div><div><label for="studioMaterialCompare">Sammenlign</label><select id="studioMaterialCompare"><option value="">Velg en annen prøve</option></select></div></div><p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
-<dialog id="studioMaterialDialog" aria-labelledby="studioMaterialTitle"><div class="material-dialog-top"><h3 id="studioMaterialTitle"></h3><button type="button" id="studioMaterialClose" aria-label="Lukk materialvisning">Lukk</button></div><div id="studioMaterialDetail" class="material-visual"></div><p id="studioMaterialDescription"></p><p class="small">Simulert lys og materialutseende; ikke en fysisk eller fotografisk måling.</p></dialog>
+<dialog id="studioMaterialDialog" aria-labelledby="studioMaterialTitle"><div class="material-dialog-top"><h3 id="studioMaterialTitle"></h3><button type="button" id="studioMaterialClose" aria-label="Lukk materialvisning">Lukk</button></div><div id="studioMaterialDetail" class="material-visual"></div><p id="studioMaterialDescription"></p><details id="studioMaterialReference" hidden><summary>Fotografisk materialreferanse</summary><div id="studioMaterialReferenceContent"></div></details><p class="small">Simulert lys og materialutseende; ikke en fysisk eller fotografisk måling.</p></dialog>
 <div id="studioMaterialComparison" hidden class="material-comparison"></div>
 <div class="studio-links"><button id="exportSketch">Eksporter 2D-skisse (SVG)</button><div id="studioLex" class="actions" aria-label="Les om designvalgene"></div></div>
 <h2>Detaljer og dekor</h2>
@@ -1065,10 +1065,24 @@ function renderStudioMaterials(){
   const button=document.createElement('button');button.type='button';button.dataset.materialApply='';button.setAttribute('aria-label','Bruk '+item.name+' i smykket');
   button.onclick=()=>{const field=$(kind);if(field.disabled||![...field.options].some(o=>o.value===item.id))return;field.value=item.id;field.dispatchEvent(new Event('input',{bubbles:true}));studioMaterialSync()};
   const inspect=document.createElement('button');inspect.type='button';inspect.className='material-inspect';inspect.textContent='Forstørr';inspect.setAttribute('aria-label','Forstørr '+item.name);
-  inspect.onclick=()=>{$('studioMaterialTitle').textContent=item.name;$('studioMaterialDetail').innerHTML=studioMaterialVisual(item);$('studioMaterialDescription').textContent=[item.family,item.note].filter(Boolean).join(' · ');$('studioMaterialDialog').showModal()};
+  inspect.onclick=()=>{$('studioMaterialTitle').textContent=item.name;$('studioMaterialDetail').innerHTML=studioMaterialVisual(item);$('studioMaterialDescription').textContent=[item.family,item.note].filter(Boolean).join(' · ');renderStudioMaterialReference(item);$('studioMaterialDialog').showModal()};
   card.append(visual,title,note,button,inspect);area.append(card);
  }
  studioMaterialSync();
+}
+function renderStudioMaterialReference(item){
+ const panel=$('studioMaterialReference'),area=$('studioMaterialReferenceContent'),key='lex:'+item.id;
+ area.replaceChildren();panel.open=false;
+ panel.hidden=!['metal','stone'].includes(item.kind)||!Object.hasOwn(individualMaterialPhotos,key);
+ if(panel.hidden)return;
+ const photo=individualMaterialPhotos[key];
+ const figure=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption'),credit=document.createElement('p'),license=document.createElement('a'),source=document.createElement('a'),fallback=document.createElement('p');
+ img.alt=photo.alt;img.loading='lazy';img.referrerPolicy='no-referrer';img.style.cssText='display:block;width:100%;max-height:240px;object-fit:contain';fallback.hidden=true;fallback.textContent='Bildet kunne ikke lastes. Se originalbildet via kildelenken.';
+ img.onerror=()=>{img.hidden=true;fallback.hidden=false};
+ cap.textContent=photo.title+' – '+photo.caption;credit.textContent='Foto: '+photo.credit+' · ';license.href=photo.license;license.textContent=photo.rights;source.href=photo.source;source.textContent='Originalbilde og kilde';
+ for(const link of [license,source]){link.target='_blank';link.rel='noopener noreferrer'}
+ credit.append(license,document.createTextNode(' · '+photo.changes+' '),source);figure.append(img,fallback,cap,credit);area.append(figure);
+ panel.ontoggle=()=>{if(panel.open&&!img.hasAttribute('src'))img.src=photo.image};
 }
 function initStudioMaterials(){
  const panel=$('studioMaterialLibrary');
