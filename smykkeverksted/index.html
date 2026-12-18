@@ -610,7 +610,7 @@ body:has(#pieceDialog[open]){overflow:hidden}
 <details id="studioMaterialLibrary" class="panel"><summary>Visuelt materialbibliotek</summary>
 <p class="small">Utforsk materialprøver i simulert studiobelysning. Velg en prøve for å endre det aktive smykket. Lagrede smykker endres ikke. Prøvene er illustrasjoner, ikke fotografier eller fysisk verifisert optikk.</p>
 <div class="material-toolbar"><div><label for="studioMaterialKind">Kategori</label><select id="studioMaterialKind"><option value="metal">Metaller og legeringer</option><option value="stone">Edelsteiner</option><option value="finish">Overflater</option><option value="cut">Slipeformer</option></select></div><div><label for="studioMaterialSearch">Søk i materialer</label><input type="search" id="studioMaterialSearch" placeholder="Navn eller egenskap"></div></div>
-<div class="material-toolbar"><div><label for="studioMaterialLight">Prøvebelysning</label><select id="studioMaterialLight"><option value="neutral">Nøytral studio</option><option value="warm">Varmt lys</option><option value="cool">Kjølig lys</option></select></div><div><label for="studioMaterialCompare">Sammenlign</label><select id="studioMaterialCompare"><option value="">Velg en annen prøve</option></select></div></div><p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
+<div class="material-toolbar"><div><label for="studioMaterialLight">Studiobelysning (prøver og 3D)</label><select id="studioMaterialLight"><option value="neutral">Nøytral studio</option><option value="warm">Varmt lys</option><option value="cool">Kjølig lys</option></select></div><div><label for="studioMaterialCompare">Sammenlign</label><select id="studioMaterialCompare"><option value="">Velg en annen prøve</option></select></div></div><p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
 <dialog id="studioMaterialDialog" aria-labelledby="studioMaterialTitle"><div class="material-dialog-top"><h3 id="studioMaterialTitle"></h3><button type="button" id="studioMaterialClose" aria-label="Lukk materialvisning">Lukk</button></div><div id="studioMaterialDetail" class="material-visual"></div><p id="studioMaterialDescription"></p><details id="studioMaterialReference" hidden><summary>Fotografisk materialreferanse</summary><div id="studioMaterialReferenceContent"></div></details><p class="small">Simulert lys og materialutseende; ikke en fysisk eller fotografisk måling.</p></dialog>
 <div id="studioMaterialComparison" hidden class="material-comparison"></div>
 <div class="studio-links"><button id="exportSketch">Eksporter 2D-skisse (SVG)</button><div id="studioLex" class="actions" aria-label="Les om designvalgene"></div></div>
@@ -890,7 +890,9 @@ function render3d(raw,az,el,zoom){
 }
 // Orthographic studio preview. Mesh vertices are shared along each metal tube.
 // Smooth those normals, keep cut stones flat, and depth-test intersecting parts.
-function studioFrame(faces,az,el,zoom,width,height){
+const studioLightProfiles=Object.freeze({neutral:[1,1,1],warm:[1.09,1,.79],cool:[.81,.95,1.09]});
+function studioFrame(faces,az,el,zoom,width,height,lightMode='neutral'){
+ const tint=studioLightProfiles[lightMode]||studioLightProfiles.neutral;
  const pixels=new Uint8ClampedArray(width*height*4);
  const depth=new Float32Array(width*height).fill(-Infinity);
  const a=az*Math.PI/180,b=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
@@ -956,7 +958,7 @@ function studioFrame(faces,az,el,zoom,width,height){
     saturation=1.26;
    }
    const brightest=Math.max(...rgb);
-   for(let k=0;k<3;k++)pixels[i*4+k]=(brightest+(rgb[k]-brightest)*saturation)*value+white;
+   for(let k=0;k<3;k++)pixels[i*4+k]=((brightest+(rgb[k]-brightest)*saturation)*value+white)*tint[k];
    pixels[i*4+3]=255;
   }
  }
@@ -980,7 +982,7 @@ function drawStudio(d,az,el,zoom){
  if(key!==studioKey){studioMesh=meshFor(d);studioKey=key}
  const w=studioDragging?480:1080,h=studioDragging?320:720;
  if(canvas.width!==w){canvas.width=w;canvas.height=h}
- const frame=studioFrame(studioMesh,az,el,zoom,w,h);
+ const frame=studioFrame(studioMesh,az,el,zoom,w,h,$('studioMaterialLight').value);
  context.putImageData(new ImageData(frame,w,h),0,0);
  canvas.setAttribute('role','img');
  canvas.setAttribute('aria-label','Roterbar 3D-modell. '+describe(d));
@@ -1087,7 +1089,7 @@ function renderStudioMaterialReference(item){
 function initStudioMaterials(){
  const panel=$('studioMaterialLibrary');
  panel.addEventListener('toggle',()=>{if(panel.open)renderStudioMaterials();else $('studioMaterialComparison').hidden=true});
- $('studioMaterialLight').addEventListener('change',renderStudioMaterials);
+ $('studioMaterialLight').addEventListener('change',()=>{renderStudioMaterials();updateView()});
  $('studioMaterialCompare').addEventListener('change',updateMaterialComparison);
  $('studioMaterialClose').onclick=()=>$('studioMaterialDialog').close();
  $('studioMaterialKind').addEventListener('change',renderStudioMaterials);
