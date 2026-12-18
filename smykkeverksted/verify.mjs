@@ -904,7 +904,7 @@ const partialHome=home.overview({...homeMetrics,school:5},[...homeCerts,'final']
 assert.equal(partialHome.badges.filter(b=>b.earned).length,0);assert.equal(partialHome.current,258);homeChecks++;
 assert.equal(home.overview(homeMetrics,[],homeCore,homeCorePassed,'').recommend.route,'academy');homeChecks++;
 assert.equal(emptyHome.byRoute.bench.total,46);assert.equal(emptyHome.byRoute.academy.total,12);homeChecks++;
-assert.ok(html.includes("initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();initProduction();initCalculation();initAtelier();initBusiness();initOperations();initMaster();initArtLibrary();initGemLight();initGemCluster();initSettingAcademy();initMountStudio();tab('home');"));homeChecks++;
+assert.ok(html.includes("initHome();initBackup();initAtlas();initStudioMaterials();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();initProduction();initCalculation();initAtelier();initBusiness();initOperations();initMaster();initArtLibrary();initGemLight();initGemCluster();initSettingAcademy();initMountStudio();tab('home');"));homeChecks++;
 console.log({homeChecks,workshopEntries:22,badges:9});
 
 const backupSource=readFileSync(new URL('./backup.js',import.meta.url),'utf8');
@@ -1002,6 +1002,8 @@ for(const x of [['gem','unknown'],['metal','<script>'],['unknown','gold'],['elem
 assert.equal(materialAtlas.mass(.5).find(m=>m.id==='Pt').mass,10.75);atlasChecks++;
 assert.equal(lex.entries.length,38);atlasChecks++;
 assert.ok(html.includes('initAtlas();'));atlasChecks++;
+for(const id of ['studioMaterialLibrary','studioMaterialKind','studioMaterialSearch','studioMaterialStatus','studioMaterialCards']){assert.ok(staticIds.includes(id),'Missing material library element: '+id);atlasChecks++;}
+assert.ok(html.includes('initStudioMaterials();'));atlasChecks++;
 console.log({materialAtlasChecks:atlasChecks,gemMaterials:8,metalMaterials:6,pureElements:4});
 
 const opticalLab=lap.lab;
