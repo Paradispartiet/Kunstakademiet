@@ -43,11 +43,11 @@ try{
   const picker=page.locator('#studioLanguage');
   assert.equal(await picker.locator('option').count(),24);
   assert.deepEqual((await picker.locator('option').evaluateAll(options=>options.map(o=>o.value))).sort(), ['nb','nn','sv','da','fi','is','en','fr','pt','es','de','zh','hi','ar','bn','ru','ur','id','ja','ha','pa','tr','vi','ko'].sort());
-  assert.equal(await picker.locator('option:not(:disabled)').count(),18);
+  assert.equal(await picker.locator('option:not(:disabled)').count(),24);
   assert.equal(await picker.inputValue(),'nb');
   await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
   const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale')));
-  for(const [code,title] of [['fi','Valikko'],['is','Valmynd'],['hi','मेनू'],['ar','القائمة'],['bn','মেনু'],['ur','مینو'],['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
+  for(const [code,title] of [['id','Menu'],['ha','Menu'],['pa','ਮੀਨੂ'],['tr','Menü'],['vi','Menu'],['ko','메뉴'],['fi','Valikko'],['is','Valmynd'],['hi','मेनू'],['ar','القائمة'],['bn','মেনু'],['ur','مینو'],['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
    await picker.selectOption(code);
    assert.equal(await page.locator('#menuTitle').textContent(),title);
    assert.equal(await page.locator('.mast-row').getAttribute('lang'),code);
@@ -62,6 +62,14 @@ try{
   await picker.selectOption('nb');
   assert.equal(await page.locator('#menuTitle').textContent(),'Meny');
   assert.ok(await page.locator('#studioLanguageStatus').isHidden());
+  for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),'ltr');
+  await picker.selectOption('ar');
+  await page.reload();
+  assert.equal(await picker.inputValue(),'ar');
+  assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'rtl');
+  await picker.selectOption('ko');
+  assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'ltr');
+  await picker.selectOption('nb');
  }finally{await languageContext.close();}
 
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
