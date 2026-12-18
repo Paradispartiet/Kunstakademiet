@@ -41,7 +41,8 @@ try{
   const page=await languageContext.newPage();
   await page.goto(url);
   const picker=page.locator('#studioLanguage');
-  assert.equal(await picker.locator('option').count(),14);
+  assert.equal(await picker.locator('option').count(),24);
+  assert.deepEqual((await picker.locator('option').evaluateAll(options=>options.map(o=>o.value))).sort(), ['nb','nn','sv','da','fi','is','en','fr','pt','es','de','zh','hi','ar','bn','ru','ur','id','ja','ha','pa','tr','vi','ko'].sort());
   assert.equal(await picker.locator('option:not(:disabled)').count(),6);
   assert.equal(await picker.inputValue(),'nb');
   await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
