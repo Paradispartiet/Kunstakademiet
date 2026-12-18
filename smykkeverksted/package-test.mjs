@@ -8,7 +8,7 @@ const target=resolve(source,'../smykkeverksted-testpakke');
 const app=join(target,'smykkeverksted');
 const html=await readFile(join(source,'index.html'),'utf8');
 const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(scripts.length,22,'Unexpected app script count: update packaging expectations deliberately');
+assert.equal(scripts.length,23,'Unexpected app script count: update packaging expectations deliberately');
 assert.equal(new Set(scripts).size,scripts.length);
 assert.ok(scripts.every(s=>/^\.\/[a-z][a-z0-9-]*\.js$/.test(s)),'Only local app scripts are allowed');
 const names=['index.html',...scripts.map(s=>s.slice(2))];
