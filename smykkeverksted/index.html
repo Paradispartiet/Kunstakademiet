@@ -328,7 +328,19 @@ fieldset input[type=radio]{width:18px;height:18px;flex-shrink:0;margin:0}
 #studioMaterialLibrary{margin-top:1rem;min-width:0}
 #studioMaterialLibrary summary{cursor:pointer;font-weight:650}
 #studioMaterialLibrary .material-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
-#studioMaterialLibrary .material-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:10px}
+#studioMaterialLibrary .material-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+#studioMaterialLibrary{margin-bottom:20px}
+#studioMaterialLibrary .material-inspect{padding:6px 8px;font-size:.82rem}
+#studioMaterialDialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:1px solid #95856a;border-radius:16px;padding:18px;background:#faf7ef;color:#292620}
+#studioMaterialDialog::backdrop{background:#151515bb}
+.material-dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#studioMaterialDetail{aspect-ratio:4/3;background:radial-gradient(ellipse at 45% 40%,#62666b,#262a2f 76%);border-radius:12px;overflow:hidden}
+#studioMaterialDetail svg,.material-comparison svg{display:block;width:100%;height:100%}
+.material-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.material-comparison[hidden]{display:none!important}
+.material-comparison>div{padding:10px;border:1px solid #b7a99566;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.material-comparison .material-visual{aspect-ratio:4/3;background:#30343a;border-radius:10px;overflow:hidden}
+@media(max-width:420px){#studioMaterialLibrary .material-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#studioMaterialLibrary .material-card{padding:8px}}
 #studioMaterialLibrary .material-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px;border:1px solid #b7a99555;border-radius:12px;background:transparent;color:inherit}
 #studioMaterialLibrary .material-card[aria-current=true]{outline:2px solid currentColor;outline-offset:-2px}
 #studioMaterialLibrary .material-card strong{font-size:.92rem;overflow-wrap:anywhere}
@@ -592,12 +604,15 @@ body:has(#pieceDialog[open]){overflow:hidden}
 <p id="gemMaterialNote" class="small"></p>
 <div class="studio-pair"><div><label for="cut">Form</label><select id="cut"><option value="round">Rund</option><option value="oval">Oval</option><option value="square">Firkantet</option><option value="pear">Dråpe</option></select></div><div><label for="setting">Innfatning</label><select id="setting"><option value="bezel">Sarg</option><option value="prong">Klør</option></select></div></div>
 <label for="width">Relativ metallbredde <output id="widthVal"></output></label><input type="range" id="width" min="5" max="18" value="10"><label for="size">Relativ steinstørrelse <output id="sizeVal"></output></label><input type="range" id="size" min="12" max="36" value="24">
+
+
+</div></div>
 <details id="studioMaterialLibrary" class="panel"><summary>Visuelt materialbibliotek</summary>
 <p class="small">Utforsk materialprøver i simulert studiobelysning. Velg en prøve for å endre det aktive smykket. Lagrede smykker endres ikke. Prøvene er illustrasjoner, ikke fotografier eller fysisk verifisert optikk.</p>
 <div class="material-toolbar"><div><label for="studioMaterialKind">Kategori</label><select id="studioMaterialKind"><option value="metal">Metaller og legeringer</option><option value="stone">Edelsteiner</option><option value="finish">Overflater</option><option value="cut">Slipeformer</option></select></div><div><label for="studioMaterialSearch">Søk i materialer</label><input type="search" id="studioMaterialSearch" placeholder="Navn eller egenskap"></div></div>
-<p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
-
-</div></div>
+<div class="material-toolbar"><div><label for="studioMaterialLight">Prøvebelysning</label><select id="studioMaterialLight"><option value="neutral">Nøytral studio</option><option value="warm">Varmt lys</option><option value="cool">Kjølig lys</option></select></div><div><label for="studioMaterialCompare">Sammenlign</label><select id="studioMaterialCompare"><option value="">Velg en annen prøve</option></select></div></div><p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
+<dialog id="studioMaterialDialog" aria-labelledby="studioMaterialTitle"><div class="material-dialog-top"><h3 id="studioMaterialTitle"></h3><button type="button" id="studioMaterialClose" aria-label="Lukk materialvisning">Lukk</button></div><div id="studioMaterialDetail" class="material-visual"></div><p id="studioMaterialDescription"></p><p class="small">Simulert lys og materialutseende; ikke en fysisk eller fotografisk måling.</p></dialog>
+<div id="studioMaterialComparison" hidden class="material-comparison"></div>
 <div class="studio-links"><button id="exportSketch">Eksporter 2D-skisse (SVG)</button><div id="studioLex" class="actions" aria-label="Les om designvalgene"></div></div>
 <h2>Detaljer og dekor</h2>
 <div class="studio-extras">
@@ -985,6 +1000,7 @@ function updateView(){
 let studioMaterialSerial=0;
 function studioMaterialVisual(item){
  const uid='ml'+(++studioMaterialSerial),color=item.color||'#c8cbd0',dark=item.dark||'#282c31';
+ const light=$('studioMaterialLight')?.value||'neutral',highlight=light==='warm'?'#fff0c7':light==='cool'?'#d8ecff':'#ffffff',ambient=light==='warm'?'#be7534':light==='cool'?'#6da5d8':'#aab4c0';
  const grad='<defs><linearGradient id="'+uid+'m" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="'+dark+'"/><stop offset=".22" stop-color="'+color+'"/><stop offset=".38" stop-color="#fff" stop-opacity=".97"/><stop offset=".47" stop-color="'+color+'"/><stop offset=".75" stop-color="'+dark+'"/><stop offset="1" stop-color="'+color+'"/></linearGradient><radialGradient id="'+uid+'g" cx=".3" cy=".23" r=".8"><stop stop-color="#fff"/><stop offset=".2" stop-color="'+color+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient></defs>';
  let shape='';
  if(item.kind==='metal'||item.kind==='finish'){
@@ -1000,7 +1016,7 @@ function studioMaterialVisual(item){
   shape='<ellipse cx="80" cy="106" rx="37" ry="5" opacity=".35"/><polygon points="'+points+'" fill="url(#'+uid+'g)" stroke="'+color+'"/>';
   outline.forEach((p,i)=>{const next=(i+1)%outline.length;shape+='<polygon points="'+[p,outline[next],inner[next],inner[i]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%3===0?'#fff':i%3===1?dark:color)+'" opacity="'+(i%3===0?.40:.55)+'" stroke="'+color+'" stroke-width=".6"/>';shape+='<polygon points="'+[inner[i],inner[next],[80,58]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%2?dark:'#fff')+'" opacity=".20"/>'});
  }
- return '<svg viewBox="0 0 160 120" aria-hidden="true">'+grad+shape+'</svg>';
+ return '<svg viewBox="0 0 160 120" aria-hidden="true">'+grad.replace(/#ffffff|#fff(?![0-9a-f])/gi,highlight)+shape+'<rect width="160" height="120" fill="'+ambient+'" opacity="'+(light==='neutral'?0:.075)+'" pointer-events="none"/></svg>';
 }
 function studioMaterialItems(kind){
  const atlas=globalThis.JewelryLexicon.atlas;
@@ -1018,11 +1034,20 @@ function studioMaterialSync(){
  for(const card of $('studioMaterialCards').children){
   const selected=field.value===card.dataset.materialId;
   if(selected)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current');
-  const button=card.querySelector('button'),supported=[...field.options].some(o=>o.value===card.dataset.materialId);
+  const button=card.querySelector('[data-material-apply]'),supported=[...field.options].some(o=>o.value===card.dataset.materialId);
   button.disabled=!supported||field.disabled||selected;
   button.textContent=!supported?'Kun materialprøve':field.disabled?'Ikke tilgjengelig for dette designet':selected?'Valgt':'Bruk i smykket';
  }
- status.textContent=$('studioMaterialCards').childElementCount+' materialprøver · '+field.selectedOptions[0]?.textContent+' valgt';
+ status.textContent=$('studioMaterialCards').childElementCount+' materialprøver · '+field.selectedOptions[0]?.textContent+' valgt';updateMaterialComparison();
+}
+function updateMaterialComparison(){
+ const kind=$('studioMaterialKind').value,items=studioMaterialItems(kind),select=$('studioMaterialCompare'),previous=select.value;
+ select.replaceChildren(new Option('Velg en annen prøve',''),...items.map(item=>new Option(item.name,item.id)));
+ select.value=items.some(item=>item.id===previous)?previous:'';
+ const area=$('studioMaterialComparison');area.replaceChildren();
+ const first=items.find(item=>item.id===$(kind).value),second=items.find(item=>item.id===select.value);
+ area.hidden=!first||!second;if(area.hidden)return;
+ for(const item of [first,second]){const card=document.createElement('div'),title=document.createElement('strong'),visual=document.createElement('div');title.textContent=item.name;visual.className='material-visual';visual.innerHTML=studioMaterialVisual(item);card.append(title,visual);area.append(card)}
 }
 function renderStudioMaterials(){
  const kind=$('studioMaterialKind').value,term=$('studioMaterialSearch').value.trim().toLocaleLowerCase('nb'),area=$('studioMaterialCards');
@@ -1032,15 +1057,20 @@ function renderStudioMaterials(){
   const visual=document.createElement('div');visual.className='material-visual';visual.innerHTML=studioMaterialVisual(item);
   const title=document.createElement('strong');title.textContent=item.name;
   const note=document.createElement('small');note.textContent=[item.family,item.note].filter(Boolean).join(' · ');
-  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Bruk '+item.name+' i smykket');
+  const button=document.createElement('button');button.type='button';button.dataset.materialApply='';button.setAttribute('aria-label','Bruk '+item.name+' i smykket');
   button.onclick=()=>{const field=$(kind);if(field.disabled||![...field.options].some(o=>o.value===item.id))return;field.value=item.id;field.dispatchEvent(new Event('input',{bubbles:true}));studioMaterialSync()};
-  card.append(visual,title,note,button);area.append(card);
+  const inspect=document.createElement('button');inspect.type='button';inspect.className='material-inspect';inspect.textContent='Forstørr';inspect.setAttribute('aria-label','Forstørr '+item.name);
+  inspect.onclick=()=>{$('studioMaterialTitle').textContent=item.name;$('studioMaterialDetail').innerHTML=studioMaterialVisual(item);$('studioMaterialDescription').textContent=[item.family,item.note].filter(Boolean).join(' · ');$('studioMaterialDialog').showModal()};
+  card.append(visual,title,note,button,inspect);area.append(card);
  }
  studioMaterialSync();
 }
 function initStudioMaterials(){
  const panel=$('studioMaterialLibrary');
- panel.addEventListener('toggle',()=>{if(panel.open)renderStudioMaterials()});
+ panel.addEventListener('toggle',()=>{if(panel.open)renderStudioMaterials();else $('studioMaterialComparison').hidden=true});
+ $('studioMaterialLight').addEventListener('change',renderStudioMaterials);
+ $('studioMaterialCompare').addEventListener('change',updateMaterialComparison);
+ $('studioMaterialClose').onclick=()=>$('studioMaterialDialog').close();
  $('studioMaterialKind').addEventListener('change',renderStudioMaterials);
  $('studioMaterialSearch').addEventListener('input',renderStudioMaterials);
  for(const id of ['metal','stone','finish','cut'])$(id).addEventListener('input',()=>{if(!panel.open)return;if(id==='metal'&&$('studioMaterialKind').value==='finish')renderStudioMaterials();else studioMaterialSync()});
