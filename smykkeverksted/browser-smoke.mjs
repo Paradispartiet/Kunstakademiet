@@ -40,11 +40,13 @@ try{
  try{
   const page=await languageContext.newPage();
   await page.goto(url);
+  await page.locator('#menuOpen').click();
   const picker=page.locator('#studioLanguage');
   assert.equal(await picker.locator('option').count(),24);
   assert.deepEqual((await picker.locator('option').evaluateAll(options=>options.map(o=>o.value))).sort(), ['nb','nn','sv','da','fi','is','en','fr','pt','es','de','zh','hi','ar','bn','ru','ur','id','ja','ha','pa','tr','vi','ko'].sort());
   assert.equal(await picker.locator('option:not(:disabled)').count(),24);
   assert.equal(await picker.inputValue(),'nb');
+  assert.ok(await picker.isVisible());
   await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
   const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale')));
   for(const [code,title] of [['id','Menu'],['ha','Menu'],['pa','ਮੀਨੂ'],['tr','Menü'],['vi','Menu'],['ko','메뉴'],['fi','Valikko'],['is','Valmynd'],['hi','मेनू'],['ar','القائمة'],['bn','মেনু'],['ur','مینو'],['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
@@ -69,6 +71,8 @@ try{
   }
   assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale'))),before);
   await page.reload();
+  assert.ok(await picker.isHidden());
+  await page.locator('#menuOpen').click();
   assert.equal(await picker.inputValue(),'de');
   await picker.selectOption('nb');
   assert.equal(await page.locator('#menuTitle').textContent(),'Meny');
@@ -82,14 +86,81 @@ try{
   for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),'ltr');
   await picker.selectOption('ar');
   await page.reload();
+  await page.locator('#menuOpen').click();
   assert.equal(await picker.inputValue(),'ar');
   assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'rtl');
   await picker.selectOption('ko');
   assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'ltr');
   await picker.selectOption('nb');
+  await page.locator('#menuClose').click();
+  assert.ok(await picker.isHidden());
  }finally{await languageContext.close();}
 
+ // Verify the compact header in every enabled locale, including RTL and longer names.
+ for(const width of [320,390,834,1280]){
+  const context=await browser.newContext({viewport:{width,height:844}});
+  try{
+   const page=await context.newPage();await page.goto(url);
+   await page.locator('#menuOpen').click();
+   const picker=page.locator('#studioLanguage');
+   const codes=await picker.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+   for(const code of codes){
+    await picker.selectOption(code);
+    await page.locator('#menuClose').click();
+    const g=await page.locator('.mast-row').evaluate(n=>({height:n.clientHeight,width:n.clientWidth,scroll:n.scrollWidth}));
+    assert.ok(g.height<=90 && g.scroll<=g.width+1,JSON.stringify({width,code,...g}));
+    await page.locator('#menuOpen').click();
+   }
+   await page.locator('#menuClose').click();
+   console.log('Localized compact header passed:',width,codes.length);
+  }finally{await context.close()}
+ }
+
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
+
+  // Phase 255: independent material library regression, all supported viewports.
+  const materialContext=await browser.newContext({viewport});
+  try{
+   const mp=await materialContext.newPage(),errors=[];
+   mp.on('pageerror',e=>errors.push(String(e)));
+   await mp.goto(url);
+   await openSection(mp,'design');
+   const panel=mp.locator('#studioMaterialLibrary'),cards=panel.locator('.material-card');
+   const storedBefore=await mp.evaluate(()=>JSON.stringify(saved));
+   await panel.locator('summary').click();
+   await cards.first().waitFor({state:'visible'});
+   assert.equal(await cards.count(),6);
+   assert.equal(await panel.locator('[data-material-id="gold"]').getAttribute('aria-current'),'true');
+   assert.ok(await panel.locator('[data-material-id="platinum"] button').isDisabled());
+   const initialSignature=await previewSignature(mp);
+   await panel.locator('[data-material-id="silver"] button').click();
+   assert.equal(await mp.locator('#metal').inputValue(),'silver');
+   assert.notEqual(await previewSignature(mp),initialSignature);
+   assert.equal(await panel.locator('[data-material-id="silver"]').getAttribute('aria-current'),'true');
+   await panel.locator('#studioMaterialKind').selectOption('stone');
+   assert.equal(await cards.count(),17);
+   await panel.locator('#studioMaterialSearch').fill('ametyst');
+   assert.equal(await cards.count(),1);
+   await panel.locator('[data-material-id="amethyst"] button').click();
+   assert.equal(await mp.locator('#stone').inputValue(),'amethyst');
+   await panel.locator('#studioMaterialSearch').fill('ingen-treff-255');
+   assert.equal(await cards.count(),0);
+   await panel.locator('#studioMaterialSearch').fill('');
+   await panel.locator('#studioMaterialKind').selectOption('finish');
+   assert.equal(await cards.count(),3);
+   await panel.locator('[data-material-id="brushed"] button').click();
+   assert.equal(await mp.locator('#finish').inputValue(),'brushed');
+   await panel.locator('#studioMaterialKind').selectOption('cut');
+   assert.equal(await cards.count(),4);
+   await panel.locator('[data-material-id="oval"] button').click();
+   assert.equal(await mp.locator('#cut').inputValue(),'oval');
+   await mp.locator('#stone').selectOption('none');
+   // The app's original selects respond to input; Playwright triggers input and change.
+   assert.ok(await panel.locator('[data-material-id="round"] button').isDisabled());
+   assert.equal(await mp.evaluate(()=>JSON.stringify(saved)),storedBefore);
+   assert.ok(await cards.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2})));
+   assert.deepEqual(errors,[]);
+  }finally{await materialContext.close()}
   // Dedicated context: test illustration navigation and quiz progress without
   // altering the existing smoke test's initial learner state.
   const illustrationContext=await browser.newContext({viewport});
@@ -594,6 +665,15 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow in '+name);
   }
   assert.equal(await page.locator('#portfolio article').count(),1);
+  await page.locator('#portfolio canvas').first().waitFor();
+  await page.locator('#portfolio .piece-image').first().press('Enter');
+  assert.ok(await page.locator('#pieceDialog').isVisible());
+  assert.ok(await page.locator('#nextPiece').isDisabled());
+  await page.locator('#pieceMode').click();
+  assert.ok(await page.locator('#pieceStage svg').isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok(await page.locator('#pieceDialog').isHidden());
+  assert.ok(await page.locator('#portfolio .piece-image').evaluate(b=>document.activeElement===b));
   const backup=page.waitForEvent('download');await page.locator('#exportCollection').click();assert.equal((await backup).suggestedFilename(),'smykkeverksted-kolleksjon.json');
   const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('smykkeverksted.v1.portfolio')));
   await page.locator('#collectionFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'kunstakademiet.smykkeverksted.collection',version:1,designs:[raw[0],{...raw[0],metal:'gold'}]}))});

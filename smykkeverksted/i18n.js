@@ -1416,12 +1416,13 @@ try { stored = localStorage.getItem(key); } catch {}
 const initial = resolve(stored);
 const select = document.createElement('select');
 select.id = 'studioLanguage';
-select.style.cssText = 'width:auto;max-width:9rem;min-height:44px;margin:0;font-size:16px;color:#28251f;background:#fffdf8;';
+select.style.cssText = 'width:100%;max-width:19rem;min-height:44px;margin:4px 0 0;font-size:16px;color:#28251f;background:#fffdf8;';
 const label = document.createElement('label');
 label.htmlFor = select.id;
-label.style.cssText = 'margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;';
+label.id = 'studioLanguageLabel';
+label.style.cssText = 'display:block;margin:14px 0 4px;font-size:14px;font-weight:600;';
 const labelText = document.createElement('span');
-labelText.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;';
+labelText.style.cssText = 'display:block;';
 label.append(labelText, select);
 for(const [code,[name]] of Object.entries(locales)){
  const option = document.createElement('option');
@@ -1429,7 +1430,8 @@ for(const [code,[name]] of Object.entries(locales)){
  option.disabled = !enabled(code);
  select.append(option);
 }
-mount.insertBefore(label,document.getElementById('menuOpen'));
+// Keep the header compact at all viewport widths; language is a first-class menu setting.
+menu.insertBefore(label,document.getElementById('mainNavigation'));
 const note = document.createElement('p');
 note.id = 'studioLanguageStatus';
 note.setAttribute('role','status');
