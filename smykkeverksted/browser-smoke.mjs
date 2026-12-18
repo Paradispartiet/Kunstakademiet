@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js','i18n.js']);
 // CI can test the exact packaged application instead of the source directory.
 const appRoot=process.env.SMYKKEVERKSTED_PACKAGED==='1'
  ? new URL('../smykkeverksted-testpakke/smykkeverksted/',import.meta.url)
@@ -35,6 +35,32 @@ async function openSection(page,id){
 let browser;
 try{
  browser=await chromium.launch({headless:true});
+ // Language selector: exact registry, translated navigation, persistence and no unrelated storage writes.
+ const languageContext=await browser.newContext({viewport:{width:390,height:844}});
+ try{
+  const page=await languageContext.newPage();
+  await page.goto(url);
+  const picker=page.locator('#studioLanguage');
+  assert.equal(await picker.locator('option').count(),14);
+  assert.equal(await picker.locator('option:not(:disabled)').count(),6);
+  assert.equal(await picker.inputValue(),'nb');
+  await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
+  const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale')));
+  for(const [code,title] of [['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
+   await picker.selectOption(code);
+   assert.equal(await page.locator('#menuTitle').textContent(),title);
+   assert.equal(await page.locator('.mast-row').getAttribute('lang'),code);
+   assert.ok(await page.locator('#studioLanguageStatus').isVisible());
+   assert.equal(await page.locator('html').getAttribute('lang'),'nb');
+  }
+  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale'))),before);
+  await page.reload();
+  assert.equal(await picker.inputValue(),'de');
+  await picker.selectOption('nb');
+  assert.equal(await page.locator('#menuTitle').textContent(),'Meny');
+  assert.ok(await page.locator('#studioLanguageStatus').isHidden());
+ }finally{await languageContext.close();}
+
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
   // Dedicated context: test illustration navigation and quiz progress without
   // altering the existing smoke test's initial learner state.
