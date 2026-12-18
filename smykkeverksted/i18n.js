@@ -1,4 +1,4 @@
-/* Locale registry aligned with Fysen; only audited navigation translations are enabled. */
+/* International 24-language target registry; only implemented navigation translations are enabled. */
 (() => {
 'use strict';
 const locales = {
@@ -26,18 +26,6 @@ const locales = {
     "Íslenska",
     "is-IS"
   ],
-  "fo": [
-    "Føroyskt",
-    "fo-FO"
-  ],
-  "kl": [
-    "Kalaallisut",
-    "kl-GL"
-  ],
-  "se": [
-    "Davvisámegiella",
-    "se"
-  ],
   "en": [
     "English",
     "en"
@@ -57,6 +45,58 @@ const locales = {
   "de": [
     "Deutsch",
     "de-DE"
+  ],
+  "zh": [
+    "简体中文",
+    "zh-Hans"
+  ],
+  "hi": [
+    "हिन्दी",
+    "hi-IN"
+  ],
+  "ar": [
+    "العربية",
+    "ar"
+  ],
+  "bn": [
+    "বাংলা",
+    "bn-BD"
+  ],
+  "ru": [
+    "Русский",
+    "ru-RU"
+  ],
+  "ur": [
+    "اردو",
+    "ur-PK"
+  ],
+  "id": [
+    "Bahasa Indonesia",
+    "id-ID"
+  ],
+  "ja": [
+    "日本語",
+    "ja-JP"
+  ],
+  "ha": [
+    "Hausa",
+    "ha"
+  ],
+  "pa": [
+    "ਪੰਜਾਬੀ",
+    "pa-Guru"
+  ],
+  "tr": [
+    "Türkçe",
+    "tr-TR"
+  ],
+  "vi": [
+    "Tiếng Việt",
+    "vi-VN"
+  ],
+  "ko": [
+    "한국어",
+    "ko-KR"
   ]
 };
 const messages = {
