@@ -1006,15 +1006,20 @@ function studioMaterialVisual(item){
  if(item.kind==='metal'||item.kind==='finish'){
   const finish=item.kind==='finish'?item.id:'polished';
   shape='<ellipse cx="80" cy="94" rx="55" ry="9" fill="#000" opacity=".45"/><rect x="28" y="23" width="104" height="68" rx="15" fill="url(#'+uid+'m)" stroke="'+color+'" stroke-opacity=".7"/>';
+  if(finish==='polished')shape+='<path d="M35 43Q80 26 125 43M35 78Q80 88 125 78" fill="none" stroke="'+highlight+'" stroke-width="2" opacity=".42"/><path d="M38 57Q80 46 122 57" fill="none" stroke="'+dark+'" stroke-width="6" opacity=".36"/>';
   if(finish!=='polished')shape+='<rect x="28" y="23" width="104" height="68" rx="15" fill="'+color+'" opacity=".45"/>';
   if(finish==='brushed')for(let i=0;i<30;i++)shape+='<path d="M43 '+(28+i*1.9)+'H117" stroke="#fff" opacity="'+(i%3===0?.22:.07)+'"/>';
- }else if(item.shape==='cabochon'||item.shape==='opal'||item.shape==='pearl'){
+  if(finish==='matte')for(let i=0;i<150;i++){const x=40+(i*37%80),y=31+(i*19%51);shape+='<circle cx="'+x+'" cy="'+y+'" r=".45" fill="'+(i%2?highlight:dark)+'" opacity=".23"/>'}
+ }else if(item.shape==='cabochon'||item.shape==='opal'||item.shape==='pearl'||item.id==='opal'||item.id==='pearl'){
   shape='<ellipse cx="80" cy="96" rx="40" ry="7" opacity=".42"/><ellipse cx="80" cy="58" rx="44" ry="37" fill="url(#'+uid+'g)" stroke="'+color+'"/><ellipse cx="65" cy="40" rx="17" ry="7" fill="#fff" opacity=".4"/>';
+  if(item.id==='opal'||item.shape==='opal')for(let i=0;i<14;i++){const x=52+(i*23%56),y=37+(i*17%39);shape+='<ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="2.5" transform="rotate('+(i*31%180)+' '+x+' '+y+')" fill="'+['#67e4a3','#79b9ff','#f5b16d','#b99af4'][i%4]+'" opacity=".55"/>'}
+  if(item.id==='pearl'||item.shape==='pearl')shape+='<ellipse cx="80" cy="58" rx="39" ry="32" fill="none" stroke="#f2d9e8" stroke-width="3" opacity=".42"/>';
  }else{
   const outline=item.id==='square'?[[43,20],[117,20],[117,94],[43,94]]:item.id==='pear'?[[80,13],[111,46],[122,70],[110,89],[80,101],[50,89],[38,70],[49,46]]:item.id==='oval'?Array.from({length:12},(_,i)=>[80+35*Math.cos(i*Math.PI/6),58+47*Math.sin(i*Math.PI/6)]):Array.from({length:12},(_,i)=>[80+43*Math.cos(i*Math.PI/6),58+43*Math.sin(i*Math.PI/6)]);
   const points=outline.map(p=>p.join(',')).join(' '),inner=outline.map(([x,y])=>[80+(x-80)*.54,58+(y-58)*.54]);
   shape='<ellipse cx="80" cy="106" rx="37" ry="5" opacity=".35"/><polygon points="'+points+'" fill="url(#'+uid+'g)" stroke="'+color+'"/>';
   outline.forEach((p,i)=>{const next=(i+1)%outline.length;shape+='<polygon points="'+[p,outline[next],inner[next],inner[i]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%3===0?'#fff':i%3===1?dark:color)+'" opacity="'+(i%3===0?.40:.55)+'" stroke="'+color+'" stroke-width=".6"/>';shape+='<polygon points="'+[inner[i],inner[next],[80,58]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%2?dark:'#fff')+'" opacity=".20"/>'});
+  if(item.id==='diamond')shape+='<path d="M52 39l9 -3 -3 8M104 70l8 -3 -4 9" fill="none" stroke="#a9d7ff" stroke-width="1.5"/><path d="M80 20v12m-6 -6h12" stroke="'+highlight+'" stroke-width="1.4"/>';
  }
  return '<svg viewBox="0 0 160 120" aria-hidden="true">'+grad.replace(/#ffffff|#fff(?![0-9a-f])/gi,highlight)+shape+'<rect width="160" height="120" fill="'+ambient+'" opacity="'+(light==='neutral'?0:.075)+'" pointer-events="none"/></svg>';
 }
