@@ -55,8 +55,18 @@ try{
    await panel.locator('[data-material-id="silver"] [data-material-apply]').click();
    assert.equal(await mp.locator('#metal').inputValue(),'silver');
    const beforeLight=await panel.locator('[data-material-id="silver"] .material-visual').innerHTML();
+   const neutralPreview=await previewSignature(mp);
    await panel.locator('#studioMaterialLight').selectOption('warm');
    assert.notEqual(await panel.locator('[data-material-id="silver"] .material-visual').innerHTML(),beforeLight);
+   const warmPreview=await previewSignature(mp);
+   assert.notEqual(warmPreview,neutralPreview);
+   await panel.locator('#studioMaterialLight').selectOption('cool');
+   const coolPreview=await previewSignature(mp);
+   assert.notEqual(coolPreview,warmPreview);
+   assert.notEqual(coolPreview,neutralPreview);
+   await panel.locator('#studioMaterialLight').selectOption('neutral');
+   assert.equal(await previewSignature(mp),neutralPreview);
+
    assert.equal(await mp.locator('#metal').inputValue(),'silver');
    await panel.locator('#studioMaterialCompare').selectOption('gold');
    assert.equal(await mp.locator('#studioMaterialComparison > div').count(),2);
