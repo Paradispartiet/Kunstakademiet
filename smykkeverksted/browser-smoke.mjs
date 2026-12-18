@@ -36,6 +36,50 @@ let browser;
 try{
  browser=await chromium.launch({headless:true});
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
+
+  // Phase 255: independent material library regression, all supported viewports.
+  const materialContext=await browser.newContext({viewport});
+  try{
+   const mp=await materialContext.newPage(),errors=[];
+   mp.on('pageerror',e=>errors.push(String(e)));
+   await mp.goto(url);
+   await openSection(mp,'design');
+   const panel=mp.locator('#studioMaterialLibrary'),cards=panel.locator('.material-card');
+   const storedBefore=await mp.evaluate(()=>JSON.stringify(saved));
+   await panel.locator('summary').click();
+   await cards.first().waitFor({state:'visible'});
+   assert.equal(await cards.count(),6);
+   assert.equal(await panel.locator('[data-material-id="gold"]').getAttribute('aria-current'),'true');
+   assert.ok(await panel.locator('[data-material-id="platinum"] button').isDisabled());
+   const initialSignature=await previewSignature(mp);
+   await panel.locator('[data-material-id="silver"] button').click();
+   assert.equal(await mp.locator('#metal').inputValue(),'silver');
+   assert.notEqual(await previewSignature(mp),initialSignature);
+   assert.equal(await panel.locator('[data-material-id="silver"]').getAttribute('aria-current'),'true');
+   await panel.locator('#studioMaterialKind').selectOption('stone');
+   assert.equal(await cards.count(),17);
+   await panel.locator('#studioMaterialSearch').fill('ametyst');
+   assert.equal(await cards.count(),1);
+   await panel.locator('[data-material-id="amethyst"] button').click();
+   assert.equal(await mp.locator('#stone').inputValue(),'amethyst');
+   await panel.locator('#studioMaterialSearch').fill('ingen-treff-255');
+   assert.equal(await cards.count(),0);
+   await panel.locator('#studioMaterialSearch').fill('');
+   await panel.locator('#studioMaterialKind').selectOption('finish');
+   assert.equal(await cards.count(),3);
+   await panel.locator('[data-material-id="brushed"] button').click();
+   assert.equal(await mp.locator('#finish').inputValue(),'brushed');
+   await panel.locator('#studioMaterialKind').selectOption('cut');
+   assert.equal(await cards.count(),4);
+   await panel.locator('[data-material-id="oval"] button').click();
+   assert.equal(await mp.locator('#cut').inputValue(),'oval');
+   await mp.locator('#stone').selectOption('none');
+   // The app's original selects respond to input; Playwright triggers input and change.
+   assert.ok(await panel.locator('[data-material-id="round"] button').isDisabled());
+   assert.equal(await mp.evaluate(()=>JSON.stringify(saved)),storedBefore);
+   assert.ok(await cards.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return a.left>=p.left-2&&a.right<=p.right+2})));
+   assert.deepEqual(errors,[]);
+  }finally{await materialContext.close()}
   // Dedicated context: test illustration navigation and quiz progress without
   // altering the existing smoke test's initial learner state.
   const illustrationContext=await browser.newContext({viewport});
