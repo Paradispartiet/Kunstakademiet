@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js']);
+const allowed=new Set(['index.html','bench.js','lexicon.js','styles.js','economy.js','academy.js','portfolio.js','brand.js','photo.js','beads.js','gemology.js','lapidary.js','enamel.js','engraving.js','filigree.js','forming.js','casting.js','chains.js','necklace.js','collection-set.js','curriculum.js','home.js','backup.js','i18n.js']);
 // CI can test the exact packaged application instead of the source directory.
 const appRoot=process.env.SMYKKEVERKSTED_PACKAGED==='1'
  ? new URL('../smykkeverksted-testpakke/smykkeverksted/',import.meta.url)
@@ -35,6 +35,87 @@ async function openSection(page,id){
 let browser;
 try{
  browser=await chromium.launch({headless:true});
+ // Language selector: exact registry, translated navigation, persistence and no unrelated storage writes.
+ const languageContext=await browser.newContext({viewport:{width:390,height:844}});
+ try{
+  const page=await languageContext.newPage();
+  await page.goto(url);
+  await page.locator('#menuOpen').click();
+  const picker=page.locator('#studioLanguage');
+  assert.equal(await picker.locator('option').count(),24);
+  assert.deepEqual((await picker.locator('option').evaluateAll(options=>options.map(o=>o.value))).sort(), ['nb','nn','sv','da','fi','is','en','fr','pt','es','de','zh','hi','ar','bn','ru','ur','id','ja','ha','pa','tr','vi','ko'].sort());
+  assert.equal(await picker.locator('option:not(:disabled)').count(),24);
+  assert.equal(await picker.inputValue(),'nb');
+  assert.ok(await picker.isVisible());
+  await page.evaluate(()=>localStorage.setItem('i18n-regression-sentinel','preserve'));
+  const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale')));
+  for(const [code,title] of [['id','Menu'],['ha','Menu'],['pa','ਮੀਨੂ'],['tr','Menü'],['vi','Menu'],['ko','메뉴'],['fi','Valikko'],['is','Valmynd'],['hi','मेनू'],['ar','القائمة'],['bn','মেনু'],['ur','مینو'],['nn','Meny'],['sv','Meny'],['da','Menu'],['zh','菜单'],['ja','メニュー'],['ru','Меню'],['en','Menu'],['fr','Menu'],['pt','Menu'],['es','Menú'],['de','Menü']]){
+   await picker.selectOption(code);
+   assert.equal(await page.locator('#menuTitle').textContent(),title);
+   const expectedHome=await page.evaluate(code=>Object.fromEntries(['eyebrow','titleEnd','intro','searchPlaceholder','featuredDesign'].map(k=>[k,globalThis.JewelryI18n.translateHome(code,k)])),code);
+   assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),expectedHome.eyebrow);
+   assert.equal(await page.locator('#home .cover-copy h2 em').textContent(),expectedHome.titleEnd);
+   assert.equal(await page.locator('#home .cover-copy > p:not(.eyebrow)').textContent(),expectedHome.intro);
+   assert.equal(await page.locator('#homeSearch').getAttribute('placeholder'),expectedHome.searchPlaceholder);
+   assert.ok((await page.locator('#home .featured button[data-shortcut="design"] > span').textContent()).includes(expectedHome.featuredDesign));
+   assert.equal(await page.locator('#home .cover-copy h2').getAttribute('dir'),['ar','ur'].includes(code)?'rtl':'ltr');
+   assert.equal(await page.locator('#home .cover-copy h2 br').count(),1);
+   assert.ok(await page.locator('#home .featured button[data-shortcut="design"] svg').count()>0);
+   assert.equal(await page.locator('#homeSearch').count(),1);
+   assert.equal(await page.locator('#homeFilter').count(),1);
+   assert.equal(await page.locator('.mast-row').getAttribute('lang'),code);
+   for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),['ar','ur'].includes(code)?'rtl':'ltr');
+   assert.notEqual(await page.locator('html').getAttribute('dir'),'rtl');
+   assert.ok(await page.locator('#studioLanguageStatus').isVisible());
+   assert.equal(await page.locator('html').getAttribute('lang'),'nb');
+  }
+  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='smykkeverksted.locale'))),before);
+  await page.reload();
+  assert.ok(await picker.isHidden());
+  await page.locator('#menuOpen').click();
+  assert.equal(await picker.inputValue(),'de');
+  await picker.selectOption('nb');
+  assert.equal(await page.locator('#menuTitle').textContent(),'Meny');
+  assert.ok(await page.locator('#studioLanguageStatus').isHidden());
+  assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),'Digitalt smykkeakademi');
+  assert.equal(await page.locator('#home .cover-copy h2 em').textContent(),'ferdig smykke');
+  await picker.selectOption('en');
+  assert.equal(await page.locator('#home .cover-copy .eyebrow').textContent(),'Digital jewellery academy');
+  assert.equal(await page.locator('#homeSearch').getAttribute('placeholder'),'Search for a topic or workshop');
+  await picker.selectOption('nb');
+  for(const selector of ['.mast-row','#studioMenu','#studioLanguageStatus']) assert.equal(await page.locator(selector).getAttribute('dir'),'ltr');
+  await picker.selectOption('ar');
+  await page.reload();
+  await page.locator('#menuOpen').click();
+  assert.equal(await picker.inputValue(),'ar');
+  assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'rtl');
+  await picker.selectOption('ko');
+  assert.equal(await page.locator('#studioMenu').getAttribute('dir'),'ltr');
+  await picker.selectOption('nb');
+  await page.locator('#menuClose').click();
+  assert.ok(await picker.isHidden());
+ }finally{await languageContext.close();}
+
+ // Verify the compact header in every enabled locale, including RTL and longer names.
+ for(const width of [320,390,834,1280]){
+  const context=await browser.newContext({viewport:{width,height:844}});
+  try{
+   const page=await context.newPage();await page.goto(url);
+   await page.locator('#menuOpen').click();
+   const picker=page.locator('#studioLanguage');
+   const codes=await picker.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value));
+   for(const code of codes){
+    await picker.selectOption(code);
+    await page.locator('#menuClose').click();
+    const g=await page.locator('.mast-row').evaluate(n=>({height:n.clientHeight,width:n.clientWidth,scroll:n.scrollWidth}));
+    assert.ok(g.height<=90 && g.scroll<=g.width+1,JSON.stringify({width,code,...g}));
+    await page.locator('#menuOpen').click();
+   }
+   await page.locator('#menuClose').click();
+   console.log('Localized compact header passed:',width,codes.length);
+  }finally{await context.close()}
+ }
+
  for(const viewport of [{width:390,height:844},{width:834,height:1194},{width:1280,height:800}]){
 
   // Phase 255: independent material library regression, all supported viewports.
