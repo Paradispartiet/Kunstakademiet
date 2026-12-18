@@ -323,6 +323,21 @@ fieldset input[type=radio]{width:18px;height:18px;flex-shrink:0;margin:0}
  .featured button{gap:8px;padding:14px 12px}
 }
 /* Designstudio */
+
+/* Phase 255: material library, scoped to Designstudio */
+#studioMaterialLibrary{margin-top:1rem;min-width:0}
+#studioMaterialLibrary summary{cursor:pointer;font-weight:650}
+#studioMaterialLibrary .material-toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
+#studioMaterialLibrary .material-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:10px}
+#studioMaterialLibrary .material-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px;border:1px solid #b7a99555;border-radius:12px;background:transparent;color:inherit}
+#studioMaterialLibrary .material-card[aria-current=true]{outline:2px solid currentColor;outline-offset:-2px}
+#studioMaterialLibrary .material-card strong{font-size:.92rem;overflow-wrap:anywhere}
+#studioMaterialLibrary .material-card small{font-size:.78rem;line-height:1.4}
+#studioMaterialLibrary .material-card button{margin-top:auto;width:100%;white-space:normal}
+#studioMaterialLibrary .material-visual{aspect-ratio:4/3;border-radius:8px;background:radial-gradient(ellipse at 45% 40%,#62666b,#262a2f 76%);overflow:hidden}
+#studioMaterialLibrary .material-visual svg{display:block;width:100%;height:100%}
+#studioMaterialLibrary [hidden]{display:none!important}
+
 .studio-top,.studio-links,.display-toolbar,.sample-line,.samples,#cameraControls summary{display:flex;align-items:center}
 .studio-top,.studio-links,#cameraControls summary{justify-content:space-between;gap:12px}
 .studio-top{margin:0 0 20px;flex-wrap:wrap}
@@ -577,6 +592,11 @@ body:has(#pieceDialog[open]){overflow:hidden}
 <p id="gemMaterialNote" class="small"></p>
 <div class="studio-pair"><div><label for="cut">Form</label><select id="cut"><option value="round">Rund</option><option value="oval">Oval</option><option value="square">Firkantet</option><option value="pear">Dråpe</option></select></div><div><label for="setting">Innfatning</label><select id="setting"><option value="bezel">Sarg</option><option value="prong">Klør</option></select></div></div>
 <label for="width">Relativ metallbredde <output id="widthVal"></output></label><input type="range" id="width" min="5" max="18" value="10"><label for="size">Relativ steinstørrelse <output id="sizeVal"></output></label><input type="range" id="size" min="12" max="36" value="24">
+<details id="studioMaterialLibrary" class="panel"><summary>Visuelt materialbibliotek</summary>
+<p class="small">Utforsk materialprøver i simulert studiobelysning. Velg en prøve for å endre det aktive smykket. Lagrede smykker endres ikke. Prøvene er illustrasjoner, ikke fotografier eller fysisk verifisert optikk.</p>
+<div class="material-toolbar"><div><label for="studioMaterialKind">Kategori</label><select id="studioMaterialKind"><option value="metal">Metaller og legeringer</option><option value="stone">Edelsteiner</option><option value="finish">Overflater</option><option value="cut">Slipeformer</option></select></div><div><label for="studioMaterialSearch">Søk i materialer</label><input type="search" id="studioMaterialSearch" placeholder="Navn eller egenskap"></div></div>
+<p id="studioMaterialStatus" class="small" role="status"></p><div id="studioMaterialCards" class="material-grid"></div></details>
+
 </div></div>
 <div class="studio-links"><button id="exportSketch">Eksporter 2D-skisse (SVG)</button><div id="studioLex" class="actions" aria-label="Les om designvalgene"></div></div>
 <h2>Detaljer og dekor</h2>
@@ -961,6 +981,71 @@ function updateView(){
  $('orbitControls').hidden=!is3;$('resetView').hidden=!is3;$('view3d').setAttribute('aria-pressed',String(is3));$('view2d').setAttribute('aria-pressed',String(!is3));
  $('azVal').textContent=az+'°';$('elVal').textContent=el+'°';$('zoomVal').textContent=zoom+' %';$('viewHint').textContent=is3?'Dra for å rotere. Modellen viser simulerte materialer og er ikke målfast.':'Interaktiv 2D-skisse. Ikke målfast produksjonstegning.';
 }
+
+let studioMaterialSerial=0;
+function studioMaterialVisual(item){
+ const uid='ml'+(++studioMaterialSerial),color=item.color||'#c8cbd0',dark=item.dark||'#282c31';
+ const grad='<defs><linearGradient id="'+uid+'m" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="'+dark+'"/><stop offset=".22" stop-color="'+color+'"/><stop offset=".38" stop-color="#fff" stop-opacity=".97"/><stop offset=".47" stop-color="'+color+'"/><stop offset=".75" stop-color="'+dark+'"/><stop offset="1" stop-color="'+color+'"/></linearGradient><radialGradient id="'+uid+'g" cx=".3" cy=".23" r=".8"><stop stop-color="#fff"/><stop offset=".2" stop-color="'+color+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient></defs>';
+ let shape='';
+ if(item.kind==='metal'||item.kind==='finish'){
+  const finish=item.kind==='finish'?item.id:'polished';
+  shape='<ellipse cx="80" cy="94" rx="55" ry="9" fill="#000" opacity=".45"/><rect x="28" y="23" width="104" height="68" rx="15" fill="url(#'+uid+'m)" stroke="'+color+'" stroke-opacity=".7"/>';
+  if(finish!=='polished')shape+='<rect x="28" y="23" width="104" height="68" rx="15" fill="'+color+'" opacity=".45"/>';
+  if(finish==='brushed')for(let i=0;i<30;i++)shape+='<path d="M43 '+(28+i*1.9)+'H117" stroke="#fff" opacity="'+(i%3===0?.22:.07)+'"/>';
+ }else if(item.shape==='cabochon'||item.shape==='opal'||item.shape==='pearl'){
+  shape='<ellipse cx="80" cy="96" rx="40" ry="7" opacity=".42"/><ellipse cx="80" cy="58" rx="44" ry="37" fill="url(#'+uid+'g)" stroke="'+color+'"/><ellipse cx="65" cy="40" rx="17" ry="7" fill="#fff" opacity=".4"/>';
+ }else{
+  const outline=item.id==='square'?[[43,20],[117,20],[117,94],[43,94]]:item.id==='pear'?[[80,13],[111,46],[122,70],[110,89],[80,101],[50,89],[38,70],[49,46]]:item.id==='oval'?Array.from({length:12},(_,i)=>[80+35*Math.cos(i*Math.PI/6),58+47*Math.sin(i*Math.PI/6)]):Array.from({length:12},(_,i)=>[80+43*Math.cos(i*Math.PI/6),58+43*Math.sin(i*Math.PI/6)]);
+  const points=outline.map(p=>p.join(',')).join(' '),inner=outline.map(([x,y])=>[80+(x-80)*.54,58+(y-58)*.54]);
+  shape='<ellipse cx="80" cy="106" rx="37" ry="5" opacity=".35"/><polygon points="'+points+'" fill="url(#'+uid+'g)" stroke="'+color+'"/>';
+  outline.forEach((p,i)=>{const next=(i+1)%outline.length;shape+='<polygon points="'+[p,outline[next],inner[next],inner[i]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%3===0?'#fff':i%3===1?dark:color)+'" opacity="'+(i%3===0?.40:.55)+'" stroke="'+color+'" stroke-width=".6"/>';shape+='<polygon points="'+[inner[i],inner[next],[80,58]].map(v=>v.join(',')).join(' ')+'" fill="'+(i%2?dark:'#fff')+'" opacity=".20"/>'});
+ }
+ return '<svg viewBox="0 0 160 120" aria-hidden="true">'+grad+shape+'</svg>';
+}
+function studioMaterialItems(kind){
+ const atlas=globalThis.JewelryLexicon.atlas;
+ if(kind==='metal')return atlas.metals.map(m=>({...m,kind,dark:colors[m.id]?.[0]||'#4b4c50'}));
+ if(kind==='stone'){
+  const list=atlas.gems.map(m=>({...m,kind,dark:colors[m.id]?.[0]||'#33353d'}));
+  for(const [id,g] of Object.entries(studioGems))if(!list.some(m=>m.id===id))list.push({id,kind,name:g.name,color:g.light,dark:g.dark,shape:g.shape,note:'Simulert materialuttrykk i Designstudio.'});
+  return list;
+ }
+ if(kind==='finish')return Object.entries(atlas.finishes).map(([id,f])=>({id,kind,name:f.name,note:f.description,color:colors[$('metal').value][1],dark:colors[$('metal').value][0]}));
+ return Object.entries(options.cut).map(([id,name])=>({id,kind,name,color:'#dce8f0',dark:'#647487',note:'Illustrativ kontur; ikke en målfast slipespesifikasjon.'}));
+}
+function studioMaterialSync(){
+ const kind=$('studioMaterialKind').value,field=$(kind),status=$('studioMaterialStatus');
+ for(const card of $('studioMaterialCards').children){
+  const selected=field.value===card.dataset.materialId;
+  if(selected)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current');
+  const button=card.querySelector('button'),supported=[...field.options].some(o=>o.value===card.dataset.materialId);
+  button.disabled=!supported||field.disabled||selected;
+  button.textContent=!supported?'Kun materialprøve':field.disabled?'Ikke tilgjengelig for dette designet':selected?'Valgt':'Bruk i smykket';
+ }
+ status.textContent=$('studioMaterialCards').childElementCount+' materialprøver · '+field.selectedOptions[0]?.textContent+' valgt';
+}
+function renderStudioMaterials(){
+ const kind=$('studioMaterialKind').value,term=$('studioMaterialSearch').value.trim().toLocaleLowerCase('nb'),area=$('studioMaterialCards');
+ area.replaceChildren();
+ for(const item of studioMaterialItems(kind).filter(m=>[m.name,m.family,m.note].filter(Boolean).join(' ').toLocaleLowerCase('nb').includes(term))){
+  const card=document.createElement('article');card.className='material-card';card.dataset.materialId=item.id;
+  const visual=document.createElement('div');visual.className='material-visual';visual.innerHTML=studioMaterialVisual(item);
+  const title=document.createElement('strong');title.textContent=item.name;
+  const note=document.createElement('small');note.textContent=[item.family,item.note].filter(Boolean).join(' · ');
+  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Bruk '+item.name+' i smykket');
+  button.onclick=()=>{const field=$(kind);if(field.disabled||![...field.options].some(o=>o.value===item.id))return;field.value=item.id;field.dispatchEvent(new Event('input',{bubbles:true}));studioMaterialSync()};
+  card.append(visual,title,note,button);area.append(card);
+ }
+ studioMaterialSync();
+}
+function initStudioMaterials(){
+ const panel=$('studioMaterialLibrary');
+ panel.addEventListener('toggle',()=>{if(panel.open)renderStudioMaterials()});
+ $('studioMaterialKind').addEventListener('change',renderStudioMaterials);
+ $('studioMaterialSearch').addEventListener('input',renderStudioMaterials);
+ for(const id of ['metal','stone','finish','cut'])$(id).addEventListener('input',()=>{if(!panel.open)return;if(id==='metal'&&$('studioMaterialKind').value==='finish')renderStudioMaterials();else studioMaterialSync()});
+}
+
 function setView(mode){viewMode=mode;updateView()}
 function resetView(){for(const [id,v] of [['azimuth',25],['elevation',20],['zoom',100]])$(id).value=v;updateView()}
 function bindView(){
@@ -2820,5 +2905,5 @@ function renderSettingStudyQuiz(){
  submit.onclick=()=>{const r=m.submit(settingStudyPassed,answers);if(r.status==='incomplete')return;if(r.status==='passed'){if(!write('settingAcademy.passed',r.passed)){feedback.textContent='Kunne ikke lagre prøveresultatet.';return}settingStudyPassed=r.passed;progress()}feedback.textContent=r.score+'/'+r.total+' riktige. '+(r.status==='passed'?'Bestått!':'Prøv igjen.');for(const q of m.questions){const p=document.createElement('p');p.textContent=q.why;feedback.append(p)}submit.disabled=true;for(const input of area.querySelectorAll('input'))input.disabled=true;const b=document.createElement('button');b.textContent='Ny innfatningsprøve';b.onclick=renderSettingStudyQuiz;area.append(b)};area.append(submit,feedback)
 }
 function tab(id){for(const n of ['home','design','school','practice','bench','lexicon','styles','economy','academy','brand','photo','beads','gemology','lapidary','enamel','engraving','filigree','forming','casting','chains','necklace','collection-set','gallery'])$(n==='enamel'?'enamel-workshop':n).hidden=n!==id;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===id)));document.querySelectorAll('.shortcuts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shortcut===id)));if(id==='home')renderHome();else if(globalThis.JewelryHome?.get(id))write('home.last',id);if(id==='gallery'){shelfPage=0;$('collectionSearch').value='';$('collectionType').value='all';gallery()}if(id==='school')school();if(id==='practice')practice();if(id==='bench')renderBench();if(id==='lexicon'){renderLex();if(harmonyState&&$('harmonyLab').open)renderHarmony()}if(id==='styles'){renderStyles();renderArtLibrary()}if(id==='economy')renderEconomy();if(id==='academy'){renderAcademy();renderCurriculum();renderMaster()}if(id==='brand')renderBrand();if(id==='photo'){photoSources();renderPhoto()}if(id==='beads'){renderBeads();renderBeadGallery()}if(id==='gemology')renderGemology();if(id==='lapidary')renderLapidary();if(id==='enamel'){renderEnamel();renderEnGallery()}if(id==='engraving'){renderEngraving();renderGrGallery()}if(id==='filigree'){renderFiligree();renderFiGallery()}if(id==='forming'){renderForming();renderMfGallery()}if(id==='casting'){renderCasting();renderCwGallery()}if(id==='chains'){renderChains();renderChGallery()}if(id==='necklace'&&nkState){nkSync();nkGallery()}if(id==='collection-set'&&setState){setSync();setGallery()}}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>homeGo(b.dataset.tab));for(const id of ['stone','accent'])for(const [key,g] of Object.entries(studioGems)){const o=document.createElement('option');o.value=key;o.textContent=g.name;$(id).append(o)}bindView();refresh();school();gallery();practice();initBench();initLex();initStyles();initEconomy();initAcademy();initPortfolio();initBrand();initPhoto();initComponents();initParts();initBeads();initGemology();initLapidary();initSlipBridge();initEnamel();initEnamelBridge();initEngraving();initEngravingBridge();initFiligree();initFilBridge();initForming();initFormBridge();initCasting();initCastBridge();initChains();initNecklace();initCollectionSet();initCurriculum();initHome();initBackup();initAtlas();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();initProduction();initCalculation();initAtelier();initBusiness();initOperations();initMaster();initArtLibrary();initGemLight();initGemCluster();initSettingAcademy();initMountStudio();tab('home');
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>homeGo(b.dataset.tab));for(const id of ['stone','accent'])for(const [key,g] of Object.entries(studioGems)){const o=document.createElement('option');o.value=key;o.textContent=g.name;$(id).append(o)}bindView();refresh();school();gallery();practice();initBench();initLex();initStyles();initEconomy();initAcademy();initPortfolio();initBrand();initPhoto();initComponents();initParts();initBeads();initGemology();initLapidary();initSlipBridge();initEnamel();initEnamelBridge();initEngraving();initEngravingBridge();initFiligree();initFilBridge();initForming();initFormBridge();initCasting();initCastBridge();initChains();initNecklace();initCollectionSet();initCurriculum();initHome();initBackup();initAtlas();initStudioMaterials();initOpticalLab();initHarmony();initOrnaments();initCustomOrnamentBridge();initComposition();initConstruction();initProduction();initCalculation();initAtelier();initBusiness();initOperations();initMaster();initArtLibrary();initGemLight();initGemCluster();initSettingAcademy();initMountStudio();tab('home');
 </script></body></html>
